@@ -63,7 +63,7 @@ const ID_RE = /^[a-z][a-z0-9]{1,23}$/;
 const VER_RE = /^[0-9]+(\.[0-9]+){0,3}([-.][0-9A-Za-z.]{1,20})?$/;
 const PERMS = ["tasks", "calendar", "shopping", "push", "smarthome", "network"];
 const MAX_PRIVATE_TOTAL = 12 * 1024 * 1024;
-const LANGS = ["de", "en", "fr", "es", "it", "pt", "zh", "ja", "ko", "ru", "nl", "tr", "pl", "uk", "cs", "sv", "da", "nb", "fi", "hu"];
+const LANGS = ["de", "en", "fr", "es", "it", "pt", "pt-PT", "zh", "ja", "ko", "ru", "nl", "tr", "pl", "uk", "cs", "sv", "da", "nb", "fi", "hu"];
 
 // Add-ons that were part of the core until the given version ("since" = first core version without them). An installation that
 // already ran an older version keeps them: pinn-setup.sh installs them from the same release folder (addons/<id>/), and if that did not
@@ -125,7 +125,7 @@ function carvedCollections() {
 const LEGACY = {
     baby: {
         id: "baby", version: "2.2.0", icon: "👶", private: false, detect: "pb_hooks/sleep.pb.js", marker: "<!-- pinn-addon:sleep -->",
-        name: { de: "Baby", en: "Baby", fr: "Bébé", es: "Bebé", it: "Bebè", pt: "Bebê", zh: "宝宝", ja: "ベビー", ko: "아기", ru: "Малыш", nl: "Baby", tr: "Bebek", pl: "Niemowlę", uk: "Малюк", cs: "Miminko", sv: "Bebis", da: "Baby", nb: "Baby", fi: "Vauva", hu: "Baba" },
+        name: { de: "Baby", en: "Baby", fr: "Bébé", es: "Bebé", it: "Bebè", pt: "Bebê", "pt-PT": "Bebé", zh: "宝宝", ja: "ベビー", ko: "아기", ru: "Малыш", nl: "Baby", tr: "Bebek", pl: "Niemowlę", uk: "Малюк", cs: "Miminko", sv: "Bebis", da: "Baby", nb: "Baby", fi: "Vauva", hu: "Baba" },
         text: {
             de: "Schlaf mit Schlaffenstern, Stillen und Fläschchen, Windeln, Wachstum (WHO) – für Babys und Kleinkinder.",
             en: "Sleep with predicted nap windows, breastfeeding and bottles, diapers, growth (WHO) – for babies and toddlers.",
@@ -133,6 +133,7 @@ const LEGACY = {
             es: "Sueño con ventanas de siesta previstas, lactancia y biberones, pañales, crecimiento (OMS) – para bebés y niños pequeños.",
             it: "Sonno con finestre del pisolino previste, allattamento e biberon, pannolini, crescita (OMS) – per neonati e bambini piccoli.",
             pt: "Sono com janelas de soneca previstas, amamentação e mamadeiras, fraldas, crescimento (OMS) – para bebês e crianças pequenas.",
+            'pt-PT': "Sono com janelas de sesta previstas, amamentação e biberões, fraldas, crescimento (OMS) – para bebés e crianças pequenas.",
             zh: "睡眠（预测小睡时段）、母乳与奶瓶喂养、尿布、生长曲线（WHO）——适合婴幼儿。",
             ja: "お昼寝の予測つき睡眠、授乳とミルク、おむつ、成長曲線（WHO）――赤ちゃんと幼児向け。",
             ko: "낮잠 시간 예측이 있는 수면, 모유·분유 수유, 기저귀, 성장(WHO) – 아기와 유아를 위해.",
@@ -155,7 +156,7 @@ const LEGACY = {
     },
     business: {
         id: "business", version: "1.20.0", icon: "🏢", private: true, detect: "pb_hooks/business.pb.js", marker: "<!-- pinn-addon:business -->",
-        name: { de: "Unternehmen", en: "Business", fr: "Entreprise", es: "Empresa", it: "Impresa", pt: "Empresa", zh: "企业", ja: "事業", ko: "사업", ru: "Бизнес", nl: "Onderneming", tr: "İşletme", pl: "Firma", uk: "Бізнес", cs: "Podnikání", sv: "Företag", da: "Virksomhed", nb: "Bedrift", fi: "Yritys", hu: "Vállalkozás" },
+        name: { de: "Unternehmen", en: "Business", fr: "Entreprise", es: "Empresa", it: "Impresa", pt: "Empresa", "pt-PT": "Empresa", zh: "企业", ja: "事業", ko: "사업", ru: "Бизнес", nl: "Onderneming", tr: "İşletme", pl: "Firma", uk: "Бізнес", cs: "Podnikání", sv: "Företag", da: "Virksomhed", nb: "Bedrift", fi: "Yritys", hu: "Vállalkozás" },
         text: {
             de: "Buchhaltung, Rechnungen, Lager und Verkäufe kleiner Unternehmen (privat, nicht im Katalog).",
             en: "Bookkeeping, invoices, stock and sales of small businesses (private, not in the catalogue).",
@@ -163,6 +164,7 @@ const LEGACY = {
             es: "Contabilidad, facturas, almacén y ventas de pequeñas empresas (privado, fuera del catálogo).",
             it: "Contabilità, fatture, magazzino e vendite di piccole imprese (privato, non nel catalogo).",
             pt: "Contabilidade, faturas, estoque e vendas de pequenas empresas (privado, fora do catálogo).",
+            'pt-PT': "Contabilidade, faturas, stock e vendas de pequenas empresas (privado, fora do catálogo).",
             zh: "小型企业的记账、发票、库存与销售（私有，不在目录中）。",
             ja: "小規模事業の帳簿、請求書、在庫、販売（非公開、カタログ外）。",
             ko: "소규모 사업의 장부, 청구서, 재고, 판매(비공개, 카탈로그에 없음).",
@@ -247,7 +249,7 @@ function allowedPath(rel) {
     rel = String(rel || "");
     if (rel.indexOf("..") >= 0 || rel.indexOf("//") >= 0) return false;
     if (/^pb_hooks\/[a-z0-9][a-z0-9._-]*\.js$/.test(rel)) return true;
-    return /^pb_public\/(js|css|i18n|img)\/[a-z0-9][a-z0-9._-]*\.(js|css|json|svg)$/.test(rel);
+    return /^pb_public\/(js|css|i18n|img)\/[a-z0-9][a-zA-Z0-9._-]*\.(js|css|json|svg)$/.test(rel);
 }
 function cleanLangMap(m, max) {
     const out = {};

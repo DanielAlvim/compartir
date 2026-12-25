@@ -13,6 +13,7 @@
     "es": "Mascotas",
     "it": "Animali domestici",
     "pt": "Animais de estimação",
+    "pt-PT": "Animais de estimação",
     "zh": "宠物",
     "ja": "ペット",
     "ko": "반려동물",
@@ -35,6 +36,7 @@
     "es": "Perfiles de mascotas con comida, paseos, vacunas y cuidados, diario, turnos, peso, comedero automático, nota para el cuidador y cartel de búsqueda, con recordatorios push.",
     "it": "Profili degli animali con pasti, passeggiate, vaccini e prevenzione, diario, turni, peso, distributore di cibo, promemoria per il pet sitter e volantino di ricerca – con notifiche push.",
     "pt": "Perfis dos animais com alimentação, passeios, vacinas e cuidados, diário, escala, peso, alimentador automático, nota para o cuidador e cartaz de procura – com lembretes push.",
+    "pt-PT": "Perfis dos animais com alimentação, passeios, vacinas e cuidados, diário, escala, peso, alimentador automático, nota para o cuidador e cartaz de procura – com lembretes push.",
     "zh": "宠物档案：喂食、遛狗、疫苗与保健、日记、值班表、体重、自动喂食器、寄养说明和寻宠海报——带推送提醒。",
     "ja": "ごはん、散歩、ワクチンとケア、日記、当番表、体重、自動給餌器、シッター用メモ、迷子ポスターつきのペットプロフィール ― プッシュ通知付き。",
     "ko": "급식, 산책, 예방접종과 관리, 일지, 당번표, 체중, 자동 급식기, 펫시터 메모, 실종 전단이 있는 반려동물 프로필 – 푸시 알림 포함.",
@@ -79,7 +81,7 @@
     },
     {
       "path": "pb_hooks/pinn-pets.js",
-      "sha256": "e39300e4c04be4f3b4a6ca6131af53f5d0621316f60d92e3efd052d2becf65f3"
+      "sha256": "8d4ba86eee7b386347e01e0793b759a7e7021f7652625ded0cbcac9d311573dc"
     },
     {
       "path": "pb_public/css/pets.css",
@@ -140,6 +142,10 @@
     {
       "path": "pb_public/i18n/pets.pl.js",
       "sha256": "967edd5ece350a343a76e2d5b355f0775884fb81bc168b74503ac443741cae2a"
+    },
+    {
+      "path": "pb_public/i18n/pets.pt-PT.js",
+      "sha256": "17dc45bdc1ad4c199d5de436afad6d703dc9fbf7ea96d53d56bf7a74bbb594c8"
     },
     {
       "path": "pb_public/i18n/pets.pt.js",

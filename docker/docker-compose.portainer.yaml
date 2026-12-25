@@ -36,7 +36,7 @@ services:
     restart: unless-stopped
     environment:
       <<: *pinn-config
-      TZ: "${TZ:-Europe/Berlin}"
+      TZ: "${TZ:-Europe/Lisbon}"
       PUID: "${PUID:-}"                             # user and group pinn. runs as and its files belong to, e.g. 1000
       PGID: "${PGID:-}"                             # (empty = root, as before; since 2.1.0)
       PINN_SCHLUESSEL: "${PINN_SCHLUESSEL:-}"
@@ -194,7 +194,7 @@ services:
     image: ghcr.io/danielalvim/compartir:${PINN_IMAGE_TAG:-latest}
     restart: unless-stopped
     environment:
-      TZ: "${TZ:-Europe/Berlin}"
+      TZ: "${TZ:-Europe/Lisbon}"
       BACKUP_UHRZEIT: "${BACKUP_UHRZEIT:-03:30}"   # time of the nightly backup
       BACKUP_TAGE: "${BACKUP_TAGE:-7}"             # keep every backup of the last N days ...
       BACKUP_WOCHEN: "${BACKUP_WOCHEN:-4}"         # ... then one per week for N weeks

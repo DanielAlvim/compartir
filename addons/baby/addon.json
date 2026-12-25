@@ -35,6 +35,7 @@
     "es": "Bebé",
     "it": "Bebè",
     "pt": "Bebê",
+    "pt-PT": "Bebé",
     "zh": "宝宝",
     "ja": "ベビー",
     "ko": "아기",
@@ -57,6 +58,7 @@
     "es": "Sueño con ventanas de siesta previstas, lactancia y biberones, pañales, crecimiento (OMS) – para bebés y niños pequeños.",
     "it": "Sonno con finestre del pisolino previste, allattamento e biberon, pannolini, crescita (OMS) – per neonati e bambini piccoli.",
     "pt": "Sono com janelas de soneca previstas, amamentação e mamadeiras, fraldas, crescimento (OMS) – para bebês e crianças pequenas.",
+    "pt-PT": "Sono com janelas de sesta previstas, amamentação e biberões, fraldas, crescimento (OMS) – para bebés e crianças pequenas.",
     "zh": "睡眠（预测小睡时段）、母乳与奶瓶喂养、尿布、生长曲线（WHO）——适合婴幼儿。",
     "ja": "お昼寝の予測つき睡眠、授乳とミルク、おむつ、成長曲線（WHO）――赤ちゃんと幼児向け。",
     "ko": "낮잠 시간 예측이 있는 수면, 모유·분유 수유, 기저귀, 성장(WHO) – 아기와 유아를 위해.",
@@ -104,11 +106,11 @@
   "files": [
     {
       "path": "pb_hooks/pinn-sleep.js",
-      "sha256": "30333e2b35cbe67684e722a43651d86bd9603be74f01ae78e7d60d288d9c60cf"
+      "sha256": "ac36b3924d2ceeab88dca5c460a95e1173a9cc81d38cc04a059df3de9bb57a44"
     },
     {
       "path": "pb_hooks/pinn-sleepmsg.js",
-      "sha256": "9f6204ac66d403cedf4d98960fe77fd481b1e160a0358e4ac3b17c5e69a627af"
+      "sha256": "67f355a41b2b76cf5e9495f38d5e511a4155252d4bae6fa4607afe4d2209fab4"
     },
     {
       "path": "pb_hooks/sleep.pb.js",
@@ -175,6 +177,10 @@
       "sha256": "0badffaee6481aabfd5af09186898166f6a262142f773d81cf3b01416c164792"
     },
     {
+      "path": "pb_public/i18n/sleep.pt-PT.js",
+      "sha256": "2591fb5516099f4cba3c342cc42807d639ff0bb33c85c1f47055687b0c19a0ad"
+    },
+    {
       "path": "pb_public/i18n/sleep.pt.js",
       "sha256": "55044aa2c35e1edf79d5aafbf2733da1bde0ae66bff3a401ea3dce902a3cbcf2"
     },
@@ -224,7 +230,7 @@
     },
     {
       "path": "pb_public/js/sleep.js",
-      "sha256": "81bd167f0a4357e2e41f850622517202a1d01b1385c497318e68ce8d50f0c76a"
+      "sha256": "14f18496993e985cdcd5e91205e88ac8dc70f3ea9ccb6f8c8c931188421f8cd8"
     }
   ]
 }

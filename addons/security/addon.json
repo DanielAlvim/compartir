@@ -24,6 +24,7 @@
     "es": "Seguridad",
     "it": "Sicurezza",
     "pt": "Segurança",
+    "pt-PT": "Segurança",
     "zh": "安全",
     "ja": "セキュリティ",
     "ko": "보안",
@@ -46,6 +47,7 @@
     "es": "Ventanas, puertas, cerraduras, cámaras, detectores y alarma de Home Assistant de un vistazo: tarjeta en el resumen, barra en el panel familiar, revisión nocturna por push. Requiere la conexión de hogar inteligente con Home Assistant.",
     "it": "Finestre, porte, serrature, telecamere, rilevatori e allarme da Home Assistant a colpo d'occhio: riquadro nella panoramica, barra sulla dashboard di famiglia, controllo serale via push. Richiede il collegamento smart home a Home Assistant.",
     "pt": "Janelas, portas, fechaduras, câmaras, detetores e alarme do Home Assistant num relance: cartão na visão geral, barra no painel da família, verificação noturna por push. Requer a ligação de casa inteligente ao Home Assistant.",
+    "pt-PT": "Janelas, portas, fechaduras, câmaras, detetores e alarme do Home Assistant num relance: cartão na visão geral, barra no painel da família, verificação noturna por push. Requer a ligação de casa inteligente ao Home Assistant.",
     "zh": "一眼查看来自 Home Assistant 的门窗、门锁、摄像头、探测器和报警系统：概览卡片、家庭看板底栏、晚间推送检查。需要与 Home Assistant 的智能家居连接。",
     "ja": "Home Assistant の窓・ドア・鍵・カメラ・センサー・警報装置をひと目で：概要のタイル、家族ダッシュボードのバー、プッシュによる夜のチェック。Home Assistant とのスマートホーム連携が必要です。",
     "ko": "Home Assistant의 창문, 문, 잠금장치, 카메라, 감지기, 경보 시스템을 한눈에: 개요 타일, 가족 대시보드 하단 바, 푸시 저녁 점검. Home Assistant 스마트홈 연결이 필요합니다.",
@@ -151,6 +153,10 @@
     {
       "path": "pb_public/i18n/security.pl.js",
       "sha256": "ee7866ff176ea18ece91c67fad6643cae3b396d61bc12e2a5a345b23ec81865b"
+    },
+    {
+      "path": "pb_public/i18n/security.pt-PT.js",
+      "sha256": "3339c1f3a9d50100ae7fc9591acc7d2f6be19999e11b89c703c5369b3e4bc8b9"
     },
     {
       "path": "pb_public/i18n/security.pt.js",

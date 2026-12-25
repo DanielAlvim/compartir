@@ -374,12 +374,13 @@ function fetchImageDataUrl(url) {
 // ---------------------------------------------------------------------------------------------
 // App languages (code -> English name for the AI). Unknown codes fall back to English.
 const LANGUAGE_NAMES = {
-    de: "German", en: "English", fr: "French", es: "Spanish", it: "Italian", pt: "Portuguese",
+    de: "German", en: "English", fr: "French", es: "Spanish", it: "Italian", pt: "Portuguese", "pt-PT": "Portuguese",
     zh: "Chinese (simplified)", ja: "Japanese", ko: "Korean", ru: "Russian", nl: "Dutch", tr: "Turkish",
     pl: "Polish", uk: "Ukrainian", cs: "Czech", sv: "Swedish", da: "Danish", nb: "Norwegian (Bokmål)",
     fi: "Finnish", hu: "Hungarian", el: "Greek", ro: "Romanian", ar: "Arabic", he: "Hebrew", hi: "Hindi",
 };
 function languageCode(v) {
+    if (String(v || "") === "pt-PT") return "pt-PT";
     const c = String(v || "").toLowerCase().split(/[-_]/)[0].replace(/[^a-z]/g, "");
     return LANGUAGE_NAMES[c] ? c : "";
 }

@@ -13,6 +13,7 @@
     "es": "Escuela y guardería",
     "it": "Scuola e asilo",
     "pt": "Escola e creche",
+    "pt-PT": "Escola e creche",
     "zh": "学校与幼儿园",
     "ja": "学校・保育園",
     "ko": "학교 및 어린이집",
@@ -35,6 +36,7 @@
     "es": "Horario, horas de cuidado y de entrega, deberes, cartas a los padres con tarea y días de cierre para cada niño, con calendario, página infantil y foto con IA.",
     "it": "Orario, orari di assistenza e di accompagnamento, compiti, avvisi ai genitori con attività e giorni di chiusura per ogni bambino – con calendario, pagina bimbi e foto IA.",
     "pt": "Horário, horários de cuidado e de entrega, trabalhos de casa, cartas aos pais com tarefa e dias de encerramento para cada criança – com calendário, página infantil e foto com IA.",
+    "pt-PT": "Horário, horários de cuidado e de entrega, trabalhos de casa, cartas aos pais com tarefa e dias de encerramento para cada criança – com calendário, página infantil e foto com IA.",
     "zh": "每个孩子的课程表、托管与接送时间、作业、带任务的家长通知和停课日——含日历、儿童页面和 AI 拍照识别。",
     "ja": "子どもごとの時間割、保育・送迎時間、宿題、タスク付きのお便り、休園日 ― カレンダー、キッズページ、AI 写真読み取り付き。",
     "ko": "아이별 시간표, 돌봄·등하원 시간, 숙제, 할 일이 있는 가정통신문, 휴원일 – 캘린더, 키즈 페이지, AI 사진 인식 포함.",
@@ -129,6 +131,10 @@
     {
       "path": "pb_public/i18n/school.pl.js",
       "sha256": "16011fcc89aa124c68152456c55beedaa4227c30f55f59bdf32e0898225afd04"
+    },
+    {
+      "path": "pb_public/i18n/school.pt-PT.js",
+      "sha256": "2d0a2f114a4c6176a04645d8b51eb9b8263a0c02ffcddb3d14b8321634ea2092"
     },
     {
       "path": "pb_public/i18n/school.pt.js",

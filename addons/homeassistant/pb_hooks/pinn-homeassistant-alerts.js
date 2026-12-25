@@ -27,6 +27,7 @@ const T = {
     es: ["Alarma: {name}", "Ventana abierta con la calefacción encendida", "{room}: {name}", "No hay nadie en casa", "Aún abierto: {names}", "Aún encendido: {names}", "Llaman al timbre", "Hay alguien en la puerta."],
     it: ["Allarme: {name}", "Finestra aperta con il riscaldamento acceso", "{room}: {name}", "Non c’è nessuno in casa", "Ancora aperto: {names}", "Ancora acceso: {names}", "Suonano alla porta", "C’è qualcuno alla porta."],
     pt: ["Alarme: {name}", "Janela aberta com o aquecimento ligado", "{room}: {name}", "Não há ninguém em casa", "Ainda aberto: {names}", "Ainda ligado: {names}", "Estão a tocar à campainha", "Está alguém à porta."],
+    'pt-PT': ["Alarme: {name}", "Janela aberta com o aquecimento ligado", "{room}: {name}", "Não há ninguém em casa", "Ainda aberto: {names}", "Ainda ligado: {names}", "Estão a tocar à campainha", "Está alguém à porta."],
     zh: ["警报：{name}", "窗户开着，暖气在运行", "{room}：{name}", "家里没有人", "仍然开着：{names}", "仍然亮着：{names}", "门铃响了", "有人在门口。"],
     ja: ["警報：{name}", "窓が開いたまま暖房が動いています", "{room}：{name}", "家に誰もいません", "開いたまま：{names}", "ついたまま：{names}", "チャイムが鳴っています", "玄関に誰か来ています。"],
     ko: ["경보: {name}", "창문이 열린 채 난방 중", "{room}: {name}", "집에 아무도 없어요", "아직 열려 있음: {names}", "아직 켜져 있음: {names}", "초인종이 울려요", "문 앞에 누가 있어요."],

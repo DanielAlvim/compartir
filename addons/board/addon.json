@@ -24,6 +24,7 @@
     "es": "Tablón",
     "it": "Bacheca",
     "pt": "Mural",
+    "pt-PT": "Mural",
     "zh": "留言板",
     "ja": "掲示板",
     "ko": "게시판",
@@ -46,6 +47,7 @@
     "es": "Notas, listas, fotos, encuestas, notas de agradecimiento y cuentas atrás para toda la familia, con recordatorios, archivo y mosaico en el resumen.",
     "it": "Note, liste, foto, sondaggi, ringraziamenti e conti alla rovescia per tutta la famiglia – con promemoria, archivio e riquadro nella panoramica.",
     "pt": "Notas, listas, fotos, enquetes, agradecimentos e contagens regressivas para toda a família – com lembretes, arquivo e bloco na visão geral.",
+    "pt-PT": "Notas, listas, fotos, sondagens, agradecimentos e contagens regressivas para toda a família – com lembretes, ficheiro e bloco na visão geral.",
     "zh": "面向全家的便签、清单、照片、投票、感谢便签和倒计时——带提醒、归档和概览卡片。",
     "ja": "家族みんなのメモ、リスト、写真、投票、ありがとうメモ、カウントダウン ― リマインダー、アーカイブ、概要タイル付き。",
     "ko": "가족 모두를 위한 메모, 목록, 사진, 투표, 감사 메모, 카운트다운 – 알림, 보관함, 개요 타일 포함.",
@@ -168,6 +170,10 @@
     {
       "path": "pb_public/i18n/board.pl.js",
       "sha256": "39cea4bec8b6988d84827c26d73a6c5fad1e1266818b09f34996fa1ee9851851"
+    },
+    {
+      "path": "pb_public/i18n/board.pt-PT.js",
+      "sha256": "d93f6973c0b6dd021e4bd2faedf5db4db523633b10827ccd9971f80bc4627c77"
     },
     {
       "path": "pb_public/i18n/board.pt.js",

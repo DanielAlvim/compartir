@@ -69,7 +69,7 @@ const DM_RE = /^dm:([a-z0-9]{15}):([a-z0-9]{15})$/;
 const GR_RE = /^gr:([a-z0-9]{15})$/;
 const UNREAD_WINDOW_MS = 30 * 24 * 60 * 60 * 1000;
 const PAGE = 60;
-const LANGS = ["de", "en", "fr", "es", "it", "pt", "zh", "ja", "ko", "ru", "nl", "tr", "pl", "uk", "cs", "sv", "da", "nb", "fi", "hu"];
+const LANGS = ["de", "en", "fr", "es", "it", "pt", "pt-PT", "zh", "ja", "ko", "ru", "nl", "tr", "pl", "uk", "cs", "sv", "da", "nb", "fi", "hu"];
 const MAX_PREVIEW = 200 * 1024;  // preview picture of a photo/video push message (plain mode only)
 const MUTE_MAX_MS = 400 * 24 * 60 * 60 * 1000;
 const PUSH_TEXT = {
@@ -79,6 +79,7 @@ const PUSH_TEXT = {
     es: { group: "Mensaje nuevo en el chat grupal", dm: "Mensaje nuevo", photo: "Foto", video: "Vídeo", voice: "Mensaje de voz", file: "Archivo", loc: "Ubicación", poll: "Encuesta" },
     it: { group: "Nuovo messaggio nella chat di gruppo", dm: "Nuovo messaggio", photo: "Foto", video: "Video", voice: "Messaggio vocale", file: "File", loc: "Posizione", poll: "Sondaggio" },
     pt: { group: "Nova mensagem no chat em grupo", dm: "Nova mensagem", photo: "Foto", video: "Vídeo", voice: "Mensagem de voz", file: "Arquivo", loc: "Localização", poll: "Enquete" },
+    'pt-PT': { group: "Nova mensagem no chat em grupo", dm: "Nova mensagem", photo: "Foto", video: "Vídeo", voice: "Mensagem de voz", file: "Ficheiro", loc: "Localização", poll: "Sondagem" },
     zh: { group: "群聊中有新消息", dm: "新消息", photo: "照片", video: "视频", voice: "语音消息", file: "文件", loc: "位置", poll: "投票" },
     ja: { group: "グループチャットに新しいメッセージ", dm: "新しいメッセージ", photo: "写真", video: "動画", voice: "ボイスメッセージ", file: "ファイル", loc: "位置情報", poll: "アンケート" },
     ko: { group: "그룹 채팅에 새 메시지", dm: "새 메시지", photo: "사진", video: "동영상", voice: "음성 메시지", file: "파일", loc: "위치", poll: "투표" },

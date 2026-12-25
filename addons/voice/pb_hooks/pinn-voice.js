@@ -84,7 +84,7 @@ function recOfToken(token) {
 // Profile: language, guest, child lock
 // ---------------------------------------------------------------------------------------------
 // language of the answers: the language of the profile (pinn-pushtext.js); one without its own texts here answers in English
-const LANGS = ["de", "en", "fr", "es", "ru", "nl", "it", "pt", "zh", "ja", "ko", "tr", "pl", "uk"];
+const LANGS = ["de", "en", "fr", "es", "ru", "nl", "it", "pt", "pt-PT", "zh", "ja", "ko", "tr", "pl", "uk"];
 function langOf(u) {
     let lang = "en";
     try { lang = String(require(`${__hooks}/pinn-pushtext.js`).langOfUser(u) || "en"); } catch (e) { lang = "en"; }
@@ -238,6 +238,19 @@ const T = {
         nothing: "{w} não há nada.", events: "Compromissos: {e}.", tasks: "Tarefas em aberto: {t}.", allday: "o dia todo",
         childLock: "Com o controle parental, só posso ler o que está na agenda.", noItems: "Não entendi o que colocar na lista.",
         noTask: "Não entendi qual tarefa criar.", error: "Desculpe, não deu certo: {m}",
+        listName: "lista de compras", listNamed: "lista {n}", and: "e",
+        days: ["domingo", "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado"],
+    },
+    'pt-PT': {
+        lc: true,
+        help: "Posso adicionar itens à lista de compras, ler a lista, criar tarefas e dizer o que tem para hoje. Diga, por exemplo: adicione leite e ovos à lista de compras.",
+        added: "Adicionado à {l}: {i}.", already: "{i} já está na {l}.", addedSome: "Adicionado à {l}: {i}. Já estava: {d}.",
+        listEmpty: "A {l} está vazia.", listHas: "Na {l}: {i}.", more: "e mais {n}",
+        task: "Tarefa criada: {t}{d}.", due: ", para {d}",
+        today: "hoje", tomorrow: "amanhã", dayLead: { 0: "Hoje", 1: "Amanhã" },
+        nothing: "{w} não há nada.", events: "Compromissos: {e}.", tasks: "Tarefas em aberto: {t}.", allday: "o dia todo",
+        childLock: "Com o controlo parental, só posso ler o que está na agenda.", noItems: "Não entendi o que colocar na lista.",
+        noTask: "Não entendi qual tarefa criar.", error: "Desculpe, não funcionou: {m}",
         listName: "lista de compras", listNamed: "lista {n}", and: "e",
         days: ["domingo", "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado"],
     },
@@ -1154,6 +1167,7 @@ const WIDGET_T = {
     nl: { shop: "Boodschappen", events: "Afspraken", tasks: "Taken", none: "Niets gepland", empty: "Lijst leeg", more: "+{n} meer", household: "Huishouden", finish: "Boodschappen afronden", house: "Huis & tuin" },
     it: { shop: "Spesa", events: "Appuntamenti", tasks: "Attività", none: "Niente in programma", empty: "Lista vuota", more: "+{n} altri", household: "Casa", finish: "Concludi la spesa", house: "Casa e giardino" },
     pt: { shop: "Compras", events: "Compromissos", tasks: "Tarefas", none: "Nada planeado", empty: "Lista vazia", more: "+{n} mais", household: "Casa", finish: "Concluir as compras", house: "Casa e jardim" },
+    'pt-PT': { shop: "Compras", events: "Compromissos", tasks: "Tarefas", none: "Nada planeado", empty: "Lista vazia", more: "+{n} mais", household: "Casa", finish: "Concluir as compras", house: "Casa e jardim" },
     zh: { shop: "购物", events: "日程", tasks: "任务", none: "暂无安排", empty: "清单为空", more: "另有 {n} 项", household: "家务", finish: "完成购物", house: "房屋与花园" },
     ja: { shop: "買い物", events: "予定", tasks: "タスク", none: "予定なし", empty: "リストは空です", more: "ほか {n} 件", household: "家事", finish: "買い物を完了", house: "家と庭" },
     ko: { shop: "장보기", events: "일정", tasks: "할 일", none: "예정된 일 없음", empty: "목록이 비었습니다", more: "외 {n}개", household: "집안일", finish: "장보기 완료", house: "집과 정원" },

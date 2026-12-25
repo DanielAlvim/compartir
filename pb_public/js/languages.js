@@ -19,14 +19,16 @@
    The code asks for a text by its key – tk('settings.region.title') in JavaScript, data-tk="settings.region.title"
    in HTML. Every language has a file pb_public/i18n/<code>.i18n.js with all keys (German included, English is the
    reference). Only the file of the chosen language is loaded. See .github/CONTRIBUTING.md → "Texts".
-   Order of the language choice: stored on the device (or in the profile, after sign-in) →
-   language of the device, if available → English (default).
+   Order of the language choice: stored on the device (or in the profile, after sign-in) → European Portuguese (Compartir).
    Hidden languages (hidden: true) are prepared but not offered yet; for testing they can be
    unlocked on one device with localStorage.setItem('pinn.languages.all', '1'). A hidden language is translated
    step by step, so it also loads the English file: keys it does not have yet show the English text (since 1.120.0).
    Dates: always format with PINN_I18N.language.locale (never a fixed 'de-DE').
    ========================================================== */
 window.PINN_LANGUAGES = [
+  // Compartir: European Portuguese, the default (texts: compartir/pt-PT.js)
+  { code: 'pt-PT', name: 'Português (Portugal)', locale: 'pt-PT',
+    flag: '<svg viewBox="0 0 30 20" aria-hidden="true"><path d="M0,0h30v20H0z" fill="#DA291C"/><path d="M0,0h12v20H0z" fill="#046A38"/><circle cx="12" cy="10" r="4" fill="#FFE900"/><path d="M10,7.8h4v2.6a2,2 0 0 1-4,0z" fill="#fff" stroke="#DA291C" stroke-width=".9"/></svg>' },
   { code: 'en', name: 'English', locale: 'en-GB',
     flag: '<svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="fl-gb-c"><path d="M0,0v30h60V0z"/></clipPath><clipPath id="fl-gb-t"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><g clip-path="url(#fl-gb-c)"><path d="M0,0v30h60V0z" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" clip-path="url(#fl-gb-t)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></g></svg>' },
   { code: 'fr', name: 'Français', locale: 'fr-FR',
@@ -35,7 +37,7 @@ window.PINN_LANGUAGES = [
     flag: '<svg viewBox="0 0 750 500" aria-hidden="true"><path d="M0,0h750v500H0z" fill="#AA151B"/><path d="M0,125h750v250H0z" fill="#F1BF00"/></svg>' },
   { code: 'it', name: 'Italiano', locale: 'it-IT',
     flag: '<svg viewBox=\"0 0 3 2\" aria-hidden=\"true\"><path d=\"M0,0h3v2H0z\" fill=\"#CE2B37\"/><path d=\"M0,0h2v2H0z\" fill=\"#fff\"/><path d=\"M0,0h1v2H0z\" fill=\"#009246\"/></svg>' },
-  { code: 'pt', name: 'Português', locale: 'pt-BR',
+  { code: 'pt', name: 'Português (Brasil)', locale: 'pt-BR',
     flag: '<svg viewBox=\"0 0 20 14\" aria-hidden=\"true\"><path d=\"M0,0h20v14H0z\" fill=\"#009C3B\"/><path d=\"M10,1.6L18,7L10,12.4L2,7z\" fill=\"#FFDF00\"/><circle cx=\"10\" cy=\"7\" r=\"3.1\" fill=\"#002776\"/></svg>' },
   { code: 'zh', name: '中文', locale: 'zh-CN',
     flag: '<svg viewBox=\"0 0 30 20\" aria-hidden=\"true\"><path d=\"M0,0h30v20H0z\" fill=\"#DE2910\"/><path d=\"M5,2.2l1.2,3.7h3.9l-3.1,2.3l1.2,3.7L5,9.6L1.9,11.9l1.2-3.7L0,5.9h3.9z\" fill=\"#FFDE00\"/></svg>' },
@@ -81,7 +83,8 @@ window.PINN_LANGUAGES = [
 ];
 (function () {
   var KEY = 'pinn.language';
-  var DEFAULT = 'en';
+  var DEFAULT = 'en';        // reference: fills the gaps of incomplete languages
+  var FIRST = 'pt-PT';       // Compartir: language until somebody chooses another one
   var LANGS = window.PINN_LANGUAGES;
   var ALL = false;   // hidden languages unlocked on this device (for testing a new language)
   try { ALL = localStorage.getItem('pinn.languages.all') === '1'; } catch (e) { /* private mode */ }
@@ -92,13 +95,8 @@ window.PINN_LANGUAGES = [
   }
   function readStored() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
   function writeStored(code) { try { localStorage.setItem(KEY, code); } catch (e) { /* private mode/full */ } }
-  function deviceLang() {
-    var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
-    for (var i = 0; i < list.length; i++) { var c = String(list[i] || '').slice(0, 2).toLowerCase(); if (find(c)) return c; }
-    return '';
-  }
   var stored = readStored();
-  var code = find(stored) ? stored : (deviceLang() || DEFAULT);
+  var code = find(stored) ? stored : FIRST;
   var lang = find(code) || find(DEFAULT);
 
   // Living arrangement of the own family: "family" (default) or "shared_flat" (flat share; until 2.0.0 "familie" / "wg",

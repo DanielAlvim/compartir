@@ -119,7 +119,7 @@
   function readStored() {
     try { var o = JSON.parse(localStorage.getItem(KEY) || '{}'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; }
   }
-  // Country of the device: „de-AT“ → AT; language only („de“) → typical country of that language; otherwise Germany
+  // Country of the device: „de-AT“ → AT; language only („de“) → typical country of that language; otherwise Portugal
   function deviceCountry() {
     var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
     for (var i = 0; i < list.length; i++) {
@@ -128,7 +128,7 @@
     }
     var byLang = { de: 'DE', fr: 'FR', es: 'ES', it: 'IT', nl: 'NL', pt: 'PT', pl: 'PL', da: 'DK', sv: 'SE', nb: 'NO', fi: 'FI', cs: 'CZ', hu: 'HU', el: 'GR', tr: 'TR', ja: 'JP', zh: 'CN', ko: 'KR', ru: 'RU', uk: 'UA' };
     for (var j = 0; j < list.length; j++) { var l = String(list[j] || '').slice(0, 2).toLowerCase(); if (byLang[l]) return byLang[l]; }
-    return 'DE';
+    return 'PT';
   }
   // Stored selection (device "pinn.region" and personal design): English keys since 2.0.0 (stage F2c) – the former
   // ones (land, waehrung, zahlen, temperatur, laenge, masse) of an older version are still understood

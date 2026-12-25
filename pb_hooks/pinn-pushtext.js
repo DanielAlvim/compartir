@@ -22,7 +22,7 @@
 //    pattern stays as it is (English, German, or already translated by the module itself) – an unknown message is never lost.
 //    For a flat share such texts still get the flat share terms (applyTerms, same rules as TERMS in js/languages.js).
 
-const LANGS = ["de", "en", "fr", "es", "it", "pt", "zh", "ja", "ko", "ru", "nl", "tr", "pl", "uk", "cs", "sv", "da", "nb", "fi", "hu"];
+const LANGS = ["de", "en", "fr", "es", "it", "pt", "pt-PT", "zh", "ja", "ko", "ru", "nl", "tr", "pl", "uk", "cs", "sv", "da", "nb", "fi", "hu"];
 
 // ---------------------------------------------------------------------------------------------
 // Language and household type of the recipient
@@ -30,25 +30,25 @@ const LANGS = ["de", "en", "fr", "es", "it", "pt", "zh", "ja", "ko", "ru", "nl",
 function langOfUser(userRec) {
     try {
         const w = require(`${__hooks}/pinn-design.js`).readDesign(userRec).values || {};
-        const c = String(w.language || "").slice(0, 2).toLowerCase();
-        return LANGS.indexOf(c) >= 0 ? c : (c ? "en" : "de");
-    } catch (e) { return "de"; }
+        const c = w.language === "pt-PT" ? "pt-PT" : String(w.language || "").slice(0, 2).toLowerCase();
+        return LANGS.indexOf(c) >= 0 ? c : (c ? "en" : "pt-PT");
+    } catch (e) { return "pt-PT"; }
 }
 
 // Language of a family = language of its first admin (texts the server writes for the whole family, e.g. the assignment
 // line of household tasks, since 1.185.1). Kept 10 minutes in the store.
 const FL_KEY = "pinnFamLang:";
 function langOfFamily(familyId) {
-    if (!familyId) return "de";
+    if (!familyId) return "pt-PT";
     try {
         const raw = $app.store().get(FL_KEY + familyId);
         if (raw) { const c = JSON.parse(String(raw)); if (c && Date.now() - c.t < 600000) return c.l; }
     } catch (e) { /* read again */ }
-    let lang = "de";
+    let lang = "pt-PT";
     try {
         const recs = $app.findRecordsByFilter("profiles", "family = {:f} && role = 'admin'", "created", 1, 0, { f: String(familyId) });
         if (recs && recs.length) lang = langOfUser(recs[0]);
-    } catch (e) { lang = "de"; }
+    } catch (e) { lang = "pt-PT"; }
     try { $app.store().set(FL_KEY + familyId, JSON.stringify({ l: lang, t: Date.now() })); } catch (e) { /* no cache */ }
     return lang;
 }
@@ -228,6 +228,17 @@ const TERMS = {
         [/\bfamiliares\b/g, "da casa"],
         [/\bfamiliar\b/g, "da casa"],
         [/\b([Ff])amília\b/g, (m, f) => cap(f === "F", "casa compartilhada")],
+    ] },
+    'pt-PT': { keep: /livro de família|carro de família|carro da família/g, rules: [
+        [/\b([Mm])embros da família\b/g, (m, f) => cap(f === "M", "colegas de casa")],
+        [/\b([Mm])embro da família\b/g, (m, f) => cap(f === "M", "colega de casa")],
+        [/\b([Tt])oda a família\b/g, "$1oda a casa"],
+        [/\b([Tt])odas as famílias\b/g, "$1odas as casas"],
+        [/\b([Ff])amília toda\b/g, (m, f) => cap(f === "F", "casa toda")],
+        [/\b([Ff])amílias\b/g, (m, f) => cap(f === "F", "casas")],
+        [/\bfamiliares\b/g, "da casa"],
+        [/\bfamiliar\b/g, "da casa"],
+        [/\b([Ff])amília\b/g, (m, f) => cap(f === "F", "casa partilhada")],
     ] },
     zh: { keep: /家庭医生/g, rules: [
         [/家庭成员/g, "室友"],

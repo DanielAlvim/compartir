@@ -13,6 +13,7 @@
     "es": "Resumen del año",
     "it": "Riepilogo dell’anno",
     "pt": "Retrospectiva do ano",
+    "pt-PT": "Retrospectiva do ano",
     "zh": "年度回顾",
     "ja": "年間ふりかえり",
     "ko": "연말 돌아보기",
@@ -35,6 +36,7 @@
     "es": "Desde el 28 de diciembre: gastos e ingresos, platos cocinados, viajes con fotos del tablón, citas, tareas y cumpleaños del año.",
     "it": "Dal 28 dicembre: spese ed entrate, piatti cucinati, viaggi con le foto della bacheca, appuntamenti, attività e compleanni dell’anno.",
     "pt": "A partir de 28 de dezembro: despesas e receitas, pratos cozinhados, viagens com fotos do mural, compromissos, tarefas e aniversários do ano.",
+    "pt-PT": "A partir de 28 de dezembro: despesas e receitas, pratos cozinhados, viagens com fotos do mural, compromissos, tarefas e aniversários do ano.",
     "zh": "12 月 28 日起：全年的支出与收入、做过的菜、带留言板照片的旅行、约会、任务和生日。",
     "ja": "12月28日から：1年の支出と収入、作った料理、掲示板の写真付き旅行、予定、タスク、誕生日。",
     "ko": "12월 28일부터: 한 해의 지출과 수입, 만든 요리, 게시판 사진이 있는 여행, 일정, 할 일, 생일.",
@@ -72,7 +74,7 @@
   "files": [
     {
       "path": "pb_hooks/pinn-review.js",
-      "sha256": "5b69c6dff1f65dd6c4d641cec196ac11f9485c15af284fdddae46c37127d8c9e"
+      "sha256": "0b1f7330fafe44c55951961c38dc0ca693b25b0a667deebece5fcecc3b3fa376"
     },
     {
       "path": "pb_public/css/review.css",
@@ -133,6 +135,10 @@
     {
       "path": "pb_public/i18n/review.pl.js",
       "sha256": "32ea219c5a327f5fe7894b76174031ae83d4ecbf08ed8311d98ca464e43d3321"
+    },
+    {
+      "path": "pb_public/i18n/review.pt-PT.js",
+      "sha256": "6dc439e9afc9d6188db4c870a7c2557a9ce2a27ea128c7862504b35fe0693e4c"
     },
     {
       "path": "pb_public/i18n/review.pt.js",

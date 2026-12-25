@@ -126,14 +126,15 @@ function langOf(u) {
     let w = {};
     try { w = require(`${__hooks}/pinn-design.js`).readDesign(u).values || {}; } catch (e) { w = {}; }
     const s = String(w.language || "");
-    if (["de", "en", "fr", "es", "it", "pt", "zh", "ja", "ko", "ru", "nl", "tr", "pl", "uk", "cs", "sv", "da", "nb", "fi", "hu"].indexOf(s) >= 0) return s;
+    if (["de", "en", "fr", "es", "it", "pt", "pt-PT", "zh", "ja", "ko", "ru", "nl", "tr", "pl", "uk", "cs", "sv", "da", "nb", "fi", "hu"].indexOf(s) >= 0) return s;
     if (/^[a-z]{2}$/.test(s)) return "en";
     const country = String(w.country || "").toUpperCase();
     if (["DE", "AT", "CH", "LI", "LU"].indexOf(country) >= 0) return "de";
     if (["FR", "BE", "MC"].indexOf(country) >= 0) return "fr";
     if (["ES", "MX", "AR", "CO", "CL", "PE"].indexOf(country) >= 0) return "es";
     if (["IT", "SM", "VA"].indexOf(country) >= 0) return "it";
-    if (["BR", "PT", "AO", "MZ"].indexOf(country) >= 0) return "pt";
+    if (country === "BR") return "pt";
+    if (["PT", "AO", "MZ"].indexOf(country) >= 0) return "pt-PT";
     if (["CN"].indexOf(country) >= 0) return "zh";
     if (["JP"].indexOf(country) >= 0) return "ja";
     if (["KR"].indexOf(country) >= 0) return "ko";
@@ -148,7 +149,7 @@ function langOf(u) {
     if (["NO", "SJ"].indexOf(country) >= 0) return "nb";
     if (["FI"].indexOf(country) >= 0) return "fi";
     if (["HU"].indexOf(country) >= 0) return "hu";
-    return "en";
+    return country ? "en" : "pt-PT";
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -161,6 +162,7 @@ const MONTHS = {
     es: ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
     it: ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"],
     pt: ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"],
+    'pt-PT': ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"],
     zh: ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"],
     ja: ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"],
     ko: ["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"],
@@ -196,6 +198,7 @@ function rangeText(lang, mondayIso) {
     if (lang === "es") return a[1] === b[1] ? ("del " + a[2] + " al " + b[2] + " de " + M[b[1] - 1]) : ("del " + a[2] + " de " + M[a[1] - 1] + " al " + b[2] + " de " + M[b[1] - 1]);
     if (lang === "it") return a[1] === b[1] ? ("dal " + a[2] + " al " + b[2] + " " + M[b[1] - 1]) : ("dal " + a[2] + " " + M[a[1] - 1] + " al " + b[2] + " " + M[b[1] - 1]);
     if (lang === "pt") return a[1] === b[1] ? (a[2] + " a " + b[2] + " de " + M[b[1] - 1]) : (a[2] + " de " + M[a[1] - 1] + " a " + b[2] + " de " + M[b[1] - 1]);
+    if (lang === "pt-PT") return a[1] === b[1] ? (a[2] + " a " + b[2] + " de " + M[b[1] - 1]) : (a[2] + " de " + M[a[1] - 1] + " a " + b[2] + " de " + M[b[1] - 1]);
     if (lang === "zh") return a[1] === b[1] ? (M[b[1] - 1] + a[2] + "日–" + b[2] + "日") : (M[a[1] - 1] + a[2] + "日–" + M[b[1] - 1] + b[2] + "日");
     if (lang === "ja") return a[1] === b[1] ? (M[b[1] - 1] + a[2] + "日～" + b[2] + "日") : (M[a[1] - 1] + a[2] + "日～" + M[b[1] - 1] + b[2] + "日");
     if (lang === "ko") return a[1] === b[1] ? (M[b[1] - 1] + " " + a[2] + "일~" + b[2] + "일") : (M[a[1] - 1] + " " + a[2] + "일~" + M[b[1] - 1] + " " + b[2] + "일");
@@ -230,6 +233,7 @@ function weekMessage(lang, mondayIso) {
     if (lang === "es") return { title: "🗓️ Vuestra semana está lista", text: "Citas, tareas, comidas y más " + r + ", todo de un vistazo." };
     if (lang === "it") return { title: "🗓️ La vostra settimana è pronta", text: "Eventi, attività, pasti e altro " + r + ": tutto a colpo d’occhio." };
     if (lang === "pt") return { title: "🗓️ A semana de vocês está pronta", text: "Compromissos, tarefas, refeições e mais de " + r + " – tudo num relance." };
+    if (lang === "pt-PT") return { title: "🗓️ A vossa semana está pronta", text: "Compromissos, tarefas, refeições e mais de " + r + " – tudo num relance." };
     if (lang === "zh") return { title: "🗓️ 你们的一周来了", text: r + "的日程、任务、餐食等——一目了然。" };
     if (lang === "ja") return { title: "🗓️ 今週の予定が届きました", text: r + "の予定、タスク、食事など – ひと目でわかります。" };
     if (lang === "ko") return { title: "🗓️ 이번 주가 준비됐어요", text: r + "의 일정, 할 일, 식사 등 – 한눈에 확인하세요." };
@@ -255,6 +259,7 @@ function monthMessage(lang, key) {
     if (lang === "es") return { title: "💶 Previsión financiera: " + next, text: "Lo que viene en " + next + " y cómo ha ido " + prev + "." };
     if (lang === "it") return { title: "💶 Previsione finanziaria: " + next, text: "Cosa c’è in arrivo a " + next + " – e com’è andato " + prev + "." };
     if (lang === "pt") return { title: "💶 Previsão financeira: " + next, text: "O que vem por aí em " + next + " – e como foi " + prev + "." };
+    if (lang === "pt-PT") return { title: "💶 Previsão financeira: " + next, text: "O que vem por aí em " + next + " – e como foi " + prev + "." };
     if (lang === "zh") return { title: "💶 财务展望：" + next, text: "接下来" + next + "有什么——以及" + prev + "的情况。" };
     if (lang === "ja") return { title: "💶 家計の見通し：" + next, text: next + "の予定と、" + prev + "の振り返り。" };
     if (lang === "ko") return { title: "💶 재정 전망: " + next, text: next + "에 예정된 일 – 그리고 " + prev + "은 어땠는지." };

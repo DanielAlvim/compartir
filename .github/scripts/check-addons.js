@@ -39,7 +39,7 @@ function cmpVersion(a, b) {
   for (let i = 0; i < 3; i++) { if ((pa[i] || 0) !== (pb[i] || 0)) return (pa[i] || 0) > (pb[i] || 0) ? 1 : -1; }
   return 0;
 }
-const LANGS = ['de', 'en', 'fr', 'es', 'it', 'pt', 'zh', 'ja', 'ko', 'ru', 'nl', 'tr', 'pl', 'uk', 'cs', 'sv', 'da', 'nb', 'fi', 'hu'];
+const LANGS = ['de', 'en', 'fr', 'es', 'it', 'pt', 'pt-PT', 'zh', 'ja', 'ko', 'ru', 'nl', 'tr', 'pl', 'uk', 'cs', 'sv', 'da', 'nb', 'fi', 'hu'];
 const VERSION_RE = /^\d+\.\d+\.\d+(-[0-9A-Za-z.]+)?$/;
 const vm = require('vm');
 // Emoji that have a line symbol (keys of SYM_MAP in pb_public/js/symbols*.js), without the variation selector
@@ -72,7 +72,7 @@ function sha(file) { return crypto.createHash('sha256').update(fs.readFileSync(f
 function allowed(rel) {
   if (rel.includes('..') || rel.includes('//')) return false;
   if (/^pb_hooks\/[a-z0-9][a-z0-9._-]*\.js$/.test(rel)) return true;
-  return /^pb_public\/(js|css|i18n|img)\/[a-z0-9][a-z0-9._-]*\.(js|css|json|svg)$/.test(rel);
+  return /^pb_public\/(js|css|i18n|img)\/[a-z0-9][a-zA-Z0-9._-]*\.(js|css|json|svg)$/.test(rel);
 }
 function walk(dir, base, out) {
   if (!fs.existsSync(dir)) return out;

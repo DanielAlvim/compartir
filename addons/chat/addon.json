@@ -97,6 +97,7 @@
     "es": "Chat",
     "it": "Chat",
     "pt": "Chat",
+    "pt-PT": "Chat",
     "zh": "聊天",
     "ja": "チャット",
     "ko": "채팅",
@@ -119,6 +120,7 @@
     "es": "Chat familiar con cifrado de extremo a extremo: grupos, fotos y vídeos, mensajes de voz, ubicaciones, encuestas y «comentar en el chat».",
     "it": "Chat di famiglia con crittografia end-to-end: gruppi, foto e video, messaggi vocali, posizioni, sondaggi e «parlane in chat».",
     "pt": "Chat da família com criptografia de ponta a ponta: grupos, fotos e vídeos, mensagens de voz, localizações, enquetes e “conversar no chat”.",
+    "pt-PT": "Chat da família com encriptação de ponta a ponta: grupos, fotos e vídeos, mensagens de voz, localizações, sondagens e “conversar no chat”.",
     "zh": "端到端加密的家庭聊天：群组、照片和视频、语音消息、位置、投票以及“在聊天中讨论”。",
     "ja": "エンドツーエンド暗号化の家族チャット：グループ、写真と動画、音声メッセージ、位置情報、投票、「チャットで相談」。",
     "ko": "종단 간 암호화 가족 채팅: 그룹, 사진과 동영상, 음성 메시지, 위치, 투표, ‘채팅에서 이야기하기’.",
@@ -188,7 +190,7 @@
     },
     {
       "path": "pb_hooks/pinn-chat.js",
-      "sha256": "6c70094ab31dff681dce6bcb01b34279c4c2e09b5ffe15d33802af73665aa42d"
+      "sha256": "494e5eb1a4fcb1c8adb46e507c0f1aa4c11a7c978ab3d9f530b36f25d15b4ef6"
     },
     {
       "path": "pb_public/css/chat.css",
@@ -249,6 +251,10 @@
     {
       "path": "pb_public/i18n/chat.pl.js",
       "sha256": "0f5d8b636beda015695e1fb93d7146b20c6ef818b08c69493259c28b39da6ad1"
+    },
+    {
+      "path": "pb_public/i18n/chat.pt-PT.js",
+      "sha256": "940e9eca0dbee6a51fdfe076908b01bcf738803c3d01ae3b024535fe958c88e6"
     },
     {
       "path": "pb_public/i18n/chat.pt.js",

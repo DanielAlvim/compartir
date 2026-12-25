@@ -50,7 +50,7 @@ function languages() {
   const src = fs.readFileSync(LANGUAGES_FILE, 'utf8');
   const block = src.slice(src.indexOf('window.PINN_LANGUAGES = ['), src.indexOf('];', src.indexOf('window.PINN_LANGUAGES = [')));
   const out = [];
-  const re = /\{\s*code:\s*'([a-z]{2})',\s*name:\s*'([^']*)'[^\n]*/g;
+  const re = /\{\s*code:\s*'([a-z]{2}(?:-[A-Z]{2})?)',\s*name:\s*'([^']*)'[^\n]*/g;
   let m;
   while ((m = re.exec(block))) out.push({ code: m[1], name: m[2], hidden: /hidden:\s*true/.test(m[0]) });
   return out;
@@ -224,6 +224,17 @@ const TERMS = {
     [/\bfamiliares\b/g, 'da casa'],
     [/\bfamiliar\b/g, 'da casa'],
     [/\b([Ff])amília\b/g, function (m, f) { return cap(f === 'F', 'casa compartilhada'); }],
+  ] },
+  'pt-PT': { keep: /livro de família|carro de família|carro da família/g, rules: [
+    [/\b([Mm])embros da família\b/g, function (m, f) { return cap(f === 'M', 'colegas de casa'); }],
+    [/\b([Mm])embro da família\b/g, function (m, f) { return cap(f === 'M', 'colega de casa'); }],
+    [/\b([Tt])oda a família\b/g, '$1oda a casa'],
+    [/\b([Tt])odas as famílias\b/g, '$1odas as casas'],
+    [/\b([Ff])amília toda\b/g, function (m, f) { return cap(f === 'F', 'casa toda'); }],
+    [/\b([Ff])amílias\b/g, function (m, f) { return cap(f === 'F', 'casas'); }],
+    [/\bfamiliares\b/g, 'da casa'],
+    [/\bfamiliar\b/g, 'da casa'],
+    [/\b([Ff])amília\b/g, function (m, f) { return cap(f === 'F', 'casa partilhada'); }],
   ] },
   zh: { keep: /家庭医生/g, rules: [
     [/家庭成员/g, '室友'],

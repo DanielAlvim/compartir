@@ -15,6 +15,7 @@
         "es": "Bebé",
         "it": "Bebè",
         "pt": "Bebê",
+        "pt-PT": "Bebé",
         "zh": "宝宝",
         "ja": "ベビー",
         "ko": "아기",
@@ -37,6 +38,7 @@
         "es": "Sueño con ventanas de siesta previstas, lactancia y biberones, pañales, crecimiento (OMS) – para bebés y niños pequeños.",
         "it": "Sonno con finestre del pisolino previste, allattamento e biberon, pannolini, crescita (OMS) – per neonati e bambini piccoli.",
         "pt": "Sono com janelas de soneca previstas, amamentação e mamadeiras, fraldas, crescimento (OMS) – para bebês e crianças pequenas.",
+        "pt-PT": "Sono com janelas de sesta previstas, amamentação e biberões, fraldas, crescimento (OMS) – para bebés e crianças pequenas.",
         "zh": "睡眠（预测小睡时段）、母乳与奶瓶喂养、尿布、生长曲线（WHO）——适合婴幼儿。",
         "ja": "お昼寝の予測つき睡眠、授乳とミルク、おむつ、成長曲線（WHO）――赤ちゃんと幼児向け。",
         "ko": "낮잠 시간 예측이 있는 수면, 모유·분유 수유, 기저귀, 성장(WHO) – 아기와 유아를 위해.",
@@ -52,7 +54,7 @@
         "fi": "Uni ennustetuilla päiväuni-ikkunoilla, imetys ja pullo, vaipat, kasvu (WHO) – vauvoille ja taaperoille.",
         "hu": "Alvás előre jelzett szunyókálási ablakokkal, szoptatás és cumisüveg, pelenkák, növekedés (WHO) – babáknak és kisgyerekeknek."
       },
-      "sha256": "881a23e52a8a9955eea0c3512bea5053ee291f297aef0841c350400e93ad0fd1"
+      "sha256": "10878511f5266f72f85b5a49c730de470ee4d6b0ddbda880d7021316e2e94c30"
     },
     {
       "id": "board",
@@ -67,6 +69,7 @@
         "es": "Tablón",
         "it": "Bacheca",
         "pt": "Mural",
+        "pt-PT": "Mural",
         "zh": "留言板",
         "ja": "掲示板",
         "ko": "게시판",
@@ -89,6 +92,7 @@
         "es": "Notas, listas, fotos, encuestas, notas de agradecimiento y cuentas atrás para toda la familia, con recordatorios, archivo y mosaico en el resumen.",
         "it": "Note, liste, foto, sondaggi, ringraziamenti e conti alla rovescia per tutta la famiglia – con promemoria, archivio e riquadro nella panoramica.",
         "pt": "Notas, listas, fotos, enquetes, agradecimentos e contagens regressivas para toda a família – com lembretes, arquivo e bloco na visão geral.",
+        "pt-PT": "Notas, listas, fotos, sondagens, agradecimentos e contagens regressivas para toda a família – com lembretes, ficheiro e bloco na visão geral.",
         "zh": "面向全家的便签、清单、照片、投票、感谢便签和倒计时——带提醒、归档和概览卡片。",
         "ja": "家族みんなのメモ、リスト、写真、投票、ありがとうメモ、カウントダウン ― リマインダー、アーカイブ、概要タイル付き。",
         "ko": "가족 모두를 위한 메모, 목록, 사진, 투표, 감사 메모, 카운트다운 – 알림, 보관함, 개요 타일 포함.",
@@ -104,7 +108,7 @@
         "fi": "Lappuja, listoja, kuvia, kyselyjä, kiitoslappuja ja laskureita koko perheelle – muistutuksin, arkistolla ja yleiskatsauksen ruudulla.",
         "hu": "Cetlik, listák, fotók, szavazások, köszönőcetlik és visszaszámlálók az egész családnak – emlékeztetőkkel, archívummal és csempével az áttekintésben."
       },
-      "sha256": "75d60a38d641ab805179d5a029bff5273d0f21b24751d69dc48f25e95fbccfac",
+      "sha256": "8ebca726016a3e2a3a0398f68fc798ffdbc50903497a1f6e53a0733a7794a2b3",
       "former": "pinnwand"
     },
     {
@@ -120,6 +124,7 @@
         "es": "Chat",
         "it": "Chat",
         "pt": "Chat",
+        "pt-PT": "Chat",
         "zh": "聊天",
         "ja": "チャット",
         "ko": "채팅",
@@ -142,6 +147,7 @@
         "es": "Chat familiar con cifrado de extremo a extremo: grupos, fotos y vídeos, mensajes de voz, ubicaciones, encuestas y «comentar en el chat».",
         "it": "Chat di famiglia con crittografia end-to-end: gruppi, foto e video, messaggi vocali, posizioni, sondaggi e «parlane in chat».",
         "pt": "Chat da família com criptografia de ponta a ponta: grupos, fotos e vídeos, mensagens de voz, localizações, enquetes e “conversar no chat”.",
+        "pt-PT": "Chat da família com encriptação de ponta a ponta: grupos, fotos e vídeos, mensagens de voz, localizações, sondagens e “conversar no chat”.",
         "zh": "端到端加密的家庭聊天：群组、照片和视频、语音消息、位置、投票以及“在聊天中讨论”。",
         "ja": "エンドツーエンド暗号化の家族チャット：グループ、写真と動画、音声メッセージ、位置情報、投票、「チャットで相談」。",
         "ko": "종단 간 암호화 가족 채팅: 그룹, 사진과 동영상, 음성 메시지, 위치, 투표, ‘채팅에서 이야기하기’.",
@@ -157,7 +163,7 @@
         "fi": "Perheen chat päästä päähän -salauksella: ryhmät, kuvat ja videot, ääniviestit, sijainnit, kyselyt ja ”keskustele chatissa”.",
         "hu": "Végpontok közötti titkosítású családi csevegés: csoportok, fotók és videók, hangüzenetek, helyek, szavazások és „beszéljük meg a csevegésben”."
       },
-      "sha256": "184b3322eb318cb9226821504146e37f1d11e5b2c20c5a555ab6285242bb461b"
+      "sha256": "e1f2bc4b5cd60741f6d0fa56ff40a3f9283b51abecfd4598461cfc54b89e6613"
     },
     {
       "id": "health",
@@ -172,6 +178,7 @@
         "es": "Salud",
         "it": "Salute",
         "pt": "Saúde",
+        "pt-PT": "Saúde",
         "zh": "健康",
         "ja": "健康",
         "ko": "건강",
@@ -194,6 +201,7 @@
         "es": "Una página de salud para cada persona: beber, medicamentos con existencias, vacunas, citas médicas, revisiones y más – con accesos rápidos y avisos push. La ficha de emergencia siempre se mantiene.",
         "it": "Una pagina salute per ogni persona: bere, farmaci con scorte, vaccinazioni, visite mediche, controlli e altro – con scorciatoie e promemoria push. La scheda di emergenza resta sempre.",
         "pt": "Uma página de saúde para cada pessoa: beber, medicamentos com stock, vacinas, consultas médicas, exames de rotina e mais – com atalhos e lembretes push. A ficha de emergência mantém-se sempre.",
+        "pt-PT": "Uma página de saúde para cada pessoa: beber, medicamentos com stock, vacinas, consultas médicas, exames de rotina e mais – com atalhos e lembretes push. A ficha de emergência mantém-se sempre.",
         "zh": "为每位成员提供健康页面：饮水、药物及库存、疫苗、就诊预约、体检等——附带快捷方式和推送提醒。急救卡始终保留。",
         "ja": "一人ひとりの健康ページ：水分補給、在庫つきのお薬、予防接種、通院予定、健診など ― ショートカットとプッシュ通知つき。緊急カードは常に残ります。",
         "ko": "구성원마다 건강 페이지: 수분 섭취, 재고가 있는 약, 예방접종, 진료 예약, 건강검진 등 – 바로가기와 푸시 알림 포함. 응급 카드는 항상 남아 있습니다.",
@@ -209,7 +217,7 @@
         "fi": "Terveyssivu jokaiselle: juominen, lääkkeet varastoineen, rokotukset, lääkäriajat, tarkastukset ja muuta – pikakuvakkeilla ja push-muistutuksilla. Hätäkortti säilyy aina.",
         "hu": "Egészségoldal mindenkinek: folyadékbevitel, gyógyszerek készlettel, oltások, orvosi időpontok, szűrések és még több – gyorsgombokkal és push-emlékeztetőkkel. A segélykártya mindig megmarad."
       },
-      "sha256": "eb6124d88ac22a33119a6f5491985eb8d50e9b801b5e2d14e6c055e0a3d647b4",
+      "sha256": "1f17b010a02dc969316958f9c9f953c0e09946a36a48f2e56e616f4e868a64fe",
       "former": "gesundheit"
     },
     {
@@ -225,6 +233,7 @@
         "es": "Casa",
         "it": "Casa",
         "pt": "Casa",
+        "pt-PT": "Casa",
         "zh": "家",
         "ja": "自宅",
         "ko": "집",
@@ -247,6 +256,7 @@
         "es": "Piso o casa – de alquiler, en propiedad o alquilada: desperfectos, costes y reformas, lecturas de contadores con previsión, plan de mantenimiento, jardín y plantas, llaves y documentos.",
         "it": "Appartamento o casa – in affitto, di proprietà o affittata: difetti, costi e ristrutturazione, letture dei contatori con previsione, piano di manutenzione, giardino e piante, chiavi e documenti.",
         "pt": "Apartamento ou casa – arrendada, própria ou arrendada a outros: defeitos, custos e obras, leituras de contadores com previsão, plano de manutenção, jardim e plantas, chaves e documentos.",
+        "pt-PT": "Apartamento ou casa – arrendada, própria ou arrendada a outros: defeitos, custos e obras, leituras de contadores com previsão, plano de manutenção, jardim e plantas, chaves e documentos.",
         "zh": "公寓或住宅——租住、自有或出租：缺陷、费用与装修、带预测的表计读数、维护计划、花园与植物、钥匙和文件。",
         "ja": "マンションや一戸建て――賃貸・持ち家・貸し出し中：不具合、費用とリフォーム、予測付きのメーター検針、メンテナンス計画、庭と植物、鍵、書類。",
         "ko": "아파트나 주택 – 임차, 자가 또는 임대: 하자, 비용과 리모델링, 예측이 포함된 계량기 검침, 관리 계획, 정원과 식물, 열쇠와 문서.",
@@ -262,7 +272,7 @@
         "fi": "Asunto tai talo – vuokralla, omistuksessa tai vuokrattuna: viat, kulut ja remontit, mittarilukemat ennusteineen, huoltosuunnitelma, puutarha ja kasvit, avaimet ja asiakirjat.",
         "hu": "Lakás vagy ház – bérelt, saját vagy kiadott: hibák, költségek és felújítás, mérőállások előrejelzéssel, karbantartási terv, kert és növények, kulcsok és dokumentumok."
       },
-      "sha256": "df8f2ed07939a9af7d6d414ea52674410774a656907ad9582e3449d722757e91",
+      "sha256": "abf6c06889072e7efd1f76447240c7c70afba9baf452d651d9d32efc6e80a8b5",
       "former": "zuhause"
     },
     {
@@ -278,6 +288,7 @@
         "es": "Home Assistant",
         "it": "Home Assistant",
         "pt": "Home Assistant",
+        "pt-PT": "Home Assistant",
         "zh": "Home Assistant",
         "ja": "Home Assistant",
         "ko": "Home Assistant",
@@ -300,6 +311,7 @@
         "es": "Tu casa desde Home Assistant al estilo de Compartir: habitaciones con 3 favoritos cada una, grupos con interruptor de grupo (p. ej. todas las lámparas del salón), filtros por tipo de dispositivo, escenas como botones grandes, cámaras, persianas, cerraduras y sensores. Una pulsación larga mueve habitaciones y grupos; niños e invitados solo ven las habitaciones habilitadas. Necesita la conexión de hogar inteligente con Home Assistant.",
         "it": "La tua casa da Home Assistant nello stile di Compartir: stanze con 3 preferiti ciascuna, gruppi con interruttore di gruppo (es. tutte le lampade del soggiorno), filtri per tipo di dispositivo, scene come grandi pulsanti, telecamere, tapparelle, serrature e sensori. Una pressione lunga sposta stanze e gruppi; bambini e ospiti vedono solo le stanze abilitate. Richiede il collegamento casa intelligente a Home Assistant.",
         "pt": "A sua casa a partir do Home Assistant ao estilo do Compartir: divisões com 3 favoritos cada, grupos com interruptor de grupo (p. ex. todos os candeeiros da sala), filtros por tipo de dispositivo, cenas como botões grandes, câmaras, estores, fechaduras e sensores. Um toque longo move divisões e grupos; crianças e convidados só veem as divisões libertadas. Requer a ligação de casa inteligente ao Home Assistant.",
+        "pt-PT": "A sua casa a partir do Home Assistant ao estilo do Compartir: divisões com 3 favoritos cada, grupos com interruptor de grupo (p. ex. todos os candeeiros da sala), filtros por tipo de dispositivo, cenas como botões grandes, câmaras, estores, fechaduras e sensores. Um toque longo move divisões e grupos; crianças e convidados só veem as divisões libertadas. Requer a ligação de casa inteligente ao Home Assistant.",
         "zh": "以 Compartir 风格呈现来自 Home Assistant 的家：每个房间 3 个收藏，带分组开关的分组（例如客厅所有的灯），按设备类型筛选，场景大按钮，摄像头、卷帘、门锁和传感器。长按可移动房间和分组；孩子和访客只能看到开放给他们的房间。需要在智能家居中连接 Home Assistant。",
         "ja": "Home Assistant のわが家を Compartir スタイルで：各部屋にお気に入り 3 つ、グループスイッチ付きのグループ（例：リビングの照明すべて）、機器の種類で絞り込み、シーンは大きなボタン、カメラ・シャッター・錠・センサーも。長押しで部屋とグループを移動。子どもとゲストは許可された部屋だけ表示。スマートホームで Home Assistant との接続が必要です。",
         "ko": "Home Assistant의 우리 집을 Compartir 스타일로: 방마다 즐겨찾기 3개, 그룹 스위치가 있는 그룹(예: 거실 조명 전부), 기기 종류별 필터, 큰 버튼의 장면, 카메라·블라인드·도어락·센서. 길게 누르면 방과 그룹을 옮길 수 있고, 아이와 손님은 허용된 방만 봅니다. 스마트 홈에서 Home Assistant 연결이 필요합니다.",
@@ -315,7 +327,7 @@
         "fi": "Kotisi Home Assistantista Compartir-tyyliin: huoneet, joissa kussakin 3 suosikkia, ryhmät ryhmäkytkimellä (esim. kaikki olohuoneen valot), suodatus laitetyypin mukaan, tilanteet isoina painikkeina, kamerat, rullaverhot, lukot ja anturit. Pitkä painallus siirtää huoneita ja ryhmiä; lapset ja vieraat näkevät vain avatut huoneet. Vaatii älykotiyhteyden Home Assistantiin.",
         "hu": "Otthonod a Home Assistantból Compartir-stílusban: helyiségek egyenként 3 kedvenccel, csoportok csoportkapcsolóval (pl. a nappali összes lámpája), szűrés eszközfajta szerint, jelenetek nagy gombokként, kamerák, redőnyök, zárak és érzékelők. Hosszú nyomással áthelyezheted a helyiségeket és csoportokat; a gyerekek és vendégek csak az engedélyezett helyiségeket látják. Kell hozzá a Home Assistant okosotthon-kapcsolata."
       },
-      "sha256": "0584bd69776ec6c80a2ca8a11a3fb4440ebd4f4dcc8548fad59351e550e1a377"
+      "sha256": "0a5dc2bd5fe8956f3ca888d9b328350ab364b3438ea0d7185cdac44e8ab2c3f5"
     },
     {
       "id": "kids",
@@ -330,6 +342,7 @@
         "es": "Página infantil y estrellas",
         "it": "Pagina del bambino e stelle",
         "pt": "Página infantil e estrelas",
+        "pt-PT": "Página infantil e estrelas",
         "zh": "儿童页面与星星",
         "ja": "子どものページとスター",
         "ko": "아이 페이지와 별",
@@ -352,6 +365,7 @@
         "es": "Una página de tareas colorida para niños: según la hora del día, con sonido y confeti. Además, estrellas para reunir y canjear por premios. La paga sigue en Finanzas.",
         "it": "Una pagina di compiti colorata per bambini – secondo il momento della giornata, con suoni e coriandoli. In più stelle da raccogliere e scambiare con premi. La paghetta resta in Finanze.",
         "pt": "Uma página de tarefas colorida para crianças – conforme a hora do dia, com som e confetes. E ainda estrelas para juntar e trocar por recompensas. A mesada fica em Finanças.",
+        "pt-PT": "Uma página de tarefas colorida para crianças – conforme a hora do dia, com som e confetes. E ainda estrelas para juntar e trocar por recompensas. A mesada fica em Finanças.",
         "zh": "为孩子准备的彩色任务页面——按时段显示，带声音和彩纸。还能收集星星并兑换奖励。零花钱仍在“财务”中。",
         "ja": "子ども向けのカラフルなタスクページ ― 時間帯ごとに表示、音と紙吹雪つき。スターを集めてごほうびと交換できます。お小遣いは「家計」に残ります。",
         "ko": "아이를 위한 알록달록한 할 일 페이지 – 시간대별로, 소리와 색종이 효과와 함께. 별을 모아 보상으로 바꿀 수도 있어요. 용돈은 ‘가계’에 그대로 있습니다.",
@@ -367,7 +381,7 @@
         "fi": "Värikäs tehtäväsivu lapsille – vuorokaudenajan mukaan, äänillä ja konfeteilla. Lisäksi tähtiä kerättäväksi ja vaihdettavaksi palkintoihin. Taskuraha pysyy Taloudessa.",
         "hu": "Színes feladatoldal gyerekeknek – napszak szerint, hanggal és konfettivel. Emellett gyűjthető csillagok, amelyeket jutalmakra lehet beváltani. A zsebpénz a Pénzügyekben marad."
       },
-      "sha256": "5174870f8503066260a8d9b577a64ae2c3d52e3ff6e280acacaafd1690e28096",
+      "sha256": "7dbfbd68c86a4fb6a66d2d80ba67b02bc5d1289d94bf4aa841a6908ca50a5698",
       "former": "kinder"
     },
     {
@@ -383,6 +397,7 @@
         "es": "Préstamos",
         "it": "Prestiti",
         "pt": "Empréstimos",
+        "pt-PT": "Empréstimos",
         "zh": "借还",
         "ja": "貸し借り",
         "ko": "대여",
@@ -405,6 +420,7 @@
         "es": "¿Quién tiene qué y de quién? Pestaña propia en Listas, con fecha de devolución, entradas privadas y avisos push.",
         "it": "Chi ha cosa e da chi? Una scheda propria in Liste – con data di restituzione, voci private e promemoria push.",
         "pt": "Quem tem o quê e de quem? Separador próprio em Listas – com data de devolução, entradas privadas e lembretes push.",
+        "pt-PT": "Quem tem o quê e de quem? Separador próprio em Listas – com data de devolução, entradas privadas e lembretes push.",
         "zh": "谁借了谁的什么？在“清单”中有独立标签页——含归还日期、私人条目和推送提醒。",
         "ja": "誰が誰から何を借りているか。「リスト」の専用タブ ― 返却日、非公開の項目、プッシュ通知つき。",
         "ko": "누가 누구에게 무엇을 빌렸는지. ‘목록’의 전용 탭 – 반납일, 비공개 항목, 푸시 알림 포함.",
@@ -420,7 +436,7 @@
         "fi": "Kenellä on mitä keneltä? Oma välilehti Listoissa – palautuspäivä, yksityiset merkinnät ja push-muistutukset.",
         "hu": "Kinél mi van kitől? Saját fül a Listákban – visszaadási dátummal, privát bejegyzésekkel és push-emlékeztetőkkel."
       },
-      "sha256": "1faf7edb34efef023fd68eb261f03e4da9b1549f3a6d16ee57c8f2dd2fef2a56",
+      "sha256": "cf8f6e1fc0e74718910efb38e560cfa125656a286a205ef7c19b72d398303942",
       "former": "ausleihe"
     },
     {
@@ -436,6 +452,7 @@
         "es": "Ubicación",
         "it": "Posizione",
         "pt": "Localização",
+        "pt-PT": "Localização",
         "zh": "定位",
         "ja": "位置情報",
         "ko": "위치",
@@ -458,6 +475,7 @@
         "es": "Mapa familiar con ubicaciones en directo, lugares con aviso push al llegar y salir, «Voy de camino a casa», «¿Dónde estás?», tiendas con dirección y rastreadores GPS; el SOS sigue en Compartir.",
         "it": "Mappa di famiglia con posizioni in tempo reale, luoghi con notifica push all’arrivo e alla partenza, «Sto tornando a casa», «Dove sei?», negozi con indirizzo e localizzatori GPS – l’SOS resta in Compartir.",
         "pt": "Mapa da família com localizações em tempo real, lugares com aviso push na chegada e na saída, «Estou a caminho de casa», «Onde você está?», lojas com endereço e rastreadores GPS – o SOS continua no Compartir.",
+        "pt-PT": "Mapa da família com localizações em tempo real, lugares com aviso push na chegada e na saída, «Estou a caminho de casa», «Onde está?», lojas com endereço e rastreadores GPS – o SOS continua no Compartir.",
         "zh": "家庭地图：实时位置、到达和离开时推送的地点、“我在回家路上”、“你在哪？”、带地址的商店和 GPS 定位器——SOS 仍留在 Compartir 中。",
         "ja": "ライブ位置のファミリーマップ、到着・出発時にプッシュ通知する場所、「帰宅中」、「どこにいる？」、住所付きのお店、GPS トラッカー ― SOS は Compartir に残ります。",
         "ko": "실시간 위치가 있는 가족 지도, 도착·출발 시 푸시 알림을 보내는 장소, ‘집에 가는 중’, ‘어디야?’, 주소가 있는 가게와 GPS 추적기 – SOS는 Compartir에 남습니다.",
@@ -473,7 +491,7 @@
         "fi": "Perhekartta reaaliaikaisilla sijainneilla, paikat push-ilmoituksella saapuessa ja lähtiessä, ”Olen matkalla kotiin”, ”Missä olet?”, kaupat osoitteineen ja GPS-paikantimet – SOS jää pinn.iin.",
         "hu": "Családi térkép élő helyzettel, helyek push-értesítéssel érkezéskor és távozáskor, „Úton vagyok haza”, „Hol vagy?”, címmel ellátott boltok és GPS-nyomkövetők – az SOS a Compartir-ben marad."
       },
-      "sha256": "ebc1d601bcbb53918fed6a4f4c99b6ba90cc0321ff6934918275228e463df99e",
+      "sha256": "4e4bb2985e391120be2ebe91d7cef16b250a3d0e0db38946eda742e20b537265",
       "former": "ortung"
     },
     {
@@ -489,6 +507,7 @@
         "es": "Mascotas",
         "it": "Animali domestici",
         "pt": "Animais de estimação",
+        "pt-PT": "Animais de estimação",
         "zh": "宠物",
         "ja": "ペット",
         "ko": "반려동물",
@@ -511,6 +530,7 @@
         "es": "Perfiles de mascotas con comida, paseos, vacunas y cuidados, diario, turnos, peso, comedero automático, nota para el cuidador y cartel de búsqueda, con recordatorios push.",
         "it": "Profili degli animali con pasti, passeggiate, vaccini e prevenzione, diario, turni, peso, distributore di cibo, promemoria per il pet sitter e volantino di ricerca – con notifiche push.",
         "pt": "Perfis dos animais com alimentação, passeios, vacinas e cuidados, diário, escala, peso, alimentador automático, nota para o cuidador e cartaz de procura – com lembretes push.",
+        "pt-PT": "Perfis dos animais com alimentação, passeios, vacinas e cuidados, diário, escala, peso, alimentador automático, nota para o cuidador e cartaz de procura – com lembretes push.",
         "zh": "宠物档案：喂食、遛狗、疫苗与保健、日记、值班表、体重、自动喂食器、寄养说明和寻宠海报——带推送提醒。",
         "ja": "ごはん、散歩、ワクチンとケア、日記、当番表、体重、自動給餌器、シッター用メモ、迷子ポスターつきのペットプロフィール ― プッシュ通知付き。",
         "ko": "급식, 산책, 예방접종과 관리, 일지, 당번표, 체중, 자동 급식기, 펫시터 메모, 실종 전단이 있는 반려동물 프로필 – 푸시 알림 포함.",
@@ -526,7 +546,7 @@
         "fi": "Lemmikkiprofiilit ruokinnalla, ulkoilulla, rokotuksilla ja hoidolla, päiväkirjalla, vuorolistalla, painolla, ruoka-automaatilla, hoitajan lapulla ja kadonnut-julisteella – push-muistutuksin.",
         "hu": "Kisállatprofilok etetéssel, sétával, oltásokkal és gondozással, naplóval, beosztással, testsúllyal, etetőautomatával, gondozói cetlivel és eltűnési plakáttal – push-emlékeztetőkkel."
       },
-      "sha256": "66ff2393f9e8b07ea8ca614904c5814e09c6507458b1b376e881e676e237b423",
+      "sha256": "c3dec40cfd7001cab8254c9fdf8c6ba42ae5bd00eb8628b78abc9c90fb736c5b",
       "former": "haustiere"
     },
     {
@@ -542,6 +562,7 @@
         "es": "Votaciones de fecha",
         "it": "Sondaggi data",
         "pt": "Votações de data",
+        "pt-PT": "Votações de data",
         "zh": "日期投票",
         "ja": "日程の投票",
         "ko": "날짜 투표",
@@ -564,6 +585,7 @@
         "es": "Propón fechas, cada perfil responde Sí, No o Quizá: la mejor fecha pasa al calendario con un toque. En la ventana «+ Evento» con el selector «Votación de fecha», aviso push con cada votación nueva.",
         "it": "Proponi delle date, ogni profilo risponde Sì, No o Forse – la data migliore entra nel calendario con un tocco. Nella finestra «+ Evento» con il selettore «Sondaggio data», notifica push per ogni nuovo sondaggio.",
         "pt": "Proponha datas, cada perfil responde Sim, Não ou Talvez – a melhor data vai para o calendário com um toque. Na janela “+ Compromisso” pelo seletor “Votação de data”, aviso push para cada nova votação.",
+        "pt-PT": "Proponha datas, cada perfil responde Sim, Não ou Talvez – a melhor data vai para o calendário com um toque. Na janela “+ Compromisso” pelo seletor “Votação de data”, aviso push para cada nova votação.",
         "zh": "提出候选日期，每个成员回答“可以”、“不行”或“也许”——一键把最佳日期放进日历。在“+ 日程”窗口中通过“日期投票”切换，新投票时推送提醒。",
         "ja": "候補日を出して、各プロフィールが「はい」「いいえ」「たぶん」で回答 ― 一番良い日をワンタップでカレンダーへ。「+ 予定」ウィンドウの「日程の投票」切り替えから、新しい投票はプッシュ通知。",
         "ko": "날짜를 제안하면 각 프로필이 예, 아니요, 어쩌면으로 답하고 – 가장 좋은 날짜는 한 번에 캘린더로. ‘+ 일정’ 창의 ‘날짜 투표’ 전환에서, 새 투표는 푸시 알림.",
@@ -579,7 +601,7 @@
         "fi": "Ehdota päiviä, jokainen profiili vastaa Kyllä, Ei tai Ehkä – paras päivä kalenteriin yhdellä napautuksella. Ikkunassa ”+ Tapahtuma” valitsimella ”Päivämääräkysely”, push uudesta kyselystä.",
         "hu": "Javasolj időpontokat, minden profil Igen, Nem vagy Talán választ ad – a legjobb időpont egy koppintással a naptárba kerül. A „+ Esemény” ablakban az „Időpont-szavazás” kapcsolóval, push új szavazásnál."
       },
-      "sha256": "70df4fdf53be743c9a5d5c22156ddecb89b2ce78f938d8d4234d602cf3bdd263",
+      "sha256": "c0c2dee7f8ebfb68eee371716c5ac1471ab2b1bc09beba1fe6e0ded6428dc17e",
       "former": "abstimmung"
     },
     {
@@ -595,6 +617,7 @@
         "es": "Resumen del año",
         "it": "Riepilogo dell’anno",
         "pt": "Retrospectiva do ano",
+        "pt-PT": "Retrospectiva do ano",
         "zh": "年度回顾",
         "ja": "年間ふりかえり",
         "ko": "연말 돌아보기",
@@ -617,6 +640,7 @@
         "es": "Desde el 28 de diciembre: gastos e ingresos, platos cocinados, viajes con fotos del tablón, citas, tareas y cumpleaños del año.",
         "it": "Dal 28 dicembre: spese ed entrate, piatti cucinati, viaggi con le foto della bacheca, appuntamenti, attività e compleanni dell’anno.",
         "pt": "A partir de 28 de dezembro: despesas e receitas, pratos cozinhados, viagens com fotos do mural, compromissos, tarefas e aniversários do ano.",
+        "pt-PT": "A partir de 28 de dezembro: despesas e receitas, pratos cozinhados, viagens com fotos do mural, compromissos, tarefas e aniversários do ano.",
         "zh": "12 月 28 日起：全年的支出与收入、做过的菜、带留言板照片的旅行、约会、任务和生日。",
         "ja": "12月28日から：1年の支出と収入、作った料理、掲示板の写真付き旅行、予定、タスク、誕生日。",
         "ko": "12월 28일부터: 한 해의 지출과 수입, 만든 요리, 게시판 사진이 있는 여행, 일정, 할 일, 생일.",
@@ -632,7 +656,7 @@
         "fi": "28. joulukuuta alkaen: vuoden menot ja tulot, valmistetut ruoat, matkat ilmoitustaulun kuvineen, tapaamiset, tehtävät ja syntymäpäivät.",
         "hu": "December 28-tól: az év kiadásai és bevételei, főzött ételek, utazások üzenőfal-fotókkal, időpontok, feladatok és születésnapok."
       },
-      "sha256": "019262a798bd7a6f15ebad27bad321fec4881e7707726d7a7a80fe5928c970f4",
+      "sha256": "1d32ebb4c0a83fabf124f2a1ed554cbeb01f70505f13113e9ed0494cb00718e5",
       "former": "rueckblick"
     },
     {
@@ -648,6 +672,7 @@
         "es": "Escuela y guardería",
         "it": "Scuola e asilo",
         "pt": "Escola e creche",
+        "pt-PT": "Escola e creche",
         "zh": "学校与幼儿园",
         "ja": "学校・保育園",
         "ko": "학교 및 어린이집",
@@ -670,6 +695,7 @@
         "es": "Horario, horas de cuidado y de entrega, deberes, cartas a los padres con tarea y días de cierre para cada niño, con calendario, página infantil y foto con IA.",
         "it": "Orario, orari di assistenza e di accompagnamento, compiti, avvisi ai genitori con attività e giorni di chiusura per ogni bambino – con calendario, pagina bimbi e foto IA.",
         "pt": "Horário, horários de cuidado e de entrega, trabalhos de casa, cartas aos pais com tarefa e dias de encerramento para cada criança – com calendário, página infantil e foto com IA.",
+        "pt-PT": "Horário, horários de cuidado e de entrega, trabalhos de casa, cartas aos pais com tarefa e dias de encerramento para cada criança – com calendário, página infantil e foto com IA.",
         "zh": "每个孩子的课程表、托管与接送时间、作业、带任务的家长通知和停课日——含日历、儿童页面和 AI 拍照识别。",
         "ja": "子どもごとの時間割、保育・送迎時間、宿題、タスク付きのお便り、休園日 ― カレンダー、キッズページ、AI 写真読み取り付き。",
         "ko": "아이별 시간표, 돌봄·등하원 시간, 숙제, 할 일이 있는 가정통신문, 휴원일 – 캘린더, 키즈 페이지, AI 사진 인식 포함.",
@@ -685,7 +711,7 @@
         "fi": "Lukujärjestys, hoito- ja vientiajat, läksyt, tehtävälliset vanhempainkirjeet ja sulkupäivät jokaiselle lapselle – kalenterin, lasten sivun ja tekoälykuvan kera.",
         "hu": "Órarend, felügyeleti és hozási idők, házi feladatok, feladattal járó szülői levelek és zárvatartási napok minden gyereknek – naptárral, gyerekoldallal és MI-fotóval."
       },
-      "sha256": "5f1dc7f504139477bbf59d817444bd57157da8c9d21c2100f63caca9e98389aa",
+      "sha256": "b9dbc6d3d280215aab3adf9a0ff6b80044cdd8a76ce4b98038c103e94f17e6c0",
       "former": "schule"
     },
     {
@@ -701,6 +727,7 @@
         "es": "Seguridad",
         "it": "Sicurezza",
         "pt": "Segurança",
+        "pt-PT": "Segurança",
         "zh": "安全",
         "ja": "セキュリティ",
         "ko": "보안",
@@ -723,6 +750,7 @@
         "es": "Ventanas, puertas, cerraduras, cámaras, detectores y alarma de Home Assistant de un vistazo: tarjeta en el resumen, barra en el panel familiar, revisión nocturna por push. Requiere la conexión de hogar inteligente con Home Assistant.",
         "it": "Finestre, porte, serrature, telecamere, rilevatori e allarme da Home Assistant a colpo d'occhio: riquadro nella panoramica, barra sulla dashboard di famiglia, controllo serale via push. Richiede il collegamento smart home a Home Assistant.",
         "pt": "Janelas, portas, fechaduras, câmaras, detetores e alarme do Home Assistant num relance: cartão na visão geral, barra no painel da família, verificação noturna por push. Requer a ligação de casa inteligente ao Home Assistant.",
+        "pt-PT": "Janelas, portas, fechaduras, câmaras, detetores e alarme do Home Assistant num relance: cartão na visão geral, barra no painel da família, verificação noturna por push. Requer a ligação de casa inteligente ao Home Assistant.",
         "zh": "一眼查看来自 Home Assistant 的门窗、门锁、摄像头、探测器和报警系统：概览卡片、家庭看板底栏、晚间推送检查。需要与 Home Assistant 的智能家居连接。",
         "ja": "Home Assistant の窓・ドア・鍵・カメラ・センサー・警報装置をひと目で：概要のタイル、家族ダッシュボードのバー、プッシュによる夜のチェック。Home Assistant とのスマートホーム連携が必要です。",
         "ko": "Home Assistant의 창문, 문, 잠금장치, 카메라, 감지기, 경보 시스템을 한눈에: 개요 타일, 가족 대시보드 하단 바, 푸시 저녁 점검. Home Assistant 스마트홈 연결이 필요합니다.",
@@ -738,7 +766,7 @@
         "fi": "Ikkunat, ovet, lukot, kamerat, ilmaisimet ja hälytysjärjestelmä Home Assistantista yhdellä silmäyksellä: ruutu yleiskatsauksessa, palkki perheen kojelaudassa, iltatarkistus push-viestinä. Vaatii älykodin yhteyden Home Assistantiin.",
         "hu": "Ablakok, ajtók, zárak, kamerák, érzékelők és riasztó a Home Assistantből egy pillantásra: csempe az áttekintésben, sáv a családi irányítópulton, esti ellenőrzés push-értesítéssel. A Home Assistant okosotthon-kapcsolat szükséges."
       },
-      "sha256": "ffe140ddac4085204c3ca7e105b4a6cab63e9b7b853d7896618d010e0a0babe1",
+      "sha256": "5f16fd85f6ad09733fe77495534e77238ca833626897ca657a7e5770c08fdd4c",
       "former": "sicherheit"
     },
     {
@@ -754,6 +782,7 @@
         "es": "Turnos",
         "it": "Turni",
         "pt": "Escala",
+        "pt-PT": "Escala",
         "zh": "排班表",
         "ja": "シフト表",
         "ko": "근무표",
@@ -776,6 +805,7 @@
         "es": "Turnos para cada perfil: turnos propios con icono, color y horas, rotación, horas del mes, compartir con personas elegidas – en el calendario de Compartir y, si quieres, en tu propio calendario (iCloud, Google, CalDAV).",
         "it": "Turni per ogni profilo: turni con icona, colore e orari, rotazione, ore del mese, condivisione con persone scelte – nel calendario di Compartir e, se vuoi, nel tuo calendario (iCloud, Google, CalDAV).",
         "pt": "Escala para cada perfil: turnos com ícone, cor e horas, rotação, horas do mês, partilha com pessoas escolhidas – no calendário do Compartir e, se quiseres, no teu calendário (iCloud, Google, CalDAV).",
+        "pt-PT": "Escala para cada perfil: turnos com ícone, cor e horas, rotação, horas do mês, partilha com pessoas escolhidas – no calendário do Compartir e, se quiser, no seu calendário (iCloud, Google, CalDAV).",
         "zh": "每个个人资料的排班表：带图标、颜色和时间的班次、轮换、每月工时、与指定的人共享——显示在 Compartir 日历中，也可写入你自己的日历（iCloud、Google、CalDAV）。",
         "ja": "プロフィールごとのシフト表：アイコン・色・時間つきのシフト、ローテーション、月の労働時間、選んだ人との共有 ― Compartir カレンダーに表示し、希望すれば自分のカレンダー（iCloud・Google・CalDAV）にも書き込みます。",
         "ko": "프로필별 근무표: 아이콘·색상·시간이 있는 근무, 순환, 월 근무 시간, 선택한 사람과 공유 – Compartir 캘린더에 표시하고 원하면 내 캘린더(iCloud, Google, CalDAV)에도 기록합니다.",
@@ -791,7 +821,7 @@
         "fi": "Vuorolista jokaiselle profiilille: vuorot kuvakkeella, värillä ja ajoilla, kierto, kuukauden tunnit, jakaminen valituille – Compartir-kalenterissa ja halutessa omassa kalenterissasi (iCloud, Google, CalDAV).",
         "hu": "Beosztás minden profilhoz: műszakok ikonnal, színnel és időkkel, forgórend, havi órák, megosztás kiválasztottakkal – a Compartir naptárban, és igény szerint a saját naptáradban (iCloud, Google, CalDAV)."
       },
-      "sha256": "6e60a584ada609b051b61ad31d53fdae39742897368f8a751ea4994810b07e37",
+      "sha256": "d0d4a8fcbe0ed5d83b24956a792728253420927de8298646dabeab3a4f200357",
       "former": "dienstplan"
     },
     {
@@ -807,6 +837,7 @@
         "es": "Vehículos",
         "it": "Veicoli",
         "pt": "Veículos",
+        "pt-PT": "Veículos",
         "zh": "车辆",
         "ja": "乗り物",
         "ko": "탈것",
@@ -829,6 +860,7 @@
         "es": "Coches, motos, autocaravanas, remolques y bicicletas: repostaje y carga, taller, neumáticos, ITV y revisiones, balance de costes, calculadoras y tareas automáticas.",
         "it": "Auto, moto, camper, rimorchi e bici: rifornimento e ricarica, officina, pneumatici, revisione e tagliandi, bilancio dei costi, calcolatori e attività automatiche.",
         "pt": "Carros, motos, autocaravanas, reboques e bicicletas: abastecimento e carregamento, oficina, pneus, inspeções, balanço de custos, calculadoras e tarefas automáticas.",
+        "pt-PT": "Carros, motos, autocaravanas, reboques e bicicletas: abastecimento e carregamento, oficina, pneus, inspeções, balanço de custos, calculadoras e tarefas automáticas.",
         "zh": "汽车、摩托车、房车、拖车和自行车：加油与充电、维修、轮胎、年检与保养、费用统计、计算器和自动任务。",
         "ja": "車、バイク、キャンピングカー、トレーラー、自転車：給油と充電、整備、タイヤ、車検と点検、費用の収支、計算ツール、自動タスク。",
         "ko": "자동차, 오토바이, 캠핑카, 트레일러, 자전거: 주유와 충전, 정비, 타이어, 검사와 점검, 비용 결산, 계산기, 자동 할 일.",
@@ -844,7 +876,7 @@
         "fi": "Autot, moottoripyörät, matkailuautot, perävaunut ja polkupyörät: tankkaus ja lataus, korjaamo, renkaat, katsastus ja huolto, kulutase, laskurit ja automaattiset tehtävät.",
         "hu": "Autók, motorok, lakóautók, utánfutók és kerékpárok: tankolás és töltés, szerviz, gumik, műszaki vizsga és karbantartás, költségmérleg, kalkulátorok és automatikus feladatok."
       },
-      "sha256": "e9ba6723aea91af641074351c344a8fa3f47977a60f099cfd9f3072ac9e0123b",
+      "sha256": "419bf982cbe1d612afff1916590fe927db92047fa8cab2b2f3a9204405e59586",
       "former": "fahrzeuge"
     },
     {
@@ -860,6 +892,7 @@
         "es": "Voz y widgets",
         "it": "Voce e widget",
         "pt": "Voz e widgets",
+        "pt-PT": "Voz e widgets",
         "zh": "语音与小组件",
         "ja": "音声とウィジェット",
         "ko": "음성 및 위젯",
@@ -882,6 +915,7 @@
         "es": "Atajos de Siri y Android («leche a la lista de la compra»), widgets para iPhone y Android y el Apple Watch, mediante un enlace personal.",
         "it": "Comandi rapidi Siri e Android («latte nella lista della spesa»), widget per iPhone e Android e l’Apple Watch – tramite un link personale.",
         "pt": "Atalhos da Siri e do Android (“leite na lista de compras”), widgets para iPhone e Android e o Apple Watch – por meio de um link pessoal.",
+        "pt-PT": "Atalhos da Siri e do Android (“leite na lista de compras”), widgets para iPhone e Android e o Apple Watch – por meio de um link pessoal.",
         "zh": "Siri 和 Android 快捷指令（“把牛奶加到购物清单”）、iPhone 和 Android 小组件以及 Apple Watch——通过个人链接。",
         "ja": "Siri と Android のショートカット（「牛乳を買い物リストに」）、iPhone と Android のウィジェット、Apple Watch ― 個人用リンクで。",
         "ko": "Siri 및 Android 단축어(“우유를 장보기 목록에”), iPhone·Android 위젯과 Apple Watch – 개인 링크로.",
@@ -897,7 +931,7 @@
         "fi": "Siri- ja Android-pikakomennot (”maito ostoslistalle”), widgetit iPhonelle ja Androidille sekä Apple Watch – henkilökohtaisen linkin kautta.",
         "hu": "Siri- és Android-parancsok („tej a bevásárlólistára”), widgetek iPhone-ra és Androidra, valamint Apple Watch – személyes linken keresztül."
       },
-      "sha256": "d923f911e770d9aad6ae861e7368b36985baf50187e60052aa5584af433e6424",
+      "sha256": "8a2d473b850a03bed1f06c2bb9c1769a9dc91839460afc9aa639ed48299be55e",
       "former": "sprache"
     }
   ]

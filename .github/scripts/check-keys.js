@@ -95,7 +95,7 @@ for (const f of fs.existsSync(I18N_DIR) ? fs.readdirSync(I18N_DIR) : []) {
   // Translated version logs (versionlog.<code>.js, e.g. versionlog.en.js since 1.119.1, called versionslog.en.js until 1.193) are loaded on demand by
   // js/versionlog.js – they are not text-key files and are checked by the syntax step only.
   if (/^versionlog\.[a-z]{2}\.js$/.test(f)) continue;
-  const m = /^([a-z]{2})\.i18n\.js$/.exec(f);
+  const m = /^([a-z]{2}(?:-[A-Z]{2})?)\.i18n\.js$/.exec(f);
   if (!m || !langs.some(l => l.code === m[1])) r.fail('pb_public/i18n/' + f, 'not a language of PINN_LANGUAGES (js/languages.js)');
 }
 

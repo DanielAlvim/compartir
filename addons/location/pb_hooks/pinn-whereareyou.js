@@ -64,6 +64,7 @@ const CODE_TEXT = {
     es: { home: "🏠 Estoy en casa", on_way: "🚶 Estoy en camino", soon: "⏱️ Llego enseguida", good: "👍 Todo bien", call: "📞 Llámame" },
     it: { home: "🏠 Sono a casa", on_way: "🚶 Sono in giro", soon: "⏱️ Arrivo subito", good: "👍 Tutto bene", call: "📞 Chiamami" },
     pt: { home: "🏠 Estou em casa", on_way: "🚶 Estou a caminho", soon: "⏱️ Chego já", good: "👍 Tudo bem", call: "📞 Me ligue" },
+    'pt-PT': { home: "🏠 Estou em casa", on_way: "🚶 Estou a caminho", soon: "⏱️ Chego já", good: "👍 Tudo bem", call: "📞 Liga-me" },
     zh: { home: "🏠 我在家", on_way: "🚶 我在路上", soon: "⏱️ 马上到", good: "👍 一切都好", call: "📞 给我打电话" },
     ja: { home: "🏠 家にいます", on_way: "🚶 移動中です", soon: "⏱️ もうすぐ着きます", good: "👍 大丈夫です", call: "📞 電話してください" },
     ko: { home: "🏠 집이에요", on_way: "🚶 이동 중이에요", soon: "⏱️ 곧 도착해요", good: "👍 괜찮아요", call: "📞 전화해 주세요" },
@@ -80,12 +81,13 @@ const CODE_TEXT = {
     hu: { home: "🏠 Otthon vagyok", on_way: "🚶 Úton vagyok", soon: "⏱️ Mindjárt ott vagyok", good: "👍 Minden rendben", call: "📞 Hívj fel" },
 };
 function askMessage(lang, name) {
-    const n = name || ({ de: "Jemand", en: "Someone", fr: "Quelqu'un", es: "Alguien", it: "Qualcuno", pt: "Alguém", zh: "有人", ja: "誰か", ko: "누군가", ru: "Кто-то", nl: "Iemand", tr: "Biri", pl: "Ktoś", uk: "Хтось", cs: "Někdo", sv: "Någon", da: "Nogen", nb: "Noen", fi: "Joku", hu: "Valaki" }[lang]);
+    const n = name || ({ de: "Jemand", en: "Someone", fr: "Quelqu'un", es: "Alguien", it: "Qualcuno", pt: "Alguém", "pt-PT": "Alguém", zh: "有人", ja: "誰か", ko: "누군가", ru: "Кто-то", nl: "Iemand", tr: "Biri", pl: "Ktoś", uk: "Хтось", cs: "Někdo", sv: "Någon", da: "Nogen", nb: "Noen", fi: "Joku", hu: "Valaki" }[lang]);
     if (lang === "de") return { title: "📍 " + n + " fragt: Wo bist du?", text: "Tippe hier, um deinen Standort zu schicken oder kurz zu antworten." };
     if (lang === "fr") return { title: "📍 " + n + " demande : où es-tu ?", text: "Touche ici pour envoyer ta position ou répondre en un mot." };
     if (lang === "es") return { title: "📍 " + n + " pregunta: ¿dónde estás?", text: "Toca aquí para enviar tu ubicación o responder rápido." };
     if (lang === "it") return { title: "📍 " + n + " chiede: dove sei?", text: "Tocca qui per inviare la tua posizione o rispondere al volo." };
     if (lang === "pt") return { title: "📍 " + n + " pergunta: onde você está?", text: "Toque aqui para enviar sua localização ou responder rápido." };
+    if (lang === "pt-PT") return { title: "📍 " + n + " pergunta: onde está?", text: "Toque aqui para enviar a sua localização ou responder rápido." };
     if (lang === "zh") return { title: "📍 " + n + " 问：你在哪里？", text: "点按这里发送你的位置或快速回复。" };
     if (lang === "ja") return { title: "📍 " + n + "から：今どこ？", text: "タップして位置を送るか、ひとことで返信できます。" };
     if (lang === "ko") return { title: "📍 " + n + "님이 물어요: 어디야?", text: "여기를 탭해 위치를 보내거나 짧게 답하세요." };
@@ -103,13 +105,14 @@ function askMessage(lang, name) {
     return { title: "📍 " + n + " asks: where are you?", text: "Tap here to send your location or a quick reply." };
 }
 function answerMessage(lang, name, a) {
-    const n = name || ({ de: "Jemand", en: "Someone", fr: "Quelqu'un", es: "Alguien", it: "Qualcuno", pt: "Alguém", zh: "有人", ja: "誰か", ko: "누군가", ru: "Кто-то", nl: "Iemand", tr: "Biri", pl: "Ktoś", uk: "Хтось", cs: "Někdo", sv: "Någon", da: "Nogen", nb: "Noen", fi: "Joku", hu: "Valaki" }[lang]);
+    const n = name || ({ de: "Jemand", en: "Someone", fr: "Quelqu'un", es: "Alguien", it: "Qualcuno", pt: "Alguém", "pt-PT": "Alguém", zh: "有人", ja: "誰か", ko: "누군가", ru: "Кто-то", nl: "Iemand", tr: "Biri", pl: "Ktoś", uk: "Хтось", cs: "Někdo", sv: "Någon", da: "Nogen", nb: "Noen", fi: "Joku", hu: "Valaki" }[lang]);
     const t = a.text ? ((CODE_TEXT[lang] || CODE_TEXT.en)[a.text] || ("„" + a.text + "“")) : "";
     if (lang === "de") return { title: "📍 " + n + " hat geantwortet", text: a.lat != null ? "Standort geschickt – tippe zum Ansehen." : t };
     if (lang === "fr") return { title: "📍 " + n + " a répondu", text: a.lat != null ? "Position envoyée – touche pour la voir." : t };
     if (lang === "es") return { title: "📍 " + n + " ha respondido", text: a.lat != null ? "Ubicación enviada: toca para verla." : t };
     if (lang === "it") return { title: "📍 " + n + " ha risposto", text: a.lat != null ? "Posizione inviata: tocca per vederla." : t };
     if (lang === "pt") return { title: "📍 " + n + " respondeu", text: a.lat != null ? "Localização enviada – toque para ver." : t };
+    if (lang === "pt-PT") return { title: "📍 " + n + " respondeu", text: a.lat != null ? "Localização enviada – toque para ver." : t };
     if (lang === "zh") return { title: "📍 " + n + " 回复了", text: a.lat != null ? "位置已发送——点按查看。" : t };
     if (lang === "ja") return { title: "📍 " + n + "から返信がありました", text: a.lat != null ? "位置が送られました – タップして表示。" : t };
     if (lang === "ko") return { title: "📍 " + n + "님이 답했어요", text: a.lat != null ? "위치를 보냈어요 – 탭해서 보기." : t };

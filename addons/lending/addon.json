@@ -13,6 +13,7 @@
     "es": "Préstamos",
     "it": "Prestiti",
     "pt": "Empréstimos",
+    "pt-PT": "Empréstimos",
     "zh": "借还",
     "ja": "貸し借り",
     "ko": "대여",
@@ -35,6 +36,7 @@
     "es": "¿Quién tiene qué y de quién? Pestaña propia en Listas, con fecha de devolución, entradas privadas y avisos push.",
     "it": "Chi ha cosa e da chi? Una scheda propria in Liste – con data di restituzione, voci private e promemoria push.",
     "pt": "Quem tem o quê e de quem? Separador próprio em Listas – com data de devolução, entradas privadas e lembretes push.",
+    "pt-PT": "Quem tem o quê e de quem? Separador próprio em Listas – com data de devolução, entradas privadas e lembretes push.",
     "zh": "谁借了谁的什么？在“清单”中有独立标签页——含归还日期、私人条目和推送提醒。",
     "ja": "誰が誰から何を借りているか。「リスト」の専用タブ ― 返却日、非公開の項目、プッシュ通知つき。",
     "ko": "누가 누구에게 무엇을 빌렸는지. ‘목록’의 전용 탭 – 반납일, 비공개 항목, 푸시 알림 포함.",
@@ -133,6 +135,10 @@
     {
       "path": "pb_public/i18n/lending.pl.js",
       "sha256": "de9bcc1d1ae312b25f613476a65e10d09d26b03ec32f012fbe8eb990cf6a5675"
+    },
+    {
+      "path": "pb_public/i18n/lending.pt-PT.js",
+      "sha256": "2bba5798550d8809ce6965a96fb0f84824082fdfb84fc4056482874efc6bce94"
     },
     {
       "path": "pb_public/i18n/lending.pt.js",

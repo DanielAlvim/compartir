@@ -132,8 +132,8 @@ async function appShell(req) {
     if (cached) return cached;
     try { return await network; } catch (e2) { /* nothing available */ }
     return new Response('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Compartir</title>' +
-      '<body style="font-family:system-ui;padding:2rem;text-align:center;color:#2F4B41;background:#F6F3EC">' +
-      '<h2>Compartir ist gerade nicht erreichbar</h2><p>Bitte Verbindung prüfen und erneut öffnen.</p></body>',
+      '<body style="font-family:system-ui;padding:2rem;text-align:center;color:#006F6E;background:#FFFBFB">' +
+      '<h2>O Compartir não está acessível neste momento</h2><p>Verifique a ligação e volte a abrir.</p></body>',
       { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
   }
 }
@@ -250,6 +250,8 @@ async function fetchPendingMessage() {
 // known), otherwise in the device language.
 const FALLBACK_URL = '/__pinn-push-ersatz';
 const FALLBACK_TEXT = {
+  pt: 'Há novidades no Compartir',
+  'pt-PT': 'Há novidades no Compartir',
   de: 'Es gibt Neuigkeiten in Compartir',
   en: 'There’s something new in Compartir',
   fr: 'Il y a du nouveau dans Compartir',
@@ -269,8 +271,8 @@ async function fallbackMessage() {
     if (r) m = JSON.parse(await r.text());
   } catch (e) { m = null; }
   if (!m || !m.text) {
-    const code = String((self.navigator && self.navigator.language) || 'de').slice(0, 2).toLowerCase();
-    m = { title: 'Compartir', text: FALLBACK_TEXT[code] || FALLBACK_TEXT.de };
+    const code = String((self.navigator && self.navigator.language) || 'pt').slice(0, 2).toLowerCase();
+    m = { title: 'Compartir', text: FALLBACK_TEXT[code] || FALLBACK_TEXT.pt };
   }
   return { title: m.title || m.titel || 'Compartir', text: m.text, tag: 'pinn-allgemein', url: '/' };
 }
@@ -300,7 +302,7 @@ async function showNextNotification(event) {
     await showNextNotificationInner(event);
   } catch (e) {
     // Last resort: a plain note, so the device keeps its registration
-    try { await self.registration.showNotification('Compartir', { body: FALLBACK_TEXT.de, tag: 'pinn-allgemein', icon: '/apple-touch-icon.png', data: { url: '/' } }); } catch (e2) { /* nothing left to do */ }
+    try { await self.registration.showNotification('Compartir', { body: FALLBACK_TEXT.pt, tag: 'pinn-allgemein', icon: '/apple-touch-icon.png', data: { url: '/' } }); } catch (e2) { /* nothing left to do */ }
   }
 }
 async function showNextNotificationInner(event) {
@@ -312,7 +314,7 @@ async function showNextNotificationInner(event) {
   if (!msg) {
     try { msg = await withDeadline(fallbackMessage(), 1500); } catch (e) { msg = null; }
   }
-  if (!msg) msg = { title: 'Compartir', text: FALLBACK_TEXT.de, tag: 'pinn-allgemein', url: '/' };
+  if (!msg) msg = { title: 'Compartir', text: FALLBACK_TEXT.pt, tag: 'pinn-allgemein', url: '/' };
   const sos = String(msg.tag || '').indexOf('sos-') === 0;
   const opts = {
     body: msg.text || '',

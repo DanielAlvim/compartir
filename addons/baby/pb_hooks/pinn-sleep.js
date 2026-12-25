@@ -177,6 +177,8 @@ const TEXTS = {
         feedT: "🍼 {name}: presto fame", feedX: "La prossima poppata è prevista verso le {label}.", wakeT: "☀️ {name} si sveglia presto", wakeX: "Probabilmente verso le {label}." },
     pt: { napT: "😴 {name}: janela de soneca", napX: "A próxima soneca cabe por volta das {label}.", bedT: "🌙 {name}: hora de dormir em breve", bedX: "Hora de dormir por volta das {label}.",
         feedT: "🍼 {name}: fome em breve", feedX: "A próxima mamada é por volta das {label}.", wakeT: "☀️ {name} vai acordar em breve", wakeX: "Provavelmente por volta das {label}." },
+    'pt-PT': { napT: "😴 {name}: janela de sesta", napX: "A próxima sesta cabe por volta das {label}.", bedT: "🌙 {name}: hora de dormir em breve", bedX: "Hora de dormir por volta das {label}.",
+        feedT: "🍼 {name}: fome em breve", feedX: "A próxima mamada é por volta das {label}.", wakeT: "☀️ {name} vai acordar em breve", wakeX: "Provavelmente por volta das {label}." },
     zh: { napT: "😴 {name}：小睡时间", napX: "下一次小睡大约在 {label}。", bedT: "🌙 {name}：快到睡觉时间了", bedX: "大约 {label} 睡觉。",
         feedT: "🍼 {name}：快饿了", feedX: "下一次喂奶大约在 {label}。", wakeT: "☀️ {name} 快醒了", wakeX: "预计在 {label} 左右。" },
     ja: { napT: "😴 {name}：お昼寝の時間", napX: "次のお昼寝は {label} ごろがちょうどいいです。", bedT: "🌙 {name}：もうすぐ寝る時間", bedX: "寝る時間は {label} ごろです。",

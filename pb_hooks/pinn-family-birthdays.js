@@ -114,14 +114,15 @@ function langOf(u) {
     let w = {};
     try { w = require(`${__hooks}/pinn-design.js`).readDesign(u).values || {}; } catch (e) { w = {}; }
     const s = String(w.language || "");
-    if (["de", "en", "fr", "es", "it", "pt", "zh", "ja", "ko", "ru", "nl", "tr", "pl", "uk", "cs", "sv", "da", "nb", "fi", "hu"].indexOf(s) >= 0) return s;
+    if (["de", "en", "fr", "es", "it", "pt", "pt-PT", "zh", "ja", "ko", "ru", "nl", "tr", "pl", "uk", "cs", "sv", "da", "nb", "fi", "hu"].indexOf(s) >= 0) return s;
     if (/^[a-z]{2}$/.test(s)) return "en";
     const country = String(w.country || "").toUpperCase();
     if (["DE", "AT", "CH", "LI", "LU"].indexOf(country) >= 0) return "de";
     if (["FR", "BE", "MC"].indexOf(country) >= 0) return "fr";
     if (["ES", "MX", "AR", "CO", "CL", "PE"].indexOf(country) >= 0) return "es";
     if (["IT", "SM", "VA"].indexOf(country) >= 0) return "it";
-    if (["BR", "PT", "AO", "MZ"].indexOf(country) >= 0) return "pt";
+    if (country === "BR") return "pt";
+    if (["PT", "AO", "MZ"].indexOf(country) >= 0) return "pt-PT";
     if (["CN"].indexOf(country) >= 0) return "zh";
     if (["JP"].indexOf(country) >= 0) return "ja";
     if (["KR"].indexOf(country) >= 0) return "ko";
@@ -136,11 +137,11 @@ function langOf(u) {
     if (["NO", "SJ"].indexOf(country) >= 0) return "nb";
     if (["FI"].indexOf(country) >= 0) return "fi";
     if (["HU"].indexOf(country) >= 0) return "hu";
-    return "en";
+    return country ? "en" : "pt-PT";
 }
 function joinNames(lang, names) {
     if (names.length <= 1) return names[0] || "";
-    const and = { de: " und ", en: " and ", fr: " et ", es: " y ", it: " e ", pt: " e ", zh: "和", ja: "と", ko: ", ", ru: " и ", nl: " en ", tr: " ve ", pl: " i ", uk: " і ", cs: " a ", sv: " och ", da: " og ", nb: " og ", fi: " ja ", hu: " és " }[lang] || " and ";
+    const and = { de: " und ", en: " and ", fr: " et ", es: " y ", it: " e ", pt: " e ", "pt-PT": " e ", zh: "和", ja: "と", ko: ", ", ru: " и ", nl: " en ", tr: " ve ", pl: " i ", uk: " і ", cs: " a ", sv: " och ", da: " og ", nb: " og ", fi: " ja ", hu: " és " }[lang] || " and ";
     return names.slice(0, -1).join(", ") + and + names[names.length - 1];
 }
 function message(lang, list) {
@@ -152,6 +153,7 @@ function message(lang, list) {
         if (lang === "es") return { title: "🎂 ¡Hoy es el cumpleaños de " + n + "!", text: (b.alter ? n + " cumple " + b.alter + " años. " : "") + "No olvidéis felicitarle 🎉" };
         if (lang === "it") return { title: "🎂 Oggi è il compleanno di " + n + "!", text: (b.alter ? n + " compie " + b.alter + " anni oggi. " : "") + "Non dimenticate di fare gli auguri 🎉" };
         if (lang === "pt") return { title: "🎂 Hoje é aniversário de " + n + "!", text: (b.alter ? n + " faz " + b.alter + " anos hoje. " : "") + "Não esqueçam de dar os parabéns 🎉" };
+        if (lang === "pt-PT") return { title: "🎂 Hoje é aniversário de " + n + "!", text: (b.alter ? n + " faz " + b.alter + " anos hoje. " : "") + "Não esqueçam de dar os parabéns 🎉" };
         if (lang === "zh") return { title: "🎂 今天是 " + n + " 的生日！", text: (b.alter ? n + " 今天满 " + b.alter + " 岁。" : "") + "别忘了送上祝福 🎉" };
         if (lang === "ja") return { title: "🎂 今日は" + n + "の誕生日です！", text: (b.alter ? n + "は今日で" + b.alter + "歳になります。" : "") + "お祝いを忘れずに 🎉" };
         if (lang === "ko") return { title: "🎂 오늘은 " + n + "님의 생일이에요!", text: (b.alter ? n + "님이 오늘 " + b.alter + "살이 돼요. " : "") + "축하 인사 잊지 마세요 🎉" };
@@ -178,6 +180,7 @@ function message(lang, list) {
     if (lang === "es") return { title: "🎂 Hoy cumplen años: " + names, text: "No olvidéis felicitarles 🎉" };
     if (lang === "it") return { title: "🎂 Oggi compiono gli anni: " + names, text: "Non dimenticate di fare gli auguri 🎉" };
     if (lang === "pt") return { title: "🎂 Aniversariantes de hoje: " + names, text: "Não esqueçam de dar os parabéns 🎉" };
+    if (lang === "pt-PT") return { title: "🎂 Aniversariantes de hoje: " + names, text: "Não esqueçam de dar os parabéns 🎉" };
     if (lang === "zh") return { title: "🎂 今天过生日的人：" + names, text: "别忘了送上祝福 🎉" };
     if (lang === "ja") return { title: "🎂 今日が誕生日の人：" + names, text: "お祝いを忘れずに 🎉" };
     if (lang === "ko") return { title: "🎂 오늘 생일인 사람: " + names, text: "축하 인사 잊지 마세요 🎉" };

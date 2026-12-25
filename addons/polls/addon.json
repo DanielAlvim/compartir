@@ -13,6 +13,7 @@
     "es": "Votaciones de fecha",
     "it": "Sondaggi data",
     "pt": "Votações de data",
+    "pt-PT": "Votações de data",
     "zh": "日期投票",
     "ja": "日程の投票",
     "ko": "날짜 투표",
@@ -35,6 +36,7 @@
     "es": "Propón fechas, cada perfil responde Sí, No o Quizá: la mejor fecha pasa al calendario con un toque. En la ventana «+ Evento» con el selector «Votación de fecha», aviso push con cada votación nueva.",
     "it": "Proponi delle date, ogni profilo risponde Sì, No o Forse – la data migliore entra nel calendario con un tocco. Nella finestra «+ Evento» con il selettore «Sondaggio data», notifica push per ogni nuovo sondaggio.",
     "pt": "Proponha datas, cada perfil responde Sim, Não ou Talvez – a melhor data vai para o calendário com um toque. Na janela “+ Compromisso” pelo seletor “Votação de data”, aviso push para cada nova votação.",
+    "pt-PT": "Proponha datas, cada perfil responde Sim, Não ou Talvez – a melhor data vai para o calendário com um toque. Na janela “+ Compromisso” pelo seletor “Votação de data”, aviso push para cada nova votação.",
     "zh": "提出候选日期，每个成员回答“可以”、“不行”或“也许”——一键把最佳日期放进日历。在“+ 日程”窗口中通过“日期投票”切换，新投票时推送提醒。",
     "ja": "候補日を出して、各プロフィールが「はい」「いいえ」「たぶん」で回答 ― 一番良い日をワンタップでカレンダーへ。「+ 予定」ウィンドウの「日程の投票」切り替えから、新しい投票はプッシュ通知。",
     "ko": "날짜를 제안하면 각 프로필이 예, 아니요, 어쩌면으로 답하고 – 가장 좋은 날짜는 한 번에 캘린더로. ‘+ 일정’ 창의 ‘날짜 투표’ 전환에서, 새 투표는 푸시 알림.",
@@ -133,6 +135,10 @@
     {
       "path": "pb_public/i18n/polls.pl.js",
       "sha256": "79155001728ced21182e349b4ebee5969971e435811cf21ed7c4149d0d56ce57"
+    },
+    {
+      "path": "pb_public/i18n/polls.pt-PT.js",
+      "sha256": "684efc91c35c379089e302f81099d2209008035c3c51772d7f4cfe72684628f4"
     },
     {
       "path": "pb_public/i18n/polls.pt.js",

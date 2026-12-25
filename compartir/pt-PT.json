@@ -1,0 +1,8 @@
+{
+  "account.profiles.you": "(eu)",
+  "doc.youParen": "eu",
+  "home.aiFailedEnterSelf": "IA: {msg} – introduza a leitura manualmente.",
+  "loc.familySeesLiveDuration": "A família vê a sua localização em direto no mapa – com duração, termina sozinho.",
+  "loc.shareIntro": "A família vê a sua localização em direto no mapa. Só se envia quando se move – parado, nada. Com o Compartir fechado, envia a app «Traccar Client», configurada uma vez.",
+  "dp.set.shareHint": "Veem-na na sua página da escala e com o botão da escala no calendário. Só o próprio pode alterá-la."
+}

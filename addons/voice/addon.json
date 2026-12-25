@@ -23,6 +23,7 @@
     "es": "Voz y widgets",
     "it": "Voce e widget",
     "pt": "Voz e widgets",
+    "pt-PT": "Voz e widgets",
     "zh": "语音与小组件",
     "ja": "音声とウィジェット",
     "ko": "음성 및 위젯",
@@ -45,6 +46,7 @@
     "es": "Atajos de Siri y Android («leche a la lista de la compra»), widgets para iPhone y Android y el Apple Watch, mediante un enlace personal.",
     "it": "Comandi rapidi Siri e Android («latte nella lista della spesa»), widget per iPhone e Android e l’Apple Watch – tramite un link personale.",
     "pt": "Atalhos da Siri e do Android (“leite na lista de compras”), widgets para iPhone e Android e o Apple Watch – por meio de um link pessoal.",
+    "pt-PT": "Atalhos da Siri e do Android (“leite na lista de compras”), widgets para iPhone e Android e o Apple Watch – por meio de um link pessoal.",
     "zh": "Siri 和 Android 快捷指令（“把牛奶加到购物清单”）、iPhone 和 Android 小组件以及 Apple Watch——通过个人链接。",
     "ja": "Siri と Android のショートカット（「牛乳を買い物リストに」）、iPhone と Android のウィジェット、Apple Watch ― 個人用リンクで。",
     "ko": "Siri 및 Android 단축어(“우유를 장보기 목록에”), iPhone·Android 위젯과 Apple Watch – 개인 링크로.",
@@ -78,7 +80,7 @@
   "files": [
     {
       "path": "pb_hooks/pinn-voice.js",
-      "sha256": "7b14849a4eb66fdf22a86b9a1a3df3a8a2198b97b8f1c49d9ba42a2267c60fe5"
+      "sha256": "2af86016ee56283aed0d8abeef210fee27230cb2a223a1b09cf0f7ee1303d36e"
     },
     {
       "path": "pb_hooks/voice.pb.js",
@@ -139,6 +141,10 @@
     {
       "path": "pb_public/i18n/voice.pl.js",
       "sha256": "00734b08533bd425dc0db645db3de7068e32715c8bc2de46b156bcb80fa7680a"
+    },
+    {
+      "path": "pb_public/i18n/voice.pt-PT.js",
+      "sha256": "af50b9c9ce474715ab2d1375fa15f40b20a1f8a92162d7029c379582902a5fdc"
     },
     {
       "path": "pb_public/i18n/voice.pt.js",

@@ -1971,6 +1971,8 @@ const SHOP_TEXT = {
           planned: "Previsto: {title}", tap1: "Tocca qui per la lista della spesa.", tapN: "Tocca qui per le liste della spesa.", and: " e " },
     pt: { at: "Você está em {shop}", ask: "vai fazer compras?", item1: "1 item na lista", items: "{n} itens na lista",
           planned: "Planejado: {title}", tap1: "Toque aqui para ver a lista de compras.", tapN: "Toque aqui para ver as listas de compras.", and: " e " },
+    'pt-PT': { at: "Está em {shop}", ask: "vai fazer compras?", item1: "1 item na lista", items: "{n} itens na lista",
+          planned: "Planeado: {title}", tap1: "Toque aqui para ver a lista de compras.", tapN: "Toque aqui para ver as listas de compras.", and: " e " },
     zh: { at: "你在 {shop}", ask: "要去购物吗？", item1: "清单上有 1 项", items: "清单上有 {n} 项",
           planned: "已计划：{title}", tap1: "点按这里查看购物清单。", tapN: "点按这里查看购物清单。", and: "和" },
     ja: { at: "{shop}にいます", ask: "買い物しますか？", item1: "リストに1件", items: "リストに{n}件",

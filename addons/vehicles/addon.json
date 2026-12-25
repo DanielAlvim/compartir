@@ -13,6 +13,7 @@
     "es": "Vehículos",
     "it": "Veicoli",
     "pt": "Veículos",
+    "pt-PT": "Veículos",
     "zh": "车辆",
     "ja": "乗り物",
     "ko": "탈것",
@@ -35,6 +36,7 @@
     "es": "Coches, motos, autocaravanas, remolques y bicicletas: repostaje y carga, taller, neumáticos, ITV y revisiones, balance de costes, calculadoras y tareas automáticas.",
     "it": "Auto, moto, camper, rimorchi e bici: rifornimento e ricarica, officina, pneumatici, revisione e tagliandi, bilancio dei costi, calcolatori e attività automatiche.",
     "pt": "Carros, motos, autocaravanas, reboques e bicicletas: abastecimento e carregamento, oficina, pneus, inspeções, balanço de custos, calculadoras e tarefas automáticas.",
+    "pt-PT": "Carros, motos, autocaravanas, reboques e bicicletas: abastecimento e carregamento, oficina, pneus, inspeções, balanço de custos, calculadoras e tarefas automáticas.",
     "zh": "汽车、摩托车、房车、拖车和自行车：加油与充电、维修、轮胎、年检与保养、费用统计、计算器和自动任务。",
     "ja": "車、バイク、キャンピングカー、トレーラー、自転車：給油と充電、整備、タイヤ、車検と点検、費用の収支、計算ツール、自動タスク。",
     "ko": "자동차, 오토바이, 캠핑카, 트레일러, 자전거: 주유와 충전, 정비, 타이어, 검사와 점검, 비용 결산, 계산기, 자동 할 일.",
@@ -140,6 +142,10 @@
     {
       "path": "pb_public/i18n/vehicles.pl.js",
       "sha256": "78f29da934296a0df0c51a334531385725ff60614a488f4ca728e28537563994"
+    },
+    {
+      "path": "pb_public/i18n/vehicles.pt-PT.js",
+      "sha256": "0724cf9db01a603ef0f214bd9a88677cc2e4e7d0584d2e34e17b12ac22dd41ab"
     },
     {
       "path": "pb_public/i18n/vehicles.pt.js",

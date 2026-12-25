@@ -38,6 +38,7 @@
     tr: function (n) { return n === 1 ? 'one' : 'other'; },   // Turkish (CLDR): only 1 is singular
     es: function (n) { return n === 1 ? 'one' : 'other'; },
     fr: oneIfZeroOrOne,
+    'pt-PT': oneIfOneInt,        // European Portuguese (CLDR): only 1 is singular
     pt: oneIfZeroOrOne,          // Brazilian Portuguese (CLDR "pt"): 0 and 1 are singular
     zh: onlyOther,
     ja: onlyOther,
@@ -79,7 +80,7 @@
   // Categories a language file must contain for every plural text
   var FORMS = {
     de: ['one', 'other'], en: ['one', 'other'], it: ['one', 'other'], es: ['one', 'other'], nl: ['one', 'other'], tr: ['one', 'other'],
-    fr: ['one', 'other'], pt: ['one', 'other'],
+    fr: ['one', 'other'], pt: ['one', 'other'], 'pt-PT': ['one', 'other'],
     zh: ['other'], ja: ['other'], ko: ['other'],
     ru: ['one', 'few', 'many'],   // "other" (fractions) is optional and falls back to "few" (genitive singular)
     pl: ['one', 'few', 'many'],   // "other" (fractions) is optional and falls back to "many"
@@ -102,7 +103,7 @@
     return { n: Number(s) || 0, i: parseInt(parts[0] || '0', 10) || 0, v: parts[1] ? parts[1].length : 0 };
   }
 
-  function base(lang) { return String(lang || '').slice(0, 2).toLowerCase(); }
+  function base(lang) { return lang === 'pt-PT' ? lang : String(lang || '').slice(0, 2).toLowerCase(); }
 
   // Plural category of a number in a language ("other" for unknown languages)
   function plural(lang, x) {
@@ -139,7 +140,7 @@
   // line too. [label, word for "everyone"] per language.
   var ASSIGN = {
     de: ['Zugewiesen', 'Alle'], en: ['Assigned', 'Everyone'], es: ['Asignado', 'Todos'], fr: ['Attribué', 'Tous'],
-    it: ['Assegnato', 'Tutti'], pt: ['Atribuído', 'Todos'], zh: ['分配给', '所有人'], ja: ['担当', '全員'],
+    it: ['Assegnato', 'Tutti'], pt: ['Atribuído', 'Todos'], 'pt-PT': ['Atribuído', 'Todos'], zh: ['分配给', '所有人'], ja: ['担当', '全員'],
     ko: ['담당', '모두'], ru: ['Назначено', 'Все'], nl: ['Toegewezen', 'Iedereen'], tr: ['Atanan', 'Herkes'],
     pl: ['Przypisano', 'Wszyscy'], uk: ['Призначено', 'Усі'], cs: ['Přiřazeno', 'Všichni'], sv: ['Tilldelad', 'Alla'],
     da: ['Tildelt', 'Alle'], nb: ['Tildelt', 'Alle'], fi: ['Vastuussa', 'Kaikki'], hu: ['Felelős', 'Mindenki']

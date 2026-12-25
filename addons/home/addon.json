@@ -13,6 +13,7 @@
     "es": "Casa",
     "it": "Casa",
     "pt": "Casa",
+    "pt-PT": "Casa",
     "zh": "家",
     "ja": "自宅",
     "ko": "집",
@@ -35,6 +36,7 @@
     "es": "Piso o casa – de alquiler, en propiedad o alquilada: desperfectos, costes y reformas, lecturas de contadores con previsión, plan de mantenimiento, jardín y plantas, llaves y documentos.",
     "it": "Appartamento o casa – in affitto, di proprietà o affittata: difetti, costi e ristrutturazione, letture dei contatori con previsione, piano di manutenzione, giardino e piante, chiavi e documenti.",
     "pt": "Apartamento ou casa – arrendada, própria ou arrendada a outros: defeitos, custos e obras, leituras de contadores com previsão, plano de manutenção, jardim e plantas, chaves e documentos.",
+    "pt-PT": "Apartamento ou casa – arrendada, própria ou arrendada a outros: defeitos, custos e obras, leituras de contadores com previsão, plano de manutenção, jardim e plantas, chaves e documentos.",
     "zh": "公寓或住宅——租住、自有或出租：缺陷、费用与装修、带预测的表计读数、维护计划、花园与植物、钥匙和文件。",
     "ja": "マンションや一戸建て――賃貸・持ち家・貸し出し中：不具合、費用とリフォーム、予測付きのメーター検針、メンテナンス計画、庭と植物、鍵、書類。",
     "ko": "아파트나 주택 – 임차, 자가 또는 임대: 하자, 비용과 리모델링, 예측이 포함된 계량기 검침, 관리 계획, 정원과 식물, 열쇠와 문서.",
@@ -135,6 +137,10 @@
     {
       "path": "pb_public/i18n/home.pl.js",
       "sha256": "29ad9d2c7096869defdea3eaa79c1da2838f08545ec26059f77dea44e6aaa514"
+    },
+    {
+      "path": "pb_public/i18n/home.pt-PT.js",
+      "sha256": "718e5c2d63535d5a8f67e0c8c4baf97a3909ccd2776ceaa8ab230785252c341c"
     },
     {
       "path": "pb_public/i18n/home.pt.js",

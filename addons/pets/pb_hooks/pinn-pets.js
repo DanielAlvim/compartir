@@ -126,7 +126,7 @@ function duesToday(familyId, status, w) {
 // Texts (language of the profile)
 // ---------------------------------------------------------------------------------------------
 // (the rule of pinn.: language of the personal design, without one German)
-const LANGS = ["de", "en", "fr", "es", "it", "pt", "zh", "ja", "ko", "ru", "nl", "tr", "pl", "uk", "cs", "sv", "da", "nb", "fi", "hu"];
+const LANGS = ["de", "en", "fr", "es", "it", "pt", "pt-PT", "zh", "ja", "ko", "ru", "nl", "tr", "pl", "uk", "cs", "sv", "da", "nb", "fi", "hu"];
 function langOf(u) {
     const l = require(`${__hooks}/pinn-pushtext.js`).langOfUser(u);
     return LANGS.indexOf(l) >= 0 ? l : "en";
@@ -144,6 +144,8 @@ const T = {
           birthdayText: "Oggi un premietto in più 🦴", more: "🐾 C’è qualcosa in programma per i vostri animali", shortToday: "oggi", shortIn3: "tra 3 giorni", shortOverdue: "in ritardo" },
     pt: { feeder: "Reabastecer o comedouro", refillToday: "reabastecer hoje", refillLate: "pendente há {n} dias", empty: "Comedouro quase vazio", emptyText: "Nível {v} – reabasteça, por favor.", emptyText0: "Reabasteça, por favor.", today: "vence hoje", in3: "vence em 3 dias", overdue: "atrasado há {n} dias", birthday: "Hoje é aniversário de {name}!", birthdayAge: "{name} faz {n} anos hoje 🐾",
           birthdayText: "Hoje tem petisco extra 🦴", more: "🐾 Há algo planejado para os seus animais", shortToday: "hoje", shortIn3: "em 3 dias", shortOverdue: "atrasado" },
+    'pt-PT': { feeder: "Reabastecer o comedouro", refillToday: "reabastecer hoje", refillLate: "pendente há {n} dias", empty: "Comedouro quase vazio", emptyText: "Nível {v} – reabasteça, por favor.", emptyText0: "Reabasteça, por favor.", today: "vence hoje", in3: "expira em 3 dias", overdue: "atrasado há {n} dias", birthday: "Hoje é aniversário de {name}!", birthdayAge: "{name} faz {n} anos hoje 🐾",
+          birthdayText: "Hoje tem petisco extra 🦴", more: "🐾 Há algo planeado para os seus animais", shortToday: "hoje", shortIn3: "em 3 dias", shortOverdue: "atrasado" },
     zh: { feeder: "给喂食器补充食物", refillToday: "今天补充", refillLate: "已拖延 {n} 天", empty: "喂食器快空了", emptyText: "余量 {v}——请补充。", emptyText0: "请补充。", today: "今天到期", in3: "3 天后到期", overdue: "已逾期 {n} 天", birthday: "今天是 {name} 的生日！", birthdayAge: "{name} 今天 {n} 岁了 🐾",
           birthdayText: "今天多给一份小零食 🦴", more: "🐾 你们的宠物有事项要处理", shortToday: "今天", shortIn3: "3 天后", shortOverdue: "已逾期" },
     ja: { feeder: "給餌器を補充", refillToday: "今日補充", refillLate: "{n}日前から期限切れ", empty: "給餌器がほぼ空です", emptyText: "残量 {v} – 補充してください。", emptyText0: "補充してください。", today: "今日が期限", in3: "3日後が期限", overdue: "{n}日超過", birthday: "今日は{name}の誕生日です！", birthdayAge: "{name}は今日で{n}歳 🐾",

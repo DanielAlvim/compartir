@@ -33,7 +33,7 @@ x-backup-config: &backup-config
   BACKUP_UHRZEIT: "03:30"                   # daily backup at this time
   BACKUP_TAGE: "7"                          # all backups of the last 7 days are kept …
   BACKUP_WOCHEN: "4"                        # … then one per week, for 4 weeks
-  TZ: "Europe/Berlin"
+  TZ: "Europe/Lisbon"
 # ─────────────────────────────────────────────────────────────
 #  Backups end up as pinn_YYYY-MM-DD_HHMM.tar.gz in the folder ./backups
 #  (contains database, uploaded files, pb_public, pb_hooks, Caddy, Traccar, konfig, Tailscale,

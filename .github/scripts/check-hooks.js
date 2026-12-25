@@ -553,7 +553,7 @@ if (exists(path.join(HOOKS, 'pinn-pushtext.js'))) {
       pt.GROUPS.forEach(g => g.rules.forEach(rule => { if (typeof rule[1] === 'string') keys.add(rule[1]); }));
       pt.SHARED.forEach(rule => { if (typeof rule[1] === 'string') keys.add(rule[1]); });
       Object.keys(pt.EXACT).forEach(w => keys.add(pt.EXACT[w]));
-      const langs = ['de', 'en', 'fr', 'es', 'it', 'pt', 'zh', 'ja', 'ko', 'ru', 'nl'];
+      const langs = ['de', 'en', 'fr', 'es', 'it', 'pt', 'pt-PT', 'zh', 'ja', 'ko', 'ru', 'nl'];
       const missing = [];
       keys.forEach(k => langs.forEach(l => { if (pt.tk(l, k, { n: 2 }, false) === null) missing.push(l + ':' + k); }));
       return missing.length ? 'missing ' + missing.slice(0, 5).join(', ') : '';

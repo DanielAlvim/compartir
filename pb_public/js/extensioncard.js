@@ -418,7 +418,7 @@ async function paCardZip(file) {
   if (!man || !/^[a-z][a-z0-9]{1,23}$/.test(String(man.id || ''))) { paCardToast(tk('addon.zip.bad'), true); return; }
   const root = manEntry.name.slice(0, manEntry.name.length - 'addon.json'.length);
   const files = entries.filter(x => x.name.indexOf(root) === 0).map(x => ({ path: x.name.slice(root.length), text: x.text }))
-    .filter(x => /^pb_hooks\/[a-z0-9][a-z0-9._-]*\.js$/.test(x.path) || /^pb_public\/(js|css|i18n|img)\/[a-z0-9][a-z0-9._-]*\.(js|css|json|svg)$/.test(x.path));
+    .filter(x => /^pb_hooks\/[a-z0-9][a-z0-9._-]*\.js$/.test(x.path) || /^pb_public\/(js|css|i18n|img)\/[a-z0-9][a-zA-Z0-9._-]*\.(js|css|json|svg)$/.test(x.path));
   if (!files.length) { paCardToast(tk('addon.zip.bad'), true); return; }
   const name = paPick(man.name) || man.id;
   // since 1.192.1: the server compares the ZIP with what is installed first (new / update / repair / older version)

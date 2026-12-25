@@ -24,7 +24,7 @@
   'use strict';
   if (window.PinnExport) return;
 
-  var LANGS = ['de', 'en', 'fr', 'es', 'it', 'pt', 'zh', 'ja', 'ko', 'ru', 'nl', 'tr', 'pl', 'uk', 'cs', 'sv', 'da', 'nb', 'fi', 'hu'];
+  var LANGS = ['de', 'en', 'fr', 'es', 'it', 'pt', 'pt-PT', 'zh', 'ja', 'ko', 'ru', 'nl', 'tr', 'pl', 'uk', 'cs', 'sv', 'da', 'nb', 'fi', 'hu'];
   var T = {};
   T.de = {
     F: 'Familie', FW: 'WG', Fd: 'der Familie', FWd: 'der WG',
@@ -390,6 +390,85 @@
       'aparelhos conectados, assinaturas de push e histórico de localização do Traccar.',
       '',
       'Atenção: este arquivo contém finanças, documentos e fichas de emergência sem criptografia.',
+      'Guarde-o em lugar seguro.',
+    ],
+  };
+  T['pt-PT'] = {
+    F: 'família', FW: 'casa partilhada', Fd: 'da família', FWd: 'da casa partilhada',
+    title: 'Exportar {F}',
+    intro: 'Todos os dados {Fd} num ficheiro ZIP – com documentos, comprovativos e imagens. Por exemplo, para mudar para outro NAS ou como backup próprio.',
+    loading: 'A verificar o conteúdo …',
+    error: 'Não funcionou.',
+    networkError: 'Sem ligação com o Compartir – verifique se está na rede de casa ou na VPN.',
+    serverMissing: 'Ainda faltam export.pb.js e pinn-export.js (pb_hooks) no servidor.',
+    chooseFamily: 'Qual {F}?',
+    contents: 'O que entra no ZIP',
+    entries: '{0} entradas',
+    filesN: '{0} ficheiros',
+    filesTotal: 'Ficheiros no total',
+    size: 'Tamanho (aprox.)',
+    notIncluded: 'Não incluído',
+    notIncludedText: 'Palavras-passe, PINs, dados de acesso ao iCloud, Google e Home Assistant, aparelhos ligados e assinaturas de push. Em outro NAS é só entrar de novo. O histórico de localização do Traccar também não está incluído.',
+    private: 'Não incluído por ser privado: {0} caixa(s) da(s) qual(is) não é membro e {1} calendário(s) “Só para mim” de outros perfis. Uma exportação completa – por exemplo, para uma mudança – é feita pelo administrador principal.',
+    complete: 'Exportação completa – inclui também as caixas privadas e os calendários “Só para mim” de todos os perfis.',
+    security: 'O ZIP contém finanças, documentos e fichas de emergência sem encriptação. Guarde-o em lugar seguro e não o envie por e-mail.',
+    large: 'São cerca de {0}. No telemóvel pode demorar – o melhor é exportar no computador e deixar o Compartir aberto.',
+    start: 'Criar ZIP',
+    cancel: 'Cancelar',
+    close: 'Fechar',
+    again: 'Tentar de novo',
+    stepData: 'Dados: {0}',
+    stepFile: 'Ficheiro {0} de {1}',
+    packing: 'A montar o ZIP …',
+    keepOpen: 'Deixe o Compartir aberto até à exportação terminar.',
+    done: 'Exportação concluída ✓',
+    doneText: '{0} entradas e {1} ficheiros · {2}',
+    save: 'Guardar ZIP',
+    share: 'Partilhar ou guardar em Ficheiros',
+    saveTip: 'iPhone/iPad: “Partilhar” → “Guardar em Ficheiros”. Computador: “Guardar ZIP” coloca o ficheiro na pasta de downloads.',
+    missingFiles: '{0} ficheiro(s) não puderam ser lidos – eles estão listados em export-errors.txt dentro do ZIP.',
+    cancelled: 'Exportação cancelada.',
+    tooLarge: 'A exportação é maior que 4 GB – um ZIP comum não consegue contê-la.',
+    noAdmin: 'Só administradores podem criar a exportação.',
+    S: {
+      families: '{F}',
+      profiles: 'Perfis',
+      family_data: 'Calendário, listas, receitas, membros e definições', family_areas: 'Calendário, listas, receitas, membros e definições',
+      recipe_images: 'Imagens de receitas',
+      public_recipes: 'Receitas partilhadas',
+      tasks: 'Tarefas',
+      household_history: 'Histórico da casa',
+      funds: 'Caixas, carteiras e contratos',
+      expenses: 'Lançamentos',
+      finance_documents: 'Documentos de contratos',
+      documents: 'Documentos',
+      pinnwand_bilder: 'Imagens do mural',
+      calendars: 'Calendários próprios',
+      calendar_events: 'Compromissos',
+      waste_calendars: 'Calendário do lixo',
+      ortung: 'Locais e localização',
+      residence: 'Casa',
+      smarthome_credentials: 'Casa inteligente',
+      dashboard_backgrounds: 'Painel',
+      apple_credentials: 'iCloud',
+      google_credentials: 'Google',
+    },
+    readmeName: 'LEIAME.txt',
+    readme: [
+      'Compartir – exportação de dados',
+      '',
+      '{F}: {0}',
+      'Criado: {1} por {2} (Compartir {3})',
+      '',
+      'Conteúdo:',
+      ' pinn-export.json descrição da exportação (formato, conteúdo, lista de ficheiros)',
+      ' data/ todos os registos por coleção em JSON (como no PocketBase)',
+      ' files/ documentos, comprovativos e imagens: files/<coleção>/<ID>/<arquivo>',
+      '',
+      'Não incluído: palavras-passe, PINs, dados de acesso (iCloud, Google, Home Assistant),',
+      'aparelhos ligados, assinaturas de push e histórico de localização do Traccar.',
+      '',
+      'Atenção: este ficheiro contém finanças, documentos e fichas de emergência sem encriptação.',
       'Guarde-o em lugar seguro.',
     ],
   };
@@ -1248,7 +1327,7 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
-  function locale() { return { de: 'de-DE', en: 'en-GB', fr: 'fr-FR', es: 'es-ES', it: 'it-IT', pt: 'pt-BR', zh: 'zh-CN', ja: 'ja-JP', ko: 'ko-KR', ru: 'ru-RU', nl: 'nl-NL', tr: 'tr-TR', pl: 'pl-PL', uk: 'uk-UA', cs: 'cs-CZ', sv: 'sv-SE', da: 'da-DK' }[S.lang] || 'en-GB'; }
+  function locale() { return { de: 'de-DE', en: 'en-GB', fr: 'fr-FR', es: 'es-ES', it: 'it-IT', pt: 'pt-BR', 'pt-PT': 'pt-PT', zh: 'zh-CN', ja: 'ja-JP', ko: 'ko-KR', ru: 'ru-RU', nl: 'nl-NL', tr: 'tr-TR', pl: 'pl-PL', uk: 'uk-UA', cs: 'cs-CZ', sv: 'sv-SE', da: 'da-DK' }[S.lang] || 'en-GB'; }
   function number(n) { try { return Number(n || 0).toLocaleString(locale()); } catch (e) { return String(n || 0); } }
   function size(b) {
     b = Number(b) || 0;

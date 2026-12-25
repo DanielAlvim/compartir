@@ -24,6 +24,7 @@
     "es": "Turnos",
     "it": "Turni",
     "pt": "Escala",
+    "pt-PT": "Escala",
     "zh": "排班表",
     "ja": "シフト表",
     "ko": "근무표",
@@ -46,6 +47,7 @@
     "es": "Turnos para cada perfil: turnos propios con icono, color y horas, rotación, horas del mes, compartir con personas elegidas – en el calendario de Compartir y, si quieres, en tu propio calendario (iCloud, Google, CalDAV).",
     "it": "Turni per ogni profilo: turni con icona, colore e orari, rotazione, ore del mese, condivisione con persone scelte – nel calendario di Compartir e, se vuoi, nel tuo calendario (iCloud, Google, CalDAV).",
     "pt": "Escala para cada perfil: turnos com ícone, cor e horas, rotação, horas do mês, partilha com pessoas escolhidas – no calendário do Compartir e, se quiseres, no teu calendário (iCloud, Google, CalDAV).",
+    "pt-PT": "Escala para cada perfil: turnos com ícone, cor e horas, rotação, horas do mês, partilha com pessoas escolhidas – no calendário do Compartir e, se quiser, no seu calendário (iCloud, Google, CalDAV).",
     "zh": "每个个人资料的排班表：带图标、颜色和时间的班次、轮换、每月工时、与指定的人共享——显示在 Compartir 日历中，也可写入你自己的日历（iCloud、Google、CalDAV）。",
     "ja": "プロフィールごとのシフト表：アイコン・色・時間つきのシフト、ローテーション、月の労働時間、選んだ人との共有 ― Compartir カレンダーに表示し、希望すれば自分のカレンダー（iCloud・Google・CalDAV）にも書き込みます。",
     "ko": "프로필별 근무표: 아이콘·색상·시간이 있는 근무, 순환, 월 근무 시간, 선택한 사람과 공유 – Compartir 캘린더에 표시하고 원하면 내 캘린더(iCloud, Google, CalDAV)에도 기록합니다.",
@@ -159,6 +161,10 @@
     {
       "path": "pb_public/i18n/shifts.pl.js",
       "sha256": "c23b98ca8e404c859e5f182082036ca350751ad0ef45af77e3950fa728e4597d"
+    },
+    {
+      "path": "pb_public/i18n/shifts.pt-PT.js",
+      "sha256": "5dc5928d46463776523882f62904904b324807f700c64043229d95268db05244"
     },
     {
       "path": "pb_public/i18n/shifts.pt.js",

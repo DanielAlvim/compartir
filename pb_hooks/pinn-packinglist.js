@@ -103,6 +103,7 @@ const T = {
     es: { title: "🧳 ¿Lista de equipaje para «{t}»?", today: "Empieza hoy", tomorrow: "Empieza mañana", days: "Empieza en {n} días", text: "{w}: toca para crearla con las fechas ya puestas." },
     it: { title: "🧳 Lista dei bagagli per «{t}»?", today: "Si parte oggi", tomorrow: "Si parte domani", days: "Si parte tra {n} giorni", text: "{w}: tocca per crearla con le date già inserite." },
     pt: { title: "🧳 Lista de mala para “{t}”?", today: "Começa hoje", tomorrow: "Começa amanhã", days: "Começa em {n} dias", text: "{w} – toque para criá-la com as datas já preenchidas." },
+    'pt-PT': { title: "🧳 Lista de mala para “{t}”?", today: "Começa hoje", tomorrow: "Começa amanhã", days: "Começa em {n} dias", text: "{w} – toque para criá-la com as datas já preenchidas." },
     zh: { title: "🧳 要为“{t}”创建打包清单吗？", today: "今天出发", tomorrow: "明天出发", days: "{n} 天后出发", text: "{w}——点按即可创建，日期已填好。" },
     ja: { title: "🧳 「{t}」の持ち物リストを作りますか？", today: "今日出発です", tomorrow: "明日出発です", days: "{n}日後に出発です", text: "{w} – タップすると日程入りで作成します。" },
     ko: { title: "🧳 “{t}” 짐 싸기 목록을 만들까요?", today: "오늘 출발해요", tomorrow: "내일 출발해요", days: "{n}일 후에 출발해요", text: "{w} – 탭하면 날짜가 채워진 목록이 만들어져요." },

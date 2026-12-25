@@ -22,6 +22,7 @@
     "es": "Home Assistant",
     "it": "Home Assistant",
     "pt": "Home Assistant",
+    "pt-PT": "Home Assistant",
     "zh": "Home Assistant",
     "ja": "Home Assistant",
     "ko": "Home Assistant",
@@ -44,6 +45,7 @@
     "es": "Tu casa desde Home Assistant al estilo de Compartir: habitaciones con 3 favoritos cada una, grupos con interruptor de grupo (p. ej. todas las lámparas del salón), filtros por tipo de dispositivo, escenas como botones grandes, cámaras, persianas, cerraduras y sensores. Una pulsación larga mueve habitaciones y grupos; niños e invitados solo ven las habitaciones habilitadas. Necesita la conexión de hogar inteligente con Home Assistant.",
     "it": "La tua casa da Home Assistant nello stile di Compartir: stanze con 3 preferiti ciascuna, gruppi con interruttore di gruppo (es. tutte le lampade del soggiorno), filtri per tipo di dispositivo, scene come grandi pulsanti, telecamere, tapparelle, serrature e sensori. Una pressione lunga sposta stanze e gruppi; bambini e ospiti vedono solo le stanze abilitate. Richiede il collegamento casa intelligente a Home Assistant.",
     "pt": "A sua casa a partir do Home Assistant ao estilo do Compartir: divisões com 3 favoritos cada, grupos com interruptor de grupo (p. ex. todos os candeeiros da sala), filtros por tipo de dispositivo, cenas como botões grandes, câmaras, estores, fechaduras e sensores. Um toque longo move divisões e grupos; crianças e convidados só veem as divisões libertadas. Requer a ligação de casa inteligente ao Home Assistant.",
+    "pt-PT": "A sua casa a partir do Home Assistant ao estilo do Compartir: divisões com 3 favoritos cada, grupos com interruptor de grupo (p. ex. todos os candeeiros da sala), filtros por tipo de dispositivo, cenas como botões grandes, câmaras, estores, fechaduras e sensores. Um toque longo move divisões e grupos; crianças e convidados só veem as divisões libertadas. Requer a ligação de casa inteligente ao Home Assistant.",
     "zh": "以 Compartir 风格呈现来自 Home Assistant 的家：每个房间 3 个收藏，带分组开关的分组（例如客厅所有的灯），按设备类型筛选，场景大按钮，摄像头、卷帘、门锁和传感器。长按可移动房间和分组；孩子和访客只能看到开放给他们的房间。需要在智能家居中连接 Home Assistant。",
     "ja": "Home Assistant のわが家を Compartir スタイルで：各部屋にお気に入り 3 つ、グループスイッチ付きのグループ（例：リビングの照明すべて）、機器の種類で絞り込み、シーンは大きなボタン、カメラ・シャッター・錠・センサーも。長押しで部屋とグループを移動。子どもとゲストは許可された部屋だけ表示。スマートホームで Home Assistant との接続が必要です。",
     "ko": "Home Assistant의 우리 집을 Compartir 스타일로: 방마다 즐겨찾기 3개, 그룹 스위치가 있는 그룹(예: 거실 조명 전부), 기기 종류별 필터, 큰 버튼의 장면, 카메라·블라인드·도어락·센서. 길게 누르면 방과 그룹을 옮길 수 있고, 아이와 손님은 허용된 방만 봅니다. 스마트 홈에서 Home Assistant 연결이 필요합니다.",
@@ -104,7 +106,7 @@
     },
     {
       "path": "pb_hooks/pinn-homeassistant-alerts.js",
-      "sha256": "f6b3ac82c5636d358f4972514d8fe6faf88c6d9972349fc1441a7e2b508eb0af"
+      "sha256": "532bc4f4bd3291e3d067270a8bb1fc4eba0b9050fd37ba33ff8ad87c40b76335"
     },
     {
       "path": "pb_hooks/pinn-homeassistant-house.js",
@@ -181,6 +183,10 @@
     {
       "path": "pb_public/i18n/homeassistant.pl.js",
       "sha256": "4a6551abe683f6116c0b4eaa79271f5f2388eb7b62055c77ce8f88a16a3c8bfe"
+    },
+    {
+      "path": "pb_public/i18n/homeassistant.pt-PT.js",
+      "sha256": "0d85dbd6594e5ade314b65cc9436b9f98d0b4be1aef95eb1f14dbd500876ab03"
     },
     {
       "path": "pb_public/i18n/homeassistant.pt.js",

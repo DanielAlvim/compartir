@@ -53,7 +53,7 @@ const SL_HANDLERS = {};   // data-sl action -> handler(el, ev), filled by js/sle
 // 1.2.0: what the area files (js/sleep-more.js) add to the entry texts, the entry popup, the overview and its quick buttons
 const SL_X = { text: [], open: [], homeTop: [], quick: [] };
 const SL_LS = 'pinn.sleep.';
-const SL_TEXT_LANGS = ['de', 'en', 'fr', 'es', 'it', 'pt', 'zh', 'ja', 'ko', 'ru', 'nl', 'tr', 'pl', 'uk', 'cs', 'sv', 'da', 'nb', 'fi', 'hu'];   // languages with a text file i18n/sleep.<code>.js
+const SL_TEXT_LANGS = ['de', 'en', 'fr', 'es', 'it', 'pt', 'pt-PT', 'zh', 'ja', 'ko', 'ru', 'nl', 'tr', 'pl', 'uk', 'cs', 'sv', 'da', 'nb', 'fi', 'hu'];   // languages with a text file i18n/sleep.<code>.js
 const SL_KEEP_DAYS = 60;              // days of the log kept on the device and loaded from the server
 const SL_MIN = 60000;
 const SL_COLORS = ['', '#1D6FA5', '#0F766E', '#2F7D4F', '#A16207', '#C2570C', '#BE185D', '#7C3AED', '#475569'];

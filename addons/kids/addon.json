@@ -13,6 +13,7 @@
     "es": "Página infantil y estrellas",
     "it": "Pagina del bambino e stelle",
     "pt": "Página infantil e estrelas",
+    "pt-PT": "Página infantil e estrelas",
     "zh": "儿童页面与星星",
     "ja": "子どものページとスター",
     "ko": "아이 페이지와 별",
@@ -35,6 +36,7 @@
     "es": "Una página de tareas colorida para niños: según la hora del día, con sonido y confeti. Además, estrellas para reunir y canjear por premios. La paga sigue en Finanzas.",
     "it": "Una pagina di compiti colorata per bambini – secondo il momento della giornata, con suoni e coriandoli. In più stelle da raccogliere e scambiare con premi. La paghetta resta in Finanze.",
     "pt": "Uma página de tarefas colorida para crianças – conforme a hora do dia, com som e confetes. E ainda estrelas para juntar e trocar por recompensas. A mesada fica em Finanças.",
+    "pt-PT": "Uma página de tarefas colorida para crianças – conforme a hora do dia, com som e confetes. E ainda estrelas para juntar e trocar por recompensas. A mesada fica em Finanças.",
     "zh": "为孩子准备的彩色任务页面——按时段显示，带声音和彩纸。还能收集星星并兑换奖励。零花钱仍在“财务”中。",
     "ja": "子ども向けのカラフルなタスクページ ― 時間帯ごとに表示、音と紙吹雪つき。スターを集めてごほうびと交換できます。お小遣いは「家計」に残ります。",
     "ko": "아이를 위한 알록달록한 할 일 페이지 – 시간대별로, 소리와 색종이 효과와 함께. 별을 모아 보상으로 바꿀 수도 있어요. 용돈은 ‘가계’에 그대로 있습니다.",
@@ -132,6 +134,10 @@
     {
       "path": "pb_public/i18n/kids.pl.js",
       "sha256": "1083fa7619f26281e6337ecc5b8e98ab97b1de99b52b1bd5a79fe93aad5704a6"
+    },
+    {
+      "path": "pb_public/i18n/kids.pt-PT.js",
+      "sha256": "58e194b935f23e9d7e7b19a3bc8c8c1ef37b3863ff3f19a64dcd75260d4cbedb"
     },
     {
       "path": "pb_public/i18n/kids.pt.js",

@@ -70,7 +70,7 @@ const META = {
     address: ["duckdns", "own", ""],   // since 2.1.0: address from DuckDNS or one's own (existing reverse proxy, stored in PINN_ADRESSE)
     remoteAccess: ["wireguard", "tailscale", "none", ""],
     homeAssistant: ["none", "device", "vm", ""],
-    language: ["de", "en", "fr", "es", "it", "pt", "zh", "ja", "ko", "ru", "nl", "tr", "pl", "uk", "cs", "sv", "da", "nb", "fi", "hu", ""],
+    language: ["de", "en", "fr", "es", "it", "pt", "pt-PT", "zh", "ja", "ko", "ru", "nl", "tr", "pl", "uk", "cs", "sv", "da", "nb", "fi", "hu", ""],
     rebind: ["yes", ""],
 };
 // Former keys of the details (until 2.0.0); the former choices ("keiner", "geraet", "ja") are in pinn-vocab.js (kind "setup")
