@@ -18,7 +18,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys("fi", {
   "loan.edit": "Muokkaa merkintää",
   "loan.empty": "Ei vielä lainoja.",
   "loan.err.dueBefore": "Palautuspäivä on ennen lainauspäivää.",
-  "loan.err.member": "Ainakin toisen osapuolen on oltava pinn.-profiili.",
+  "loan.err.member": "Ainakin toisen osapuolen on oltava Compartir-profiili.",
   "loan.err.name": "Kirjoita nimi kohtiin ”Keneltä” ja ”Kenelle”.",
   "loan.err.same": "”Keneltä” ja ”Kenelle” eivät voi olla sama henkilö.",
   "loan.err.thing": "Kirjoita, mitä lainattiin.",

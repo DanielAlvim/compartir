@@ -39,7 +39,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys("uk", {
   "security.locking": "Замикається …",
   "security.missing": "немає в Home Assistant",
   "security.nameNeeded": "Введіть назву.",
-  "security.needHa": "Спершу підключіть Home Assistant – pinn. бере пристрої звідти.",
+  "security.needHa": "Спершу підключіть Home Assistant – Compartir бере пристрої звідти.",
   "security.newGroup": "Нова група",
   "security.noEntities": "У Home Assistant не знайдено відповідних пристроїв. Порада: «Показати всі пристрої».",
   "security.noGroups": "Груп поки немає. Приклад: «Вікна» з усіма датчиками вікон.",

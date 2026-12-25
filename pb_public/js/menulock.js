@@ -248,8 +248,8 @@ function mlsShowGate(view) {
       '<div data-mls="msg" style="font-size:14px;opacity:.65;min-height:20px;max-width:320px"></div>' +
     '</div>' +
     '<div style="width:100%;display:flex;flex-direction:column;align-items:center;gap:10px">' +
-      '<button type="button" data-mls="bio" style="' + btn + 'border:0;background:var(--c-pine, #00374A);color:#fff;display:none"></button>' +
-      '<button type="button" data-mls="pin" style="' + btn + 'border:0;background:var(--c-pine, #00374A);color:#fff;display:none"></button>' +
+      '<button type="button" data-mls="bio" style="' + btn + 'border:0;background:var(--c-pine, #006F6E);color:#fff;display:none"></button>' +
+      '<button type="button" data-mls="pin" style="' + btn + 'border:0;background:var(--c-pine, #006F6E);color:#fff;display:none"></button>' +
       '<button type="button" data-mls="back" style="' + btn + 'font-weight:500;background:none;border:1px solid ' + (dark ? 'rgba(255,255,255,.25)' : 'rgba(0,0,0,.15)') + ';color:inherit"></button>' +
       '<button type="button" data-mls="pw" style="width:100%;max-width:360px;font-size:13px;opacity:.6;background:none;border:0;padding:8px;color:inherit;cursor:pointer"></button>' +
     '</div>';

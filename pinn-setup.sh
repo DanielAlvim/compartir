@@ -67,9 +67,9 @@ m() {
     fr:compose) echo "Docker Compose est trop ancien (2.17 minimum). Mettez Docker à jour dans l'App Center d'UGOS." ;;
     es:compose) echo "Docker Compose es demasiado antiguo (se necesita 2.17 o posterior). Actualiza Docker en el App Center de UGOS." ;;
     de:nocompose) echo "docker-compose.yaml fehlt in $PROJECT – bitte alle pinn.-Dateien in diesen Ordner legen." ;;
-    en:nocompose) echo "docker-compose.yaml is missing in $PROJECT – please put all pinn. files into this folder." ;;
-    fr:nocompose) echo "docker-compose.yaml manque dans $PROJECT – placez tous les fichiers pinn. dans ce dossier." ;;
-    es:nocompose) echo "Falta docker-compose.yaml en $PROJECT – coloca todos los archivos de pinn. en esta carpeta." ;;
+    en:nocompose) echo "docker-compose.yaml is missing in $PROJECT – please put all Compartir files into this folder." ;;
+    fr:nocompose) echo "docker-compose.yaml manque dans $PROJECT – placez tous les fichiers Compartir dans ce dossier." ;;
+    es:nocompose) echo "Falta docker-compose.yaml en $PROJECT – coloca todos los archivos de Compartir en esta carpeta." ;;
     de:sort) echo "Dateien werden einsortiert …" ;;
     en:sort) echo "Sorting files …" ;;
     fr:sort) echo "Rangement des fichiers …" ;;
@@ -83,8 +83,8 @@ m() {
     fr:nothing) echo "Aucun nouveau fichier à ranger" ;;
     es:nothing) echo "No hay archivos nuevos que ordenar" ;;
     de:addon) echo "Add-on übernommen (war bisher Teil von pinn.):" ;;
-    en:addon) echo "Add-on taken over (was part of pinn. until now):" ;;
-    fr:addon) echo "Module complémentaire repris (faisait partie de pinn. jusqu'ici) :" ;;
+    en:addon) echo "Add-on taken over (was part of Compartir until now):" ;;
+    fr:addon) echo "Module complémentaire repris (faisait partie de Compartir jusqu'ici) :" ;;
     es:addon) echo "Complemento adoptado (hasta ahora formaba parte de pinn.):" ;;
     de:cleaned) echo "alte, nicht mehr benutzte Datei(en) aufgeräumt" ;;
     en:cleaned) echo "old, unused file(s) tidied up" ;;
@@ -95,33 +95,33 @@ m() {
     fr:dirs) echo "Dossiers créés ou présents" ;;
     es:dirs) echo "Carpetas creadas o existentes" ;;
     de:env) echo ".env angelegt (muss nicht ausgefüllt werden – alles geht in der Einrichtung in pinn.)" ;;
-    en:env) echo ".env created (no need to fill it in – everything is done in the pinn. setup)" ;;
+    en:env) echo ".env created (no need to fill it in – everything is done in the Compartir setup)" ;;
     fr:env) echo ".env créé (inutile de le remplir – tout se fait dans la configuration de pinn.)" ;;
     es:env) echo ".env creado (no hace falta rellenarlo – todo se hace en la configuración de pinn.)" ;;
     de:hooks) echo "Diese Server-Dateien fehlen noch in pb_hooks:" ;;
     en:hooks) echo "These server files are still missing in pb_hooks:" ;;
     fr:hooks) echo "Ces fichiers serveur manquent encore dans pb_hooks :" ;;
     es:hooks) echo "Todavía faltan estos archivos de servidor en pb_hooks:" ;;
-    de:start) echo "pinn. wird gestartet (beim ersten Mal lädt das NAS PocketBase und die Container – das kann einige Minuten dauern) …" ;;
-    en:start) echo "Starting pinn. (the first time, the NAS downloads PocketBase and the containers – this can take a few minutes) …" ;;
-    fr:start) echo "Démarrage de pinn. (la première fois, le NAS télécharge PocketBase et les conteneurs – cela peut prendre quelques minutes) …" ;;
-    es:start) echo "Iniciando pinn. (la primera vez el NAS descarga PocketBase y los contenedores – puede tardar unos minutos) …" ;;
+    de:start) echo "Compartir wird gestartet (beim ersten Mal lädt das NAS PocketBase und die Container – das kann einige Minuten dauern) …" ;;
+    en:start) echo "Starting Compartir (the first time, the NAS downloads PocketBase and the containers – this can take a few minutes) …" ;;
+    fr:start) echo "Démarrage de Compartir (la première fois, le NAS télécharge PocketBase et les conteneurs – cela peut prendre quelques minutes) …" ;;
+    es:start) echo "Iniciando Compartir (la primera vez el NAS descarga PocketBase y los contenedores – puede tardar unos minutos) …" ;;
     de:startfail) echo "Starten fehlgeschlagen. Hat das NAS Internet (github.com, Docker Hub)? Ausgabe oben prüfen." ;;
     en:startfail) echo "Start failed. Does the NAS have internet access (github.com, Docker Hub)? Check the output above." ;;
     fr:startfail) echo "Échec du démarrage. Le NAS a-t-il accès à Internet (github.com, Docker Hub) ? Vérifiez la sortie ci-dessus." ;;
     es:startfail) echo "Error al iniciar. ¿Tiene Internet el NAS (github.com, Docker Hub)? Revisa la salida de arriba." ;;
-    de:wait) echo "Warte auf pinn. …" ;;
-    en:wait) echo "Waiting for pinn. …" ;;
-    fr:wait) echo "Attente de pinn. …" ;;
-    es:wait) echo "Esperando a pinn. …" ;;
-    de:noresp) echo "pinn. antwortet noch nicht. Log ansehen:  docker logs pocketbase --tail 80" ;;
-    en:noresp) echo "pinn. isn't responding yet. Show the log:  docker logs pocketbase --tail 80" ;;
-    fr:noresp) echo "pinn. ne répond pas encore. Voir le journal :  docker logs pocketbase --tail 80" ;;
-    es:noresp) echo "pinn. aún no responde. Ver el registro:  docker logs pocketbase --tail 80" ;;
-    de:running) echo "pinn. läuft" ;;
-    en:running) echo "pinn. is running" ;;
-    fr:running) echo "pinn. fonctionne" ;;
-    es:running) echo "pinn. está en marcha" ;;
+    de:wait) echo "Warte auf Compartir …" ;;
+    en:wait) echo "Waiting for Compartir …" ;;
+    fr:wait) echo "Attente de Compartir …" ;;
+    es:wait) echo "Esperando a Compartir …" ;;
+    de:noresp) echo "Compartir antwortet noch nicht. Log ansehen:  docker logs pocketbase --tail 80" ;;
+    en:noresp) echo "Compartir isn't responding yet. Show the log:  docker logs pocketbase --tail 80" ;;
+    fr:noresp) echo "Compartir ne répond pas encore. Voir le journal :  docker logs pocketbase --tail 80" ;;
+    es:noresp) echo "Compartir aún no responde. Ver el registro:  docker logs pocketbase --tail 80" ;;
+    de:running) echo "Compartir läuft" ;;
+    en:running) echo "Compartir is running" ;;
+    fr:running) echo "Compartir fonctionne" ;;
+    es:running) echo "Compartir está en marcha" ;;
     de:next1) echo "Weiter geht's im Browser (Computer oder Handy im selben WLAN):" ;;
     en:next1) echo "Continue in the browser (computer or phone on the same Wi-Fi):" ;;
     fr:next1) echo "La suite se passe dans le navigateur (ordinateur ou téléphone sur le même Wi-Fi) :" ;;
@@ -134,10 +134,10 @@ m() {
     en:next3) echo "→ set your own password – then the setup assistant guides you through everything else." ;;
     fr:next3) echo "→ définissez votre mot de passe – l'assistant de configuration vous guide ensuite pour tout le reste." ;;
     es:next3) echo "→ elige tu propia contraseña – después el asistente de configuración te guía en todo lo demás." ;;
-    de:done) echo "pinn. ist eingerichtet und läuft unter:" ;;
-    en:done) echo "pinn. is set up and running at:" ;;
-    fr:done) echo "pinn. est configuré et fonctionne à l'adresse :" ;;
-    es:done) echo "pinn. está configurado y funciona en:" ;;
+    de:done) echo "Compartir ist eingerichtet und läuft unter:" ;;
+    en:done) echo "Compartir is set up and running at:" ;;
+    fr:done) echo "Compartir est configuré et fonctionne à l'adresse :" ;;
+    es:done) echo "Compartir está configurado y funciona en:" ;;
     de:local) echo "Im Heimnetz außerdem:" ;;
     en:local) echo "Also on the home network:" ;;
     fr:local) echo "Également sur le réseau domestique :" ;;
@@ -150,10 +150,10 @@ m() {
     en:libsok) echo "Libraries present (PDF import, photo text recognition)" ;;
     fr:libsok) echo "Bibliothèques présentes (import PDF, reconnaissance de texte)" ;;
     es:libsok) echo "Bibliotecas disponibles (importar PDF, reconocer texto)" ;;
-    de:libsfail) echo "Nicht alle Bibliotheken ließen sich laden – PDF-Import bzw. „Foto einlesen“ fehlen dann. pinn. läuft trotzdem; beim nächsten Start des Skripts wird es erneut versucht." ;;
-    en:libsfail) echo "Not all libraries could be downloaded – PDF import or “Read photo” will be missing. pinn. still works; the script tries again next time." ;;
-    fr:libsfail) echo "Toutes les bibliothèques n'ont pas pu être téléchargées – l'import PDF ou la lecture de photo manqueront. pinn. fonctionne quand même ; le script réessaiera la prochaine fois." ;;
-    es:libsfail) echo "No se pudieron descargar todas las bibliotecas – faltará importar PDF o «Leer foto». pinn. funciona igualmente; el script lo volverá a intentar la próxima vez." ;;
+    de:libsfail) echo "Nicht alle Bibliotheken ließen sich laden – PDF-Import bzw. „Foto einlesen“ fehlen dann. Compartir läuft trotzdem; beim nächsten Start des Skripts wird es erneut versucht." ;;
+    en:libsfail) echo "Not all libraries could be downloaded – PDF import or “Read photo” will be missing. Compartir still works; the script tries again next time." ;;
+    fr:libsfail) echo "Toutes les bibliothèques n'ont pas pu être téléchargées – l'import PDF ou la lecture de photo manqueront. Compartir fonctionne quand même ; le script réessaiera la prochaine fois." ;;
+    es:libsfail) echo "No se pudieron descargar todas las bibliotecas – faltará importar PDF o «Leer foto». Compartir funciona igualmente; el script lo volverá a intentar la próxima vez." ;;
     de:sumsneu) echo "Prüfsummen der Bibliotheken gespeichert (pb_public/vendor/SHA256SUMS)" ;;
     en:sumsneu) echo "Library checksums saved (pb_public/vendor/SHA256SUMS)" ;;
     fr:sumsneu) echo "Sommes de contrôle des bibliothèques enregistrées (pb_public/vendor/SHA256SUMS)" ;;
@@ -182,7 +182,7 @@ warn()   { printf "${YELLOW}! %s${NORMAL}\n" "$1"; }
 fail() { printf "${RED}✘ %s${NORMAL}\n" "$1"; }
 
 echo
-printf "${BOLD}pinn. – Setup${NORMAL}  ($PROJECT)\n\n"
+printf "${BOLD}Compartir – Setup${NORMAL}  ($PROJECT)\n\n"
 
 # ── 1. Requirements ─────────────────────────────────────────
 if [ "$(id -u)" -ne 0 ]; then fail "$(m root)"; exit 1; fi

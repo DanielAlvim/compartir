@@ -18,18 +18,18 @@
         <div id="sysMaintMain">
           <section class="sm-sec">
             <div class="sm-sec-head"><span data-tk="settings.system.updates" class="sm-sec-title">Updates</span><span class="sm-mono" data-no-i18n>v<span id="sysMaintVersion"></span></span></div>
-            <div id="sysPreReleaseActive" class="set-hint sm-pre hidden"><span>🧪</span><span class="flex-1 min-w-0"><span id="sysPreReleaseActiveText" data-no-i18n></span> <span data-tk="maint.preReleaseReport">Noticed something? Please report it as a bug on GitHub.</span></span><a data-tk="maint.reportBug" id="sysPreReleaseActiveIssue" href="https://github.com/pinn-shost/pinn/issues/new" target="_blank" rel="noopener" class="set-hint-btn">Report a bug ↗</a></div>
+            <div id="sysPreReleaseActive" class="set-hint sm-pre hidden"><span>🧪</span><span class="flex-1 min-w-0"><span id="sysPreReleaseActiveText" data-no-i18n></span> <span data-tk="maint.preReleaseReport">Noticed something? Please report it as a bug on GitHub.</span></span><a data-tk="maint.reportBug" id="sysPreReleaseActiveIssue" href="https://github.com/DanielAlvim/compartir/issues/new" target="_blank" rel="noopener" class="set-hint-btn">Report a bug ↗</a></div>
             <p id="sysUpdState" class="text-sm text-ink/70 leading-snug" data-no-i18n></p>
             <div id="sysUpdRelease" class="sm-release hidden">
               <div class="sm-rel-head"><span id="sysUpdRelTitle" class="font-medium text-sm" data-no-i18n></span><span id="sysUpdRelDate" class="text-[11px] text-ink/45" data-no-i18n></span></div>
               <div id="sysUpdRelNotes" class="sm-notes" data-no-i18n></div>
-              <a data-tk="maint.viewOnGithub" id="sysUpdRelLink" href="https://github.com/pinn-shost/pinn/releases" target="_blank" rel="noopener" class="text-xs text-pine">View on GitHub ↗</a>
+              <a data-tk="maint.viewOnGithub" id="sysUpdRelLink" href="https://github.com/DanielAlvim/compartir/releases" target="_blank" rel="noopener" class="text-xs text-pine">View on GitHub ↗</a>
             </div>
             <div class="flex flex-wrap gap-2 mt-3">
               <button data-tk="maint.checkUpdates" id="sysUpdCheckBtn" type="button" class="sm-btn">Check for updates</button>
               <button data-tk="maint.installNow" id="sysUpdInstallBtn" type="button" class="sm-btn sm-primary hidden">Install now</button>
             </div>
-            <p data-tk="maint.updateHint" class="text-[11px] text-ink/45 mt-2 leading-snug">pinn. automatically creates a backup before every update. pinn. is unavailable for a few minutes during the update.</p>
+            <p data-tk="maint.updateHint" class="text-[11px] text-ink/45 mt-2 leading-snug">Compartir automatically creates a backup before every update. Compartir is unavailable for a few minutes during the update.</p>
 
             <!-- Automatic updates (since 1.138.0) -->
             <div id="sysAutoBox" class="sm-auto mt-4 pt-3 border-t border-ink/10">
@@ -47,7 +47,7 @@
                 <p id="sysAutoZone" class="text-xs text-ink/60 mt-2 leading-snug" data-no-i18n></p>
                 <p id="sysAutoNext" class="text-xs text-ink/60 mt-1 leading-snug" data-no-i18n></p>
                 <p id="sysAutoLast" class="text-xs text-ink/60 mt-1 leading-snug" data-no-i18n></p>
-                <p data-tk="maint.auto.hint" class="text-[11px] text-ink/45 mt-2 leading-snug">At that time pinn. checks for a new version, creates a backup first and then installs the update. pinn. is unavailable for a few minutes meanwhile. Pre-releases are never installed automatically.</p>
+                <p data-tk="maint.auto.hint" class="text-[11px] text-ink/45 mt-2 leading-snug">At that time Compartir checks for a new version, creates a backup first and then installs the update. Compartir is unavailable for a few minutes meanwhile. Pre-releases are never installed automatically.</p>
               </div>
             </div>
           </section>
@@ -59,16 +59,16 @@
               <div class="set-hint mt-2"><span>⚠️</span><ul class="sm-dev-warn">
                 <li data-tk="maint.dev.warnBugs">Pre-releases may contain bugs. Features may still change, be unfinished or be removed again.</li>
                 <li data-tk="maint.dev.warnServer">The update applies to the whole server: all families and all devices will use the pre-release afterwards.</li>
-                <li data-tk="maint.dev.warnDaily">Not recommended if you rely on pinn. in everyday life – for example for appointments, reminders or emergency cards.</li>
-                <li data-tk="maint.dev.warnOffline">pinn. is unavailable for a few minutes during the installation.</li>
+                <li data-tk="maint.dev.warnDaily">Not recommended if you rely on Compartir in everyday life – for example for appointments, reminders or emergency cards.</li>
+                <li data-tk="maint.dev.warnOffline">Compartir is unavailable for a few minutes during the installation.</li>
               </ul></div>
-              <div class="set-hint ok"><span>🛟</span><span data-tk="maint.dev.safe">Your data is not lost: before the installation pinn. automatically creates a backup (“Before an update”). With “Restore” → “Everything” you can go back to the previous state at any time. As soon as the finished version is out, it is offered as a normal update.</span></div>
-              <div class="set-hint ok"><span>🐞</span><span data-tk="maint.dev.report" class="flex-1 min-w-0">If you notice something, please report it on GitHub – with version, device and what you were doing. Notes from the error log help with that.</span><a data-tk="maint.reportBug" id="sysDevIssueLink" href="https://github.com/pinn-shost/pinn/issues/new" target="_blank" rel="noopener" class="set-hint-btn">Report a bug ↗</a></div>
+              <div class="set-hint ok"><span>🛟</span><span data-tk="maint.dev.safe">Your data is not lost: before the installation Compartir automatically creates a backup (“Before an update”). With “Restore” → “Everything” you can go back to the previous state at any time. As soon as the finished version is out, it is offered as a normal update.</span></div>
+              <div class="set-hint ok"><span>🐞</span><span data-tk="maint.dev.report" class="flex-1 min-w-0">If you notice something, please report it on GitHub – with version, device and what you were doing. Notes from the error log help with that.</span><a data-tk="maint.reportBug" id="sysDevIssueLink" href="https://github.com/DanielAlvim/compartir/issues/new" target="_blank" rel="noopener" class="set-hint-btn">Report a bug ↗</a></div>
               <p id="sysDevState" class="text-sm text-ink/70 leading-snug mt-1" data-no-i18n></p>
               <div id="sysDevRelease" class="sm-release hidden">
                 <div class="sm-rel-head"><span id="sysDevRelTitle" class="font-medium text-sm" data-no-i18n></span><span id="sysDevRelDate" class="text-[11px] text-ink/45" data-no-i18n></span></div>
                 <div id="sysDevRelNotes" class="sm-notes" data-no-i18n></div>
-                <a data-tk="maint.viewOnGithub" id="sysDevRelLink" href="https://github.com/pinn-shost/pinn/releases" target="_blank" rel="noopener" class="text-xs text-pine">View on GitHub ↗</a>
+                <a data-tk="maint.viewOnGithub" id="sysDevRelLink" href="https://github.com/DanielAlvim/compartir/releases" target="_blank" rel="noopener" class="text-xs text-pine">View on GitHub ↗</a>
               </div>
               <label id="sysDevConfirmRow" class="sm-check hidden"><input type="checkbox" id="sysDevConfirm"><span data-tk="maint.dev.confirm">I have read the notes and want to test the pre-release on this server.</span></label>
               <div class="flex flex-wrap gap-2 mt-3">
@@ -94,7 +94,7 @@
             <p id="sysRestoreMeta" class="text-[11px] text-ink/45 mb-3"></p>
             <label class="sm-opt"><input type="radio" name="sysRestoreScope" value="data" checked><span><span class="sm-opt-title"><span data-tk="maint.scopeData">Data only</span><span data-tk="maint.recommended" class="sm-tag">recommended</span></span><small data-tk="maint.scopeDataHint">Events, lists, recipes, finance, documents, photos and profiles – the app stays at its current version.</small></span></label>
             <label class="sm-opt"><input type="radio" name="sysRestoreScope" value="all"><span><span data-tk="maint.scopeAll" class="sm-opt-title">Everything</span><small data-tk="maint.scopeAllHint">Also app files and setup exactly as at the time of the backup – e.g. after a failed update.</small></span></label>
-            <div class="set-hint mt-2"><span>⚠️</span><span data-tk="maint.restoreWarning">Everything entered since this backup will be lost – for all families on this server. The current state is backed up automatically first, so you can always go back. pinn. is unavailable for about a minute.</span></div>
+            <div class="set-hint mt-2"><span>⚠️</span><span data-tk="maint.restoreWarning">Everything entered since this backup will be lost – for all families on this server. The current state is backed up automatically first, so you can always go back. Compartir is unavailable for about a minute.</span></div>
             <label class="sm-check"><input type="checkbox" id="sysRestoreConfirm"><span data-tk="maint.restoreConfirm">Yes, I want to bring back this state.</span></label>
             <div class="flex flex-wrap gap-2 mt-3">
               <button data-tk="common.cancel" id="sysRestoreCancel" type="button" class="sm-btn">Cancel</button>
@@ -134,7 +134,7 @@
             <button data-tk="devices.logoutEverywhere" id="devModalAllBtn" type="button" class="sm-btn">Sign out everywhere</button>
           </div>
           <p id="devModalStatus" class="text-xs text-ink/55 mt-2"></p>
-          <p data-tk="devices.hint" class="text-[11px] text-ink/45 mt-2 leading-snug">A signed-out device loses access immediately, no longer receives notifications and deletes the pinn. data on the device the next time it is opened.</p>
+          <p data-tk="devices.hint" class="text-[11px] text-ink/45 mt-2 leading-snug">A signed-out device loses access immediately, no longer receives notifications and deletes the Compartir data on the device the next time it is opened.</p>
         </section>
       </div>
     </div>

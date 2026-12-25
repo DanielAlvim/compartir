@@ -32,7 +32,7 @@
 #
 #  The app only writes wartung/job.json – this script checks everything else again itself
 #  (file name of the backup, version number). Updates come exclusively from the repository
-#  PINN_REPO (default: pinn-shost/pinn) via https://github.com.
+#  PINN_REPO (default: DanielAlvim/compartir) via https://github.com.
 #
 #  By hand (via SSH):
 #     docker exec wartung sh /projekt/pinn-maintenance.sh backup       back up now ("sichern" still works)
@@ -51,7 +51,7 @@
 P=${PINN_PROJEKT:-/projekt}
 B="$P/backups"
 W="$P/wartung"
-REPO=${PINN_REPO:-pinn-shost/pinn}
+REPO=${PINN_REPO:-DanielAlvim/compartir}
 BACKUP_TIME=${BACKUP_UHRZEIT:-03:30}
 KEEP_DAYS=${BACKUP_TAGE:-7}
 KEEP_WEEKS=${BACKUP_WOCHEN:-4}
@@ -371,7 +371,7 @@ job_restore() {
   fi
 
   # 4. Does not start: restore the old state
-  log "ERROR: pinn. does not start with the backup – the old state is brought back"
+  log "ERROR: Compartir does not start with the backup – the old state is brought back"
   docker stop -t 30 "$PB" >/dev/null 2>&1
   for T in $CHOSEN; do
     rm -rf "${P:?}/$T.broken"; mkdir -p "$P/$T.broken"
@@ -475,7 +475,7 @@ update_finish() {
     # Load new hooks (PocketBase only reads pb_hooks on start)
     docker restart -t 30 "$PB" >/dev/null 2>&1
     wait_pb
-    log "Update done: pinn. $JOB_VERSION"
+    log "Update done: Compartir $JOB_VERSION"
     status done done
   else
     log "ERROR: pinn-setup.sh ended with code $C (log: wartung/update.log)"

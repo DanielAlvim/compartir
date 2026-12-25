@@ -18,7 +18,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys("de", {
   "loan.edit": "Eintrag bearbeiten",
   "loan.empty": "Noch nichts verliehen oder geliehen.",
   "loan.err.dueBefore": "Das Rückgabedatum liegt vor dem Ausleihdatum.",
-  "loan.err.member": "Mindestens eine Seite muss ein Profil aus pinn. sein.",
+  "loan.err.member": "Mindestens eine Seite muss ein Profil aus Compartir sein.",
   "loan.err.name": "Bitte gib bei „Von“ und „An“ einen Namen an.",
   "loan.err.same": "„Von“ und „An“ dürfen nicht dieselbe Person sein.",
   "loan.err.thing": "Bitte gib an, was verliehen wurde.",

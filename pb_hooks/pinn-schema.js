@@ -939,7 +939,7 @@ function run() {
     const done = appliedVersions();
     const current = done.length ? done[done.length - 1] : 0;
     if (current > target) {
-        const text = "The database has schema " + current + ", this pinn. version only knows up to " + target +
+        const text = "The database has schema " + current + ", this Compartir version only knows up to " + target +
             ". Nothing is changed – please install the matching newer version or restore a backup.";
         console.log("[Schema] " + text);
         report("warning", text);

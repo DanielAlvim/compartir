@@ -160,7 +160,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys("nb", {
   "gh.sun.applied": "Solkrem på i dag",
   "gh.sun.need": "Ha på solkrem i dag – solen er sterk nok.",
   "gh.sun.noNeed": "Ikke nødvendig i dag – solen er svak.",
-  "gh.sun.noUv": "Ingen UV-verdi ennå – pinn. trenger hjemmet ditt til det (Innstillinger → Hjem).",
+  "gh.sun.noUv": "Ingen UV-verdi ennå – Compartir trenger hjemmet ditt til det (Innstillinger → Hjem).",
   "gh.sun.remindOn": "Påminn meg når solen er sterk",
   "gh.sun.tip": "WHO anbefaler solbeskyttelse fra UV {uv}. Smør på nytt etter bading og hver 2. time.",
   "gh.tick.done": "Sjekket for flått i dag",

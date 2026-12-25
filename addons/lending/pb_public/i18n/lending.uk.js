@@ -18,7 +18,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys("uk", {
   "loan.edit": "Редагувати запис",
   "loan.empty": "Поки нічого не позичено.",
   "loan.err.dueBefore": "Дата повернення раніше за дату, коли позичили.",
-  "loan.err.member": "Хоча б одна сторона має бути профілем у pinn.",
+  "loan.err.member": "Хоча б одна сторона має бути профілем у Compartir.",
   "loan.err.name": "Вкажіть ім’я в полях «Від» і «Кому».",
   "loan.err.same": "«Від» і «Кому» не можуть бути однією людиною.",
   "loan.err.thing": "Вкажіть, що позичили.",

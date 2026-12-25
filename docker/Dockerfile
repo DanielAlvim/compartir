@@ -1,7 +1,7 @@
 # pinn. – ready-made image for Portainer and plain Docker, no set-up script needed (since 1.151.0)
 #
 # Contains PocketBase (checksum verified), the hooks (pb_hooks/), the app (pb_public/) and the PDF/OCR libraries.
-# Built by .github/workflows/image.yml on every release and published as ghcr.io/pinn-shost/pinn.
+# Built by .github/workflows/image.yml on every release and published as ghcr.io/danielalvim/compartir.
 # Build by hand (from the repository folder):  docker build -f docker/Dockerfile -t pinn .
 # Data does NOT live in the image: /pb_data (database, files) and /pinn_konfig (values of the set-up wizard)
 # belong on volumes – see docker/docker-compose.portainer.yaml.

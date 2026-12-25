@@ -483,14 +483,14 @@ function ensureTraccarUser() {
     if (z.fromEnv) throw fail("traccar_login", "Traccar refuses the sign-in - check PINN_TRACCAR_EMAIL / PINN_TRACCAR_PASSWORT in the .env.");
     let res;
     try {
-        res = rawApi("POST", "/api/users", { name: "pinn.", email: z.email, password: z.password }, false);
+        res = rawApi("POST", "/api/users", { name: "Compartir", email: z.email, password: z.password }, false);
     } catch (e) {
         throw fail("traccar_away", TRACCAR_AWAY);
     }
     if (res.statusCode === 0) throw fail("traccar_away", TRACCAR_AWAY);
     if (res.statusCode >= 200 && res.statusCode < 300) {
         writeJsonFile(CREDENTIALS_FILE, { email: z.email, password: z.password, created: true });
-        console.log("[Location] Traccar account for pinn. created.");
+        console.log("[Location] Traccar account for Compartir created.");
         return true;
     }
     const t = bodyText(res);
@@ -499,12 +499,12 @@ function ensureTraccarUser() {
     // so that the next attempt does not fail again because of the duplicate e-mail
     if (/duplicate|unique|exists|constraint/i.test(t)) {
         writeJsonFile(CREDENTIALS_FILE, { email: "pinn-" + $security.randomString(6).toLowerCase() + "@pinn.local", password: $security.randomString(28), created: false });
-        throw fail("traccar_again", "The Traccar account for pinn. already existed - please try again.");
+        throw fail("traccar_again", "The Traccar account for Compartir already existed - please try again.");
     }
     if (/registration/i.test(t)) {
         throw fail("traccar_other", "Traccar already has another account. Please enter its login as PINN_TRACCAR_EMAIL and PINN_TRACCAR_PASSWORT in the .env.");
     }
-    throw fail("traccar_refused", "Traccar refused the account for pinn.: " + (t.slice(0, 200) || ("status " + res.statusCode)));
+    throw fail("traccar_refused", "Traccar refused the account for Compartir: " + (t.slice(0, 200) || ("status " + res.statusCode)));
 }
 
 function api(method, path, body) {
@@ -975,7 +975,7 @@ function shareOnce(e, body) {
     const me = memberOf(e);
     if (!familyId || !me) throw fail("not_linked", "Your profile is not linked to a family member.");
     const pos = bodyPos(body);
-    if (!pos) throw fail("no_position", "The location was not available - is location access allowed for pinn.?");
+    if (!pos) throw fail("no_position", "The location was not available - is location access allowed for Compartir?");
     const now = Date.now();
     const r = withLock(lockKey(familyId), () => {
         const cfg = loadCfg(familyId);
@@ -1583,7 +1583,7 @@ function forwardOsmand(e) {
     // the app buffers the report and sends it again endlessly (costs battery) - a note is written to the log.
     if (status >= 400 && ((sos && !sosError) || !known || !traccarOn())) status = 200;
     if (!known) strangerCount(stranger, e);
-    logOsmand(merged, raw, sos, status, sosError || (!known ? "The device ID is not set up in pinn." : ""));
+    logOsmand(merged, raw, sos, status, sosError || (!known ? "The device ID is not set up in Compartir." : ""));
     return status;
 }
 
@@ -1721,7 +1721,7 @@ function sosFromOsmand(m, raw) {
         pos = { lat: lat, lon: lon, accuracy: isFinite(accuracy) ? Math.round(accuracy) : null, time: Math.min(time, Date.now()) };
     }
     const fam = allCfgs().find(f => f.cfg.devices.some(g => sameUid(g.uniqueId, uniqueId)));
-    if (!fam) throw new Error("SOS from the unknown device \"" + uniqueId.slice(0, 40) + "\" - compare the device ID in Traccar Client and in pinn.");
+    if (!fam) throw new Error("SOS from the unknown device \"" + uniqueId.slice(0, 40) + "\" - compare the device ID in Traccar Client and in Compartir.");
     const g = fam.cfg.devices.find(x => sameUid(x.uniqueId, uniqueId));
     if (!pos) pos = livePos(g);
     triggerSos(fam.familyId, g.id, pos, "app");

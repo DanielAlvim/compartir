@@ -35,7 +35,7 @@ function permsOf(id) {
     try { const m = addonInfo().readManifest(id); return (m && m.permissions) || []; } catch (e) { return []; }
 }
 function need(id, perm, what) {
-    if (permsOf(id).indexOf(perm) < 0) throw new Error("pinn.: add-on \"" + id + "\" needs the permission \"" + perm + "\" for " + what + " (manifest \"permissions\")");
+    if (permsOf(id).indexOf(perm) < 0) throw new Error("Compartir: add-on \"" + id + "\" needs the permission \"" + perm + "\" for " + what + " (manifest \"permissions\")");
 }
 function langOf(userRec) {
     try { return require(`${__hooks}/pinn-pushtext.js`).langOfUser(userRec); } catch (e) { return "en"; }
@@ -48,7 +48,7 @@ function cleanMsg(id, msg) {
     const url = String(msg.url || "/");
     const tag = String(msg.tag || "").replace(/[^A-Za-z0-9_.:-]/g, "").slice(0, 120);
     return {
-        title: String(msg.title || msg.titel || "pinn.").slice(0, 200),
+        title: String(msg.title || msg.titel || "Compartir").slice(0, 200),
         text: String(msg.text || "").slice(0, 1000),
         url: /^\/(?!\/)/.test(url) ? url.slice(0, 300) : "/",
         tag: id + "-" + (tag || "info"),
@@ -80,7 +80,7 @@ function roleFor(id, role) {
 
 function forAddon(id) {
     id = String(id || "");
-    if (!/^[a-z][a-z0-9]{1,23}$/.test(id)) throw new Error("pinn.: forAddon needs the id of the add-on");
+    if (!/^[a-z][a-z0-9]{1,23}$/.test(id)) throw new Error("Compartir: forAddon needs the id of the add-on");
     const api = {
         version: VERSION,
         addon: id,

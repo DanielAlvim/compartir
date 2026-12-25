@@ -208,7 +208,7 @@ function coreVersion() { try { return sys().installedVersion() || ""; } catch (e
 function cmp(a, b) { try { return sys().compareVersions(a, b); } catch (e) { return String(a) === String(b) ? 0 : (String(a) > String(b) ? 1 : -1); } }
 function repo() {
     const r = env("PINN_REPO");
-    return /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(r) ? r : "pinn-shost/pinn";
+    return /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(r) ? r : "DanielAlvim/compartir";
 }
 function branch() {
     const b = env("PINN_ADDON_BRANCH");
@@ -1527,7 +1527,7 @@ function cron() {
         const last = Number(storeGet(key)) || 0;
         if (Date.now() - last < 10 * 60000) return;
         storeSet(key, Date.now());
-        try { install(k.id, { auto: true }); n++; } catch (e) { console.log("[Add-ons] \"" + k.id + "\" " + m.version + " is not adapted to pinn. 2.0, update failed: " + e.message); }
+        try { install(k.id, { auto: true }); n++; } catch (e) { console.log("[Add-ons] \"" + k.id + "\" " + m.version + " is not adapted to Compartir 2.0, update failed: " + e.message); }
     });
     // add-ons that this core needs in a newer version (minVersion in CARVED)
     CARVED.forEach(c => {
@@ -1540,7 +1540,7 @@ function cron() {
         const last = Number(storeGet(key)) || 0;
         if (Date.now() - last < 10 * 60000) return;
         storeSet(key, Date.now());
-        try { install(c.id, { auto: true }); n++; } catch (e) { console.log("[Add-ons] \"" + c.id + "\" " + m.version + " is too old for this pinn. (needs " + c.minVersion + "), update failed: " + e.message); }
+        try { install(c.id, { auto: true }); n++; } catch (e) { console.log("[Add-ons] \"" + c.id + "\" " + m.version + " is too old for this Compartir (needs " + c.minVersion + "), update failed: " + e.message); }
     });
     // private add-ons whose data still has the former names (since 2.0.5): copied into the folders by hand, or uploaded as a ZIP to
     // pinn. 2.0.2 – 2.0.4, which did not rename the data then. Looked at once per start and version.

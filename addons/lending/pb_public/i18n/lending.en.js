@@ -18,7 +18,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys("en", {
   "loan.edit": "Edit entry",
   "loan.empty": "Nothing lent or borrowed yet.",
   "loan.err.dueBefore": "The return date is before the lending date.",
-  "loan.err.member": "At least one side has to be a profile in pinn.",
+  "loan.err.member": "At least one side has to be a profile in Compartir.",
   "loan.err.name": "Please enter a name for “From” and “To”.",
   "loan.err.same": "“From” and “To” can’t be the same person.",
   "loan.err.thing": "Please enter what was lent.",

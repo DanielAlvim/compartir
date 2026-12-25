@@ -30,13 +30,13 @@ window.PINN_I18N && window.PINN_I18N.addKeys("ja", {
   "homeassistant.deleteRoomConfirm": "部屋「{name}」をすべてのグループごと削除しますか？機器は Home Assistant に残ります。",
   "homeassistant.deleteGroupConfirm": "グループ「{name}」を削除しますか？機器は Home Assistant に残ります。",
   "homeassistant.importAreas": "Home Assistant から部屋を取り込む",
-  "homeassistant.importConfirm": "pinn. は Home Assistant のエリアごとに部屋を作り、機器を種類別のグループに分けます。あとから何でも変更できます。続けますか？",
+  "homeassistant.importConfirm": "Compartir は Home Assistant のエリアごとに部屋を作り、機器を種類別のグループに分けます。あとから何でも変更できます。続けますか？",
   "homeassistant.importDone": {"other": "{n} 部屋を作成しました。"},
   "homeassistant.importNone": "新しい部屋はありません。Home Assistant に機器のある（ほかの）エリアがありません。",
   "homeassistant.emptyTitle": "わが家をひと目で",
   "homeassistant.emptyText": "部屋を作って機器をグループにまとめましょう。Home Assistant のエリアをそのまま取り込むこともできます。",
   "homeassistant.notConnected": "Home Assistant はまだ接続されていません。",
-  "homeassistant.connectHint": "Home Assistant のアドレスとアクセストークンを一度入力するだけ。トークンは pinn. のサーバーに保存されます。",
+  "homeassistant.connectHint": "Home Assistant のアドレスとアクセストークンを一度入力するだけ。トークンは Compartir のサーバーに保存されます。",
   "homeassistant.connect": "Home Assistant を接続",
   "homeassistant.askAdult": "家族の大人が設定（スマートホーム）で接続できます。",
   "homeassistant.noRooms": "あなた用の部屋はまだありません。大人が部屋を許可できます。",
@@ -178,7 +178,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys("ja", {
   "homeassistant.alert.heating": "暖房中に窓が 10 分以上開いている",
   "homeassistant.alert.away": "誰もいないのに、開いている所や照明がついている所がある",
   "homeassistant.board.url": "アドレス",
-  "homeassistant.board.hint": "Home Assistant のビューのアドレスです。pinn. に表示するには、Home Assistant に https で接続でき、埋め込みが許可されている必要があります（configuration.yaml: http → use_x_frame_options: false）。",
+  "homeassistant.board.hint": "Home Assistant のビューのアドレスです。Compartir に表示するには、Home Assistant に https で接続でき、埋め込みが許可されている必要があります（configuration.yaml: http → use_x_frame_options: false）。",
   "homeassistant.board.bad": "アドレスは http:// または https:// で始めてください。",
   "homeassistant.board.mixed": "ブラウザは https のページ内に http のアドレスを表示できません。新しいウィンドウで開いてください。",
   "homeassistant.board.open": "新しいウィンドウで開く",
@@ -192,5 +192,5 @@ window.PINN_I18N && window.PINN_I18N.addKeys("ja", {
   "homeassistant.tile.empty": "機器に星をつけると、ここに表示されます。",
   "homeassistant.bell.ringing": "ドアベルが鳴っています",
   "homeassistant.help.quick": "設定 → スマートホーム で Home Assistant を一度接続します。\nHome Assistant から部屋を取り込むか、「+ 部屋」で作成します。\n部屋の中で同じ種類の機器を「+ グループ」でまとめると、グループスイッチで一度に操作できます。\n機器をタップすると明るさ・温度・位置を変えられます。星マークで部屋のお気に入り 3 つのひとつにできます。",
-  "homeassistant.help.detail": "部屋::各部屋のカードにはお気に入りが最大 3 つ表示されます（プロフィールごと）。お気に入りがないときは最近使った機器が表示されます。部屋を長押しすると移動できます。\nグループ::グループには同じ種類の機器が入ります（例：リビングの照明すべて）。1 つでも点いていればグループスイッチはオン、オフにするとすべて消えます。シャッターは 開ける / 停止 / 閉める、錠は「すべて施錠」、センサーは平均値や開いている場所を表示します。グループを長押しすると移動できます。\n絞り込み::上のアイコン付きチップで 1 種類だけを表示（照明、カメラ …）。スタートページでは全部屋、部屋の中ではその部屋だけ。\nシーン::Home Assistant のシーンとスクリプトが大きなボタンで表示されます。部屋の中、または ✨ で選ぶと全部屋の上に。\nだれが何を見るか::大人はすべての部屋を見て、部屋とグループを変更できます。子どもとゲストは許可された部屋だけを見て、そこだけ操作できます。解錠は大人だけです。\nオフライン::接続がなくても最後の状態は見えます。pinn. につながれば再び操作できます。\n家の絵::部屋の上にあなたの家が表示されます。照明で窓が光り、ドア、ガレージ、シャッター、ロボットも動き、昼夜や天気も反映されます。タップすると部屋や機器が開きます。どの部屋がどの窓かは ⚙️ で選べます。\nエネルギー::太陽光、蓄電池、充電器、ヒートポンプ、電力網は自動で判別されます。芝生の下の光の点が電気の流れを示します。違うセンサーは ⚙️ で変更できます。\n通知::煙・ガス・水漏れは最初から通知されます。ドアベル、暖房中の開いた窓、「誰もいないのに照明がついている」は ⚙️ でオンにします。\n壁掛け表示::⛶ で時計、家、シーン、お気に入りを全画面表示します。壁掛けタブレットに便利です。錠の操作はできません。"
+  "homeassistant.help.detail": "部屋::各部屋のカードにはお気に入りが最大 3 つ表示されます（プロフィールごと）。お気に入りがないときは最近使った機器が表示されます。部屋を長押しすると移動できます。\nグループ::グループには同じ種類の機器が入ります（例：リビングの照明すべて）。1 つでも点いていればグループスイッチはオン、オフにするとすべて消えます。シャッターは 開ける / 停止 / 閉める、錠は「すべて施錠」、センサーは平均値や開いている場所を表示します。グループを長押しすると移動できます。\n絞り込み::上のアイコン付きチップで 1 種類だけを表示（照明、カメラ …）。スタートページでは全部屋、部屋の中ではその部屋だけ。\nシーン::Home Assistant のシーンとスクリプトが大きなボタンで表示されます。部屋の中、または ✨ で選ぶと全部屋の上に。\nだれが何を見るか::大人はすべての部屋を見て、部屋とグループを変更できます。子どもとゲストは許可された部屋だけを見て、そこだけ操作できます。解錠は大人だけです。\nオフライン::接続がなくても最後の状態は見えます。Compartir につながれば再び操作できます。\n家の絵::部屋の上にあなたの家が表示されます。照明で窓が光り、ドア、ガレージ、シャッター、ロボットも動き、昼夜や天気も反映されます。タップすると部屋や機器が開きます。どの部屋がどの窓かは ⚙️ で選べます。\nエネルギー::太陽光、蓄電池、充電器、ヒートポンプ、電力網は自動で判別されます。芝生の下の光の点が電気の流れを示します。違うセンサーは ⚙️ で変更できます。\n通知::煙・ガス・水漏れは最初から通知されます。ドアベル、暖房中の開いた窓、「誰もいないのに照明がついている」は ⚙️ でオンにします。\n壁掛け表示::⛶ で時計、家、シーン、お気に入りを全画面表示します。壁掛けタブレットに便利です。錠の操作はできません。"
 });

@@ -158,7 +158,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys("de", {
   "gh.sun.applied": "Heute eingecremt",
   "gh.sun.need": "Heute eincremen – die Sonne ist stark genug.",
   "gh.sun.noNeed": "Heute nicht nötig – die Sonne ist schwach.",
-  "gh.sun.noUv": "Noch kein UV-Wert – dafür braucht pinn. euren Wohnort (Einstellungen → Wohnort).",
+  "gh.sun.noUv": "Noch kein UV-Wert – dafür braucht Compartir euren Wohnort (Einstellungen → Wohnort).",
   "gh.sun.remindOn": "Erinnern, wenn die Sonne stark ist",
   "gh.sun.tip": "Ab UV {uv} rät die WHO zu Sonnenschutz. Nach dem Baden und alle 2 Stunden nachcremen.",
   "gh.tick.done": "Heute nach Zecken abgesucht",

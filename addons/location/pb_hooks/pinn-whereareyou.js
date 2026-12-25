@@ -145,7 +145,7 @@ function ask(e, body) {
     if (!to) throw fail("no_member", "Please choose a person.");
     if (to === u.getString("member")) throw fail("self", "That is yourself.");
     const targets = targetsFor(fam, to);
-    if (!targets.length) throw fail("no_profile", "This person has no profile in pinn. - please call them.");
+    if (!targets.length) throw fail("no_profile", "This person has no profile in Compartir - please call them.");
     const list = readAll();
     const now = Date.now();
     const same = list.filter(x => x.family === fam && x.by === u.id && x.to === to && !x.answer && now - Number(x.time) < REPEAT_MS).pop();

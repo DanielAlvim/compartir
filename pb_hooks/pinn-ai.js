@@ -355,7 +355,7 @@ function recipeFromLd(page, categories) {
 function fetchImageDataUrl(url) {
     try {
         if (!url || !/^https?:\/\//i.test(url) || isPrivateHost(hostOf(url))) return "";
-        const res = require(`${__hooks}/pinn-safefetch.js`).fetch(url, { timeout: 20, maxBytes: MAX_IMAGE_BYTES, headers: { "User-Agent": "Mozilla/5.0 (pinn.)", "Accept": "image/*" } });
+        const res = require(`${__hooks}/pinn-safefetch.js`).fetch(url, { timeout: 20, maxBytes: MAX_IMAGE_BYTES, headers: { "User-Agent": "Mozilla/5.0 (Compartir)", "Accept": "image/*" } });
         if (res.statusCode !== 200) return "";
         let mime = headerValue(res, "Content-Type").split(";")[0].trim().toLowerCase();
         if (!/^image\/(jpeg|jpg|png|webp)$/.test(mime)) return "";
@@ -416,7 +416,7 @@ function instructions(categories, tools, ctx) {
         ? "- Oven temperatures in °F (convert °C into °F, keep a gas mark if given)."
         : "- Oven temperatures in °C (convert °F into °C, keep a gas mark if given).";
     return [
-        "You are the recipe assistant of the family app pinn.",
+        "You are the recipe assistant of the family app Compartir.",
         "You receive a recipe as text, photo(s), PDF or web page and return it neatly sorted as JSON.",
         "LANGUAGE (most important rule):",
         "- Write title, ingredients and steps in the SAME language the recipe is written in. Do NOT translate.",
@@ -671,7 +671,7 @@ function analyzeRecipe(input) {
 // -> { reading, number, confidence (0..1), note, model }  (note in the app language, since 1.167.0)
 function meterInstructions(kind, unit, last, number, lang) {
     return [
-        "You read meter readings from a photo for the family app pinn.",
+        "You read meter readings from a photo for the family app Compartir.",
         "Meter type according to the user: " + (kind || "unknown") + ", unit: " + (unit || "unknown") + ".",
         last > 0 ? "Last known reading: " + last + " " + unit + " (the new reading is normally the same or slightly higher)." : "",
         number ? "Known meter number: " + number + "." : "",
@@ -755,7 +755,7 @@ const PACK_SCHEMA = {
 function packInstructions(lang) {
     // The unit values stay German (the app stores them)
     return [
-        "You read the details of a medicine or vitamin pack from a photo for the family app pinn.",
+        "You read the details of a medicine or vitamin pack from a photo for the family app Compartir.",
         "Rules:",
         "- name: name of the product without strength and without pack size.",
         "- strength: amount of active ingredient per unit, e.g. \"400 mg\", otherwise empty.",
@@ -819,7 +819,7 @@ function isIso(s) { return /^\d{4}-\d{2}-\d{2}$/.test(String(s || "")); }
 // -> { times: [{ from, until }], lessons: [{ day 1–5, period from 1, subject, room }], note, model }
 function timetableInstructions(kind, cssClass, lang) {
     return [
-        "You read school timetables from a photo or PDF for the family app pinn.",
+        "You read school timetables from a photo or PDF for the family app Compartir.",
         kind ? "Child: " + kind + (cssClass ? ", class " + cssClass : "") + ". If there are several classes on the sheet, take only this one." : "",
         "Rules:",
         "- times: start (from) and end (until) of every lesson (HH:MM, 24 hours) in the order of the lessons. Breaks are NOT a lesson. If there are no times on the plan, leave times empty.",
@@ -869,7 +869,7 @@ const LETTER_ACTIONS = ["sign", "pay", "bring", "register", "read"];
 function letterInstructions(today, kids, places, lang) {
     // The action values are the ones the app stores (English since 2.0.4; the former address answers with the former ones)
     return [
-        "You read parent letters from school or daycare (photo or PDF) for the family app pinn.",
+        "You read parent letters from school or daycare (photo or PDF) for the family app Compartir.",
         "Today is " + today + ". Convert relative dates like \"by Friday\" or \"by next week\" into a date counted from today. Dates without a year: the next matching date from today.",
         kids.length ? "Children of the family: " + kids.join(", ") + "." : "",
         places.length ? "Schools and daycare: " + places.join(", ") + "." : "",

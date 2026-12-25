@@ -506,7 +506,7 @@ const DE_GROUPS = [
     // --- Test message (Settings → Notifications) ---
     { tag: /^test$/, rules: [
         [/^Hallo (.+)! 👋$/, "push.test.hello", { name: "<1>" }],
-        [/^Benachrichtigungen von pinn\. kommen auf diesem Gerät an\.$/, "push.test.arrives", {}],
+        [/^Benachrichtigungen von (?:pinn\.|Compartir) kommen auf diesem Gerät an\.$/, "push.test.arrives", {}],
     ] },
     // --- Event reminder ---
     { tag: /^event-/, rules: [
@@ -546,7 +546,7 @@ const DE_GROUPS = [
     ] },
     // --- New pinn. version for the admins who may install updates (pinn-system.js#updateHinweise) ---
     { tag: /^update-/, rules: [
-        [/^pinn\. (\S+) ist da$/, "push.update.title", { version: "<1>" }],
+        [/^(?:pinn\.|Compartir) (\S+) ist da$/, "push.update.title", { version: "<1>" }],
         [/^Installiert ist (\S+)\. Antippen, um das Update unter Einstellungen → System zu installieren\.$/, "push.update.text", { installed: "<1>" }],
     ] },
     // --- SOS ---
@@ -569,8 +569,8 @@ const DE_GROUPS = [
     { tag: /^location-share-/, rules: [
         [/^Standort geteilt$/, "push.share.on", {}],
         [/^Standort nicht mehr geteilt$/, "push.share.off", {}],
-        [/^(.+) hat deine Standortfreigabe in pinn\. eingeschaltet\.$/, "push.share.turnedOn", { name: "<1>" }],
-        [/^(.+) hat deine Standortfreigabe in pinn\. ausgeschaltet\.$/, "push.share.turnedOff", { name: "<1>" }],
+        [/^(.+) hat deine Standortfreigabe in (?:pinn\.|Compartir) eingeschaltet\.$/, "push.share.turnedOn", { name: "<1>" }],
+        [/^(.+) hat deine Standortfreigabe in (?:pinn\.|Compartir) ausgeschaltet\.$/, "push.share.turnedOff", { name: "<1>" }],
     ] },
     // --- Location: "I'm on my way home" ---
     { tag: /^location-way-/, rules: [
@@ -991,7 +991,7 @@ function fallbackForEndpoint(endpoint) {
         const user = $app.findRecordById("profiles", subscription.getString("profile"));
         const lang = langOfUser(user);
         const t = tk(lang, "push.fallback", {}, livingTypeOf(user.getString("family")) === "shared_flat");
-        return { tag: "pinn-allgemein", url: "/", title: "pinn.", text: t || text("push.fallback") };
+        return { tag: "pinn-allgemein", url: "/", title: "Compartir", text: t || text("push.fallback") };
     } catch (e) { return null; }
 }
 

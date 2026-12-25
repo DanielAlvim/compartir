@@ -218,7 +218,7 @@ const EN_RULES = [
     [/Datenbank-Schema: Sammlung "(.*?)" nicht anlegbar: /g, "Database schema: collection \"$1\" could not be created: "],
     [/Datenbank-Schema: Schritt (\d+) „(.*?)“ fehlgeschlagen: /g, "Database schema: step $1 „$2“ failed: "],
     [/Datenbank-Schema: Schritt (\d+) lief, ließ sich aber nicht vermerken: /g, "Database schema: step $1 ran but could not be recorded: "],
-    [/Die Datenbank hat Schema (\d+), diese pinn\.-Version kennt nur bis (\d+)\. Es wird nichts verändert – bitte die passende neuere Version installieren oder eine Sicherung zurückspielen\./g, "The database has schema $1, this pinn. version only knows up to $2. Nothing is changed – please install the matching newer version or restore a backup."],
+    [/Die Datenbank hat Schema (\d+), diese (?:pinn\.|Compartir)-Version kennt nur bis (\d+)\. Es wird nichts verändert – bitte die passende neuere Version installieren oder eine Sicherung zurückspielen\./g, "The database has schema $1, this Compartir version only knows up to $2. Nothing is changed – please install the matching newer version or restore a backup."],
     [/Schritt meldet einen Fehler\./g, "Step reports an error."],
     [/: nicht eingerichtet$/g, ": not set up"],
     // automatic update (pinn-system.js)
@@ -300,7 +300,7 @@ const DE_RULES = [
     [/Database schema: collection "(.*?)" could not be created: /g, "Datenbank-Schema: Sammlung \"$1\" nicht anlegbar: "],
     [/Database schema: step (\d+) “(.*?)” failed: /g, "Datenbank-Schema: Schritt $1 „$2“ fehlgeschlagen: "],
     [/Database schema: step (\d+) ran but could not be recorded: /g, "Datenbank-Schema: Schritt $1 lief, ließ sich aber nicht vermerken: "],
-    [/The database has schema (\d+), this pinn\. version only knows up to (\d+)\./g, "Die Datenbank hat Schema $1, diese pinn.-Version kennt nur bis $2."],
+    [/The database has schema (\d+), this (?:pinn\.|Compartir) version only knows up to (\d+)\./g, "Die Datenbank hat Schema $1, diese Compartir-Version kennt nur bis $2."],
     [/Step reports an error\./g, "Schritt meldet einen Fehler."],
     [/: not set up$/g, ": nicht eingerichtet"],
     // automatic update (pinn-system.js)

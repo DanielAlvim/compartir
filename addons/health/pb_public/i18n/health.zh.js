@@ -158,7 +158,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys("zh", {
   "gh.sun.applied": "今天已涂防晒",
   "gh.sun.need": "今天要涂防晒——阳光足够强。",
   "gh.sun.noNeed": "今天不需要——阳光较弱。",
-  "gh.sun.noUv": "暂无紫外线值——pinn. 需要你们的住址（设置 → 住址）。",
+  "gh.sun.noUv": "暂无紫外线值——Compartir 需要你们的住址（设置 → 住址）。",
   "gh.sun.remindOn": "阳光强时提醒",
   "gh.sun.tip": "世卫组织建议紫外线指数 {uv} 起做好防晒。游泳后及每 2 小时补涂。",
   "gh.tick.done": "今天已检查蜱虫",

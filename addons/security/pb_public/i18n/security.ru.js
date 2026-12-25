@@ -40,7 +40,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys("ru", {
   "security.locking": "Запирается …",
   "security.missing": "нет в Home Assistant",
   "security.nameNeeded": "Введите название.",
-  "security.needHa": "Сначала подключите Home Assistant – pinn. берёт устройства оттуда.",
+  "security.needHa": "Сначала подключите Home Assistant – Compartir берёт устройства оттуда.",
   "security.newGroup": "Новая группа",
   "security.noEntities": "В Home Assistant не найдено подходящих устройств. Совет: «Показать все устройства».",
   "security.noGroups": "Групп пока нет. Пример: «Окна» со всеми датчиками окон.",

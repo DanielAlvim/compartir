@@ -40,7 +40,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys("en", {
   "security.locking": "Locking …",
   "security.missing": "missing in Home Assistant",
   "security.nameNeeded": "Please enter a name.",
-  "security.needHa": "Connect Home Assistant first – pinn. reads the devices from there.",
+  "security.needHa": "Connect Home Assistant first – Compartir reads the devices from there.",
   "security.newGroup": "New group",
   "security.noEntities": "No matching devices found in Home Assistant. Tip: “Show all devices”.",
   "security.noGroups": "No groups yet. Example: “Windows” with all window sensors.",

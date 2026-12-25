@@ -158,7 +158,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys("it", {
   "gh.sun.applied": "Crema messa oggi",
   "gh.sun.need": "Oggi mettiti la crema – il sole è abbastanza forte.",
   "gh.sun.noNeed": "Oggi non serve – il sole è debole.",
-  "gh.sun.noUv": "Nessun indice UV – a pinn. serve il vostro indirizzo (Impostazioni → Casa).",
+  "gh.sun.noUv": "Nessun indice UV – a Compartir serve il vostro indirizzo (Impostazioni → Casa).",
   "gh.sun.remindOn": "Ricordamelo quando il sole è forte",
   "gh.sun.tip": "L'OMS consiglia la protezione solare da UV {uv}. Riapplica dopo il bagno e ogni 2 ore.",
   "gh.tick.done": "Controllato oggi per le zecche",

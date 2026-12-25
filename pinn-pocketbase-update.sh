@@ -55,7 +55,7 @@ read_version() {
   sed -n 's/^x-pocketbase-version:[^"]*"\([^"]*\)".*/\1/p' "$C" | head -n 1
 }
 OLD=$(read_version)
-[ -n "$OLD" ] || abort "Die Zeile „x-pocketbase-version“ fehlt in docker-compose.yaml (pinn. älter als 1.100?)."
+[ -n "$OLD" ] || abort "Die Zeile „x-pocketbase-version“ fehlt in docker-compose.yaml (Compartir älter als 1.100?)."
 
 valid() { echo "$1" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; }
 
@@ -118,7 +118,7 @@ if [ "${1:-}" = "--check" ] || [ "${1:-}" = "pruefen" ]; then
 fi
 
 # ── Target version ───────────────────────────────────────────
-echo "pinn. – PocketBase-Update"
+echo "Compartir – PocketBase-Update"
 echo "Projektordner:        $P"
 echo "Aktuelle Version:     $OLD"
 NEW=${1:-}
@@ -137,7 +137,7 @@ if older "$NEW" "$OLD"; then
 fi
 OLD_MINOR=$(echo "$OLD" | cut -d. -f1-2); NEW_MINOR=$(echo "$NEW" | cut -d. -f1-2)
 if [ "$OLD_MINOR" != "$NEW_MINOR" ]; then
-  yellow "Großer Sprung ($OLD_MINOR → $NEW_MINOR): PocketBase ändert dabei manchmal Funktionen, die die Hooks von pinn. benutzen."
+  yellow "Großer Sprung ($OLD_MINOR → $NEW_MINOR): PocketBase ändert dabei manchmal Funktionen, die die Hooks von Compartir benutzen."
   yellow "Vorher die Hinweise lesen: https://github.com/pocketbase/pocketbase/releases/tag/v$NEW"
 fi
 
@@ -148,7 +148,7 @@ if command -v curl >/dev/null 2>&1; then curl -fsSL -m 20 -o /dev/null "$URL" 2>
 elif command -v wget >/dev/null 2>&1; then wget -q -T 20 -O /dev/null "$URL" 2>/dev/null && FOUND=1 || FOUND=0; fi
 [ "$FOUND" = 0 ] && abort "PocketBase $NEW gibt es auf GitHub nicht (oder kein Internet). Nummer prüfen."
 
-ask "PocketBase von $OLD auf $NEW umstellen? pinn. ist dabei ein paar Minuten nicht erreichbar." || abort "auf Wunsch abgebrochen."
+ask "PocketBase von $OLD auf $NEW umstellen? Compartir ist dabei ein paar Minuten nicht erreichbar." || abort "auf Wunsch abgebrochen."
 
 # ── Backup ───────────────────────────────────────────────────
 mkdir -p "$B"
@@ -169,7 +169,7 @@ if ! tar -czf "$BACKUP.part" -C "$P" --exclude='pb_data/backups' $LIST 2>/dev/nu
   rm -f "$BACKUP.part"
   docker start "$PB" >/dev/null 2>&1
   rm -f "$C.vor-$NEW"
-  abort "Sicherung fehlgeschlagen (Speicherplatz auf dem NAS prüfen). Nichts geändert, pinn. läuft wieder."
+  abort "Sicherung fehlgeschlagen (Speicherplatz auf dem NAS prüfen). Nichts geändert, Compartir läuft wieder."
 fi
 mv "$BACKUP.part" "$BACKUP"
 chmod 600 "$BACKUP" 2>/dev/null
@@ -228,7 +228,7 @@ if [ -n "$RUNNING" ] && [ "$RUNNING" != "$NEW" ]; then red "Es läuft $RUNNING s
 
 if [ "$ERRORS" = 0 ]; then
   green "Fertig: PocketBase $NEW läuft ohne Fehler."
-  echo "Bitte pinn. kurz in der App öffnen und Anmelden, Aufgaben und Einkauf ausprobieren."
+  echo "Bitte Compartir kurz in der App öffnen und Anmelden, Aufgaben und Einkauf ausprobieren."
   echo "Sicherung: backups/$(basename "$BACKUP") · alte Konfiguration: docker-compose.yaml.vor-$NEW"
   exit 0
 fi

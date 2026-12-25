@@ -158,7 +158,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys("pt", {
   "gh.sun.applied": "Protetor passado hoje",
   "gh.sun.need": "Passe protetor hoje – o sol está forte o bastante.",
   "gh.sun.noNeed": "Hoje não é preciso – o sol está fraco.",
-  "gh.sun.noUv": "Ainda sem índice UV – o pinn. precisa do seu endereço (Configurações → Casa).",
+  "gh.sun.noUv": "Ainda sem índice UV – o Compartir precisa do seu endereço (Configurações → Casa).",
   "gh.sun.remindOn": "Lembrar quando o sol estiver forte",
   "gh.sun.tip": "A OMS recomenda proteção a partir de UV {uv}. Reaplique depois de nadar e a cada 2 horas.",
   "gh.tick.done": "Verificado hoje",

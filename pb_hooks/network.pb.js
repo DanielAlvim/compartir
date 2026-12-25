@@ -35,7 +35,7 @@ routerUse((e) => {
         if (post && /\/(auth-with-|request-|confirm-|impersonate)/.test(path)) alarm.report(e, "admin_access", { extra: "Sign-in attempt: " + path });
         else alarm.countAndReport(e, "admin_access", 10, 10 * 60 * 1000);
     } catch (err) { /* ignore */ }
-    if (admin) return e.string(403, "pinn.: the PocketBase admin can only be reached from the home network.");
+    if (admin) return e.string(403, "Compartir: the PocketBase admin can only be reached from the home network.");
     return e.json(403, require(`${__hooks}/pinn-routes.js`).answer(e, { status: 403, message: require(`${__hooks}/pinn-messages.js`).msg("srv.homeNetworkOnly"), data: {} }));
 });
 

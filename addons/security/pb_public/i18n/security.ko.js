@@ -40,7 +40,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys("ko", {
   "security.locking": "잠그는 중 …",
   "security.missing": "Home Assistant에 없음",
   "security.nameNeeded": "이름을 입력하세요.",
-  "security.needHa": "먼저 Home Assistant를 연결하세요 – pinn.은 거기서 기기를 읽어 옵니다.",
+  "security.needHa": "먼저 Home Assistant를 연결하세요 – Compartir은 거기서 기기를 읽어 옵니다.",
   "security.newGroup": "새 그룹",
   "security.noEntities": "Home Assistant에서 해당 기기를 찾지 못했습니다. 팁: “모든 기기 표시”.",
   "security.noGroups": "아직 그룹이 없습니다. 예: 모든 창문 센서를 넣은 “창문”.",

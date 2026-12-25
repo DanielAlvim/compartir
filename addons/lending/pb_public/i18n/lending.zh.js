@@ -18,7 +18,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys("zh", {
   "loan.edit": "编辑条目",
   "loan.empty": "还没有借出或借入的记录。",
   "loan.err.dueBefore": "归还日期早于借出日期。",
-  "loan.err.member": "至少一方必须是 pinn. 中的成员。",
+  "loan.err.member": "至少一方必须是 Compartir 中的成员。",
   "loan.err.name": "请为“从”和“给”填写姓名。",
   "loan.err.same": "“从”和“给”不能是同一个人。",
   "loan.err.thing": "请填写借出的物品。",

@@ -73,12 +73,12 @@ routerAdd("GET", "/api/pinn/google/callback", (e) => {
     const page = (title, text, target) => '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">' +
         '<meta name="viewport" content="width=device-width, initial-scale=1">' +
         '<meta http-equiv="refresh" content="2;url=' + esc(target) + '">' +
-        '<title>pinn.</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;' +
+        '<title>Compartir</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;' +
         'background:#F6F3EC;color:#2b2a26;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:24px;box-sizing:border-box}' +
         '.k{max-width:360px;background:#fff;border-radius:18px;padding:24px;box-shadow:0 6px 24px rgba(0,0,0,.06);text-align:center}' +
         'h1{font-size:18px;margin:0 0 8px;color:#2F4B41}p{font-size:14px;line-height:1.45;margin:0 0 16px;color:#5c5a54}' +
         'a{display:inline-block;background:#2F4B41;color:#fff;text-decoration:none;padding:10px 18px;border-radius:10px;font-size:14px}</style></head>' +
-        '<body><div class="k"><h1>' + esc(title) + '</h1><p>' + esc(text) + '</p><a href="' + esc(target) + '">Back to pinn.</a></div>' +
+        '<body><div class="k"><h1>' + esc(title) + '</h1><p>' + esc(text) + '</p><a href="' + esc(target) + '">Back to Compartir</a></div>' +
         '<script>setTimeout(function(){location.replace(' + JSON.stringify(target) + ')},1200)</script></body></html>';
 
     // Personal sign-in (own "only for me" calendars)? Then the return leads to the own
@@ -102,13 +102,13 @@ routerAdd("GET", "/api/pinn/google/callback", (e) => {
         try { require(`${__hooks}/pinn-calendars.js`).syncLinkedForUser(result.userId, "google"); } catch (err) { /* next cron run */ }
         let ptarget = "/?google=connected&personal=1";
         if (result.warning) ptarget += "&note=" + encodeURIComponent(result.warning);
-        return e.html(200, page("Google connected", "Connected with " + result.account + ". Now choose a Google calendar for yourself in pinn.", ptarget));
+        return e.html(200, page("Google connected", "Connected with " + result.account + ". Now choose a Google calendar for yourself in Compartir.", ptarget));
     }
     // Sync the existing calendar selection right away (e.g. after reconnecting)
     try { require(`${__hooks}/calendar-sync.js`).syncFamily(result.familyId); } catch (err) { /* next cron run */ }
     let target = "/?google=connected";
     if (result.warning) target += "&note=" + encodeURIComponent(result.warning);
-    return e.html(200, page("Google calendar connected", "Connected with " + result.account + ". Now choose the calendars in pinn.", target));
+    return e.html(200, page("Google calendar connected", "Connected with " + result.account + ". Now choose the calendars in Compartir.", target));
 });
 
 // Disconnect the own family's connection and rewrite the calendar file (iCloud events stay).

@@ -44,7 +44,7 @@ function localizeNotes(text) {
     out = (rest ? rest + '\n\n' : '') + tk('event.assignedLine', { names: shown });
   }
   return out
-    .replace(/^Aus pinn\. → Fahrzeuge → (.+)$/m, (m, name) => tk('vehicle.task.fromStamp', { name }))
+    .replace(/^Aus (?:pinn\.|Compartir) → Fahrzeuge → (.+)$/m, (m, name) => tk('vehicle.task.fromStamp', { name }))
     .replace(/^Eingelagert:\s*(.+)$/m, (m, place) => tk('vehicle.task.storedAt', { place }));
 }
 // The own name in a stored assignment line reads "Me" on the screen (since 1.153.1)

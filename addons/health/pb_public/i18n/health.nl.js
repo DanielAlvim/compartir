@@ -158,7 +158,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys("nl", {
   "gh.sun.applied": "Vandaag ingesmeerd",
   "gh.sun.need": "Smeer je vandaag in – de zon is sterk genoeg.",
   "gh.sun.noNeed": "Vandaag niet nodig – de zon is zwak.",
-  "gh.sun.noUv": "Nog geen uv-waarde – pinn. heeft jullie woonplaats nodig (Instellingen → Woonplaats).",
+  "gh.sun.noUv": "Nog geen uv-waarde – Compartir heeft jullie woonplaats nodig (Instellingen → Woonplaats).",
   "gh.sun.remindOn": "Herinneren als de zon sterk is",
   "gh.sun.tip": "De WHO raadt zonbescherming aan vanaf uv {uv}. Na het zwemmen en elke 2 uur opnieuw insmeren.",
   "gh.tick.done": "Vandaag op teken gecontroleerd",

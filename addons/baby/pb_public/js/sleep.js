@@ -1433,7 +1433,7 @@ function slWarmCache() {
   } catch (e) { /* ignore */ }
 }
 function slRegister() {
-  if (!window.pinnAddon || typeof pinnAddon.register !== 'function') { console.warn('[Baby] pinn. 1.171.0 or newer is needed for this add-on.'); return; }
+  if (!window.pinnAddon || typeof pinnAddon.register !== 'function') { console.warn('[Baby] Compartir 1.171.0 or newer is needed for this add-on.'); return; }
   pinnAddon.register({
     id: SL_ADDON,
     view: { label: () => slT('nav'), show: () => { slEnter(); }, hide: () => { slStopTimers(); } },

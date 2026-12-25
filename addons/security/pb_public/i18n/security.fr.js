@@ -40,7 +40,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys("fr", {
   "security.locking": "Verrouillage …",
   "security.missing": "absent de Home Assistant",
   "security.nameNeeded": "Veuillez saisir un nom.",
-  "security.needHa": "Connectez d'abord Home Assistant – pinn. y lit les appareils.",
+  "security.needHa": "Connectez d'abord Home Assistant – Compartir y lit les appareils.",
   "security.newGroup": "Nouveau groupe",
   "security.noEntities": "Aucun appareil correspondant trouvé dans Home Assistant. Astuce : « Afficher tous les appareils ».",
   "security.noGroups": "Aucun groupe pour l'instant. Exemple : « Fenêtres » avec tous les capteurs de fenêtre.",

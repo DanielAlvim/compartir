@@ -506,7 +506,7 @@ function ntActText(a) {
       const text = String(a.text || '').trim();
       return {
         ico: NT_PUSH_ICONS[a.type] || '🔔',
-        main: `<b>${escapeHtml(a.title || 'pinn.')}</b>`,
+        main: `<b>${escapeHtml(a.title || 'Compartir')}</b>`,
         sub: escapeHtml(text).replace(/\n/g, '<br>'),
         long: true,
       };

@@ -504,7 +504,7 @@ if (exists(path.join(HOOKS, 'pinn-pushtext.js'))) {
     test('update notice for admins (since 1.118.1) is translated', () => {
       const m = { tag: 'update-1.119.0', titel: '🆕 pinn. 1.119.0 ist da', text: 'Installiert ist 1.118.1. Antippen, um das Update unter Einstellungen → System zu installieren.' };
       const r = pt.translateFor('en', 'familie', m);
-      return eq([r.titel, r.text], ['🆕 pinn. 1.119.0 is here', 'Installed: 1.118.1. Tap to install the update under Settings → System.']);
+      return eq([r.titel, r.text], ['🆕 Compartir 1.119.0 is here', 'Installed: 1.118.1. Tap to install the update under Settings → System.']);
     });
     // Russian (since 1.120.9): three plural forms, dates, quotation marks «…», flat share terms with Cyrillic endings
     test('push messages in Russian (plural forms one/few/many, dates, names stay unchanged)', () => {

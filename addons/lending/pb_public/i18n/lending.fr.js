@@ -18,7 +18,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys("fr", {
   "loan.edit": "Modifier l'entrée",
   "loan.empty": "Rien de prêté ni d'emprunté.",
   "loan.err.dueBefore": "La date de retour est antérieure à la date du prêt.",
-  "loan.err.member": "Au moins une des deux parties doit être un profil de pinn.",
+  "loan.err.member": "Au moins une des deux parties doit être un profil de Compartir.",
   "loan.err.name": "Indiquez un nom pour « De » et « À ».",
   "loan.err.same": "« De » et « À » ne peuvent pas être la même personne.",
   "loan.err.thing": "Indiquez ce qui a été prêté.",

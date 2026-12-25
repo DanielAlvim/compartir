@@ -10,7 +10,7 @@
      "black" = black status bar with white text (fits dark mode), "default" = white.
      iOS only takes this setting when the app is added to the home screen, not dynamically. -->
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<title>pinn.</title>
+<title>Compartir</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -111,13 +111,13 @@
       var box = document.createElement('div');
       box.setAttribute('style', 'position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:24px;background:#FFFBFB;font-family:system-ui,sans-serif;color:#25231F;overflow:auto;');
       box.innerHTML = '<div style="max-width:460px;line-height:1.5">'
-        + '<div style="font-size:20px;font-weight:700;margin-bottom:10px">pinn. cannot start</div>'
+        + '<div style="font-size:20px;font-weight:700;margin-bottom:10px">Compartir cannot start</div>'
         + '<p style="margin:0 0 10px">Missing on the NAS in the folder <code>pb_public/</code>:</p>'
         + '<ul style="margin:0 0 14px;padding-left:20px">' + missing.map(function (m) { return '<li>' + m + '</li>'; }).join('') + '</ul>'
         + '<p style="margin:0 0 6px;font-size:13px;font-weight:600">What the server answers:</p>'
         + '<div id="pinnStartChecks" style="font-family:ui-monospace,Menlo,monospace;font-size:12px;margin:0 0 14px;word-break:break-all">checking …</div>'
         + '<p style="margin:0 0 16px;font-size:14px;color:#6b6760">Expected: <code>pb_public/vendor/pinn.css</code>, <code>pb_public/vendor/pocketbase/pocketbase.umd.js</code> and the files in <code>pb_public/js/</code> – in the same <code>pb_public</code> as this <code>index.html</code>. Upper/lower case matters.</p>'
-        + '<button type="button" onclick="location.href=location.pathname+\'?_r=\'+Date.now()" style="padding:10px 16px;border-radius:10px;border:0;background:#00374A;color:#fff;font-size:15px">Reload</button>'
+        + '<button type="button" onclick="location.href=location.pathname+\'?_r=\'+Date.now()" style="padding:10px 16px;border-radius:10px;border:0;background:#006F6E;color:#fff;font-size:15px">Reload</button>'
         + '</div>';
       document.body.appendChild(box);
       var out = document.getElementById('pinnStartChecks');

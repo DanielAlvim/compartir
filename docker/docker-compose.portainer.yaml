@@ -7,7 +7,7 @@
 #   under "Environment variables" → Deploy the stack.
 #   Then open  http://<NAS-IP>:8090  → "Sign in as main admin" → the set-up wizard starts (DuckDNS, Google, AI …).
 #   Update: Stacks → your stack → Editor → "Update the stack" with "Re-pull image and redeploy" switched on.
-#   Guide: https://github.com/pinn-shost/pinn#portainer-stack-no-script
+#   Guide: https://github.com/DanielAlvim/compartir#portainer-stack-no-script
 #
 #  Everything is stored in volumes (no folders needed). No fixed container names – the stack does not clash
 #  with containers you already have (e.g. your own Tailscale).
@@ -32,7 +32,7 @@ x-pinn-config: &pinn-config
 services:
 
   pinn:
-    image: ghcr.io/pinn-shost/pinn:${PINN_IMAGE_TAG:-latest}
+    image: ghcr.io/danielalvim/compartir:${PINN_IMAGE_TAG:-latest}
     restart: unless-stopped
     environment:
       <<: *pinn-config
@@ -191,7 +191,7 @@ services:
   # and never downloads or runs anything else. Remove this block if you back up the volumes yourself in another way –
   # then pinn. shows a hint instead of the backup list.
   wartung:
-    image: ghcr.io/pinn-shost/pinn:${PINN_IMAGE_TAG:-latest}
+    image: ghcr.io/danielalvim/compartir:${PINN_IMAGE_TAG:-latest}
     restart: unless-stopped
     environment:
       TZ: "${TZ:-Europe/Berlin}"

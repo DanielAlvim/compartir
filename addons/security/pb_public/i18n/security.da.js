@@ -40,7 +40,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys("da", {
   "security.locking": "Låser …",
   "security.missing": "mangler i Home Assistant",
   "security.nameNeeded": "Indtast et navn.",
-  "security.needHa": "Forbind først Home Assistant – pinn. læser enhederne derfra.",
+  "security.needHa": "Forbind først Home Assistant – Compartir læser enhederne derfra.",
   "security.newGroup": "Ny gruppe",
   "security.noEntities": "Ingen passende enheder fundet i Home Assistant. Tip: »Vis alle enheder«.",
   "security.noGroups": "Ingen grupper endnu. Eksempel: »Vinduer« med alle vinduessensorer.",

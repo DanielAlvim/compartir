@@ -24,7 +24,7 @@
 // server, and for every family admin the main admin gave the right to (hidden profile field „system_rights“;
 // main admin → families → „🛟 may update & restore“).
 //
-// New versions: GitHub API (releases/latest) of the repository pinn-shost/pinn, at most every 6 hours
+// New versions: GitHub API (releases/latest) of the repository DanielAlvim/compartir, at most every 6 hours
 // (or on request), result kept in PocketBase's memory – no schedule, no load. releases/latest never
 // returns pre-releases, so normal updates only ever offer finished versions.
 // Automatic updates (since 1.138.0): optional, set in the app (Settings → System → Backups & updates). At a chosen time,
@@ -45,7 +45,7 @@ const F_ALIVE = DIR + "/alive.json";
 const F_ALIVE_FORMER = DIR + "/lebt.json";      // sign of life of a maintenance script of a version before 2.0.0
 const F_UPDATE_LOG = DIR + "/update.log";
 const INDEX_HTML = "/pb_public/index.html";
-const STANDARD_REPO = "pinn-shost/pinn";
+const STANDARD_REPO = "DanielAlvim/compartir";
 const RELEASE_KEY = "pinnSystemRelease";
 const VERSION_KEY = "pinnSystemVersion";
 const RELEASE_TTL = 6 * 3600 * 1000;

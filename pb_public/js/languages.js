@@ -212,7 +212,7 @@ window.PINN_LANGUAGES = [
     var e = entryOf(KEYS, key, plain), code = lang.code;
     if (e === undefined && BACKUP) { e = entryOf(BACKUP, key, plain); code = DEFAULT; }   // English plural rules
     if (e === undefined) {
-      if (!warned[key]) { warned[key] = 1; try { console.warn('[pinn.] text key missing: ' + key); } catch (x) { /* no console */ } }
+      if (!warned[key]) { warned[key] = 1; try { console.warn('[Compartir] text key missing: ' + key); } catch (x) { /* no console */ } }
       return String(key);
     }
     var K = window.PINN_TEXTKERN;

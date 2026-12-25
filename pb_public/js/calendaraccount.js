@@ -1163,7 +1163,7 @@ function pinnCalServerText(msg) {
   return typeof serverMessageText === 'function' ? serverMessageText(msg) : msg;
 }
 function pinnCalSrcTag(c) {
-  return c.source ? PINN_CAL_SRC_ICON[c.source] + ' ' + PINN_CAL_SRC_LABEL[c.source] : '🗄 pinn.';
+  return c.source ? PINN_CAL_SRC_ICON[c.source] + ' ' + PINN_CAL_SRC_LABEL[c.source] : '🗄 Compartir';
 }
 function pinnCalSubLabel(c) {
   let t = escapeHtml(c.shared ? tk('settings.calendar.tagFamily')

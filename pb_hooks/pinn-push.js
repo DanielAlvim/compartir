@@ -764,7 +764,7 @@ function notifyUserDetailed(userId, msg) {
         try {
             rec = new Record(msgCol);
             rec.set("subscription", subscription.id);
-            rec.set("title", String(msg.title || "pinn.").slice(0, 200));
+            rec.set("title", String(msg.title || "Compartir").slice(0, 200));
             rec.set("text", String(msg.text || "").slice(0, 1000));
             rec.set("url", String(msg.url || "/").slice(0, 300));
             rec.set("tag", String(msg.tag || "").slice(0, 200));

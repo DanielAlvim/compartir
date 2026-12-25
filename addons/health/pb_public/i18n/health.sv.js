@@ -160,7 +160,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys("sv", {
   "gh.sun.applied": "Solskydd på i dag",
   "gh.sun.need": "Smörj in dig med solskydd i dag – solen är tillräckligt stark.",
   "gh.sun.noNeed": "Behövs inte i dag – solen är svag.",
-  "gh.sun.noUv": "Inget UV-värde än – pinn. behöver ditt hem för det (Inställningar → Hem).",
+  "gh.sun.noUv": "Inget UV-värde än – Compartir behöver ditt hem för det (Inställningar → Hem).",
   "gh.sun.remindOn": "Påminn mig när solen är stark",
   "gh.sun.tip": "WHO rekommenderar solskydd från UV {uv}. Smörj in igen efter badet och var 2:a timme.",
   "gh.tick.done": "Kontrollerad för fästingar i dag",

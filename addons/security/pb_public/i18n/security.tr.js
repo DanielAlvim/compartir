@@ -40,7 +40,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys("tr", {
   "security.locking": "Kilitleniyor …",
   "security.missing": "Home Assistant'ta yok",
   "security.nameNeeded": "Lütfen bir ad girin.",
-  "security.needHa": "Önce Home Assistant'ı bağlayın – pinn. cihazları oradan okur.",
+  "security.needHa": "Önce Home Assistant'ı bağlayın – Compartir cihazları oradan okur.",
   "security.newGroup": "Yeni grup",
   "security.noEntities": "Home Assistant'ta uygun cihaz bulunamadı. İpucu: “Tüm cihazları göster”.",
   "security.noGroups": "Henüz grup yok. Örnek: tüm pencere sensörleriyle “Pencereler”.",

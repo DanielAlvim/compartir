@@ -33,7 +33,7 @@ const MISS_TTL_MS = 3 * 24 * 3600 * 1000;
 const SEND_FROM_HOUR = 9;
 const SEND_UNTIL_HOUR = 21;
 const MHD_DAYS = [1, 2, 3, 5, 7, 14];
-const UA = "pinn/1.30.1 (self-hosted family organizer; https://github.com/pinn-shost/pinn)";
+const UA = "pinn/1.30.1 (self-hosted family organizer; https://github.com/DanielAlvim/compartir)";
 
 // ---------------------------------------------------------------------------------------------
 // Time (clock of the family, pinn-time.js: time zone of a family admin; Europe/Berlin without a stored zone)

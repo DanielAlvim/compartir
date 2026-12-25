@@ -1176,8 +1176,8 @@ function widgetDay(familyId, user, offset, W, L) {
 }
 // Link check shared by the widget reading and ticking: the profile behind the secret link, its family and language,
 // and the common flood protection (30 requests per minute and link, shared with the voice commands)
-const INVALID_LINK = "This link is not valid (any more) - please set it up again in pinn. under Settings → Voice control & widgets. / " +
-    "Dieser Link ist nicht (mehr) gültig – bitte in pinn. unter Einstellungen → Sprachsteuerung neu einrichten.";
+const INVALID_LINK = "This link is not valid (any more) - please set it up again in Compartir under Settings → Voice control & widgets. / " +
+    "Dieser Link ist nicht (mehr) gültig – bitte in Compartir unter Einstellungen → Sprachsteuerung neu einrichten.";
 const NO_VOICE = "This profile has no voice control. / Dieses Profil hat keine Sprachsteuerung.";
 function userOfLink(rec) {
     let user = null;
@@ -1262,7 +1262,7 @@ function widgetLists(data, W) {
     });
 }
 // The add-on is switched off (Settings → Add-ons): the links stay, but answer nothing (since 1.172.0)
-const OFF_TEXT = "Voice control is switched off in pinn. (Settings → Add-ons). / Die Sprachsteuerung ist in pinn. ausgeschaltet (Einstellungen → Add-ons).";
+const OFF_TEXT = "Voice control is switched off in Compartir (Settings → Add-ons). / Die Sprachsteuerung ist in Compartir ausgeschaltet (Einstellungen → Add-ons).";
 function addonOff() {
     try { return !require(`${__hooks}/pinn-addons.js`).isOn("voice"); } catch (e) { return false; }
 }

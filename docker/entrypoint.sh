@@ -27,18 +27,18 @@ done
 # Files that still belong to root (first start with PUID, restored backup, update) are handed over before the start.
 AS=""
 PUID="${PUID:-0}"; PGID="${PGID:-$PUID}"
-case "$PUID$PGID" in *[!0-9]*) echo "PUID/PGID must be numbers – pinn. runs as root"; PUID=0 ;; esac
+case "$PUID$PGID" in *[!0-9]*) echo "PUID/PGID must be numbers – Compartir runs as root"; PUID=0 ;; esac
 if [ "$(id -u)" != 0 ]; then
-  echo "pinn. was started with \"user:\" – better set PUID and PGID, otherwise add-ons cannot be installed"
+  echo "Compartir was started with \"user:\" – better set PUID and PGID, otherwise add-ons cannot be installed"
 elif [ "$PUID" != 0 ]; then
   if [ "$(cat /proc/sys/net/ipv4/ip_unprivileged_port_start 2>/dev/null || echo 1024)" -gt 80 ] || ! command -v su-exec >/dev/null 2>&1; then
-    echo "PUID/PGID: not possible with this Docker version – pinn. runs as root"
+    echo "PUID/PGID: not possible with this Docker version – Compartir runs as root"
   else
     for D in /pb_data /pinn_konfig /pinn_wartung /pb_hooks /pb_public; do
       [ -d "$D" ] && find "$D" \( ! -user "$PUID" -o ! -group "$PGID" \) -exec chown -h "$PUID:$PGID" {} +
     done
     AS="su-exec $PUID:$PGID"
-    echo "pinn. runs as $PUID:$PGID"
+    echo "Compartir runs as $PUID:$PGID"
   fi
 fi
 # shellcheck disable=SC2086

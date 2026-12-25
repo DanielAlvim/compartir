@@ -165,7 +165,7 @@ function shellQuote(v) {
 }
 function envText(st) {
     const lines = [
-        "# pinn. – values from the set-up in the app (main admin → set-up).",
+        "# Compartir – values from the set-up in the app (main admin → set-up).",
         "# Please do not change by hand – the app writes this file anew every time it saves.",
         "# Read by: pocketbase, caddy, duckdns, ha-netz, tailscale (see docker-compose.yaml).",
     ];

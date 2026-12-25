@@ -18,7 +18,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys("hu", {
   "loan.edit": "Bejegyzés szerkesztése",
   "loan.empty": "Még nincs kölcsönzés.",
   "loan.err.dueBefore": "A visszaadás dátuma korábbi a kölcsönzés dátumánál.",
-  "loan.err.member": "Legalább az egyik félnek pinn.-profilnak kell lennie.",
+  "loan.err.member": "Legalább az egyik félnek Compartir-profilnak kell lennie.",
   "loan.err.name": "Adj meg nevet a „Kitől” és „Kinek” mezőben.",
   "loan.err.same": "A „Kitől” és a „Kinek” nem lehet ugyanaz a személy.",
   "loan.err.thing": "Add meg, mit kölcsönöztek.",

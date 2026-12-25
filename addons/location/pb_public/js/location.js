@@ -217,7 +217,7 @@ function famDrawMap() {
   if (famPin) placeMarks.push({ lat: famPin.lat, lon: famPin.lon, html: `<div class="fm-place">📍</div><div class="fm-mk-lbl">${escapeHtml(famPin.label || tk('chat.loc.label'))}</div>`, cls: 'is-place' });
   const devMarks = devs.slice().sort((a, b) => (a.id === famSelected) - (b.id === famSelected)).map(g => ({ id: g.id, lat: g.position.lat, lon: g.position.lon, html: famMarkerHtml(g) }));
   famMap.setMarkers(placeMarks.concat(devMarks));
-  famMap.setCircles(famPlaces().map(o => ({ lat: o.lat, lon: o.lon, r: Number(o.radius) || 150, color: o.home ? '#2F7D4F' : '#00374A', dash: !o.home })));
+  famMap.setCircles(famPlaces().map(o => ({ lat: o.lat, lon: o.lon, r: Number(o.radius) || 150, color: o.home ? '#2F7D4F' : '#006F6E', dash: !o.home })));
   const tr = famTrail && famTrail.device === famFollow && famTrailHours ? famTrail.points : [];
   const g = famFollow ? famDevice(famFollow) : null;
   const linePts = tr.map(p => [p[0], p[1]]);
@@ -697,7 +697,7 @@ function famOpenPlaceEdit(id) {
 function famDrawPick() {
   if (!famPickMap || !famModalState || famModalState.lat == null) return;
   const r = Number((document.getElementById('famP_radius') || {}).value) || 150;
-  famPickMap.setCircles([{ lat: famModalState.lat, lon: famModalState.lon, r, color: '#00374A' }]);
+  famPickMap.setCircles([{ lat: famModalState.lat, lon: famModalState.lon, r, color: '#006F6E' }]);
   famPickMap.setMarkers([{ lat: famModalState.lat, lon: famModalState.lon, html: `<div class="fm-pick">${escapeHtml(famModalState.emoji || '📍')}</div>` }]);
 }
 function famSetPick(lat, lon, recenter) {

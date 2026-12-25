@@ -40,7 +40,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys("zh", {
   "security.locking": "正在上锁 …",
   "security.missing": "Home Assistant 中不存在",
   "security.nameNeeded": "请输入名称。",
-  "security.needHa": "请先连接 Home Assistant——pinn. 从那里读取设备。",
+  "security.needHa": "请先连接 Home Assistant——Compartir 从那里读取设备。",
   "security.newGroup": "新分组",
   "security.noEntities": "在 Home Assistant 中未找到匹配的设备。提示：“显示所有设备”。",
   "security.noGroups": "还没有分组。例如：“窗户”，包含所有窗户传感器。",

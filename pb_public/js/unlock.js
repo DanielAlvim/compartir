@@ -114,11 +114,11 @@ async function bioCreateKey() {
   var u = null;
   try { u = pb.authStore.record || pb.authStore.model; } catch (e) { u = null; }
   if (!u || !u.id) throw new Error(tk('account.bio.failed'));
-  var label = 'pinn. – ' + String(u.username || u.name || u.id).slice(0, 40);
+  var label = 'Compartir – ' + String(u.username || u.name || u.id).slice(0, 40);
   var cred = await navigator.credentials.create({
     publicKey: {
       challenge: bioRandom(32),
-      rp: { name: 'pinn.' },
+      rp: { name: 'Compartir' },
       user: { id: bioRandom(16), name: label, displayName: label },
       pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
       authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'discouraged' },
@@ -307,11 +307,11 @@ function bioBuildOverlay() {
     '</div>' +
     '<div style="width:100%;display:flex;flex-direction:column;align-items:center;gap:10px">' +
       '<button type="button" data-bio="go" style="' + btnBase + 'display:none;align-items:center;justify-content:center;gap:10px;' +
-        'min-height:58px;padding:14px 22px;border:0;background:var(--c-pine, #00374A);color:#fff;box-shadow:0 10px 24px -12px rgba(0,0,0,.45)">' +
+        'min-height:58px;padding:14px 22px;border:0;background:var(--c-pine, #006F6E);color:#fff;box-shadow:0 10px 24px -12px rgba(0,0,0,.45)">' +
         '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
         '<path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/>' +
         '<path d="M9 9.5v1M15 9.5v1M12 9.5v3.5h-1M9.5 15.5c1.4 1.1 3.6 1.1 5 0"/></svg><span data-bio="golabel"></span></button>' +
-      '<button type="button" data-bio="pin" style="' + btnBase + 'display:none;min-height:52px;padding:12px 22px;border:0;background:var(--c-pine, #00374A);color:#fff"></button>' +
+      '<button type="button" data-bio="pin" style="' + btnBase + 'display:none;min-height:52px;padding:12px 22px;border:0;background:var(--c-pine, #006F6E);color:#fff"></button>' +
       '<button type="button" data-bio="pw" style="' + btnBase + 'min-height:46px;padding:10px 22px;font-weight:500;background:none;border:1px solid ' + line + ';color:inherit"></button>' +
     '</div>';
   el.querySelector('[data-bio="title"]').textContent = tk('lock.title');
@@ -333,7 +333,7 @@ function bioOverlayButtons() {
   var pb2 = bioOverlay.querySelector('[data-bio="pin"]');
   go.style.display = bio ? 'flex' : 'none';
   pb2.style.display = pin ? 'block' : 'none';
-  pb2.style.background = bio ? 'none' : 'var(--c-pine, #00374A)';
+  pb2.style.background = bio ? 'none' : 'var(--c-pine, #006F6E)';
   pb2.style.color = bio ? 'inherit' : '#fff';
   pb2.style.border = bio ? '1px solid ' + (dark ? 'rgba(255,255,255,.25)' : 'rgba(0,0,0,.15)') : '0';
 }

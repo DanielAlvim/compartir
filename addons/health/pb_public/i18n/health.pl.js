@@ -158,7 +158,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys("pl", {
   "gh.sun.applied": "Dziś posmarowane",
   "gh.sun.need": "Dziś posmaruj się kremem – słońce jest wystarczająco silne.",
   "gh.sun.noNeed": "Dziś niepotrzebne – słońce jest słabe.",
-  "gh.sun.noUv": "Brak indeksu UV – pinn. potrzebuje adresu domu (Ustawienia → Dom).",
+  "gh.sun.noUv": "Brak indeksu UV – Compartir potrzebuje adresu domu (Ustawienia → Dom).",
   "gh.sun.remindOn": "Przypomnij, gdy słońce jest silne",
   "gh.sun.tip": "WHO zaleca ochronę od UV {uv}. Ponów po kąpieli i co 2 godziny.",
   "gh.tick.done": "Dziś sprawdzone",

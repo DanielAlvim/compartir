@@ -12,7 +12,7 @@
 // What happens now:
 //   - Every name is looked up first (nslookup, part of every Alpine/BusyBox container). If one of the addresses lies
 //     in the home network (or is loopback, link-local, multicast …), the link is refused.
-//   - If curl is installed (image ghcr.io/pinn-shost/pinn and, since 1.165.1, the image of the stack), the request is
+//   - If curl is installed (image ghcr.io/danielalvim/compartir and, since 1.165.1, the image of the stack), the request is
 //     made with curl: pinned to the checked address (--resolve, so the name cannot change in between) and WITHOUT
 //     following redirects. pinn. follows them itself (at most 5) and checks every new address the same way.
 //   - Without curl, pinn. falls back to $http.send after the name check (then a redirect is still followed - the

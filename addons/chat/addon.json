@@ -196,83 +196,83 @@
     },
     {
       "path": "pb_public/i18n/chat.cs.js",
-      "sha256": "46a58bc29c74d5fc34620466bf1416a58eb80e7652c5fbc2cc0731cfa5e839fa"
+      "sha256": "7209efddd15b1e781b3426d4c06536606a4c79284f6d39c8569e0da09ba6b2c3"
     },
     {
       "path": "pb_public/i18n/chat.da.js",
-      "sha256": "32c905e8826c14dbe5de5dd84af334502e0329795178a055d2bd2498ad312527"
+      "sha256": "9db817843dda3101adeb405987110a467dfac19c7d3ef4157eda0387530afb83"
     },
     {
       "path": "pb_public/i18n/chat.de.js",
-      "sha256": "767b54f08bdf0afa08dbbb54e3bb118e23a9352bb9a0db6fd7e1d0a41cffcd16"
+      "sha256": "1053b624fb008075baeba714cb5beb5ec5a2172d87cea9963c43eb3da3ab7a97"
     },
     {
       "path": "pb_public/i18n/chat.en.js",
-      "sha256": "da10e0d698122c18c12c66c0543a60bd25a3aeab4ccc3df14ef50cd4925f9b5f"
+      "sha256": "e7f5c328ca8b30cd3b48ea87161a9508f4028b38f79c12896443a34ba5db133e"
     },
     {
       "path": "pb_public/i18n/chat.es.js",
-      "sha256": "c3ce88db2b03f2b5087d5e2eddee9ad520405df63159189df96c31410a5b845f"
+      "sha256": "4420be43331b01b68d30872a3881720f49a30da9a26e9374983b0e13b4178c52"
     },
     {
       "path": "pb_public/i18n/chat.fi.js",
-      "sha256": "1049f667497f3cb1c0eb9c1c4287d7ef5c41207126330465c20b50e0fb580182"
+      "sha256": "bd5529e684418827daea7728d5c1b4168e15ad2a921355e36da5054e6ee6a682"
     },
     {
       "path": "pb_public/i18n/chat.fr.js",
-      "sha256": "ba0e43f0cfd1314223de62322f858d99de33957e106e7c91d81e78b5393ae10b"
+      "sha256": "978df9dfe092a0deda6b41a53ca55554e41ef468c038f1666c91173f46c4a444"
     },
     {
       "path": "pb_public/i18n/chat.hu.js",
-      "sha256": "7e282400b3888eff7b332fe624016453dbd4deb192082531c37141f9e509f018"
+      "sha256": "1dc9c9eb69181465026b044e9883b9bdeeca6ae84b115f3052130d15d0b56631"
     },
     {
       "path": "pb_public/i18n/chat.it.js",
-      "sha256": "32399883226676e453f0c27f4a2d773067bf52c4900fe5c092bd553acfe46e14"
+      "sha256": "53de4aac53117dc83265537f60ea8c7487adefc4ecda6c464aad8e2c4a1dde0b"
     },
     {
       "path": "pb_public/i18n/chat.ja.js",
-      "sha256": "768ebcba45caecabed12c9112e9be1cc2eceb0c8585dd6aa3f52947375651420"
+      "sha256": "dcffd260fafec8d1e738ab143d728398ea16fff90907d807641f27a2b6493f14"
     },
     {
       "path": "pb_public/i18n/chat.ko.js",
-      "sha256": "3d70d80b15332b44465fb1a282e5c108c076f129f96f1b8d9b737732407a1559"
+      "sha256": "6a96a9a2ec04eea9b8c046ed8316790b4d5ef0e81444d28e722f959fa3ac9530"
     },
     {
       "path": "pb_public/i18n/chat.nb.js",
-      "sha256": "b7058dcd7e65cf22f174d3ad06fc032dca742da667b5a760b3ba71ef1addf703"
+      "sha256": "2f1ba5282650470013bde9f95ba2bdc5d20dc9ad1b2e722887e2e25b630521e9"
     },
     {
       "path": "pb_public/i18n/chat.nl.js",
-      "sha256": "47b9c7d804c4ff5a4352ccf6479b4f6b44a3dc9d078350a18ed3daba8a2bd508"
+      "sha256": "e4b3626327692ba1bcf5e501a6732597d152b69ef6d682527d80904162e99bf4"
     },
     {
       "path": "pb_public/i18n/chat.pl.js",
-      "sha256": "216155e6a0aa09f12d4b8a160e90955550f130ee885714fc17574247704cc247"
+      "sha256": "0f5d8b636beda015695e1fb93d7146b20c6ef818b08c69493259c28b39da6ad1"
     },
     {
       "path": "pb_public/i18n/chat.pt.js",
-      "sha256": "21a2bb075ce99422f00417c512a4b7c50392812404a3da6591208b349526b06a"
+      "sha256": "b9c695b37e19941d83c7e46afac365321f515e0b2b4f19acef38a2b45f79b4a7"
     },
     {
       "path": "pb_public/i18n/chat.ru.js",
-      "sha256": "073d08306803f41d2bcf92d7c2157dfcde13aa2ad4f8d1733a91101cce6a5f6d"
+      "sha256": "9a5e74582dcbf3fd52c5a183dd361a918554799449e0245d688709dddb158386"
     },
     {
       "path": "pb_public/i18n/chat.sv.js",
-      "sha256": "c80077c4b026134724e0a00301b2d1adf79dcb4b1a8c0203f3f06c7281a8eeeb"
+      "sha256": "05249e46b36938efd745992266e7d6bf505b6ccbf27062461de5ee4fc2f80630"
     },
     {
       "path": "pb_public/i18n/chat.tr.js",
-      "sha256": "6179f4a1b50804a858af4665b5aac7ee2f4292aa6fef7f90ccee7a3d046c3d4a"
+      "sha256": "c3179d876665c013ed96a7ec49814cda7acbdfad56e2aef262cd77776e30aebe"
     },
     {
       "path": "pb_public/i18n/chat.uk.js",
-      "sha256": "2803210c5bc74992a413a9a6ba740c92a2a826466d136ebc6d2ec19da0049932"
+      "sha256": "b79e74c97a87f71340696c5c150201fff169fea17e32ca23c8c532af1bb2b32b"
     },
     {
       "path": "pb_public/i18n/chat.zh.js",
-      "sha256": "1262aba026cc2f3330edae7c6ee9fc4a8b489bbe72b3bab24e73f25b4282455a"
+      "sha256": "a9e4741fc049142a212497dd5660bc468965ee2f95f8b41426d0299fb88e2ef9"
     },
     {
       "path": "pb_public/js/chat.js",

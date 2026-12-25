@@ -18,7 +18,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys("tr", {
   "loan.edit": "Kaydı düzenle",
   "loan.empty": "Henüz ödünç alınan veya verilen yok.",
   "loan.err.dueBefore": "İade tarihi ödünç verme tarihinden önce.",
-  "loan.err.member": "Taraflardan en az biri pinn. içindeki bir profil olmalı.",
+  "loan.err.member": "Taraflardan en az biri Compartir içindeki bir profil olmalı.",
   "loan.err.name": "Lütfen “Kimden” ve “Kime” için bir ad girin.",
   "loan.err.same": "“Kimden” ve “Kime” aynı kişi olamaz.",
   "loan.err.thing": "Lütfen ödünç verilen şeyi girin.",

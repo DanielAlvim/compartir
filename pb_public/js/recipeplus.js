@@ -629,7 +629,7 @@ function rpPrintHtml(r, card, servings) {
       <div class="rp-p-steps"><h2>${escapeHtml(tk('recipe.method'))}</h2>${list(r.steps || [], true)}</div>
     </div>
     ${notes.length && !card ? `<div class="rp-p-notes"><h2>${escapeHtml(tk('rp.notes.title'))}</h2>${notes.map(n => `<div>– ${escapeHtml(n.t)}</div>`).join('')}</div>` : ''}
-    <div class="rp-p-foot">pinn.</div>
+    <div class="rp-p-foot">Compartir.</div>
   </div>`;
 }
 function rpPrint(r, card, servings) {
@@ -650,7 +650,7 @@ function rpRecipeText(r, servings) {
   const sv = servings || r.servings || 2;
   let n = 0;
   return [r.title, tk('recipe.persons', { n: sv }), '', tk('recipe.ingredients') + ':', ...rpScaledLines(r, sv).map(l => isLikelyGroupHeader(l) ? l : '• ' + l),
-    '', tk('recipe.method') + ':', ...(r.steps || []).map(s => isLikelyGroupHeader(s) ? s : (++n) + '. ' + s), '', '— pinn.'].join('\n');
+    '', tk('recipe.method') + ':', ...(r.steps || []).map(s => isLikelyGroupHeader(s) ? s : (++n) + '. ' + s), '', '— Compartir'].join('\n');
 }
 async function rpExportFile(r) {
   let image = null;

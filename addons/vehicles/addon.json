@@ -87,83 +87,83 @@
     },
     {
       "path": "pb_public/i18n/vehicles.cs.js",
-      "sha256": "87a61b56694e865457431c92c3b7396ff5c50f1611d4445b3b7697237ed0a142"
+      "sha256": "a4be7d9be2acedb5bf2782dc882534a6180a6b7fc346183b2401d1d910dc6de1"
     },
     {
       "path": "pb_public/i18n/vehicles.da.js",
-      "sha256": "fcf341b1f8edaa11b6ecddcb0685eae1caf72304e47d09686358db4142ccdedd"
+      "sha256": "5a666f86a159415fbe6da17c76c8afe834a8a83f1292c5a62ba4a933b81dddff"
     },
     {
       "path": "pb_public/i18n/vehicles.de.js",
-      "sha256": "5ad26f7e6421933d7ec3a2809e50f1385b63d81a79cfd2a1348671b18bff300f"
+      "sha256": "3c197d6f40dc85c9fb09d4a704574b0cf5a56e3c197d861e5d91dc6c55d9cb59"
     },
     {
       "path": "pb_public/i18n/vehicles.en.js",
-      "sha256": "6ace26ce917c9b8d7946c10da5f822445240c16ba69c49abebe0cd87b0b4b6c0"
+      "sha256": "23d4999c9fe3e58b70dda3cfccfa5b1c650dcf45a87654acda15c7c9ec0fa501"
     },
     {
       "path": "pb_public/i18n/vehicles.es.js",
-      "sha256": "f34e65033241b0fb65182776320734544cc41a2484873c7a7afccf6ef009d03a"
+      "sha256": "d9c0b50093ab73727134a5b95144ba1b48a15b293b651076fd15fca1554f265b"
     },
     {
       "path": "pb_public/i18n/vehicles.fi.js",
-      "sha256": "13fc7923d7248d503690d9c5a552bc86d31906c3bab5220138ba0155affc74c0"
+      "sha256": "1b92ee0e76710eb467529af897b5b4b1f8e1ab631031314131d209478e52270d"
     },
     {
       "path": "pb_public/i18n/vehicles.fr.js",
-      "sha256": "fe99cf98d3e1027166b6f7b211539c2eff3e84dbcbb8b7c7e3312f9f40eab568"
+      "sha256": "72d0f2c937994b9df3feec80cd98c2c0db9f00573216607dc3ac504daa22c3a9"
     },
     {
       "path": "pb_public/i18n/vehicles.hu.js",
-      "sha256": "f8095779305a8e28759d59e176f5f50db735f431ac6bc685bfd8c6abafd54ab3"
+      "sha256": "2b19c2e7592e9e301665bc74e3e1f467731463d4234ef3d4e83b0b02871e1b81"
     },
     {
       "path": "pb_public/i18n/vehicles.it.js",
-      "sha256": "d91c1e4f6b5cab5113454f79065436f923a87795b719276a20e95a3a382ec087"
+      "sha256": "a2f118f06b57ed5e6f8b0e38b656209bedaba72749aa0083e9fb099eec9d54b0"
     },
     {
       "path": "pb_public/i18n/vehicles.ja.js",
-      "sha256": "a2a23d9cce76fb452c763fa1f6ff96bdb3608d5e55eac411ea9713516e44f650"
+      "sha256": "eb15eb8a1811b75ed5de656b09975e90ff5957169b9443d1cb8fccd8882a0169"
     },
     {
       "path": "pb_public/i18n/vehicles.ko.js",
-      "sha256": "c211d0f39e052f8698b1d7e942d7dd4ab667a1ae920819ff109991fba12d9d95"
+      "sha256": "e892f39b319a1f0eba7ec677e7afc8e30297f6ea89cb0961ef1185ccfc050da7"
     },
     {
       "path": "pb_public/i18n/vehicles.nb.js",
-      "sha256": "4bf6ac203f491bb1a81c9ee7336261b1a8a8e769f7dbf0cb822543a69de4160b"
+      "sha256": "7a08073dff167ef9bdb149bdb4b1e920a5499b1d33d24388b311db53fbf32fff"
     },
     {
       "path": "pb_public/i18n/vehicles.nl.js",
-      "sha256": "394c22636b0fd6d55b8aba0553d54e102ed8e53551d2025e77059304442dbb3e"
+      "sha256": "bf9f93fe4fe658091dd10ad15eab8c37b5e4c586e1ad43ebea2319d770416b6a"
     },
     {
       "path": "pb_public/i18n/vehicles.pl.js",
-      "sha256": "fe17bc6423c175eaeba7e6837b0b8a033f1d754566e48cccdee0102df5dd2776"
+      "sha256": "78f29da934296a0df0c51a334531385725ff60614a488f4ca728e28537563994"
     },
     {
       "path": "pb_public/i18n/vehicles.pt.js",
-      "sha256": "be24189bacadce22ff761aaaf56e6921247b28410bb94df43c00e68c0c1711ba"
+      "sha256": "e0fc2fbd5bd87018187343552557ace55929ae5e6c37e1850f999d4cd42e3059"
     },
     {
       "path": "pb_public/i18n/vehicles.ru.js",
-      "sha256": "149c6a745a2ae1c822ad77688c8316e19fba7cbbe72a48ffe72b042e4be2c896"
+      "sha256": "9d9795fa9bc1314bdc0eae6679113fde87513829307c8c9b4ed0f0d04e0ca576"
     },
     {
       "path": "pb_public/i18n/vehicles.sv.js",
-      "sha256": "b1b0ed1fbdd8a38299d4f02a885c3050273a69f5102710b07fa2eb8cf3105a74"
+      "sha256": "30db28bcfc1658651b853a9c70bc62407f9338756b39a7e79a4fe371c02c82d8"
     },
     {
       "path": "pb_public/i18n/vehicles.tr.js",
-      "sha256": "4ddf1a7d60bf6929b060a323222d98a7837d70af05996207a949213feadfc8a3"
+      "sha256": "796e518cc8eb86a854c89308541de03f5967fe661aefdea2d1eb4b1b9337569a"
     },
     {
       "path": "pb_public/i18n/vehicles.uk.js",
-      "sha256": "d53c59ffdb89ccd2b2acf13779111390990ba2dd54f9240eb13b4e51538b2053"
+      "sha256": "65aa3d11cc7b135cba1bbdd969cc1554893b9c88d37e8cb631e31abcb91e6f30"
     },
     {
       "path": "pb_public/i18n/vehicles.zh.js",
-      "sha256": "876319640652393a066e034e21ae868914aa0f816d553eb4d43d5b179fd2881f"
+      "sha256": "5c3674d18a56dab0adcf3736f681613561663445384790148cb84e2380fe8b45"
     },
     {
       "path": "pb_public/js/plates.js",

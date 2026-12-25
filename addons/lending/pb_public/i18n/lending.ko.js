@@ -18,7 +18,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys("ko", {
   "loan.edit": "항목 수정",
   "loan.empty": "빌려주거나 빌린 물건이 아직 없어요.",
   "loan.err.dueBefore": "반납일이 빌려준 날보다 앞서요.",
-  "loan.err.member": "적어도 한쪽은 pinn.의 프로필이어야 해요.",
+  "loan.err.member": "적어도 한쪽은 Compartir의 프로필이어야 해요.",
   "loan.err.name": "‘보낸 사람’과 ‘받는 사람’에 이름을 입력하세요.",
   "loan.err.same": "‘보낸 사람’과 ‘받는 사람’은 같은 사람일 수 없어요.",
   "loan.err.thing": "무엇을 빌려줬는지 입력하세요.",

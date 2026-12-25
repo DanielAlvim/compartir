@@ -18,7 +18,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys("cs", {
   "loan.edit": "Upravit záznam",
   "loan.empty": "Zatím nic půjčeno.",
   "loan.err.dueBefore": "Datum vrácení je dřív než datum půjčení.",
-  "loan.err.member": "Alespoň jedna strana musí být profil v pinn.",
+  "loan.err.member": "Alespoň jedna strana musí být profil v Compartir.",
   "loan.err.name": "Zadejte jméno u „Od“ a „Komu“.",
   "loan.err.same": "„Od“ a „Komu“ nemůže být stejná osoba.",
   "loan.err.thing": "Zadejte, co bylo půjčeno.",

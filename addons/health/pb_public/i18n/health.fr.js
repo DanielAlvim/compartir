@@ -158,7 +158,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys("fr", {
   "gh.sun.applied": "Crème mise aujourd'hui",
   "gh.sun.need": "Mettez de la crème aujourd'hui – le soleil est assez fort.",
   "gh.sun.noNeed": "Pas nécessaire aujourd'hui – le soleil est faible.",
-  "gh.sun.noUv": "Pas encore d'indice UV – pinn. a besoin de votre domicile (Réglages → Domicile).",
+  "gh.sun.noUv": "Pas encore d'indice UV – Compartir a besoin de votre domicile (Réglages → Domicile).",
   "gh.sun.remindOn": "Me rappeler quand le soleil est fort",
   "gh.sun.tip": "L'OMS conseille une protection à partir d'un indice UV {uv}. Renouveler après la baignade et toutes les 2 heures.",
   "gh.tick.done": "Tiques vérifiées aujourd'hui",

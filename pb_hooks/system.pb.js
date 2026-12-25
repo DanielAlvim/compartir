@@ -140,7 +140,7 @@ cronAdd("pinnAutoUpdate", "*/5 * * * *", () => {
     try {
         const r = require(`${__hooks}/pinn-system.js`).autoCheck();
         if (r.action === "started") console.log("[System] Automatic update to " + r.version + " started.");
-        else if (r.action === "none") console.log("[System] Automatic update: pinn. is up to date.");
+        else if (r.action === "none") console.log("[System] Automatic update: Compartir is up to date.");
         else if (r.action !== "nothing" && r.action !== "busy") console.log("[System] Automatic update: " + r.action + (r.code ? " (" + r.code + ")" : ""));
     } catch (err) {
         console.log("[System] Automatic update failed: " + err.message);

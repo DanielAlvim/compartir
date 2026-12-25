@@ -40,7 +40,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys("ja", {
   "security.locking": "施錠中 …",
   "security.missing": "Home Assistant にありません",
   "security.nameNeeded": "名前を入力してください。",
-  "security.needHa": "まず Home Assistant を接続してください – pinn. はそこからデバイスを読み込みます。",
+  "security.needHa": "まず Home Assistant を接続してください – Compartir はそこからデバイスを読み込みます。",
   "security.newGroup": "新しいグループ",
   "security.noEntities": "Home Assistant に該当するデバイスが見つかりません。ヒント：「すべてのデバイスを表示」。",
   "security.noGroups": "グループはまだありません。例：「窓」にすべての窓センサーを入れる。",

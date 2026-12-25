@@ -51,7 +51,7 @@ function skAiOn() { return !!(typeof recipeAiStatus !== 'undefined' && recipeAiS
 function famLocationAllowed() { return !isCurrentUserGuest() && typeof paHas === 'function' && paHas('location.devices'); }
 function famNow() { return Date.now() + famSkew; }
 function famMyMemberId() { const m = currentMember(); return m ? m.id : ''; }
-function famColor(m) { return (m && m.color && m.color !== 'transparent') ? m.color : '#00374A'; }
+function famColor(m) { return (m && m.color && m.color !== 'transparent') ? m.color : '#006F6E'; }
 function famAgo(ms) {
   if (!ms) return '';
   const d = Math.max(0, famNow() - ms);
@@ -204,9 +204,9 @@ function famCreateMap(host, opts) {
     if (line.length > 1) {
       const pts = line.map(q => toScreen(q[0], q[1])).map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
       html += `<polyline points="${pts}" fill="none" stroke="#ffffff" stroke-opacity="0.9" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"></polyline>`;
-      html += `<polyline points="${pts}" fill="none" stroke="${opts.lineColor || '#00374A'}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"></polyline>`;
+      html += `<polyline points="${pts}" fill="none" stroke="${opts.lineColor || '#006F6E'}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"></polyline>`;
       const s = toScreen(line[0][0], line[0][1]);
-      html += `<circle cx="${s[0].toFixed(1)}" cy="${s[1].toFixed(1)}" r="5" fill="#fff" stroke="${opts.lineColor || '#00374A'}" stroke-width="3"></circle>`;
+      html += `<circle cx="${s[0].toFixed(1)}" cy="${s[1].toFixed(1)}" r="5" fill="#fff" stroke="${opts.lineColor || '#006F6E'}" stroke-width="3"></circle>`;
     }
     svg.innerHTML = html;
     markers.forEach(mk => {

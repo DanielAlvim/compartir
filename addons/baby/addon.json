@@ -120,83 +120,83 @@
     },
     {
       "path": "pb_public/i18n/sleep.cs.js",
-      "sha256": "aac60c9e07ed1ebaa594c4bf6287b98a70ba3825d06e551098dd1f71127a5887"
+      "sha256": "963a94f9b33618d768f97e1af35539717d4200559adff6a4cba6a913d6421f1e"
     },
     {
       "path": "pb_public/i18n/sleep.da.js",
-      "sha256": "5b76a8cd1b4025860e0c14e583de267a5ad29bfaa205c8ef4ef109e4370704f9"
+      "sha256": "87d313cca8f1a69a95070e5ba8c5a0198c1cdfc1f67107957319d4b8c301c8b2"
     },
     {
       "path": "pb_public/i18n/sleep.de.js",
-      "sha256": "da5cba007eff44ce3a882a9a70d0a2d1d4f937cb96635731c09fafecad80f653"
+      "sha256": "4bb9fd995aa60d35b65ccbd32466fc87a5fa1c7390cf3281548b16845337d92c"
     },
     {
       "path": "pb_public/i18n/sleep.en.js",
-      "sha256": "e99ae0e79799d0c2978a7be23dd111ca54f40fea63f529b2d29200451684b817"
+      "sha256": "e383f16289b36210eef983897ae67f6094f1cba26da4705c0e0173ed52335f98"
     },
     {
       "path": "pb_public/i18n/sleep.es.js",
-      "sha256": "9409385c269b0d377375d1ad9a24880c50587cd2403653ff215e6b7bbb19d208"
+      "sha256": "5efb372b3fbcaf36eed5a5b39debc6475e8f396b0b84b5050258346a4ed39e11"
     },
     {
       "path": "pb_public/i18n/sleep.fi.js",
-      "sha256": "5a18ea8d5c18bba39bb5cfa02d861f9a7c08b156dd52430f6491afd85abd4fa7"
+      "sha256": "4e335e1e83b89c355a4fe61e376fcd980eb3570c6c638ac72bccc89a9c94ff80"
     },
     {
       "path": "pb_public/i18n/sleep.fr.js",
-      "sha256": "cb4106fa0b5e10e9d22742a284d788a127f51506b76bd30f9239da7d9952bac1"
+      "sha256": "7e578633fdc4c83e829a6ab27b6973a4138a4c2c2c3baf5410470406887980fc"
     },
     {
       "path": "pb_public/i18n/sleep.hu.js",
-      "sha256": "31d4158fdb443675cac07ba2325398f044d1000e84a7eafb13c0582325f9e3de"
+      "sha256": "176a826e23ab19a97fdd82305745f0a6f29edef28a057cedfe0f3ce10d3bdaaf"
     },
     {
       "path": "pb_public/i18n/sleep.it.js",
-      "sha256": "6b1406dc176285ebfa031b88099998590da7113d75f2970272351aa745984308"
+      "sha256": "f477557a20e3def9f15cfbb1cd0e9dfd357541e66186c69784744a1a690f651f"
     },
     {
       "path": "pb_public/i18n/sleep.ja.js",
-      "sha256": "4bc20dcca209c6c5350244bda4283cfc0be43e3f1201c75a9b09e312c61af767"
+      "sha256": "d4cbb7cee8f4bb2a9c47886e4d736eeff840de9671e162bc54b136ee346ae5a2"
     },
     {
       "path": "pb_public/i18n/sleep.ko.js",
-      "sha256": "b0e9d14c29b191c063e132bf44afb5811ab5eabd14e9ebb6fcdf8c3f535d5b41"
+      "sha256": "39a75a0db03f126c6541893217a14cb98c449c0f25039ef7d7dcd6740c3490c8"
     },
     {
       "path": "pb_public/i18n/sleep.nb.js",
-      "sha256": "292fb6797d2648bbb01cde517dc561bf7aa127cad212635c6f659fe6a27e1aba"
+      "sha256": "b85718124374b5d674ee94447a2adf390fb78d83ec26598c1b6c59afb79e77b1"
     },
     {
       "path": "pb_public/i18n/sleep.nl.js",
-      "sha256": "b42a0402e9ea0ac58cb68462c78ef40eda82a77b4777760bae45129fa98529dd"
+      "sha256": "4a8c5a405a998bb836531d2c0ef9c8e44669032aa60ac4f03a31756602895716"
     },
     {
       "path": "pb_public/i18n/sleep.pl.js",
-      "sha256": "9ab6ce7ceb59788eecaf0e4abdf67175926e3975183b1f0c9cdd08af070e665b"
+      "sha256": "0badffaee6481aabfd5af09186898166f6a262142f773d81cf3b01416c164792"
     },
     {
       "path": "pb_public/i18n/sleep.pt.js",
-      "sha256": "59d342551df56acafb9728ff8a9b14ed635fef512eafd6a7a388aa0c359f3da2"
+      "sha256": "55044aa2c35e1edf79d5aafbf2733da1bde0ae66bff3a401ea3dce902a3cbcf2"
     },
     {
       "path": "pb_public/i18n/sleep.ru.js",
-      "sha256": "3afea27d8c9ca9e4dbe116f6a998fe6112a0ded002c36601ddd27b6b5ee658a7"
+      "sha256": "499bca39abcbc75242abf5569c8dcb07ddc796ae9dcf6ae3a3995c73e0f1f263"
     },
     {
       "path": "pb_public/i18n/sleep.sv.js",
-      "sha256": "83e15f6f02da70303fe45fc727c5c9c89d7d8404d696c949721f936a92d362f3"
+      "sha256": "756cfe39643641158e197e482d3de4379989aebea9ad5b6be0a9129296721941"
     },
     {
       "path": "pb_public/i18n/sleep.tr.js",
-      "sha256": "ca6122bc577624100be75818c3cd74d1a314f8c730c4efa0ab1500373d6b1c89"
+      "sha256": "572b5c809bab11151c31be63d549a2de9213d371cb97ffddc0317e8ddc38e17d"
     },
     {
       "path": "pb_public/i18n/sleep.uk.js",
-      "sha256": "22e6f61fad6183a3f7039c147f5bd84a92c6c24a6362aaaa3c6f193fe5cbd9c1"
+      "sha256": "063ecea095fcfb2267405848d899d89243eb5d0accccafd9d81644144f432371"
     },
     {
       "path": "pb_public/i18n/sleep.zh.js",
-      "sha256": "5a75b7d8ea17c4345c7c1517493c1bb9c866c096906101cc85601f3f585bda4b"
+      "sha256": "d1601810fe58fda5dc3fc72ae8f69b4e7fb30e197c7b14039c6535d130d7297d"
     },
     {
       "path": "pb_public/js/sleep-baby.js",
@@ -224,7 +224,7 @@
     },
     {
       "path": "pb_public/js/sleep.js",
-      "sha256": "082742d6367e54b25785cebbf5e43ac2d832e1e8094b7f1fb03f29c07f84ccda"
+      "sha256": "81bd167f0a4357e2e41f850622517202a1d01b1385c497318e68ce8d50f0c76a"
     }
   ]
 }

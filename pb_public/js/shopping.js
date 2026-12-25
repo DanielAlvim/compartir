@@ -424,7 +424,7 @@ const SHOPPING_STORES = [
   { key: 'butcher',   tk: 'shop.store.butcher', name: 'Metzgerei', emoji: '🥩', color: '#A33B3B' },
   { key: 'market',    tk: 'shop.store.market', name: 'Wochenmarkt', emoji: '🧺', color: '#4E7A3A' },
   { key: 'drinks_market', tk: 'shop.store.drinks', name: 'Getränke', emoji: '🍺', color: '#C98A1A' },
-  { key: 'custom',    tk: 'shop.store.own', name: 'Eigener Laden', emoji: '🏪', color: '#00374A', custom: true },
+  { key: 'custom',    tk: 'shop.store.own', name: 'Eigener Laden', emoji: '🏪', color: '#006F6E', custom: true },
 ];
 let currentShoppingListId = null; // null = overview with all lists
 // Planned shopping trip (task) with several lists: the lists are shown in ONE view,
@@ -612,7 +612,7 @@ function shoppingDomainFor(list) {
 function shoppingListColor(list) {
   if (!list || list.id === SHOPPING_MEAL_LIST_ID) return 'var(--c-pine)';
   const store = shoppingStoreByKey(list.store);
-  return (store && store.color) || '#00374A';
+  return (store && store.color) || '#006F6E';
 }
 function shoppingListInitials(name) {
   const words = String(name || '?').trim().split(/[\s\-]+/).filter(Boolean);
@@ -633,7 +633,7 @@ function shoppingListLogoHtml(list, size = 44) {
   const color = shoppingListColor(list);
   const domain = shoppingDomainFor(list);
   const fallback = (store && store.emoji && !domain)
-    ? `<div style="${box}background:#fff;border:1px solid rgba(37,35,31,0.1);"><span style="font-size:${Math.round(size * 0.5)}px;line-height:1;color:#00374A;">${store.emoji}</span>`
+    ? `<div style="${box}background:#fff;border:1px solid rgba(37,35,31,0.1);"><span style="font-size:${Math.round(size * 0.5)}px;line-height:1;color:#006F6E;">${store.emoji}</span>`
     : `<div style="${box}background:${color};"><span style="color:#fff;font-weight:700;font-family:Inter,system-ui,sans-serif;font-size:${Math.round(size * 0.36)}px;line-height:1;">${escapeHtml(shoppingListInitials(list.name))}</span>`;
   let img = '';
   const imgStyle = `position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:${Math.round(size * 0.1)}px;box-sizing:border-box;`;

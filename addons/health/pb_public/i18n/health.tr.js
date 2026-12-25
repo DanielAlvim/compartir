@@ -158,7 +158,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys("tr", {
   "gh.sun.applied": "Bugün sürüldü",
   "gh.sun.need": "Bugün krem sür – güneş yeterince güçlü.",
   "gh.sun.noNeed": "Bugün gerek yok – güneş zayıf.",
-  "gh.sun.noUv": "Henüz UV değeri yok – pinn. için ev adresi gerekli (Ayarlar → Ev).",
+  "gh.sun.noUv": "Henüz UV değeri yok – Compartir için ev adresi gerekli (Ayarlar → Ev).",
   "gh.sun.remindOn": "Güneş güçlüyken hatırlat",
   "gh.sun.tip": "DSÖ, UV {uv} ve üzerinde güneş koruması öneriyor. Yüzdükten sonra ve 2 saatte bir yenileyin.",
   "gh.tick.done": "Bugün kontrol edildi",

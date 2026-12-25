@@ -18,7 +18,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys("ja", {
   "loan.edit": "項目を編集",
   "loan.empty": "貸し借りはまだありません。",
   "loan.err.dueBefore": "返却日が貸した日より前になっています。",
-  "loan.err.member": "少なくとも一方は pinn. のプロフィールである必要があります。",
+  "loan.err.member": "少なくとも一方は Compartir のプロフィールである必要があります。",
   "loan.err.name": "「から」と「へ」に名前を入力してください。",
   "loan.err.same": "「から」と「へ」に同じ人は選べません。",
   "loan.err.thing": "貸し借りした物を入力してください。",

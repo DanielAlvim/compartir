@@ -158,7 +158,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys("en", {
   "gh.sun.applied": "Sunscreen on today",
   "gh.sun.need": "Put sunscreen on today – the sun is strong enough.",
   "gh.sun.noNeed": "Not needed today – the sun is weak.",
-  "gh.sun.noUv": "No UV value yet – pinn. needs your home for that (Settings → Home).",
+  "gh.sun.noUv": "No UV value yet – Compartir needs your home for that (Settings → Home).",
   "gh.sun.remindOn": "Remind me when the sun is strong",
   "gh.sun.tip": "The WHO advises sun protection from UV {uv}. Reapply after swimming and every 2 hours.",
   "gh.tick.done": "Checked for ticks today",

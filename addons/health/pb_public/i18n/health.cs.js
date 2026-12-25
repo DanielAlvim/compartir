@@ -160,7 +160,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys("cs", {
   "gh.sun.applied": "Dnes natřeno opalovacím krémem",
   "gh.sun.need": "Dnes se natři opalovacím krémem – slunce je dost silné.",
   "gh.sun.noNeed": "Dnes není potřeba – slunce je slabé.",
-  "gh.sun.noUv": "Zatím žádná hodnota UV – pinn. k tomu potřebuje tvůj domov (Nastavení → Domov).",
+  "gh.sun.noUv": "Zatím žádná hodnota UV – Compartir k tomu potřebuje tvůj domov (Nastavení → Domov).",
   "gh.sun.remindOn": "Připomenout, když je slunce silné",
   "gh.sun.tip": "WHO doporučuje ochranu před sluncem od UV {uv}. Znovu natři po plavání a každé 2 hodiny.",
   "gh.tick.done": "Dnes zkontrolováno na klíšťata",

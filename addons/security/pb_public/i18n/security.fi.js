@@ -39,7 +39,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys("fi", {
   "security.locking": "Lukitaan …",
   "security.missing": "puuttuu Home Assistantista",
   "security.nameNeeded": "Anna nimi.",
-  "security.needHa": "Yhdistä ensin Home Assistant – pinn. lukee laitteet sieltä.",
+  "security.needHa": "Yhdistä ensin Home Assistant – Compartir lukee laitteet sieltä.",
   "security.newGroup": "Uusi ryhmä",
   "security.noEntities": "Sopivia laitteita ei löytynyt Home Assistantista. Vinkki: ”Näytä kaikki laitteet”.",
   "security.noGroups": "Ei vielä ryhmiä. Esimerkki: ”Ikkunat” kaikkine ikkunatunnistimineen.",

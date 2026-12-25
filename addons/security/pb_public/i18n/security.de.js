@@ -40,7 +40,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys("de", {
   "security.locking": "Wird zugesperrt …",
   "security.missing": "fehlt in Home Assistant",
   "security.nameNeeded": "Bitte einen Namen eingeben.",
-  "security.needHa": "Zuerst Home Assistant verbinden – pinn. liest die Geräte von dort.",
+  "security.needHa": "Zuerst Home Assistant verbinden – Compartir liest die Geräte von dort.",
   "security.newGroup": "Neue Gruppe",
   "security.noEntities": "In Home Assistant wurden keine passenden Geräte gefunden. Tipp: „Alle Geräte zeigen“.",
   "security.noGroups": "Noch keine Gruppen. Beispiel: „Fenster“ mit allen Fenstersensoren.",

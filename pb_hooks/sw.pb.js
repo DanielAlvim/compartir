@@ -39,7 +39,7 @@
 // (endpoint) from /api/pinn/push/fetch and then shown.
 
 routerAdd("GET", "/sw.js", (e) => {
-    const code = `// pinn. service worker (served by pb_hooks/sw.pb.js)
+    const code = `// Compartir service worker (served by pb_hooks/sw.pb.js)
 const META_CACHE = 'pinn-push-meta';
 const META_URL = '/__pinn-push-endpoint';
 
@@ -73,7 +73,7 @@ function isAppAsset(u) {
 
 // App files under /js/ (in the app page as <script src="js/…?v=…">) and app styles under /css/
 // (as <link rel="stylesheet" href="css/…?v=…">, since 1.96): cache all that the freshly loaded page
-// names - so pinn. also starts completely offline.
+// names - so Compartir also starts completely offline.
 // Versions the current page no longer names are removed from the cache.
 async function cacheAppScripts(res) {
   try {
@@ -131,9 +131,9 @@ async function appShell(req) {
     const cached = await cache.match(SHELL_URL);
     if (cached) return cached;
     try { return await network; } catch (e2) { /* nothing available */ }
-    return new Response('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>pinn.</title>' +
+    return new Response('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Compartir</title>' +
       '<body style="font-family:system-ui;padding:2rem;text-align:center;color:#2F4B41;background:#F6F3EC">' +
-      '<h2>pinn. ist gerade nicht erreichbar</h2><p>Bitte Verbindung prüfen und erneut öffnen.</p></body>',
+      '<h2>Compartir ist gerade nicht erreichbar</h2><p>Bitte Verbindung prüfen und erneut öffnen.</p></body>',
       { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
   }
 }
@@ -250,15 +250,15 @@ async function fetchPendingMessage() {
 // known), otherwise in the device language.
 const FALLBACK_URL = '/__pinn-push-ersatz';
 const FALLBACK_TEXT = {
-  de: 'Es gibt Neuigkeiten in pinn.',
-  en: 'There’s something new in pinn.',
-  fr: 'Il y a du nouveau dans pinn.',
-  es: 'Hay novedades en pinn.',
+  de: 'Es gibt Neuigkeiten in Compartir',
+  en: 'There’s something new in Compartir',
+  fr: 'Il y a du nouveau dans Compartir',
+  es: 'Hay novedades en Compartir',
 };
 async function rememberFallback(msg) {
   try {
     const c = await caches.open(META_CACHE);
-    await c.put(FALLBACK_URL, new Response(JSON.stringify({ title: String(msg.title || msg.titel || 'pinn.'), text: String(msg.text || '') })));
+    await c.put(FALLBACK_URL, new Response(JSON.stringify({ title: String(msg.title || msg.titel || 'Compartir'), text: String(msg.text || '') })));
   } catch (e) { /* ignore */ }
 }
 async function fallbackMessage() {
@@ -270,9 +270,9 @@ async function fallbackMessage() {
   } catch (e) { m = null; }
   if (!m || !m.text) {
     const code = String((self.navigator && self.navigator.language) || 'de').slice(0, 2).toLowerCase();
-    m = { title: 'pinn.', text: FALLBACK_TEXT[code] || FALLBACK_TEXT.de };
+    m = { title: 'Compartir', text: FALLBACK_TEXT[code] || FALLBACK_TEXT.de };
   }
-  return { title: m.title || m.titel || 'pinn.', text: m.text, tag: 'pinn-allgemein', url: '/' };
+  return { title: m.title || m.titel || 'Compartir', text: m.text, tag: 'pinn-allgemein', url: '/' };
 }
 
 // ---------- App badge (number on the app icon) ----------
@@ -300,7 +300,7 @@ async function showNextNotification(event) {
     await showNextNotificationInner(event);
   } catch (e) {
     // Last resort: a plain note, so the device keeps its registration
-    try { await self.registration.showNotification('pinn.', { body: FALLBACK_TEXT.de, tag: 'pinn-allgemein', icon: '/apple-touch-icon.png', data: { url: '/' } }); } catch (e2) { /* nothing left to do */ }
+    try { await self.registration.showNotification('Compartir', { body: FALLBACK_TEXT.de, tag: 'pinn-allgemein', icon: '/apple-touch-icon.png', data: { url: '/' } }); } catch (e2) { /* nothing left to do */ }
   }
 }
 async function showNextNotificationInner(event) {
@@ -312,7 +312,7 @@ async function showNextNotificationInner(event) {
   if (!msg) {
     try { msg = await withDeadline(fallbackMessage(), 1500); } catch (e) { msg = null; }
   }
-  if (!msg) msg = { title: 'pinn.', text: FALLBACK_TEXT.de, tag: 'pinn-allgemein', url: '/' };
+  if (!msg) msg = { title: 'Compartir', text: FALLBACK_TEXT.de, tag: 'pinn-allgemein', url: '/' };
   const sos = String(msg.tag || '').indexOf('sos-') === 0;
   const opts = {
     body: msg.text || '',
@@ -334,17 +334,17 @@ async function showNextNotificationInner(event) {
     opts.timestamp = Date.now();
   }
   try {
-    await self.registration.showNotification(msg.title || msg.titel || 'pinn.', opts);
+    await self.registration.showNotification(msg.title || msg.titel || 'Compartir', opts);
   } catch (e) {
     // e.g. an option the device does not support: show it once more without extras
-    await self.registration.showNotification(msg.title || msg.titel || 'pinn.', { body: opts.body, tag: opts.tag, icon: opts.icon, data: opts.data });
+    await self.registration.showNotification(msg.title || msg.titel || 'Compartir', { body: opts.body, tag: opts.tag, icon: opts.icon, data: opts.data });
   }
   if (sos) await tellWindows({ type: 'pinn-sos', url: msg.url || '/' });
-  // Open pinn. windows: reload the bell right away (the message is there now as well)
+  // Open Compartir windows: reload the bell right away (the message is there now as well)
   await tellWindows({ type: 'pinn-push', url: msg.url || '/' });
 }
 
-// Tell open pinn. windows (e.g. show the SOS popup right away)
+// Tell open Compartir windows (e.g. show the SOS popup right away)
 async function tellWindows(data) {
   try {
     const windows = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });

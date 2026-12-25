@@ -18,7 +18,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys("nl", {
   "loan.edit": "Item bewerken",
   "loan.empty": "Nog niets uitgeleend of geleend.",
   "loan.err.dueBefore": "De terugdatum ligt vóór de uitleendatum.",
-  "loan.err.member": "Minstens één kant moet een profiel in pinn. zijn.",
+  "loan.err.member": "Minstens één kant moet een profiel in Compartir zijn.",
   "loan.err.name": "Vul een naam in bij ‘Van’ en ‘Aan’.",
   "loan.err.same": "‘Van’ en ‘Aan’ kunnen niet dezelfde persoon zijn.",
   "loan.err.thing": "Vul in wat er is uitgeleend.",

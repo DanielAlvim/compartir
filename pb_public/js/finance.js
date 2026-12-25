@@ -690,7 +690,7 @@ async function runFundsDiagnose() {
   out.classList.remove('hidden');
   const u = currentUser();
   // Technical support text: always plain English (it is copied and passed on)
-  const lines = [`pinn. ${APP_VERSION} · ${new Date().toISOString()} · profile ${u ? u.id : '?'}`, 'Message: ' + (fundsLastError || '–')];
+  const lines = [`Compartir ${APP_VERSION} · ${new Date().toISOString()} · profile ${u ? u.id : '?'}`, 'Message: ' + (fundsLastError || '–')];
   const show = () => { const o = document.getElementById('finDiagOut'); if (o) o.textContent = lines.join('\n'); };
   show();
   const step = async (step, extra = {}) => {

@@ -158,7 +158,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys("es", {
   "gh.sun.applied": "Protector puesto hoy",
   "gh.sun.need": "Ponte protector hoy: el sol es lo bastante fuerte.",
   "gh.sun.noNeed": "Hoy no hace falta: el sol es débil.",
-  "gh.sun.noUv": "Aún no hay índice UV: pinn. necesita vuestro domicilio (Ajustes → Domicilio).",
+  "gh.sun.noUv": "Aún no hay índice UV: Compartir necesita vuestro domicilio (Ajustes → Domicilio).",
   "gh.sun.remindOn": "Recordar cuando el sol sea fuerte",
   "gh.sun.tip": "La OMS aconseja protección solar desde UV {uv}. Vuelve a aplicar tras el baño y cada 2 horas.",
   "gh.tick.done": "Revisado hoy por garrapatas",

@@ -313,7 +313,7 @@ function pushMirror(userId, msg) {
     const familyId = getStr(user, "family");
     if (!familyId || !ready()) return;
     const recipients = anText([userId]);
-    const title = cleanText(msg.title || "pinn.", 200);
+    const title = cleanText(msg.title || "Compartir", 200);
     const text = String(msg.text || "").trim().slice(0, 2000);
     const dk = String(dkNew(msg.dk) || dkFromUrl(url) || "").slice(0, 80);
     const until = Number(msg.until) > 0 ? Math.round(Number(msg.until)) : 0;
@@ -371,7 +371,7 @@ function updateNotice(userId, msg) {
     }
     rec.set("target", String(msg.tag || "update").slice(0, 80));
     rec.set("type", "update");
-    rec.set("title", cleanText(msg.title || msg.titel || "pinn.", 200));
+    rec.set("title", cleanText(msg.title || msg.titel || "Compartir", 200));
     rec.set("text", String(msg.text || "").trim().slice(0, 1900));
     rec.set("link", String(msg.url || "/?system=update").slice(0, 400));
     rec.set("until", 0);

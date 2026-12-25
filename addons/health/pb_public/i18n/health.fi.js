@@ -160,7 +160,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys("fi", {
   "gh.sun.applied": "Aurinkorasva levitetty tänään",
   "gh.sun.need": "Levitä aurinkorasvaa tänään – aurinko on tarpeeksi voimakas.",
   "gh.sun.noNeed": "Ei tarvita tänään – aurinko on heikko.",
-  "gh.sun.noUv": "Ei vielä UV-arvoa – pinn. tarvitsee siihen kotisi (Asetukset → Koti).",
+  "gh.sun.noUv": "Ei vielä UV-arvoa – Compartir tarvitsee siihen kotisi (Asetukset → Koti).",
   "gh.sun.remindOn": "Muistuta, kun aurinko on voimakas",
   "gh.sun.tip": "WHO suosittelee aurinkosuojausta UV-indeksistä {uv} alkaen. Levitä uudelleen uinnin jälkeen ja 2 tunnin välein.",
   "gh.tick.done": "Punkit tarkistettu tänään",

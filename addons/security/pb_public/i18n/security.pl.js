@@ -40,7 +40,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys("pl", {
   "security.locking": "Zamykanie …",
   "security.missing": "brak w Home Assistant",
   "security.nameNeeded": "Wpisz nazwę.",
-  "security.needHa": "Najpierw połącz Home Assistant – pinn. odczytuje stamtąd urządzenia.",
+  "security.needHa": "Najpierw połącz Home Assistant – Compartir odczytuje stamtąd urządzenia.",
   "security.newGroup": "Nowa grupa",
   "security.noEntities": "Nie znaleziono pasujących urządzeń w Home Assistant. Wskazówka: „Pokaż wszystkie urządzenia”.",
   "security.noGroups": "Brak grup. Przykład: „Okna” ze wszystkimi czujnikami okien.",

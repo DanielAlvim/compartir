@@ -18,7 +18,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys("da", {
   "loan.edit": "Rediger post",
   "loan.empty": "Intet udlånt eller lånt endnu.",
   "loan.err.dueBefore": "Afleveringsdatoen ligger før udlånsdatoen.",
-  "loan.err.member": "Mindst én side skal være en profil i pinn.",
+  "loan.err.member": "Mindst én side skal være en profil i Compartir.",
   "loan.err.name": "Angiv et navn ved “Fra” og “Til”.",
   "loan.err.same": "“Fra” og “Til” kan ikke være den samme person.",
   "loan.err.thing": "Angiv, hvad der blev lånt ud.",

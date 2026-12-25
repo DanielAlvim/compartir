@@ -40,7 +40,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys("sv", {
   "security.locking": "Låser …",
   "security.missing": "saknas i Home Assistant",
   "security.nameNeeded": "Ange ett namn.",
-  "security.needHa": "Anslut först Home Assistant – pinn. läser enheterna därifrån.",
+  "security.needHa": "Anslut först Home Assistant – Compartir läser enheterna därifrån.",
   "security.newGroup": "Ny grupp",
   "security.noEntities": "Inga matchande enheter hittades i Home Assistant. Tips: ”Visa alla enheter”.",
   "security.noGroups": "Inga grupper än. Exempel: ”Fönster” med alla fönstersensorer.",

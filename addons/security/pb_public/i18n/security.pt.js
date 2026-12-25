@@ -40,7 +40,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys("pt", {
   "security.locking": "Trancando …",
   "security.missing": "não está no Home Assistant",
   "security.nameNeeded": "Digite um nome.",
-  "security.needHa": "Conecte primeiro o Home Assistant – o pinn. lê os dispositivos de lá.",
+  "security.needHa": "Conecte primeiro o Home Assistant – o Compartir lê os dispositivos de lá.",
   "security.newGroup": "Novo grupo",
   "security.noEntities": "Nenhum dispositivo compatível encontrado no Home Assistant. Dica: “Mostrar todos os dispositivos”.",
   "security.noGroups": "Ainda não há grupos. Exemplo: “Janelas” com todos os sensores de janela.",

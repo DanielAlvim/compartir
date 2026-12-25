@@ -160,7 +160,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys("hu", {
   "gh.sun.applied": "Ma napvédő krém felvíve",
   "gh.sun.need": "Ma kend be magad napvédő krémmel – elég erős a nap.",
   "gh.sun.noNeed": "Ma nem szükséges – gyenge a nap.",
-  "gh.sun.noUv": "Még nincs UV-érték – ehhez a pinn.-nek szüksége van az otthonodra (Beállítások → Otthon).",
+  "gh.sun.noUv": "Még nincs UV-érték – ehhez a Compartir-nek szüksége van az otthonodra (Beállítások → Otthon).",
   "gh.sun.remindOn": "Emlékeztessen, ha erős a nap",
   "gh.sun.tip": "A WHO az UV {uv} értéktől javasol napvédelmet. Úszás után és 2 óránként ismételd meg.",
   "gh.tick.done": "Ma kullancsellenőrzés megtörtént",

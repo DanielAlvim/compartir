@@ -18,7 +18,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys("pl", {
   "loan.edit": "Edytuj wpis",
   "loan.empty": "Nic jeszcze nie pożyczono.",
   "loan.err.dueBefore": "Termin zwrotu jest wcześniejszy niż data pożyczenia.",
-  "loan.err.member": "Co najmniej jedna strona musi być profilem w pinn.",
+  "loan.err.member": "Co najmniej jedna strona musi być profilem w Compartir.",
   "loan.err.name": "Podaj imię w polach „Od” i „Dla”.",
   "loan.err.same": "„Od” i „Dla” nie mogą być tą samą osobą.",
   "loan.err.thing": "Podaj, co zostało pożyczone.",

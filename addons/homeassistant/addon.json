@@ -38,26 +38,26 @@
     "hu": "Home Assistant"
   },
   "text": {
-    "de": "Dein Zuhause aus Home Assistant im pinn.-Stil: Räume mit je 3 Favoriten, Gruppen mit Gruppenschalter (z. B. alle Lampen im Wohnzimmer), Filter nach Geräteart, Szenen als große Knöpfe, Kameras, Rollläden, Schlösser und Sensoren. Lange drücken verschiebt Räume und Gruppen; Kinder und Gäste sehen nur freigegebene Räume. Braucht die Smart-Home-Anbindung an Home Assistant.",
-    "en": "Your home from Home Assistant in the style of pinn.: rooms with 3 favourites each, groups with a group switch (e.g. all lamps of the living room), filters by kind of device, scenes as big buttons, cameras, shutters, locks and sensors. Long press moves rooms and groups; children and guests see only released rooms. Needs the smart home connection to Home Assistant.",
-    "fr": "Votre maison depuis Home Assistant dans le style de pinn. : pièces avec 3 favoris chacune, groupes avec interrupteur de groupe (p. ex. toutes les lampes du salon), filtres par type d’appareil, scènes en grands boutons, caméras, volets, serrures et capteurs. Un appui long déplace pièces et groupes ; enfants et invités ne voient que les pièces ouvertes. Nécessite la connexion Maison connectée à Home Assistant.",
-    "es": "Tu casa desde Home Assistant al estilo de pinn.: habitaciones con 3 favoritos cada una, grupos con interruptor de grupo (p. ej. todas las lámparas del salón), filtros por tipo de dispositivo, escenas como botones grandes, cámaras, persianas, cerraduras y sensores. Una pulsación larga mueve habitaciones y grupos; niños e invitados solo ven las habitaciones habilitadas. Necesita la conexión de hogar inteligente con Home Assistant.",
-    "it": "La tua casa da Home Assistant nello stile di pinn.: stanze con 3 preferiti ciascuna, gruppi con interruttore di gruppo (es. tutte le lampade del soggiorno), filtri per tipo di dispositivo, scene come grandi pulsanti, telecamere, tapparelle, serrature e sensori. Una pressione lunga sposta stanze e gruppi; bambini e ospiti vedono solo le stanze abilitate. Richiede il collegamento casa intelligente a Home Assistant.",
-    "pt": "A sua casa a partir do Home Assistant ao estilo do pinn.: divisões com 3 favoritos cada, grupos com interruptor de grupo (p. ex. todos os candeeiros da sala), filtros por tipo de dispositivo, cenas como botões grandes, câmaras, estores, fechaduras e sensores. Um toque longo move divisões e grupos; crianças e convidados só veem as divisões libertadas. Requer a ligação de casa inteligente ao Home Assistant.",
-    "zh": "以 pinn. 风格呈现来自 Home Assistant 的家：每个房间 3 个收藏，带分组开关的分组（例如客厅所有的灯），按设备类型筛选，场景大按钮，摄像头、卷帘、门锁和传感器。长按可移动房间和分组；孩子和访客只能看到开放给他们的房间。需要在智能家居中连接 Home Assistant。",
-    "ja": "Home Assistant のわが家を pinn. スタイルで：各部屋にお気に入り 3 つ、グループスイッチ付きのグループ（例：リビングの照明すべて）、機器の種類で絞り込み、シーンは大きなボタン、カメラ・シャッター・錠・センサーも。長押しで部屋とグループを移動。子どもとゲストは許可された部屋だけ表示。スマートホームで Home Assistant との接続が必要です。",
-    "ko": "Home Assistant의 우리 집을 pinn. 스타일로: 방마다 즐겨찾기 3개, 그룹 스위치가 있는 그룹(예: 거실 조명 전부), 기기 종류별 필터, 큰 버튼의 장면, 카메라·블라인드·도어락·센서. 길게 누르면 방과 그룹을 옮길 수 있고, 아이와 손님은 허용된 방만 봅니다. 스마트 홈에서 Home Assistant 연결이 필요합니다.",
-    "ru": "Ваш дом из Home Assistant в стиле pinn.: комнаты с 3 избранными, группы с групповым выключателем (напр. все лампы гостиной), фильтр по виду устройств, сцены большими кнопками, камеры, рольставни, замки и датчики. Долгое нажатие перемещает комнаты и группы; дети и гости видят только открытые для них комнаты. Нужно подключение «Умный дом» к Home Assistant.",
-    "nl": "Je huis uit Home Assistant in de stijl van pinn.: ruimtes met elk 3 favorieten, groepen met een groepsschakelaar (bijv. alle lampen in de woonkamer), filters per soort apparaat, scènes als grote knoppen, camera’s, rolluiken, sloten en sensoren. Lang drukken verplaatst ruimtes en groepen; kinderen en gasten zien alleen vrijgegeven ruimtes. Vereist de smart-home-koppeling met Home Assistant.",
-    "tr": "Home Assistant’taki evin pinn. tarzında: her odada 3 favori, grup anahtarlı gruplar (ör. oturma odasındaki tüm lambalar), cihaz türüne göre filtre, büyük düğmeli sahneler, kameralar, panjurlar, kilitler ve sensörler. Uzun basış odaları ve grupları taşır; çocuklar ve misafirler yalnızca açılan odaları görür. Home Assistant ile akıllı ev bağlantısı gerekir.",
-    "pl": "Twój dom z Home Assistant w stylu pinn.: pokoje z 3 ulubionymi, grupy z przełącznikiem grupy (np. wszystkie lampy w salonie), filtr według rodzaju urządzeń, sceny jako duże przyciski, kamery, rolety, zamki i czujniki. Długie przytrzymanie przesuwa pokoje i grupy; dzieci i goście widzą tylko udostępnione pokoje. Wymaga połączenia inteligentnego domu z Home Assistant.",
-    "uk": "Ваш дім із Home Assistant у стилі pinn.: кімнати з 3 обраними, групи з груповим вимикачем (напр. усі лампи вітальні), фільтр за видом пристроїв, сцени великими кнопками, камери, ролети, замки й датчики. Довге натискання переміщує кімнати й групи; діти й гості бачать лише відкриті для них кімнати. Потрібне підключення «Розумний дім» до Home Assistant.",
-    "cs": "Váš domov z Home Assistant ve stylu pinn.: místnosti se 3 oblíbenými, skupiny s vypínačem skupiny (např. všechny lampy v obýváku), filtr podle druhu zařízení, scény jako velká tlačítka, kamery, rolety, zámky a čidla. Dlouhé podržení přesouvá místnosti a skupiny; děti a hosté vidí jen zpřístupněné místnosti. Vyžaduje připojení chytré domácnosti k Home Assistant.",
-    "sv": "Ditt hem från Home Assistant i pinn.-stil: rum med 3 favoriter vardera, grupper med gruppbrytare (t.ex. alla lampor i vardagsrummet), filter efter enhetstyp, scener som stora knappar, kameror, rullgardiner, lås och sensorer. Långt tryck flyttar rum och grupper; barn och gäster ser bara släppta rum. Kräver smart hem-anslutningen till Home Assistant.",
-    "da": "Dit hjem fra Home Assistant i pinn.-stil: rum med 3 favoritter hver, grupper med gruppekontakt (f.eks. alle lamper i stuen), filter efter enhedstype, scener som store knapper, kameraer, persienner, låse og sensorer. Et langt tryk flytter rum og grupper; børn og gæster ser kun frigivne rum. Kræver smart home-forbindelsen til Home Assistant.",
-    "nb": "Hjemmet ditt fra Home Assistant i pinn.-stil: rom med 3 favoritter hver, grupper med gruppebryter (f.eks. alle lampene i stua), filter etter enhetstype, scener som store knapper, kameraer, persienner, låser og sensorer. Langt trykk flytter rom og grupper; barn og gjester ser bare frigitte rom. Krever smarthjem-tilkoblingen til Home Assistant.",
-    "fi": "Kotisi Home Assistantista pinn.-tyyliin: huoneet, joissa kussakin 3 suosikkia, ryhmät ryhmäkytkimellä (esim. kaikki olohuoneen valot), suodatus laitetyypin mukaan, tilanteet isoina painikkeina, kamerat, rullaverhot, lukot ja anturit. Pitkä painallus siirtää huoneita ja ryhmiä; lapset ja vieraat näkevät vain avatut huoneet. Vaatii älykotiyhteyden Home Assistantiin.",
-    "hu": "Otthonod a Home Assistantból pinn.-stílusban: helyiségek egyenként 3 kedvenccel, csoportok csoportkapcsolóval (pl. a nappali összes lámpája), szűrés eszközfajta szerint, jelenetek nagy gombokként, kamerák, redőnyök, zárak és érzékelők. Hosszú nyomással áthelyezheted a helyiségeket és csoportokat; a gyerekek és vendégek csak az engedélyezett helyiségeket látják. Kell hozzá a Home Assistant okosotthon-kapcsolata."
+    "de": "Dein Zuhause aus Home Assistant im Compartir-Stil: Räume mit je 3 Favoriten, Gruppen mit Gruppenschalter (z. B. alle Lampen im Wohnzimmer), Filter nach Geräteart, Szenen als große Knöpfe, Kameras, Rollläden, Schlösser und Sensoren. Lange drücken verschiebt Räume und Gruppen; Kinder und Gäste sehen nur freigegebene Räume. Braucht die Smart-Home-Anbindung an Home Assistant.",
+    "en": "Your home from Home Assistant in the style of Compartir: rooms with 3 favourites each, groups with a group switch (e.g. all lamps of the living room), filters by kind of device, scenes as big buttons, cameras, shutters, locks and sensors. Long press moves rooms and groups; children and guests see only released rooms. Needs the smart home connection to Home Assistant.",
+    "fr": "Votre maison depuis Home Assistant dans le style de Compartir : pièces avec 3 favoris chacune, groupes avec interrupteur de groupe (p. ex. toutes les lampes du salon), filtres par type d’appareil, scènes en grands boutons, caméras, volets, serrures et capteurs. Un appui long déplace pièces et groupes ; enfants et invités ne voient que les pièces ouvertes. Nécessite la connexion Maison connectée à Home Assistant.",
+    "es": "Tu casa desde Home Assistant al estilo de Compartir: habitaciones con 3 favoritos cada una, grupos con interruptor de grupo (p. ej. todas las lámparas del salón), filtros por tipo de dispositivo, escenas como botones grandes, cámaras, persianas, cerraduras y sensores. Una pulsación larga mueve habitaciones y grupos; niños e invitados solo ven las habitaciones habilitadas. Necesita la conexión de hogar inteligente con Home Assistant.",
+    "it": "La tua casa da Home Assistant nello stile di Compartir: stanze con 3 preferiti ciascuna, gruppi con interruttore di gruppo (es. tutte le lampade del soggiorno), filtri per tipo di dispositivo, scene come grandi pulsanti, telecamere, tapparelle, serrature e sensori. Una pressione lunga sposta stanze e gruppi; bambini e ospiti vedono solo le stanze abilitate. Richiede il collegamento casa intelligente a Home Assistant.",
+    "pt": "A sua casa a partir do Home Assistant ao estilo do Compartir: divisões com 3 favoritos cada, grupos com interruptor de grupo (p. ex. todos os candeeiros da sala), filtros por tipo de dispositivo, cenas como botões grandes, câmaras, estores, fechaduras e sensores. Um toque longo move divisões e grupos; crianças e convidados só veem as divisões libertadas. Requer a ligação de casa inteligente ao Home Assistant.",
+    "zh": "以 Compartir 风格呈现来自 Home Assistant 的家：每个房间 3 个收藏，带分组开关的分组（例如客厅所有的灯），按设备类型筛选，场景大按钮，摄像头、卷帘、门锁和传感器。长按可移动房间和分组；孩子和访客只能看到开放给他们的房间。需要在智能家居中连接 Home Assistant。",
+    "ja": "Home Assistant のわが家を Compartir スタイルで：各部屋にお気に入り 3 つ、グループスイッチ付きのグループ（例：リビングの照明すべて）、機器の種類で絞り込み、シーンは大きなボタン、カメラ・シャッター・錠・センサーも。長押しで部屋とグループを移動。子どもとゲストは許可された部屋だけ表示。スマートホームで Home Assistant との接続が必要です。",
+    "ko": "Home Assistant의 우리 집을 Compartir 스타일로: 방마다 즐겨찾기 3개, 그룹 스위치가 있는 그룹(예: 거실 조명 전부), 기기 종류별 필터, 큰 버튼의 장면, 카메라·블라인드·도어락·센서. 길게 누르면 방과 그룹을 옮길 수 있고, 아이와 손님은 허용된 방만 봅니다. 스마트 홈에서 Home Assistant 연결이 필요합니다.",
+    "ru": "Ваш дом из Home Assistant в стиле Compartir: комнаты с 3 избранными, группы с групповым выключателем (напр. все лампы гостиной), фильтр по виду устройств, сцены большими кнопками, камеры, рольставни, замки и датчики. Долгое нажатие перемещает комнаты и группы; дети и гости видят только открытые для них комнаты. Нужно подключение «Умный дом» к Home Assistant.",
+    "nl": "Je huis uit Home Assistant in de stijl van Compartir: ruimtes met elk 3 favorieten, groepen met een groepsschakelaar (bijv. alle lampen in de woonkamer), filters per soort apparaat, scènes als grote knoppen, camera’s, rolluiken, sloten en sensoren. Lang drukken verplaatst ruimtes en groepen; kinderen en gasten zien alleen vrijgegeven ruimtes. Vereist de smart-home-koppeling met Home Assistant.",
+    "tr": "Home Assistant’taki evin Compartir tarzında: her odada 3 favori, grup anahtarlı gruplar (ör. oturma odasındaki tüm lambalar), cihaz türüne göre filtre, büyük düğmeli sahneler, kameralar, panjurlar, kilitler ve sensörler. Uzun basış odaları ve grupları taşır; çocuklar ve misafirler yalnızca açılan odaları görür. Home Assistant ile akıllı ev bağlantısı gerekir.",
+    "pl": "Twój dom z Home Assistant w stylu Compartir: pokoje z 3 ulubionymi, grupy z przełącznikiem grupy (np. wszystkie lampy w salonie), filtr według rodzaju urządzeń, sceny jako duże przyciski, kamery, rolety, zamki i czujniki. Długie przytrzymanie przesuwa pokoje i grupy; dzieci i goście widzą tylko udostępnione pokoje. Wymaga połączenia inteligentnego domu z Home Assistant.",
+    "uk": "Ваш дім із Home Assistant у стилі Compartir: кімнати з 3 обраними, групи з груповим вимикачем (напр. усі лампи вітальні), фільтр за видом пристроїв, сцени великими кнопками, камери, ролети, замки й датчики. Довге натискання переміщує кімнати й групи; діти й гості бачать лише відкриті для них кімнати. Потрібне підключення «Розумний дім» до Home Assistant.",
+    "cs": "Váš domov z Home Assistant ve stylu Compartir: místnosti se 3 oblíbenými, skupiny s vypínačem skupiny (např. všechny lampy v obýváku), filtr podle druhu zařízení, scény jako velká tlačítka, kamery, rolety, zámky a čidla. Dlouhé podržení přesouvá místnosti a skupiny; děti a hosté vidí jen zpřístupněné místnosti. Vyžaduje připojení chytré domácnosti k Home Assistant.",
+    "sv": "Ditt hem från Home Assistant i Compartir-stil: rum med 3 favoriter vardera, grupper med gruppbrytare (t.ex. alla lampor i vardagsrummet), filter efter enhetstyp, scener som stora knappar, kameror, rullgardiner, lås och sensorer. Långt tryck flyttar rum och grupper; barn och gäster ser bara släppta rum. Kräver smart hem-anslutningen till Home Assistant.",
+    "da": "Dit hjem fra Home Assistant i Compartir-stil: rum med 3 favoritter hver, grupper med gruppekontakt (f.eks. alle lamper i stuen), filter efter enhedstype, scener som store knapper, kameraer, persienner, låse og sensorer. Et langt tryk flytter rum og grupper; børn og gæster ser kun frigivne rum. Kræver smart home-forbindelsen til Home Assistant.",
+    "nb": "Hjemmet ditt fra Home Assistant i Compartir-stil: rom med 3 favoritter hver, grupper med gruppebryter (f.eks. alle lampene i stua), filter etter enhetstype, scener som store knapper, kameraer, persienner, låser og sensorer. Langt trykk flytter rom og grupper; barn og gjester ser bare frigitte rom. Krever smarthjem-tilkoblingen til Home Assistant.",
+    "fi": "Kotisi Home Assistantista Compartir-tyyliin: huoneet, joissa kussakin 3 suosikkia, ryhmät ryhmäkytkimellä (esim. kaikki olohuoneen valot), suodatus laitetyypin mukaan, tilanteet isoina painikkeina, kamerat, rullaverhot, lukot ja anturit. Pitkä painallus siirtää huoneita ja ryhmiä; lapset ja vieraat näkevät vain avatut huoneet. Vaatii älykotiyhteyden Home Assistantiin.",
+    "hu": "Otthonod a Home Assistantból Compartir-stílusban: helyiségek egyenként 3 kedvenccel, csoportok csoportkapcsolóval (pl. a nappali összes lámpája), szűrés eszközfajta szerint, jelenetek nagy gombokként, kamerák, redőnyök, zárak és érzékelők. Hosszú nyomással áthelyezheted a helyiségeket és csoportokat; a gyerekek és vendégek csak az engedélyezett helyiségeket látják. Kell hozzá a Home Assistant okosotthon-kapcsolata."
   },
   "client": {
     "css": [
@@ -128,83 +128,83 @@
     },
     {
       "path": "pb_public/i18n/homeassistant.cs.js",
-      "sha256": "47b970a4726b66887b8e78f25687e4e033aef5727800a8e83d25f926a34a4a0e"
+      "sha256": "9f528ae330671d7c2851633197507211dba146de6f55ca07f0bf7ad1dcfa3f5c"
     },
     {
       "path": "pb_public/i18n/homeassistant.da.js",
-      "sha256": "aacdd79cb2a07ec04a01a8cb29a660da60c42adfa48d57a6ea51129d61d80d19"
+      "sha256": "5820e9874997c2d34b5be2fc74d12a634a955947086f1d7058616bc54fb6e7a9"
     },
     {
       "path": "pb_public/i18n/homeassistant.de.js",
-      "sha256": "9cb6dea64d55740a518de5ebf3fdcb425f0d39945aa0cf3d10305a4a2de493a3"
+      "sha256": "95a9d1c201f7f6ec91dc22befeaadffa5f3561e6ec96ea29de9a769974a4d7d2"
     },
     {
       "path": "pb_public/i18n/homeassistant.en.js",
-      "sha256": "5d4e0d3df4c343a18d7c306763cf42ab6f44b3b3de8db3c762ddabc0107ee847"
+      "sha256": "644fd132aa9313d98fadcab5ac6d15996dec82c08de80efd8b72ff1daa39796f"
     },
     {
       "path": "pb_public/i18n/homeassistant.es.js",
-      "sha256": "84c17bed982b10e1d75311eebd7bcd26bbdfb81aec13fb1cdea4a572a8e3769c"
+      "sha256": "1acbeeba8bbbeb051a56527656e024b5a27ee3e1cac5f103c8e27deeb327787d"
     },
     {
       "path": "pb_public/i18n/homeassistant.fi.js",
-      "sha256": "4d62c411ff2e3295b39c516fdb5a1818c15c38c280fb213b1a7407e583026ba5"
+      "sha256": "9a7ce18db28fa389560769919e377d14e300827c191450445de10472c4c982f9"
     },
     {
       "path": "pb_public/i18n/homeassistant.fr.js",
-      "sha256": "2aa4a00ed9eface12c6d4151f568350b477029d03aa87fd6168ab25a9564905b"
+      "sha256": "8e0104e2e2612d42dfde50146a5e844cc15bfe43ca2e2f93f091d6003942f8dc"
     },
     {
       "path": "pb_public/i18n/homeassistant.hu.js",
-      "sha256": "9a4f59527030a61429b1a9a95d1d9ef39a85c833586ad184ef70cae0de478dec"
+      "sha256": "c155e25736b134e6eeb3f600261755d44913108658b6343f7c233962c799c6d1"
     },
     {
       "path": "pb_public/i18n/homeassistant.it.js",
-      "sha256": "8bb6200608e0ce92fdd7881f041a47607da5f3d081ea8850b29dc40c9f8a0214"
+      "sha256": "59121aa4e1f2dded68e3842847fc9fecc6207273ce25d061ad7726e4c0e7a0d3"
     },
     {
       "path": "pb_public/i18n/homeassistant.ja.js",
-      "sha256": "93f1e322a8f21d0b2799894fab3532e07eeeba7e4f4dd28d0cdf51e5bd0d378b"
+      "sha256": "b12567ebd0ca602b333cd16d1426934e59801b57aa1bc70f6e75e268c24ce6a6"
     },
     {
       "path": "pb_public/i18n/homeassistant.ko.js",
-      "sha256": "07d2e55ce35cb65857c951b623afd7f24fc382d2ce403fecf72dfca57fd0d2b2"
+      "sha256": "dbbf7fc96f274181e0504880e17adaa4e3922c777e2719d2a4dfbcd0e5e321be"
     },
     {
       "path": "pb_public/i18n/homeassistant.nb.js",
-      "sha256": "0036ed38ccbb5f42f1bdca39c66c678f135a53d6a04e48178825d26d401c1e3d"
+      "sha256": "af1826072fa2c0edc717837ff832772b84bb7f0fc67673e172dba8738c0c71ac"
     },
     {
       "path": "pb_public/i18n/homeassistant.nl.js",
-      "sha256": "671d32f89b86a4193eaf479076edf6474a7d71cd33c1487c71bf19043450a332"
+      "sha256": "177df4934d800e039e1cd6333970c8243a5ebaadeba287e52c4b53c5e597758b"
     },
     {
       "path": "pb_public/i18n/homeassistant.pl.js",
-      "sha256": "9f95e26dbdbaeeb3862d906e6398683d50cccb3a3ae9e002c61762efd71190c8"
+      "sha256": "4a6551abe683f6116c0b4eaa79271f5f2388eb7b62055c77ce8f88a16a3c8bfe"
     },
     {
       "path": "pb_public/i18n/homeassistant.pt.js",
-      "sha256": "0972a24e7730dc03c0124dfe19c1ebc7529d5de094339c7ac2d018933b2bb989"
+      "sha256": "4df2d5a4fcf8df05f9771bf766b1edc3f561820d658f1304272db2897616539b"
     },
     {
       "path": "pb_public/i18n/homeassistant.ru.js",
-      "sha256": "e29babc7de8d13b818d345a348e2ed809adb7f189fcc5e7af646575e93e04667"
+      "sha256": "053f7cdafcf6f0b42f898cef4079984417a7ac14863fdfe07f416b8d0cdc6a74"
     },
     {
       "path": "pb_public/i18n/homeassistant.sv.js",
-      "sha256": "eedb53b54838f44adabbf9fb23f6c14c85fe9979a6b3879800d8d97d2c77982e"
+      "sha256": "c8c67fec901ff6b1758d210bcf24f73996ccaa366c273aa0836d1a72fa81c408"
     },
     {
       "path": "pb_public/i18n/homeassistant.tr.js",
-      "sha256": "5dca2f7f70c9e8aea8d988a5ce3be70cac83595fc8409d8aeb874f6cff2be1b5"
+      "sha256": "bfbaa5bd35f88b2930fc32847cb67d302e2e7e104be90ce6cb9d89032f2b58a8"
     },
     {
       "path": "pb_public/i18n/homeassistant.uk.js",
-      "sha256": "7ff36e7dbbe1622a5a95b473c2ba1b28f4f7d1f03d26e3ff2c7b35871a1bea37"
+      "sha256": "4eea193550d9766d9f63558302bba2c3017b36a3d92941c43a5a84c9a3d68c95"
     },
     {
       "path": "pb_public/i18n/homeassistant.zh.js",
-      "sha256": "dd7966ee1c219cc909b208d46b98df48623f8e45de6dc785f31df6c53fda3599"
+      "sha256": "c3b52b467ca0a9560a6421e7f4ae7202e11e2d6b0becb813c464ae9c46bb7b1b"
     },
     {
       "path": "pb_public/js/homeassistant.js",

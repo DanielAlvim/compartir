@@ -42,7 +42,7 @@
               <button data-tk="devices.logoutOthers" type="button" id="devicesLogoutOthersBtn" class="hidden px-3 py-2 rounded-lg border border-ink/15 text-sm text-ink/60 hover:text-red-500 hover:border-red-500 transition">Sign out all other devices</button>
             </div>
             <p id="devicesStatus" class="text-xs text-ink/50 mt-2"></p>
-            <p data-tk="devices.hintOwn" class="text-[11px] text-ink/40 mt-2">A signed-out device loses access immediately, no longer receives notifications and deletes the pinn. data on the device the next time it is opened – handy if a phone gets lost. “Change password” also signs out all other devices.</p>
+            <p data-tk="devices.hintOwn" class="text-[11px] text-ink/40 mt-2">A signed-out device loses access immediately, no longer receives notifications and deletes the Compartir data on the device the next time it is opened – handy if a phone gets lost. “Change password” also signs out all other devices.</p>
         </div>
       </details>
     </div>
@@ -321,15 +321,15 @@
       <div class="set-body">
       <p data-set-part="device" id="pushWhoText" class="text-sm text-ink/70 mb-1"></p>
       <p data-set-part="device" id="pushStatus" class="text-xs text-ink/50 mb-3"></p>
-      <p data-set-part="device" data-tk="account.push.iosHint" id="pushIosHint" class="hidden text-xs text-mustard mb-3">On iPhone and iPad, notifications only work if pinn. was added via “Share → Add to Home Screen” and is opened from there (iOS 16.4 or later).</p>
+      <p data-set-part="device" data-tk="account.push.iosHint" id="pushIosHint" class="hidden text-xs text-mustard mb-3">On iPhone and iPad, notifications only work if Compartir was added via “Share → Add to Home Screen” and is opened from there (iOS 16.4 or later).</p>
       <!-- Android: notes on browser, app installation and power saving -->
-      <p data-set-part="device" data-tk="account.push.androidBrowserHint" id="pushAndroidBrowserHint" class="hidden text-xs text-mustard mb-3">On Android phones, notifications work in Chrome, Samsung Internet, Edge or Firefox – not in the built-in browser of other apps (e.g. WhatsApp, Mail). Please open the pinn. address there.</p>
+      <p data-set-part="device" data-tk="account.push.androidBrowserHint" id="pushAndroidBrowserHint" class="hidden text-xs text-mustard mb-3">On Android phones, notifications work in Chrome, Samsung Internet, Edge or Firefox – not in the built-in browser of other apps (e.g. WhatsApp, Mail). Please open the Compartir address there.</p>
       <div data-set-part="device" id="pushAndroidInstallBox" class="hidden mb-3">
-        <p data-tk="account.push.androidInstallTip" class="text-xs text-ink/60 mb-2">Tip for Android: add pinn. to the home screen as an app – it then opens without an address bar and notifications come with the pinn. icon.</p>
-        <button data-tk="account.push.androidInstallButton" type="button" id="pushAndroidInstallBtn" class="hidden px-3 py-2 rounded-lg border border-ink/15 text-sm text-ink/70 hover:text-pine hover:border-pine transition">📲 Install pinn. as an app</button>
+        <p data-tk="account.push.androidInstallTip" class="text-xs text-ink/60 mb-2">Tip for Android: add Compartir to the home screen as an app – it then opens without an address bar and notifications come with the Compartir icon.</p>
+        <button data-tk="account.push.androidInstallButton" type="button" id="pushAndroidInstallBtn" class="hidden px-3 py-2 rounded-lg border border-ink/15 text-sm text-ink/70 hover:text-pine hover:border-pine transition">📲 Install Compartir as an app</button>
         <p data-tk="account.push.androidInstallManual" id="pushAndroidInstallManual" class="hidden text-xs text-ink/50">In Chrome, tap ⋮ at the top right → “Install app” or “Add to Home screen”.</p>
       </div>
-      <p data-set-part="device" data-tk="account.push.androidBatteryHint" id="pushAndroidBatteryHint" class="hidden text-xs text-ink/50 mb-3">Do notifications arrive late or not at all on Android when the phone has been idle for a while? Under Settings → Apps → Chrome (or pinn.) → Battery choose “Unrestricted” and check that everything is allowed under Notifications.</p>
+      <p data-set-part="device" data-tk="account.push.androidBatteryHint" id="pushAndroidBatteryHint" class="hidden text-xs text-ink/50 mb-3">Do notifications arrive late or not at all on Android when the phone has been idle for a while? Under Settings → Apps → Chrome (or Compartir) → Battery choose “Unrestricted” and check that everything is allowed under Notifications.</p>
       <div data-set-part="device" class="flex flex-wrap items-center gap-2 mb-5">
         <button data-tk="account.push.enable" type="button" id="pushEnableBtn" class="hidden px-3 py-2 rounded-lg bg-pine text-white text-sm hover:bg-pine/90 transition">Activate on this device</button>
         <button data-tk="account.push.disable" type="button" id="pushDisableBtn" class="hidden px-3 py-2 rounded-lg border border-ink/15 text-sm text-ink/60 hover:text-red-500 hover:border-red-500 transition">Deactivate on this device</button>
@@ -475,7 +475,7 @@
             <span class="absolute inset-0 rounded-full bg-ink/20 peer-checked:bg-pine transition"></span>
             <span class="absolute left-0.5 top-0.5 w-5 h-5 rounded-full bg-white transition peer-checked:translate-x-5"></span>
           </span>
-          <span data-tk="account.push.updates" class="text-sm">New pinn. version available</span>
+          <span data-tk="account.push.updates" class="text-sm">New Compartir version available</span>
         </label>
         <p data-tk="account.push.updatesHint" class="text-[11px] text-ink/40 -mt-2">Only for admins who may install updates: one message per new version. The bell shows the update every day until it is installed.</p>
         </div>
@@ -512,17 +512,17 @@
     <details class="settings-accordion set-card" id="settingsLockAccordion">
       <summary class="set-sum">
         <span class="set-ico">🔐</span>
-        <span class="set-head"><span data-tk="lockc.title" class="sa-title">Unlock &amp; lock</span><small data-tk="lockc.subtitle">PIN, Face ID, lock pinn. and single menus</small></span>
+        <span class="set-head"><span data-tk="lockc.title" class="sa-title">Unlock &amp; lock</span><small data-tk="lockc.subtitle">PIN, Face ID, lock Compartir and single menus</small></span>
         <svg class="accordion-chevron w-3.5 h-3.5 text-ink/30 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"></polyline></svg>
       </summary>
       <div class="set-body">
-        <p data-set-part="pin applock menulock" data-tk="lockc.intro" class="text-xs text-ink/50 mb-4">Set up your PIN and Face ID once – they open the family dashboard (PIN only), pinn. itself and locked menus.</p>
+        <p data-set-part="pin applock menulock" data-tk="lockc.intro" class="text-xs text-ink/50 mb-4">Set up your PIN and Face ID once – they open the family dashboard (PIN only), Compartir itself and locked menus.</p>
         <!-- PIN of the profile -->
         <div data-set-part="pin" id="dashPinSection">
           <p data-tk="lockc.pinTitle" class="set-sub-title">PIN</p>
           <p id="dashPinStatus" class="text-sm text-ink/70 mb-1"></p>
           <p data-tk="account.pin.requiredNote" id="dashPinRequired" class="hidden text-xs font-medium text-mustard mb-1">Required as long as your family has a dashboard.</p>
-          <p data-tk="lockc.pinHint" class="text-xs text-ink/40 mb-3">The same PIN for everything: it opens your profile on the family dashboard (e.g. the kitchen iPad) and unlocks pinn. and locked menus on your devices. As soon as your family sets up a dashboard, every profile needs a PIN.</p>
+          <p data-tk="lockc.pinHint" class="text-xs text-ink/40 mb-3">The same PIN for everything: it opens your profile on the family dashboard (e.g. the kitchen iPad) and unlocks Compartir and locked menus on your devices. As soon as your family sets up a dashboard, every profile needs a PIN.</p>
           <div class="flex flex-wrap items-center gap-2">
             <button data-tk="account.pin.set" type="button" id="dashPinSetBtn" class="px-3 py-2 rounded-lg bg-pine text-white text-sm hover:bg-pine/90 transition">Set PIN</button>
             <button data-tk="account.pin.remove" type="button" id="dashPinRemoveBtn" class="hidden px-3 py-2 rounded-lg border border-ink/15 text-sm text-ink/60 hover:text-red-500 hover:border-red-500 transition">Remove PIN</button>
@@ -534,18 +534,18 @@
           <p id="bioTitle" class="set-sub-title" data-no-i18n>Face ID / fingerprint</p>
           <div id="bioRow" class="flex items-center gap-2 flex-wrap"></div>
           <p data-tk="account.bio.unavailable" id="bioUnavailable" class="hidden text-xs text-mustard mt-2">Not possible on this device: it needs Face ID, Touch ID or a fingerprint sensor and an address starting with https://.</p>
-          <p data-tk="account.bio.hint" class="text-[11px] text-ink/40 mt-2">Applies to this device only. The device itself checks your face or finger – pinn. never sees it. If it ever does not work, simply sign in again with your password.</p>
+          <p data-tk="account.bio.hint" class="text-[11px] text-ink/40 mt-2">Applies to this device only. The device itself checks your face or finger – Compartir never sees it. If it ever does not work, simply sign in again with your password.</p>
         </div>
         <!-- Lock pinn. when it is opened -->
         <div data-set-part="applock" id="appLockSub" class="set-sub hidden">
-          <p data-tk="lockc.appTitle" class="set-sub-title">Lock pinn.</p>
+          <p data-tk="lockc.appTitle" class="set-sub-title">Lock Compartir</p>
           <label class="flex items-center gap-3 cursor-pointer w-fit">
             <span class="relative inline-block w-11 h-6 shrink-0">
               <input id="bioToggle" type="checkbox" class="peer sr-only" />
               <span class="absolute inset-0 rounded-full bg-ink/20 peer-checked:bg-pine transition"></span>
               <span class="absolute left-0.5 top-0.5 w-5 h-5 rounded-full bg-white transition peer-checked:translate-x-5"></span>
             </span>
-            <span data-tk="lockc.appToggle" class="text-sm">Lock pinn. on this device when it is opened</span>
+            <span data-tk="lockc.appToggle" class="text-sm">Lock Compartir on this device when it is opened</span>
           </label>
           <div id="bioAfterRow" class="hidden flex items-center gap-3 mt-3">
             <span data-tk="account.bio.after" class="text-sm">Lock after</span>
@@ -600,7 +600,7 @@
       </summary>
       <div class="set-body">
         <div class="flex justify-end -mt-1 mb-2">
-          <button type="button" class="info-btn w-4 h-4 rounded-full border border-ink/30 text-ink/40 text-[10px] leading-none grid place-items-center hover:border-pine hover:text-pine transition shrink-0" data-info="Your home applies to the whole family: weather, public holidays and school holidays of your state in the calendar, sunrise and sunset (e.g. for the kids' page) and location (place “Home” with push on arrival and departure, the map starts there). pinn. no longer asks for the location at every start. The address search runs via your own server." data-tk-attr="data-info:settings.home.info">i</button>
+          <button type="button" class="info-btn w-4 h-4 rounded-full border border-ink/30 text-ink/40 text-[10px] leading-none grid place-items-center hover:border-pine hover:text-pine transition shrink-0" data-info="Your home applies to the whole family: weather, public holidays and school holidays of your state in the calendar, sunrise and sunset (e.g. for the kids' page) and location (place “Home” with push on arrival and departure, the map starts there). Compartir no longer asks for the location at every start. The address search runs via your own server." data-tk-attr="data-info:settings.home.info">i</button>
         </div>
         <div id="homeCard" class="home-card"></div>
         <div id="homeEditBox">
@@ -623,7 +623,7 @@
       </summary>
       <div class="set-body">
         <div data-set-part="calendars" class="flex justify-end -mt-1 mb-2">
-          <button type="button" class="info-btn w-4 h-4 rounded-full border border-ink/30 text-ink/40 text-[10px] leading-none grid place-items-center hover:border-pine hover:text-pine transition shrink-0" data-info="Each profile signs in with its own iCloud or Google account and ticks the calendars from it: “For me” is only seen by your own profile, “Family” is seen and used by everyone in your family. The others only see which account a family calendar comes from – obscured, e.g. m**l@g***l.com. Events can be created, edited, moved and queued offline as usual and go directly to iCloud or Google (and thus to the phone). Sync every 15 minutes or with “Update now”. Without an account, a calendar on your pinn. server only also works. Reminders and daily summary by push: private events only to you." data-tk-attr="data-info:settings.calendar.info">i</button>
+          <button type="button" class="info-btn w-4 h-4 rounded-full border border-ink/30 text-ink/40 text-[10px] leading-none grid place-items-center hover:border-pine hover:text-pine transition shrink-0" data-info="Each profile signs in with its own iCloud or Google account and ticks the calendars from it: “For me” is only seen by your own profile, “Family” is seen and used by everyone in your family. The others only see which account a family calendar comes from – obscured, e.g. m**l@g***l.com. Events can be created, edited, moved and queued offline as usual and go directly to iCloud or Google (and thus to the phone). Sync every 15 minutes or with “Update now”. Without an account, a calendar on your Compartir server only also works. Reminders and daily summary by push: private events only to you." data-tk-attr="data-info:settings.calendar.info">i</button>
         </div>
         <div data-set-part="calendars" id="pinnCalSettings">
           <div id="pinnCalAccounts" class="pinn-cal-accs"></div>
@@ -675,9 +675,9 @@
         <div data-set-part="wastecalendar" class="set-sub" id="wasteSettings">
           <div class="flex items-center justify-between gap-2">
             <p data-tk="settings.waste.title" class="set-sub-title">Waste calendar</p>
-            <button type="button" class="info-btn w-4 h-4 rounded-full border border-ink/30 text-ink/40 text-[10px] leading-none grid place-items-center hover:border-pine hover:text-pine transition shrink-0 -mt-2" data-info="Your waste collector's collection dates (general waste, organic, paper, recycling …) appear in the calendar – exactly one waste calendar per family; a new one replaces the old one. The AI searches for the iCal file using your address, the pinn. server downloads and checks it itself. The server updates calendars with a link every week by itself. Alternatively: paste the link to the .ics file or upload the file." data-tk-attr="data-info:settings.waste.info">i</button>
+            <button type="button" class="info-btn w-4 h-4 rounded-full border border-ink/30 text-ink/40 text-[10px] leading-none grid place-items-center hover:border-pine hover:text-pine transition shrink-0 -mt-2" data-info="Your waste collector's collection dates (general waste, organic, paper, recycling …) appear in the calendar – exactly one waste calendar per family; a new one replaces the old one. The AI searches for the iCal file using your address, the Compartir server downloads and checks it itself. The server updates calendars with a link every week by itself. Alternatively: paste the link to the .ics file or upload the file." data-tk-attr="data-info:settings.waste.info">i</button>
           </div>
-          <p data-tk="settings.waste.tasksHint" class="text-[11px] text-ink/45 mb-2">For every collection, pinn. creates a task for the matching bin the day before (Tasks → Household) and checks it off by itself after the collection. Everyone sets the reminder for the day before under Notifications.</p>
+          <p data-tk="settings.waste.tasksHint" class="text-[11px] text-ink/45 mb-2">For every collection, Compartir creates a task for the matching bin the day before (Tasks → Household) and checks it off by itself after the collection. Everyone sets the reminder for the day before under Notifications.</p>
           <div id="wasteHint" class="set-hint hidden"></div>
           <div id="wasteCard" class="home-card hidden"></div>
           <div id="wasteOptions" class="hidden">
@@ -849,7 +849,7 @@
           </button>
           <button type="button" data-smart-open="apple" class="flex items-center gap-3 w-full text-left px-3 py-2.5 rounded-xl border border-ink/10 bg-white hover:border-pine transition">
             <span class="text-xl shrink-0">📱</span>
-            <span class="flex-1 min-w-0"><span data-tk="settings.smartHome.apple" class="block text-sm font-medium">Apple Shortcuts</span><span data-tk="settings.smartHome.appleHint" class="block text-[11px] text-ink/50">Automation link for the shortcut “pinn Automatik”</span></span>
+            <span class="flex-1 min-w-0"><span data-tk="settings.smartHome.apple" class="block text-sm font-medium">Apple Shortcuts</span><span data-tk="settings.smartHome.appleHint" class="block text-[11px] text-ink/50">Automation link for the shortcut “Compartir Automatik”</span></span>
             <span class="text-ink/30 shrink-0">›</span>
           </button>
           <button type="button" data-smart-open="ha" class="flex items-center gap-3 w-full text-left px-3 py-2.5 rounded-xl border border-ink/10 bg-white hover:border-pine transition">
@@ -950,7 +950,7 @@
           <!-- Access from outside (only visible for admins) – pb_hooks/network.pb.js, check in js/errorlog.js -->
           <div data-set-part="network" id="netCheckSub" class="set-sub hidden">
             <p data-tk="sys.access.title" class="set-sub-title">Access from outside</p>
-            <p data-tk="sys.access.hint" class="text-xs text-ink/50 mb-2 leading-snug">Checks whether pinn. recognises access from the internet. Check it once on the phone without Wi-Fi (mobile data) – there it has to say “Internet”.</p>
+            <p data-tk="sys.access.hint" class="text-xs text-ink/50 mb-2 leading-snug">Checks whether Compartir recognises access from the internet. Check it once on the phone without Wi-Fi (mobile data) – there it has to say “Internet”.</p>
             <button data-tk="sys.access.check" id="netCheckBtn" type="button" class="px-3 py-1.5 rounded-lg border border-ink/15 text-sm text-ink/60 hover:text-pine hover:border-pine transition">Check now</button>
             <div id="netCheckResult" class="hidden mt-2 text-xs leading-snug"></div>
           </div>
@@ -962,7 +962,7 @@
               <p id="dataExportText" class="text-xs text-ink/50 mb-2 leading-snug"></p>
               <button id="dataExportBtn" type="button" class="px-3 py-1.5 rounded-lg border border-ink/15 text-sm text-ink/60 hover:text-pine hover:border-pine transition"></button>
             </div>
-            <p data-tk="settings.system.resetHint" class="text-xs text-ink/40 mb-2">Resets the pinn. data stored on this device to the initial state.</p>
+            <p data-tk="settings.system.resetHint" class="text-xs text-ink/40 mb-2">Resets the Compartir data stored on this device to the initial state.</p>
             <button data-tk="settings.system.resetData" id="resetDataBtn" class="px-3 py-2 rounded-lg border border-ink/15 text-sm text-ink/60 hover:text-white hover:bg-red-500 hover:border-red-500 transition">Reset all data</button>
           </div>
           </div>
@@ -1020,7 +1020,7 @@
                 <p data-tk="account.dashDevices.subtitle" class="set-sub-title">Devices set up as family dashboard</p>
                 <div id="dashDevicesList" class="flex flex-col gap-1.5"></div>
               </div>
-              <p data-tk="dashc.noDevices" id="dashDevicesEmpty" class="hidden text-xs text-ink/50">No dashboard set up yet. Open pinn. on an iPad or a computer and set it up here.</p>
+              <p data-tk="dashc.noDevices" id="dashDevicesEmpty" class="hidden text-xs text-ink/50">No dashboard set up yet. Open Compartir on an iPad or a computer and set it up here.</p>
               </div>
             </details>
             <details class="set-nest" id="dashBgWrap">
@@ -1148,17 +1148,17 @@
     <details class="settings-accordion set-card" id="settingsGithubAccordion">
       <summary class="set-sum">
         <span class="set-ico">⭐</span>
-        <span class="set-head"><span class="sa-title">GitHub</span><small data-tk="settings.github.subtitle">Project page, report bugs, support pinn.</small></span>
+        <span class="set-head"><span class="sa-title">GitHub</span><small data-tk="settings.github.subtitle">Project page, report bugs, support Compartir.</small></span>
         <svg class="accordion-chevron w-3.5 h-3.5 text-ink/30 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"></polyline></svg>
       </summary>
       <div class="set-body">
-        <p data-tk="settings.github.intro" class="text-sm text-ink/70 leading-relaxed">pinn. is open source and free – no ads, no subscription. Your data stays on your own NAS.</p>
+        <p data-tk="settings.github.intro" class="text-sm text-ink/70 leading-relaxed">Compartir is open source and free – no ads, no subscription. Your data stays on your own NAS.</p>
         <p class="text-xs text-ink/40 mt-1.5"><span data-tk="settings.github.version">Version</span> <span id="githubVersionDisplay" class="font-mono text-ink/60"></span> · <span data-tk="settings.github.license">MIT licence</span></p>
         <div class="flex flex-wrap items-center gap-2 mt-3">
-          <a id="githubRepoLink" href="https://github.com/pinn-shost/pinn" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg border border-ink/15 text-sm text-ink/60 hover:text-pine hover:border-pine transition inline-flex items-center gap-1.5"><span data-tk="settings.github.project">Project on GitHub</span><span class="gh-ext" aria-hidden="true">↗</span></a>
-          <a id="githubIssuesLink" href="https://github.com/pinn-shost/pinn/issues" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg border border-ink/15 text-sm text-ink/60 hover:text-pine hover:border-pine transition inline-flex items-center gap-1.5"><span data-tk="settings.github.issues">Report a bug or suggest an idea</span><span class="gh-ext" aria-hidden="true">↗</span></a>
+          <a id="githubRepoLink" href="https://github.com/DanielAlvim/compartir" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg border border-ink/15 text-sm text-ink/60 hover:text-pine hover:border-pine transition inline-flex items-center gap-1.5"><span data-tk="settings.github.project">Project on GitHub</span><span class="gh-ext" aria-hidden="true">↗</span></a>
+          <a id="githubIssuesLink" href="https://github.com/DanielAlvim/compartir/issues" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg border border-ink/15 text-sm text-ink/60 hover:text-pine hover:border-pine transition inline-flex items-center gap-1.5"><span data-tk="settings.github.issues">Report a bug or suggest an idea</span><span class="gh-ext" aria-hidden="true">↗</span></a>
         </div>
-        <p data-tk="settings.github.star" class="text-[11px] text-ink/45 mt-2">Like pinn.? A ⭐ on GitHub helps others find it.</p>
+        <p data-tk="settings.github.star" class="text-[11px] text-ink/45 mt-2">Like Compartir? A ⭐ on GitHub helps others find it.</p>
 
         <div class="set-sub">
           <p data-tk="settings.github.support" class="set-sub-title">Support pinn.</p>

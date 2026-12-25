@@ -40,7 +40,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys("cs", {
   "security.locking": "Zamyká se …",
   "security.missing": "chybí v Home Assistant",
   "security.nameNeeded": "Zadej prosím název.",
-  "security.needHa": "Nejdřív připoj Home Assistant – pinn. odtud čte zařízení.",
+  "security.needHa": "Nejdřív připoj Home Assistant – Compartir odtud čte zařízení.",
   "security.newGroup": "Nová skupina",
   "security.noEntities": "V Home Assistant nenalezena žádná odpovídající zařízení. Tip: „Zobrazit všechna zařízení“.",
   "security.noGroups": "Zatím žádné skupiny. Příklad: „Okna“ se všemi okenními čidly.",

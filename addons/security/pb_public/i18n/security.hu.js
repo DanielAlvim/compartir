@@ -40,7 +40,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys("hu", {
   "security.locking": "Bezárás …",
   "security.missing": "hiányzik a Home Assistantból",
   "security.nameNeeded": "Kérjük, adj meg egy nevet.",
-  "security.needHa": "Először csatlakoztasd a Home Assistantot – a pinn. onnan olvassa az eszközöket.",
+  "security.needHa": "Először csatlakoztasd a Home Assistantot – a Compartir onnan olvassa az eszközöket.",
   "security.newGroup": "Új csoport",
   "security.noEntities": "Nem található megfelelő eszköz a Home Assistantban. Tipp: „Összes eszköz megjelenítése”.",
   "security.noGroups": "Még nincsenek csoportok. Példa: „Ablakok” az összes ablakérzékelővel.",

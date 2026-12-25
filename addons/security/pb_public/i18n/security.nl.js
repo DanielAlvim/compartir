@@ -40,7 +40,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys("nl", {
   "security.locking": "Wordt vergrendeld …",
   "security.missing": "ontbreekt in Home Assistant",
   "security.nameNeeded": "Voer een naam in.",
-  "security.needHa": "Verbind eerst Home Assistant – pinn. leest de apparaten daaruit.",
+  "security.needHa": "Verbind eerst Home Assistant – Compartir leest de apparaten daaruit.",
   "security.newGroup": "Nieuwe groep",
   "security.noEntities": "Geen passende apparaten gevonden in Home Assistant. Tip: ‘Alle apparaten tonen’.",
   "security.noGroups": "Nog geen groepen. Voorbeeld: ‘Ramen’ met alle raamsensoren.",

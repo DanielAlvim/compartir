@@ -11,7 +11,7 @@
 #  The values below and in the .env are only defaults now: whatever is saved in the wizard applies.
 #  First installation: sudo sh pinn-setup.sh (sorts all files and starts pinn.)
 #  Updates afterwards by button in pinn. (Settings → System) or, as before, with pinn-setup.sh.
-#  Project & guide: https://github.com/pinn-shost/pinn
+#  Project & guide: https://github.com/DanielAlvim/compartir
 # ─────────────────────────────────────────────────────────────
 x-pinn-config: &pinn-config
   DUCKDNS_SUBDOMAIN: ""                     # default – comes from the set-up in pinn.
@@ -375,7 +375,7 @@ services:
     restart: unless-stopped
     environment:
       <<: *backup-config
-      PINN_REPO: "pinn-shost/pinn"
+      PINN_REPO: "DanielAlvim/compartir"
     volumes:
       - ./:/projekt
       - /var/run/docker.sock:/var/run/docker.sock

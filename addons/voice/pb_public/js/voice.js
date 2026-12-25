@@ -46,7 +46,7 @@ function widgetLink(token, view, text) {
 function widgetScript(token, cfg) {
   const c = cfg || {};
   const conf = { events: !!c.events, tasks: !!c.tasks, household: !!c.household, house: !!c.house };
-  const tpl = String.raw`// pinn. widget for Scriptable (made in pinn.: Settings > Voice control > Widgets). One script = one widget.
+  const tpl = String.raw`// Compartir widget for Scriptable (made in Compartir: Settings > Voice control > Widgets). One script = one widget.
 const BASE = __BASE__;
 const TOKEN = __TOKEN__;
 const CFG = __CFG__;
@@ -55,7 +55,7 @@ const TICK = BASE + "/api/pinn/widget/tick?token=" + TOKEN;
 const BG = "#1C1C1E", WHITE = "#FFFFFF", GRAY = "#8E8E93", DONE = "#636366", ACCENT = __ACCENT__;
 const q = (args && args.queryParameters) || {};
 let note = "";
-// 1. Tap on a task: tick it off in pinn. (k = t, i = id of the task, d = 1 ticked / 0 open again)
+// 1. Tap on a task: tick it off in Compartir (k = t, i = id of the task, d = 1 ticked / 0 open again)
 if (q.k === "t" && q.i) {
   try {
     const r = new Request(TICK + "&kind=task&id=" + encodeURIComponent(q.i) + "&done=" + (q.d === "0" ? "0" : "1"));
@@ -145,7 +145,7 @@ function line(r) {
   row.addSpacer();
 }
 if (!d || !d.ok) {
-  line({ t: "pinn.", kind: "head" });
+  line({ t: "Compartir", kind: "head" });
   line({ t: (d && d.error) || "No connection", kind: "more" });
 } else if (lock) {
   const body = rows.filter(r => r.kind === "task" || r.kind === "event");
@@ -173,7 +173,7 @@ Script.complete();
 function widgetAccent() {
   let c = '';
   try { c = getComputedStyle(document.documentElement).getPropertyValue('--c-mustard').trim(); } catch (e) { c = ''; }
-  return /^#[0-9a-fA-F]{6}$/.test(c) ? c : '#A67B01';
+  return /^#[0-9a-fA-F]{6}$/.test(c) ? c : '#BF5517';
 }
 // Quick access widget (since 1.141.1, new look in 1.141.2): three tiles – lists/shopping, finances (currency sign of the
 // region), tasks. A tile opens pinn. on that page (link ?page=…, until 2.0.0 ?seite=, see openPageFromUrl in js/appstart.js). iOS opens such a
@@ -187,7 +187,7 @@ function widgetQuickScript() {
       { page: 'tasks', icon: 'checkmark', label: tk('nav.tasks') },
     ],
   };
-  const tpl = String.raw`// pinn. quick access for Scriptable (made in pinn.: Settings > Voice control > Widgets). Medium widget with three tiles.
+  const tpl = String.raw`// Compartir quick access for Scriptable (made in Compartir: Settings > Voice control > Widgets). Medium widget with three tiles.
 const BASE = __BASE__;
 const CFG = __CFG__;
 const TILE = "#2C2C2E", EDGE = "#3A3A3C", WHITE = "#FFFFFF", ACCENT = __ACCENT__;
@@ -221,7 +221,7 @@ function badge(parent, tile, size) {
   c.addSpacer();
 }
 if (fam.indexOf("accessory") === 0) {
-  const t = w.addText("pinn.");
+  const t = w.addText("Compartir");
   t.font = Font.boldSystemFont(14);
 } else if (fam === "small") {
   w.setPadding(10, 12, 10, 12);

@@ -94,10 +94,10 @@ function paCopy(v) {
   try { return JSON.parse(JSON.stringify(v)); } catch (e) { return null; }
 }
 function paOn(id, name, fn) {
-  if (!Object.prototype.hasOwnProperty.call(PA_EVENTS, name)) throw new Error('pinn.: unknown event "' + name + '"');
-  if (typeof fn !== 'function') throw new Error('pinn.: a function is needed for "' + name + '"');
+  if (!Object.prototype.hasOwnProperty.call(PA_EVENTS, name)) throw new Error('Compartir: unknown event "' + name + '"');
+  if (typeof fn !== 'function') throw new Error('Compartir: a function is needed for "' + name + '"');
   const perm = PA_EVENTS[name];
-  if (perm && !paCan(id, perm)) throw new Error('pinn.: add-on "' + id + '" needs the permission "' + perm + '" to listen to "' + name + '"');
+  if (perm && !paCan(id, perm)) throw new Error('Compartir: add-on "' + id + '" needs the permission "' + perm + '" to listen to "' + name + '"');
   (paListeners[name] = paListeners[name] || []).push({ id: id, fn: fn });
   return () => { paListeners[name] = (paListeners[name] || []).filter(l => l.fn !== fn); };
 }
@@ -181,10 +181,10 @@ function paApplyBadge(aid) {
 
 /* ---------- the api object of one add-on ---------- */
 function paNeed(id, perm, what) {
-  if (!paCan(id, perm)) throw new Error('pinn.: add-on "' + id + '" needs the permission "' + perm + '" for ' + what + ' (manifest "permissions")');
+  if (!paCan(id, perm)) throw new Error('Compartir: add-on "' + id + '" needs the permission "' + perm + '" for ' + what + ' (manifest "permissions")');
 }
 function paNoKids(what) {
-  if (paSafe(() => isCurrentUserGuest() || childLockActive(), false)) throw new Error('pinn.: ' + what + ' is not allowed for guests and child-locked profiles');
+  if (paSafe(() => isCurrentUserGuest() || childLockActive(), false)) throw new Error('Compartir: ' + what + ' is not allowed for guests and child-locked profiles');
 }
 function paTaskView(t) {
   if (!t) return null;
@@ -214,14 +214,14 @@ function paFreeze(o) {
 }
 function paApiFor(id) {
   id = String(id || '');
-  if (!/^[a-z][a-z0-9]{1,23}$/.test(id)) throw new Error('pinn.: pinnAddon.api needs the id of the add-on');
+  if (!/^[a-z][a-z0-9]{1,23}$/.test(id)) throw new Error('Compartir: pinnAddon.api needs the id of the add-on');
   // the routes of the add-on keep the ID it was called with (an add-on not adapted to 2.0.2 has them under its former ID)
   const base = '/api/pinn/' + id;
   id = paIdNew(id);
   if (paApis[base]) return paApis[base];
   const serverCall = async (method, path, body) => {
     path = String(path || '');
-    if (path && !/^\/[A-Za-z0-9/_.\-?=&%]*$/.test(path)) throw new Error('pinn.: invalid path "' + path + '"');
+    if (path && !/^\/[A-Za-z0-9/_.\-?=&%]*$/.test(path)) throw new Error('Compartir: invalid path "' + path + '"');
     const opt = { method: method, cache: 'no-store' };
     if (body !== undefined) { opt.headers = { 'Content-Type': 'application/json' }; opt.body = JSON.stringify(body); }
     const res = await apiFetch(base + path, opt);
@@ -318,7 +318,7 @@ function paApiFor(id) {
         paNoKids('tasks.add');
         o = o || {};
         const title = String(o.title || '').trim().slice(0, 200);
-        if (!title) throw new Error('pinn.: tasks.add needs a title');
+        if (!title) throw new Error('Compartir: tasks.add needs a title');
         const due = /^\d{4}-\d{2}-\d{2}$/.test(String(o.dueDate || '')) ? String(o.dueDate) : paIsoDay(new Date());
         const time = (s) => /^\d{2}:\d{2}$/.test(String(s || '')) ? String(s) : '';
         const ids = o.assignees === 'all' ? [TASK_ALL] : (Array.isArray(o.assignees) ? o.assignees.filter(x => memberById(x)) : []);
@@ -356,7 +356,7 @@ function paApiFor(id) {
       save: (key, payload) => {
         paNeed(id, 'calendar', 'calendar.save');
         paNoKids('calendar.save');
-        if (!/^[A-Za-z0-9_-]{1,60}$/.test(String(key || ''))) throw new Error('pinn.: calendar.save needs a key of letters, digits, "-" and "_"');
+        if (!/^[A-Za-z0-9_-]{1,60}$/.test(String(key || ''))) throw new Error('Compartir: calendar.save needs a key of letters, digits, "-" and "_"');
         return calAddonEventSave('pinn-' + id + '-' + key, payload);
       },
       remove: (key) => {
@@ -377,7 +377,7 @@ function paApiFor(id) {
         paNoKids('shopping.add');
         o = o || {};
         const name = String(o.name || '').trim().replace(/\s+/g, ' ').slice(0, 120);
-        if (!name) throw new Error('pinn.: shopping.add needs a name');
+        if (!name) throw new Error('Compartir: shopping.add needs a name');
         const listId = o.listId && getShoppingList(o.listId) ? o.listId : activeShoppingListId();
         const item = { id: 'si' + Date.now() + Math.random().toString(36).slice(2, 6), name: name, qty: String(o.qty || '').slice(0, 40), note: String(o.note || '').slice(0, 200),
           cat: paSafe(() => shoppingAutoCategory(name), '') || '', done: false, createdAt: Date.now(), listId: listId };
