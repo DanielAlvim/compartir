@@ -14,18 +14,19 @@ let expandedEventEl = null;
 function attachLongPress(el, getEvent) {
   let timer = null;
   let startX = 0, startY = 0, moved = false;
-  let fired = false;
+  let fired = false, held = false;
   const HOLD_MS = 480;
   const TOLERANCE = 12;
 
   el.addEventListener('pointerdown', (e) => {
     moved = false;
     fired = false;
+    held = false;
     startX = e.clientX; startY = e.clientY;
     clearTimeout(timer);
     timer = setTimeout(() => {
       if (!moved) {
-        fired = true;
+        fired = held = true;
         showEventDetail(getEvent(), el);
       }
     }, HOLD_MS);
@@ -44,6 +45,12 @@ function attachLongPress(el, getEvent) {
       // gesture.
       if (fired) { armCloseOnNextInteraction(); fired = false; }
     });
+  });
+  // Compartir: a plain click or tap opens the details too, not only a long press
+  el.addEventListener('click', () => {
+    if (held || moved) return;
+    showEventDetail(getEvent(), el);
+    armCloseOnNextInteraction();
   });
   // Prevents iOS from opening a context menu/text selection on a long press
   el.addEventListener('contextmenu', (e) => e.preventDefault());
