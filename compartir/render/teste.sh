@@ -33,8 +33,16 @@ docker stop -t 30 srv-b >/dev/null
 echo "4. falha brusca"; create 8100 FamiliaQuatro; sleep 6; docker kill srv-c >/dev/null; start srv-d 8101; up 8101 150
 T=$(login 8101 senha-inicial-1); has 8101 FamiliaUm srv-d; has 8101 FamiliaQuatro srv-d; docker stop -t 30 srv-d >/dev/null
 
-echo "5. nunca arrancar vazio"; SECRET=errado start srv-e 8102; sleep 25
-[ "$(docker inspect -f '{{.State.Running}}' srv-e)" = false ] || { echo "FALHOU: arrancou com chave errada"; exit 1; }; docker logs srv-e 2>&1 | tail -1
+echo "5. nunca arrancar vazio"
+refuses() {   # refuses <container> <port>: it must end by itself without ever answering
+  for i in $(seq 1 60); do
+    curl -fsS -m 1 "http://127.0.0.1:$2/api/health" >/dev/null 2>&1 && { echo "FALHOU: $1 arrancou"; docker logs "$1" 2>&1 | tail -15; exit 1; }
+    [ "$(docker inspect -f '{{.State.Running}}' "$1")" = false ] && { echo "  ok ao fim de ~${i}s: $(docker logs "$1" 2>&1 | grep ERRO | tail -1)"; docker logs "$1" 2>&1 | grep -q ERRO; return; }
+    sleep 1
+  done
+  echo "FALHOU: $1 nao desistiu"; docker logs "$1" 2>&1 | tail -15; exit 1
+}
+SECRET=errado start srv-e 8102; refuses srv-e 8102
 docker exec s3 sh -c 'rm -rf /s3/compartir/db'
-start srv-f 8103; sleep 25; [ "$(docker inspect -f '{{.State.Running}}' srv-f)" = false ] || { echo "FALHOU: arrancou vazio"; exit 1; }; docker logs srv-f 2>&1 | tail -1
+start srv-f 8103; refuses srv-f 8103
 echo "TUDO OK"
