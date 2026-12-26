@@ -370,6 +370,19 @@ function saveCalendar(e, body) {
     }
     return { calendars: listFor(e), id: rec.id, hint: notice };
 }
+// Compartir: a new family starts with one calendar for everybody - without any calendar no event can be created
+function seedFamily(familyId, userId, name) {
+    ensureSchema();
+    if (!ready() || $app.findRecordsByFilter(COL_CAL, "family = {:f}", "", 1, 0, { f: familyId }).length) return;
+    const rec = new Record(findCol(COL_CAL));
+    rec.set("family", familyId);
+    rec.set("owner", userId);
+    rec.set("name", name);
+    rec.set("color", COLORS[0]);
+    rec.set("shared", true);
+    $app.save(rec);
+}
+
 function findLinked(userId, source, href) {
     let recs = [];
     try { recs = $app.findRecordsByFilter(COL_CAL, "owner = {:u} && source = {:q}", "", 0, 0, { u: String(userId), q: String(source) }); } catch (e) { recs = []; }
@@ -1085,7 +1098,7 @@ function icsAllForFamily(familyId) {
 }
 
 module.exports = {
-    ensureSchema, ready, isPinnCalName, isPinnHref, listFor, saveCalendar, deleteCalendar, cleanupUser, cleanupFamily,
+    ensureSchema, ready, isPinnCalName, isPinnHref, listFor, saveCalendar, seedFamily, deleteCalendar, cleanupUser, cleanupFamily,
     createEvent, updateEvent, deleteEvent, rawEvent, mergeInto, icsAllForFamily, COLORS,
     // personal accounts + linked calendars (iCloud/Google)
     accountStatus, connectApple, connectCaldav, accountCalendars, startGoogle, disconnect, saveSelection, saveGoogleClient,

@@ -17,4 +17,3 @@ pb_public/vendor/SHA256SUMS
 *.part
 .DS_Store
 Thumbs.db
-/pb_public/.well-known/assetlinks.json

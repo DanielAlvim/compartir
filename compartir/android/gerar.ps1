@@ -35,4 +35,4 @@ Copy-Item "$PSScriptRoot\app\build\outputs\bundle\release\app-release.aab" "$out
 # The next upload needs a higher number
 $t = [IO.File]::ReadAllText($cfgFile); [IO.File]::WriteAllText($cfgFile, ($t -replace '(?m)^versionCode=\d+', "versionCode=$([int]$cfg.versionCode + 1)"))
 Write-Host "`nFeito: $out\$name.apk e .aab" -ForegroundColor Green
-Write-Host 'Corre agora ENVIAR_PARA_ORACLE.bat para o servidor reconhecer a app.'
+Write-Host 'Falta enviar pb_public\.well-known\assetlinks.json para o servidor, para ele reconhecer a app (ver GUIA.md).'

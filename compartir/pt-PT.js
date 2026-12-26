@@ -133,7 +133,8 @@ rules.push(s => s.replace(new RegExp(B + `(a|ao) se ([${L}]+[aei]r)` + E, 'g'), 
 /* 7. tidy up */
 rules.push(s => s.replace(/\bde a (sua|seu)/g, 'da $1').replace(/\ba a (sua) /g, 'à $1 ').replace(/\bem a (sua)/g, 'na $1').replace(/([Dd])efinições de definições/g, '$1efinições').replace(/([Dd])os bases/g, '$1as bases').replace(/  +/g, ' '));
 
-const convert = (s, key = '') => rules.reduce((t, r) => r(t, key), s);
+// "Só você vê" keeps its "você": without it the sentence means something else
+const convert = (s, key = '') => rules.reduce((t, r) => r(t, key), s.replace(/(só) você(?![a-zà-ú])/gi, '$1 \ue000')).replace(/\ue000/g, 'você');
 const conv = (v, key) => typeof v === 'string' ? convert(v, key) : Object.fromEntries(Object.entries(v).map(([k, x]) => [k, convert(x, key)]));
 module.exports = { convert, conv };
 if (require.main !== module) return;

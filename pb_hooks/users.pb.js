@@ -417,6 +417,7 @@ routerAdd("POST", "/api/pinn/users/delete", (e) => {
     let familyId = "";
     let step = "";
     const adminMember = "m" + Date.now();
+    let adminId = "";
     try {
         $app.runInTransaction((tx) => {
             step = srvMsg("srv.stepSaveFamily");
@@ -442,11 +443,13 @@ routerAdd("POST", "/api/pinn/users/delete", (e) => {
             u.set("member", adminMember);
             u.setPassword(adminPassword);
             tx.save(u);
+            adminId = u.id;
         });
     } catch (err) {
         console.log("[Families] Creating failed at \"" + step + "\": " + err.message);
         return e.json(400, require(`${__hooks}/pinn-routes.js`).answer(e, { error: srvMsg("srv.familyCreateFailed", { step: step, error: err.message }) }));
     }
+    try { require(`${__hooks}/pinn-calendars.js`).seedFamily(familyId, adminId, livingType === "shared_flat" ? "Casa" : "Família"); } catch (err) { console.log("[Families] First calendar not created: " + err.message); }
     return e.json(200, require(`${__hooks}/pinn-routes.js`).answer(e, { success: true, id: familyId, housing: require(`${__hooks}/pinn-routes.js`).value(e, "housing", livingType) }));
 }, $apis.requireAuth("profiles")));
 
