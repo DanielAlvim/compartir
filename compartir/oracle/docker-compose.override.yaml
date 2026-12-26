@@ -1,0 +1,17 @@
+# Compartir on a rented server (Oracle Cloud): Docker Compose adds this file to docker-compose.yaml by itself.
+services:
+  pocketbase:
+    environment:
+      PINN_HTTPS_PORT: "443"
+    # Unencrypted access only from the server itself (SSH tunnel), never from the internet
+    ports: !override
+      - "127.0.0.1:8090:80"
+  caddy:
+    ports: !override
+      - "443:443"
+      - "443:443/udp"
+  # Only useful at home; started with COMPOSE_PROFILES=casa
+  ha-netz:
+    profiles: ["casa"]
+  tailscale:
+    profiles: ["casa"]

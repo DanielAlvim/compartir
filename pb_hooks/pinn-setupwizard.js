@@ -266,7 +266,7 @@ function status() {
         boot: boot,
         families: families,
         haNetwork: haStatus(),
-        portDefault: PORT_STANDARD,
+        portDefault: /^\d{2,5}$/.test(env("PINN_HTTPS_PORT")) ? env("PINN_HTTPS_PORT") : PORT_STANDARD,   // Compartir: 443 on a rented server
     };
 }
 // Does pocketbase have to restart for the saved values? (only if a value differs from the running one)

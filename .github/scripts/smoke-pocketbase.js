@@ -59,6 +59,10 @@ async function main() {
   const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'pinn-pb-data-'));
   const args = ['serve', '--http=127.0.0.1:' + PORT, '--dir=' + dataDir,
     '--publicDir=' + path.join(ROOT, 'pb_public'), '--hooksDir=' + path.join(ROOT, 'pb_hooks'), '--hooksWatch=false'];
+  // Without a superuser PocketBase opens its installer page in the browser of the person running the test
+  const su = spawnSync(PB, ['superuser', 'upsert', 'smoke@example.com', require('crypto').randomBytes(18).toString('hex'),
+    '--dir=' + dataDir, '--hooksDir=' + path.join(dataDir, 'no-hooks')], { cwd: dataDir, encoding: 'utf8' });
+  if (su.status !== 0) { console.error((su.stdout || '') + (su.stderr || '')); console.error('could not create the test superuser'); process.exit(1); }
   console.log('starting: ' + path.basename(PB) + ' ' + args.join(' '));
   const pb = spawn(PB, args, { cwd: dataDir, env: Object.assign({}, process.env), stdio: ['ignore', 'pipe', 'pipe'] });
   let log = '';

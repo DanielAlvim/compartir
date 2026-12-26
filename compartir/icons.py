@@ -25,3 +25,11 @@ buf = io.BytesIO(); icon(192, .86, .2).save(buf, 'PNG', optimize=True)
 app = os.path.join(HERE, '..', 'src', 'parts', 'app.html'); t = open(app, encoding='utf8', newline='').read()
 t, n = re.subn(r'(pinn-logo-wrap self-center"><img src=")data:image/png;base64,[^"]+', lambda m: m[1] + 'data:image/png;base64,' + base64.b64encode(buf.getvalue()).decode(), t)
 assert n == 1; open(app, 'w', encoding='utf8', newline='').write(t)
+# Android app (compartir/android) and the square store icon
+AND = os.path.join(HERE, 'android'); RES = os.path.join(AND, 'app', 'src', 'main', 'res', 'drawable-nodpi')
+def bare(size, share):
+    im = Image.new('RGBA', (size, size), (0, 0, 0, 0)); w = int(size * share); s = sym.resize((w, round(w * sym.height / sym.width)), Image.LANCZOS)
+    im.alpha_composite(s, ((size - w) // 2, (size - s.height) // 2)); return im
+bare(432, .5).save(os.path.join(RES, 'ic_foreground.png'), optimize=True); bare(512, .8).save(os.path.join(RES, 'splash.png'), optimize=True)
+b.save(os.path.join(RES, 'badge.png'), optimize=True); icon(512, .78, 0).convert('RGB').save(os.path.join(AND, 'icone-play-512.png'), optimize=True)
+icon(256, .9, .18).save(os.path.join(HERE, 'windows', 'compartir.ico'), sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)])
