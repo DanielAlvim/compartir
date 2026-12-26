@@ -30,7 +30,7 @@ A Oracle pode recuperar máquinas gratuitas paradas: durante 7 dias, processador
 5. Cria a família e os dois perfis.
 
 ## 5. Apps
-1. Em `android\compartir.properties` escreve o endereço em `host=`, sem `https://`.
+1. Em `android`, copia `compartir.exemplo.properties` para `compartir.properties` e escreve o endereço em `host=`, sem `https://`. Este ficheiro fica só no teu PC.
 2. **Android:** `android\GERAR_APP.bat`. Resultado em `D:\16. Compartir\app-android`.
    A chave fica em `D:\16. Compartir\chaves`. **Guarda uma cópia dela e da palavra-passe**; nunca as ponhas no GitHub.
 3. **Windows:** `windows\GERAR_EXE.bat`. Resultado em `D:\16. Compartir\app-windows`. Copia a pasta inteira para o outro PC. O Windows pode avisar que o programa é de um editor desconhecido, porque não tem certificado pago.
