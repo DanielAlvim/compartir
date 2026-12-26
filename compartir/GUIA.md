@@ -13,7 +13,7 @@ Ordem: endereço → servidor → configuração → apps → Google Play. Os fi
    - Shape: **Ampere, VM.Standard.A1.Flex**, com **1 OCPU e 4 GB**. Confirma que diz *Always Free-eligible*.
    - Rede: cria uma nova, com IP público.
    - SSH: **Generate a key pair** e descarrega a **chave privada**. Guarda-a em `C:\Users\<o teu nome>\.ssh`; noutra pasta, o Windows pode recusá-la.
-   - Se aparecer *Out of capacity*, tenta outra *availability domain* ou mais tarde.
+   - Se aparecer *Out of capacity*, usa a shape **VM.Standard.E2.1.Micro** (1 GB, também *Always Free*); o instalador cria a memória de reserva. Ou tenta a Ampere mais tarde.
 3. Na rede da máquina (**Subnet > Security List > Add Ingress Rules**): origem `0.0.0.0/0`, protocolo TCP, porta de destino **443**. **Não abras a porta 8090.**
 4. Copia o **Public IP address**.
 

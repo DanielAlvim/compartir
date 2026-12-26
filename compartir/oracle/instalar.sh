@@ -3,6 +3,12 @@
 set -eu
 PKG=$1; DIR=/opt/compartir
 [ "$(id -u)" -eq 0 ] || { echo "Usa sudo."; exit 1; }
+# Small machine (VM.Standard.E2.1.Micro, 1 GB): 2 GB of swap, so that installing and backups do not run out of memory
+if [ "$(awk '/^MemTotal/{print $2}' /proc/meminfo)" -lt 2000000 ] && [ -z "$(swapon --show --noheadings)" ]; then
+  echo "A criar memoria de reserva (2 GB)..."
+  fallocate -l 2G /swapfile; chmod 600 /swapfile; mkswap /swapfile; swapon /swapfile
+  grep -q '^/swapfile ' /etc/fstab || echo '/swapfile none swap sw 0 0' >> /etc/fstab
+fi
 if ! docker compose version >/dev/null 2>&1; then
   echo "A instalar o Docker (alguns minutos)..."
   apt-get update -q; DEBIAN_FRONTEND=noninteractive apt-get install -yq docker.io docker-compose-v2
