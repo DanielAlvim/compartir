@@ -25,12 +25,12 @@ T=$(login 8099 senha-inicial-1); has 8099 FamiliaUm srv-b; has 8099 FamiliaDois 
 [ "$(docker exec srv-b cat /pb_data/storage/x/foto.txt)" = ola ] && echo "  ok: ficheiro enviado"
 docker exec srv-b test -L /pinn_konfig && echo "  ok: configuracao"
 
-echo "3. atualizacao: o novo arranca com o antigo ligado"; create 8099 FamiliaTres; start srv-c 8100; up 8100 120
+echo "3. atualizacao: o novo arranca com o antigo ligado"; create 8099 FamiliaTres; start srv-c 8100; up 8100 200
 T=$(login 8100 senha-inicial-1); has 8100 FamiliaTres srv-c
 curl -fsS -m 3 http://127.0.0.1:8099/api/health >/dev/null 2>&1 && { echo "FALHOU: o antigo continua a servir"; exit 1; }; echo "  ok: o antigo parou"
 docker stop -t 30 srv-b >/dev/null
 
-echo "4. falha brusca"; create 8100 FamiliaQuatro; sleep 6; docker kill srv-c >/dev/null; start srv-d 8101; up 8101 150
+echo "4. falha brusca"; create 8100 FamiliaQuatro; sleep 6; docker kill srv-c >/dev/null; start srv-d 8101; up 8101 200
 T=$(login 8101 senha-inicial-1); has 8101 FamiliaUm srv-d; has 8101 FamiliaQuatro srv-d; docker stop -t 30 srv-d >/dev/null
 
 echo "5. nunca arrancar vazio"

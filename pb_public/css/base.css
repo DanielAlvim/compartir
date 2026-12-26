@@ -249,6 +249,17 @@ input[type="date"], input[type="time"], input[type="datetime-local"], input[type
   opacity: 1;
   pointer-events: auto;
 }
+/* Compartir: buttons that are easy to hit with a finger (44 px), edit and delete clearly apart */
+#eventDetailPopover .ev-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-right: -16px; }
+#eventDetailPopover .ev-actions.hidden { display: none; }
+#eventDetailPopover .ev-actions button:not(.hidden) {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; margin: 0; padding: 0 12px;
+  font-size: 14px; text-decoration: none;
+  border: 1px solid currentColor; border-radius: 10px;
+}
+#eventDetailPopover #eventDetailDeleteBtn { margin-left: auto; }
+#closeEventDetailBtn { width: 36px; height: 36px; top: 4px; right: 4px; font-size: 18px; }
 
 /* ---------- Dark mode (coarse override layer) ---------- */
 /* Without this rule iOS briefly shows the default browser background of the <html> element

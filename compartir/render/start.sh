@@ -15,7 +15,7 @@ export RCLONE_CONFIG_SB_TYPE=s3 RCLONE_CONFIG_SB_PROVIDER=Other RCLONE_CONFIG_SB
   RCLONE_CONFIG_SB_ACCESS_KEY_ID="$SUPABASE_S3_KEY_ID" RCLONE_CONFIG_SB_SECRET_ACCESS_KEY="$SUPABASE_S3_SECRET" \
   RCLONE_CONFIG=/dev/null RCLONE_RETRIES=3 RCLONE_LOW_LEVEL_RETRIES=3 RCLONE_CONTIMEOUT=10s RCLONE_TIMEOUT=60s RCLONE_TRANSFERS=2 RCLONE_CHECKERS=4 RCLONE_BUFFER_SIZE=1M RCLONE_LOG_LEVEL=ERROR GOMEMLIMIT=300MiB
 R="sb:$B"; DATA=/pb_data; MARK=/tmp/copied; ID="$(date +%s)-$$-$(hostname)"
-FILTER="--exclude=/*.db --exclude=/*.db-* --exclude=/.*litestream/** --exclude=/types.d.ts --exclude=/backups/**"
+FILTER="--exclude=/*.db --exclude=/*.db-* --exclude=/.*litestream/** --exclude=/types.d.ts --exclude=/backups/** --exclude=/pinn_tiles/**"   # tiles = map cache, loads again
 cat > /tmp/litestream.yml <<Y
 dbs:
   - path: $DATA/data.db
@@ -38,7 +38,7 @@ rclone lsf --max-depth 1 "$R" >/dev/null || { echo "ERRO: sem acesso ao Supabase
 PREV=$(lock owner); put owner "$ID"
 if [ -n "$PREV" ] && [ "$(lock released)" != "$PREV" ]; then
   echo "O servidor anterior ainda nao entregou os dados - a aguardar"
-  for i in $(seq 1 15); do sleep 5; [ "$(lock released)" = "$PREV" ] && break; done
+  for i in $(seq 1 24); do sleep 5; [ "$(lock released)" = "$PREV" ] && break; done
 fi
 mkdir -p "$DATA"
 HAVE=$(lock initialized)   # set once a first copy of the database exists
@@ -58,7 +58,7 @@ APP=$!; RUN=1; OWN=1
 trap 'RUN=0' TERM INT
 copy_new() {
   touch "$MARK.new"
-  if [ -n "$(find "$DATA" -type f ! -name '*.db' ! -name '*.db-*' ! -path '*litestream/*' ! -path '*/backups/*' -newer "$MARK" 2>/dev/null | head -1)" ]; then
+  if [ -n "$(find "$DATA" -type f ! -name '*.db' ! -name '*.db-*' ! -path '*litestream/*' ! -path '*/backups/*' ! -path '*/pinn_tiles/*' -newer "$MARK" 2>/dev/null | head -1)" ]; then
     rclone copy $FILTER "$DATA" "$R/files" && mv "$MARK.new" "$MARK" || echo "Aviso: copia dos ficheiros falhou, nova tentativa a seguir"
   fi
 }
@@ -74,8 +74,9 @@ while [ "$RUN" = 1 ] && kill -0 "$APP" 2>/dev/null; do
   N=$((N + 1)); [ "$RUN" = 1 ] || break
   copy_new
   if [ -z "$HAVE" ] && [ $((N % 4)) = 0 ] && [ -n "$(rclone lsf "$R/db/" 2>/dev/null || true)" ]; then put initialized "$ID" && HAVE=1; fi
-  if [ $((N % 5)) = 0 ]; then
-    O=$(lock owner 2>/dev/null || true)
+  # once a minute and with a single request: this runs day and night. The wait above must stay longer than this.
+  if [ $((N % 12)) = 0 ]; then
+    O=$(rclone cat "$R/lock/owner" 2>/dev/null || true)
     if [ -n "$O" ] && [ "$O" != "$ID" ]; then OWN=0; echo "Outro servidor assumiu - a parar este"; break; fi
   fi
 done

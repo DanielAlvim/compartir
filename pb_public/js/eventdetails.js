@@ -150,7 +150,7 @@ function showEventDetail(ev, anchorEl) {
   let left = rect.left + rect.width / 2 - popW / 2;
   left = Math.max(8, Math.min(left, window.innerWidth - popW - 8));
   let top = rect.bottom + 10;
-  const estHeight = 140;
+  const estHeight = popover.offsetHeight; // Compartir: the real height, the buttons are larger now
   if (top + estHeight > window.innerHeight - 8) top = rect.top - 10 - estHeight;
   top = Math.max(8, top);
   popover.style.left = left + 'px';
