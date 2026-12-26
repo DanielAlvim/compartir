@@ -43,7 +43,8 @@ mkdir -p "$DATA"
 HAVE=$(lock initialized)   # set once a first copy of the database exists
 # A container that is started again still has its old files: the copy in Supabase counts
 if [ -n "$HAVE" ]; then rm -rf "$DATA"/data.db* "$DATA"/.data.db*; fi
-litestream restore -config /tmp/litestream.yml -if-db-not-exists -if-replica-exists "$DATA/data.db"
+litestream restore -config /tmp/litestream.yml -if-db-not-exists -if-replica-exists "$DATA/data.db" ||
+  { echo "ERRO: a base de dados guardada no Supabase nao pode ser lida. Nada foi iniciado."; exit 1; }
 if [ -n "$HAVE" ]; then
   [ -s "$DATA/data.db" ] || { echo "ERRO: ha dados guardados, mas nao foi possivel recupera-los. Nada foi iniciado."; exit 1; }
   rclone copy $FILTER "$R/files" "$DATA"
