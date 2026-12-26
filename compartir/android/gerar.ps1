@@ -19,7 +19,7 @@ try {
   $env:COMPARTIR_KEYSTORE = $store
   $sha = (& $keytool -J'-Duser.language=en' -list -v -keystore $store -storepass:env COMPARTIR_KEY_PASSWORD -alias compartir | Select-String 'SHA256: ([0-9A-F:]{95})').Matches
   if (-not $sha) { throw 'Palavra-passe errada ou chave ilegivel.' }
-  $prints = @($sha[0].Groups[1].Value); if ($cfg.playSha256) { $prints += $cfg.playSha256.ToUpper() }
+  $prints = @($sha[0].Groups[1].Value); $prints += @("$($cfg.playSha256)".ToUpper() -split '[,;\s]+' | Where-Object { $_ })
   foreach ($p in $prints) { if ($p -notmatch '^([0-9A-F]{2}:){31}[0-9A-F]{2}$') { throw "Impressao SHA-256 invalida: $p" } }
   Push-Location $PSScriptRoot
   try { & .\gradlew.bat clean assembleRelease bundleRelease lintVitalRelease --console=plain; if ($LASTEXITCODE) { throw 'A compilacao falhou.' } } finally { Pop-Location }
