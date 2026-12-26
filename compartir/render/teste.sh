@@ -1,10 +1,9 @@
 #!/bin/bash
-# Compartir - does the data survive on a host without a disk? Real containers, MinIO plays Supabase Storage. Runs in GitHub Actions.
+# Compartir - does the data survive on a host without a disk? Real containers, "rclone serve s3" plays Supabase Storage. Runs in GitHub Actions.
 set -euo pipefail
 docker network create ct >/dev/null
-docker run -d --name s3 --network ct -e MINIO_ROOT_USER=chave -e MINIO_ROOT_PASSWORD=segredo-de-teste minio/minio server /d >/dev/null
-sleep 3; docker run --rm --network ct --entrypoint sh minio/mc -c 'mc alias set m http://s3:9000 chave segredo-de-teste >/dev/null && mc mb m/compartir'
-U=http://127.0.0.1:8099
+docker run -d --name s3 --network ct --entrypoint sh ct -c 'mkdir -p /s3/compartir && exec rclone serve s3 --auth-key chave,segredo-de-teste --addr :9000 /s3' >/dev/null
+sleep 3
 start() { n=$1; port=$2; shift 2; docker run -d --name "$n" --network ct -p "$port:10000" -e SUPABASE_S3_ENDPOINT=http://s3:9000 -e SUPABASE_S3_REGION=us-east-1 \
   -e SUPABASE_S3_KEY_ID=chave -e SUPABASE_S3_SECRET="${SECRET:-segredo-de-teste}" -e PINN_ADMIN_SENHA=senha-inicial-1 --memory 512m "$@" ct >/dev/null; }
 up() { for i in $(seq 1 "${2:-60}"); do curl -fsS "http://127.0.0.1:$1/api/health" >/dev/null 2>&1 && { echo "  pronto em ~${i}s"; return; }; sleep 1; done; docker ps -a; for c in a b c d; do docker logs "$c" 2>&1 | tail -30; done; exit 1; }
@@ -36,6 +35,6 @@ T=$(login 8101 senha-inicial-1); has 8101 FamiliaUm d; has 8101 FamiliaQuatro d;
 
 echo "5. nunca arrancar vazio"; SECRET=errado start e 8102; sleep 25
 [ "$(docker inspect -f '{{.State.Running}}' e)" = false ] || { echo "FALHOU: arrancou com chave errada"; exit 1; }; docker logs e 2>&1 | tail -1
-docker run --rm --network ct --entrypoint sh minio/mc -c 'mc alias set m http://s3:9000 chave segredo-de-teste >/dev/null && mc rm -r --force m/compartir/db >/dev/null'
+docker exec s3 sh -c 'rm -rf /s3/compartir/db'
 start f 8103; sleep 25; [ "$(docker inspect -f '{{.State.Running}}' f)" = false ] || { echo "FALHOU: arrancou vazio"; exit 1; }; docker logs f 2>&1 | tail -1
 echo "TUDO OK"

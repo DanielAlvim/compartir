@@ -12,4 +12,12 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: docker build -f compartir/render/Dockerfile -t ct .
-      - run: bash compartir/render/teste.sh
+      - name: Os dados sobrevivem?
+        run: |
+          set +e
+          bash compartir/render/teste.sh > log 2>&1; C=$?
+          cat log
+          # the last lines also as a note, readable without signing in
+          M=$(tail -c 3500 log | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+          [ $C = 0 ] && echo "::notice::$M" || echo "::error::$M"
+          exit $C
