@@ -9,6 +9,7 @@
    Fails if:
    - PocketBase does not start with the hooks (or /api/health does not answer within 60 s),
    - the app page "/" is not served or its APP_VERSION differs from src/version.txt,
+   - the generated service worker /sw.js is not valid JavaScript (then no notifications and no offline start),
    - a route with a middleware (sign-in required) answers 404 – then PocketBase did not register it.
    Only reported (warning): public routes that answer 404, 5xx or time out (they may need a configuration or
    the internet), and start-up messages of the hooks that contain "fehlgeschlagen" / "failed" / "error". */
@@ -17,6 +18,7 @@
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
+const vm = require('vm');
 const { spawn, spawnSync } = require('child_process');
 const { ROOT, read } = require('./common');
 
@@ -93,6 +95,11 @@ async function main() {
     if (page.status !== 200) fail('"/" answered ' + page.status + ' instead of the app page');
     else if (!page.text.includes("const APP_VERSION = '" + version + "'")) fail('"/" does not contain APP_VERSION ' + version);
     else console.log('✓ app page served (version ' + version + ')');
+
+    // Compartir: the service worker is generated from a template string, so its syntax is only known once it is served
+    const worker = await request('GET', BASE + '/sw.js', 10000);
+    try { if (worker.status !== 200) throw new Error('answered ' + worker.status); new vm.Script(worker.text); console.log('✓ service worker is valid'); }
+    catch (e) { fail('"/sw.js": ' + e.message); }
 
     // 3) every route
     let ok = 0;

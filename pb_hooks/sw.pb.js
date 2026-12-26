@@ -325,8 +325,9 @@ async function showNextNotificationInner(event) {
   };
   // Picture preview (chat photo, only when the family chat is not end-to-end encrypted); only Android shows it
   const picture = msg.image || msg.bild;   // "bild" until 2.0.0
+  // (backslashes doubled: this file is a template string)
   // Chat preview and, since 2.2.0, the door picture of the add-on "homeassistant" (both with a short-lived key in the address)
-  if (picture && /^\/api\/pinn\/(chat\/vorschau|homeassistant\/picture)\?/.test(String(picture))) opts.image = picture;
+  if (picture && /^\\/api\\/pinn\\/(chat\\/vorschau|homeassistant\\/picture)\\?/.test(String(picture))) opts.image = picture;
   if (sos) {
     // Emergency call: stays until someone reacts, vibrates long and alerts again
     opts.requireInteraction = true;
