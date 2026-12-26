@@ -20,7 +20,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys("pt-PT", {
   "kid.hello": "Olá",
   "kid.howManyStarsTask": "Quantas estrelas uma tarefa rende (1–3) é definido em “Editar tarefas e períodos do dia”.",
   "kid.loadSuggestions": "Carregar sugestões",
-  "kid.mustLaterThan": "“{v}” precisa ser posterior a “{v2}”.",
+  "kid.mustLaterThan": "“{v}” precisa de ser posterior a “{v2}”.",
   "kid.needsHomeSettingsHome": "Precisa de uma casa (Definições → Casa).",
   "kid.next": "O que vem agora 🍽️",
   "kid.next2": "O que vem agora 🌈",

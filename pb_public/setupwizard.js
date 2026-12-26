@@ -1474,7 +1474,7 @@
     c_own_remote: "Não preciso, o meu endereço também funciona fora de casa",
 
     t_network: "Rede doméstica: endereço do NAS",
-    i_network: "O Compartir precisa saber em qual endereço o seu NAS está na rede de casa. Para que esse endereço nunca mude, o router o reserva de forma permanente.",
+    i_network: "O Compartir precisa de saber em qual endereço o seu NAS está na rede de casa. Para que esse endereço nunca mude, o router o reserva de forma permanente.",
     L_NAS_IP: "Endereço IP do NAS",
     g_network: [
       "Olhe a barra de endereço do navegador: se aparecer algo como `http://192.168.178.20:8090`, o número antes dos dois pontos já é o endereço IP do NAS.",
@@ -1498,7 +1498,7 @@
       "O token é como uma palavra-passe – não o partilhe. Se isso aconteceu, toque em “recreate token” em duckdns.org e indique aqui o novo token.",
     ],
     test_duckdns_ok: "O DuckDNS aceitou o endereço ✓ – {0} agora aponta para o seu NAS ({1}).",
-    test_duckdns_rejected: "O DuckDNS recusou. Verifique o subdomínio e o token – o subdomínio precisa existir na sua conta do DuckDNS.",
+    test_duckdns_rejected: "O DuckDNS recusou. Verifique o subdomínio e o token – o subdomínio precisa de existir na sua conta do DuckDNS.",
     test_duckdns_network: "Não é possível aceder a duckdns.org a partir do NAS. O NAS tem acesso à internet?",
     test_duckdns_missing: "Indique o subdomínio e o token.",
     test_duckdns_invalid: "O subdomínio ou o token não parecem corretos.",
@@ -5556,8 +5556,8 @@
     '.ps-choice.on{border-color:var(--c-pine,#006F6E);background:color-mix(in srgb,var(--c-pine,#006F6E) 7%,transparent)}' +
     '.ps-radio{font-size:1rem;line-height:1.3;color:var(--c-pine,#006F6E)}html.dark .ps-radio{color:#8cc6da}' +
     '.ps-dim{opacity:.65;font-size:.92em}' +
-    '.ps-langs{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}' +
-    '.ps-lang{display:flex;align-items:center;gap:.6rem;border:1.5px solid rgba(37,35,31,.12);border-radius:.85rem;padding:.8rem .9rem;background:transparent;color:inherit;font-size:.95rem;font-weight:500;cursor:pointer;font-family:inherit}' +
+    '.ps-langs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}' +
+    '.ps-lang{text-align:left;overflow-wrap:anywhere;display:flex;align-items:center;gap:.6rem;border:1.5px solid rgba(37,35,31,.12);border-radius:.85rem;padding:.8rem .9rem;background:transparent;color:inherit;font-size:.95rem;font-weight:500;cursor:pointer;font-family:inherit}' +
     'html.dark .ps-lang{border-color:rgba(255,255,255,.14)}' +
     '.ps-lang.on{border-color:var(--c-pine,#006F6E);background:color-mix(in srgb,var(--c-pine,#006F6E) 7%,transparent)}' +
     '.ps-lang svg{width:30px;height:20px;border-radius:3px;flex-shrink:0;box-shadow:0 0 0 1px rgba(0,0,0,.08)}' +

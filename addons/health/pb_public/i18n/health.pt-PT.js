@@ -102,7 +102,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys("pt-PT", {
   "gh.remind.everyOpt": "{min} min",
   "gh.remind.from": "Das",
   "gh.remind.handsOn": "Lembrar de lavar as mãos",
-  "gh.remind.hint": "O lembrete chega como notificação push nos dispositivos da própria pessoa. As notificações precisam estar ativadas lá. Os horários valem no fuso horário dos dispositivos (horário de verão e de inverno incluídos).",
+  "gh.remind.hint": "O lembrete chega como notificação push nos dispositivos da própria pessoa. As notificações precisam de estar ativadas lá. Os horários valem no fuso horário dos dispositivos (horário de verão e de inverno incluídos).",
   "gh.remind.medsOn": "Lembrar da toma",
   "gh.remind.parents": "Lembrar também os pais (com o nome da criança)",
   "gh.remind.times": "Horários",

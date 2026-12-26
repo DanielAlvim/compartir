@@ -13,7 +13,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys("pt-PT", {
   "voice.and3": "Em “Resposta”, escolha <b>mostrar como diálogo</b> e coloque o atalho no ecrã principal.",
   "voice.childLockListDaily": "Com o controlo parental, a lista e a visão geral do dia só podem ser lidas em voz alta.",
   "voice.copyingNotPossiblePlease": "Não foi possível copiar – selecione o link.",
-  "voice.createNewLinkOld": "Criar um novo link? O antigo deixa de funcionar – o atalho precisa ser atualizado.",
+  "voice.createNewLinkOld": "Criar um novo link? O antigo deixa de funcionar – o atalho precisa de ser atualizado.",
   "voice.hookMissing": "pb_hooks/sprache.pb.js está a faltar no servidor",
   "voice.inputVar": "Entrada",
   "voice.ios1": "Copie o link acima e abra a app <b>Atalhos</b> → <b>+</b> (novo atalho).",

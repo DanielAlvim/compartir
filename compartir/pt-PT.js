@@ -127,6 +127,9 @@ rules.push((s, key) => {
 /* "O telemóvel se liga" -> "liga-se", unless a word before it keeps the pronoun in front */
 const ATTRACT = new RegExp(B + '(que|não|se|quando|como|onde|já|também|só|ainda|para|sem|ao|nunca|sempre|tudo|todos|todas|ninguém|nada|quem|enquanto|assim|aqui|ali|talvez|caso|porque|qual|quais|mal|nem|cada|até|por|de|a)' + E, 'i');
 rules.push(s => s.split(/([.!?:;–(,\n…]|→| e )/).map(c => c.replace(new RegExp(`^(.*[${L}A-ZÀ-Þ}”»] )se ([${L}]{3,}(?:a|e|am|em|ou|iu|eu))${E}`), (m, a, v) => ATTRACT.test(a) || /^(for|fosse|tiver|houver|esteja|quiser|desse|esse|sobre|nenhum|algum|uma|ele|ela|quem|sempre|este|isso|hoje)/.test(v) ? m : a + v + '-se')).join(''));
+rules.push(s => s.replace(new RegExp(B + `(a|ao) se ([${L}]+[aei]r)` + E, 'g'), '$1 $2-se')
+  .replace(/\b(precisa|precisam) (?=(ser|ter|estar|existir|saber)\b)/g, '$1 de ')
+  .replace(/primeiro login/g, 'primeiro início de sessão').replace(/^(📱 )?Meus aparelhos/u, '$1Os meus aparelhos').replace(/^Minha caixa$/, 'A minha caixa'));
 /* 7. tidy up */
 rules.push(s => s.replace(/\bde a (sua|seu)/g, 'da $1').replace(/\ba a (sua) /g, 'à $1 ').replace(/\bem a (sua)/g, 'na $1').replace(/([Dd])efinições de definições/g, '$1efinições').replace(/([Dd])os bases/g, '$1as bases').replace(/  +/g, ' '));
 

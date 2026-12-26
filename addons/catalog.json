@@ -54,7 +54,7 @@
         "fi": "Uni ennustetuilla päiväuni-ikkunoilla, imetys ja pullo, vaipat, kasvu (WHO) – vauvoille ja taaperoille.",
         "hu": "Alvás előre jelzett szunyókálási ablakokkal, szoptatás és cumisüveg, pelenkák, növekedés (WHO) – babáknak és kisgyerekeknek."
       },
-      "sha256": "10878511f5266f72f85b5a49c730de470ee4d6b0ddbda880d7021316e2e94c30"
+      "sha256": "42da6e14f1cd0bbdbed870126703a0d8422c950ddea520c95db2d494c67f6195"
     },
     {
       "id": "board",
@@ -217,7 +217,7 @@
         "fi": "Terveyssivu jokaiselle: juominen, lääkkeet varastoineen, rokotukset, lääkäriajat, tarkastukset ja muuta – pikakuvakkeilla ja push-muistutuksilla. Hätäkortti säilyy aina.",
         "hu": "Egészségoldal mindenkinek: folyadékbevitel, gyógyszerek készlettel, oltások, orvosi időpontok, szűrések és még több – gyorsgombokkal és push-emlékeztetőkkel. A segélykártya mindig megmarad."
       },
-      "sha256": "1f17b010a02dc969316958f9c9f953c0e09946a36a48f2e56e616f4e868a64fe",
+      "sha256": "30fcf8320a50b0bc92ac1459c6d56df74270e68098036fbd2ecff532a8a5ba40",
       "former": "gesundheit"
     },
     {
@@ -272,7 +272,7 @@
         "fi": "Asunto tai talo – vuokralla, omistuksessa tai vuokrattuna: viat, kulut ja remontit, mittarilukemat ennusteineen, huoltosuunnitelma, puutarha ja kasvit, avaimet ja asiakirjat.",
         "hu": "Lakás vagy ház – bérelt, saját vagy kiadott: hibák, költségek és felújítás, mérőállások előrejelzéssel, karbantartási terv, kert és növények, kulcsok és dokumentumok."
       },
-      "sha256": "abf6c06889072e7efd1f76447240c7c70afba9baf452d651d9d32efc6e80a8b5",
+      "sha256": "77fb723ca3ddceb6f9958cdb9889b52d00b32e0b9a6b420e2180c2616fb011b7",
       "former": "zuhause"
     },
     {
@@ -381,7 +381,7 @@
         "fi": "Värikäs tehtäväsivu lapsille – vuorokaudenajan mukaan, äänillä ja konfeteilla. Lisäksi tähtiä kerättäväksi ja vaihdettavaksi palkintoihin. Taskuraha pysyy Taloudessa.",
         "hu": "Színes feladatoldal gyerekeknek – napszak szerint, hanggal és konfettivel. Emellett gyűjthető csillagok, amelyeket jutalmakra lehet beváltani. A zsebpénz a Pénzügyekben marad."
       },
-      "sha256": "7dbfbd68c86a4fb6a66d2d80ba67b02bc5d1289d94bf4aa841a6908ca50a5698",
+      "sha256": "ae2891ca40a94a15bf9ac2d1b9d9556956217f941642836331ae4ef309c4fbab",
       "former": "kinder"
     },
     {
@@ -491,7 +491,7 @@
         "fi": "Perhekartta reaaliaikaisilla sijainneilla, paikat push-ilmoituksella saapuessa ja lähtiessä, ”Olen matkalla kotiin”, ”Missä olet?”, kaupat osoitteineen ja GPS-paikantimet – SOS jää pinn.iin.",
         "hu": "Családi térkép élő helyzettel, helyek push-értesítéssel érkezéskor és távozáskor, „Úton vagyok haza”, „Hol vagy?”, címmel ellátott boltok és GPS-nyomkövetők – az SOS a Compartir-ben marad."
       },
-      "sha256": "4e4bb2985e391120be2ebe91d7cef16b250a3d0e0db38946eda742e20b537265",
+      "sha256": "2a6136a8304ef64ad9fb832189ec8e31e7275b2beca4fa5a783cd5eb586fdb51",
       "former": "ortung"
     },
     {
@@ -931,7 +931,7 @@
         "fi": "Siri- ja Android-pikakomennot (”maito ostoslistalle”), widgetit iPhonelle ja Androidille sekä Apple Watch – henkilökohtaisen linkin kautta.",
         "hu": "Siri- és Android-parancsok („tej a bevásárlólistára”), widgetek iPhone-ra és Androidra, valamint Apple Watch – személyes linken keresztül."
       },
-      "sha256": "8a2d473b850a03bed1f06c2bb9c1769a9dc91839460afc9aa639ed48299be55e",
+      "sha256": "d10ee2f0bacc3dbc395ecc116bac4f6ea1d99ba91d33419eea6960fea1938a50",
       "former": "sprache"
     }
   ]

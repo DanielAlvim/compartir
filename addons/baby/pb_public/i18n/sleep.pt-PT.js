@@ -34,7 +34,7 @@ SL_I18N.keys('pt-PT', {
   "kid.lead": "Quando",
   "kid.leadMin": "{n} min antes",
   "kid.leadOpen": "Quando a janela abre",
-  "kid.notifyHint": "Só para o seu perfil. As notificações push precisam estar ativadas no dispositivo.",
+  "kid.notifyHint": "Só para o seu perfil. As notificações push precisam de estar ativadas no dispositivo.",
   "kid.confirmDelete": "Apagar “{name}” com todos os registos de sono?",
   "ring.label": "Sono de hoje",
   "state.awake": "Acordado há",
