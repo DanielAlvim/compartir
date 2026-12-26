@@ -6,7 +6,8 @@
 # It never starts with an empty database if there should be one: rather no server than lost data.
 set -eu
 for V in SUPABASE_S3_ENDPOINT SUPABASE_S3_REGION SUPABASE_S3_KEY_ID SUPABASE_S3_SECRET; do
-  eval "X=\${$V:-}"; [ -n "$X" ] || { echo "ERRO: falta o valor $V nas definicoes do alojamento."; exit 1; }
+  # spaces and quotes that came along when pasting are dropped
+  eval "X=\${$V:-}"; X=$(printf %s "$X" | tr -d '[:space:]"'); eval "$V=\$X"; [ -n "$X" ] || { echo "ERRO: falta o valor $V nas definicoes do alojamento."; exit 1; }
 done
 B="${SUPABASE_BUCKET:-compartir}"; export PORT="${PORT:-10000}"
 export RCLONE_CONFIG_SB_TYPE=s3 RCLONE_CONFIG_SB_PROVIDER=Other RCLONE_CONFIG_SB_FORCE_PATH_STYLE=true RCLONE_CONFIG_SB_NO_CHECK_BUCKET=true \
