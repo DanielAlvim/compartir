@@ -1,0 +1,15 @@
+name: Compartir no Render
+on:
+  push:
+    paths: ['compartir/render/**', 'docker/entrypoint.sh', 'pb_hooks/pinn-users.js', '.github/workflows/render.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dados:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker build -f compartir/render/Dockerfile -t ct .
+      - run: bash compartir/render/teste.sh

@@ -42,4 +42,4 @@ elif [ "$PUID" != 0 ]; then
   fi
 fi
 # shellcheck disable=SC2086
-exec $AS pocketbase serve --http=0.0.0.0:80 --dir=/pb_data --publicDir=/pb_public --hooksDir=/pb_hooks --hooksWatch=false
+exec $AS pocketbase serve --http=0.0.0.0:${PORT:-80} --dir=/pb_data --publicDir=/pb_public --hooksDir=/pb_hooks --hooksWatch=false

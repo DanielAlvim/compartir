@@ -1,0 +1,22 @@
+# Render (free): New > Blueprint > this repository. The values with "sync: false" are asked for once and are stored only at Render.
+services:
+  - type: web
+    name: compartir
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./compartir/render/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeployTrigger: 'off'
+    envVars:
+      - key: SUPABASE_S3_ENDPOINT
+        sync: false
+      - key: SUPABASE_S3_REGION
+        sync: false
+      - key: SUPABASE_S3_KEY_ID
+        sync: false
+      - key: SUPABASE_S3_SECRET
+        sync: false
+      - key: PINN_ADMIN_SENHA
+        sync: false

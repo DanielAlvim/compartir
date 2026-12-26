@@ -393,7 +393,9 @@ function ensureSchema() {
                     rec.set("username", "Admin");
                     rec.set("role", "main_admin");
                     rec.set("mustChangePassword", true);
-                    rec.setPassword("Admin");
+                    // Compartir: a rented server has no home network, and "Admin" never works from the internet - its start password comes from the hosting
+                    const start = String($os.getenv("PINN_ADMIN_SENHA") || "").trim();
+                    rec.setPassword(start.length >= 8 ? start : "Admin");
                     $app.save(rec);
                     console.log("[Families] Main admin \"Admin\" created (the password must be changed at the first sign-in).");
                 }
