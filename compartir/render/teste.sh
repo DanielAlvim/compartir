@@ -19,7 +19,7 @@ create 8099 FamiliaUm; docker exec srv-a sh -c 'mkdir -p /pb_data/storage/x && e
 docker stats --no-stream --format '  memoria: {{.MemUsage}}' srv-a; sleep 25
 
 echo "2. adormecer (paragem normal) e acordar noutro disco"; create 8099 FamiliaDois
-time docker stop -t 30 srv-a >/dev/null; docker logs srv-a 2>&1 | grep -q "Dados entregues" || { docker logs srv-a | tail -30; exit 1; }
+time docker stop -t 30 srv-a >/dev/null; docker logs srv-a 2>&1 | grep "Dados entregues" >/dev/null || { docker logs srv-a | tail -30; exit 1; }
 start srv-b 8099; docker rm srv-a >/dev/null 2>&1 || true; up 8099
 T=$(login 8099 senha-inicial-1); has 8099 FamiliaUm srv-b; has 8099 FamiliaDois srv-b
 [ "$(docker exec srv-b cat /pb_data/storage/x/foto.txt)" = ola ] && echo "  ok: ficheiro enviado"
@@ -37,7 +37,7 @@ echo "5. nunca arrancar vazio"
 refuses() {   # refuses <container> <port>: it must end by itself without ever answering
   for i in $(seq 1 60); do
     curl -fsS -m 1 "http://127.0.0.1:$2/api/health" >/dev/null 2>&1 && { echo "FALHOU: $1 arrancou"; docker logs "$1" 2>&1 | tail -15; exit 1; }
-    [ "$(docker inspect -f '{{.State.Running}}' "$1")" = false ] && { echo "  ok ao fim de ~${i}s: $(docker logs "$1" 2>&1 | grep ERRO | tail -1)"; docker logs "$1" 2>&1 | grep -q ERRO; return; }
+    [ "$(docker inspect -f '{{.State.Running}}' "$1")" = false ] && { M=$(docker logs "$1" 2>&1 | grep ERRO) || { echo "FALHOU: parou sem explicar"; docker logs "$1" 2>&1 | tail -15; exit 1; }; echo "  ok ao fim de ~${i}s: $M"; return; }
     sleep 1
   done
   echo "FALHOU: $1 nao desistiu"; docker logs "$1" 2>&1 | tail -15; exit 1
