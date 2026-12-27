@@ -508,16 +508,16 @@ function renderDayView() {
   // than in its own appointments tab - so ALWAYS the short format there, also on the iPad
   // (which counts as "not mobile" according to isMobile(), but still has little space in the overview).
   const periodLabelEl = document.getElementById('periodLabel');
-  if (isMobile()) {
+  if (isMobile() && window.innerWidth < 640) {
     // Two lines instead of a too narrow one-line short form: "Sa. 19." on top, month centred below.
     const weekdayShort = d.toLocaleDateString(sysLocale(), { weekday: 'short' });
     const monthShort = d.toLocaleDateString(sysLocale(), { month: 'short' });
     periodLabelEl.classList.remove('truncate');
-    periodLabelEl.innerHTML = `<span class="block leading-tight">${weekdayShort} ${d.getDate()}.</span><span class="block leading-tight">${monthShort}</span>`;
+    periodLabelEl.innerHTML = `<span class="block leading-tight">${weekdayShort} ${d.getDate()}${/^pt/i.test(sysLocale()) ? '' : '.'}</span><span class="block leading-tight">${monthShort}</span>`;
   } else {
     periodLabelEl.classList.add('truncate');
-    periodLabelEl.textContent = currentView === 'overview'
-      ? d.toLocaleDateString(sysLocale(), { weekday: 'short', day: 'numeric', month: 'short' })
+    periodLabelEl.textContent = currentView === 'overview' || isMobile()
+      ? d.toLocaleDateString(sysLocale(), { weekday: 'short', day: 'numeric', month: /^pt/i.test(sysLocale()) ? 'long' : 'short' })
       : d.toLocaleDateString(sysLocale(), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   }
 

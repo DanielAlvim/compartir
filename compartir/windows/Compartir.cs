@@ -33,6 +33,10 @@ static class Program {
 class Window : Form {
     static readonly Uri Home = new Uri(Config.Url);
     readonly WebView2 web = new WebView2 { Dock = DockStyle.Fill };
+    // Covers the host's own "waking up" page until the page shown is really Compartir
+    readonly Label cover = new Label { Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleCenter, Font = new Font("Segoe UI", 16f), ForeColor = Color.FromArgb(0x00, 0x6F, 0x6E), BackColor = Color.FromArgb(0xFF, 0xFB, 0xFB), Text = "A ligar ao Compartir…" };
+    readonly System.Windows.Forms.Timer slow = new System.Windows.Forms.Timer { Interval = 6000 };
+    int waits;
 
     public Window() {
         Text = "Compartir";
@@ -43,6 +47,11 @@ class Window : Form {
         Size = new Size(Math.Min(1280, area.Width), Math.Min(860, area.Height));
         StartPosition = FormStartPosition.CenterScreen;
         Controls.Add(web);
+        Controls.Add(cover);
+        cover.BringToFront();
+        // After 6 s explain the wait; after 3 min show whatever is there, so that a fault never stays hidden
+        slow.Tick += (s, a) => { if (++waits == 1) cover.Text = "A ligar ao Compartir…\n\nO servidor estava a descansar.\nPode demorar cerca de um minuto."; else if (waits >= 30) Uncover(); };
+        FormClosed += (s, a) => slow.Dispose();
         Load += Start;
     }
 
@@ -64,12 +73,18 @@ class Window : Form {
             FormBorderStyle = core.ContainsFullScreenElement ? FormBorderStyle.None : FormBorderStyle.Sizable;
             WindowState = core.ContainsFullScreenElement ? FormWindowState.Maximized : FormWindowState.Normal;
         };
+        core.DOMContentLoaded += async (s, a) => {
+            try { if (await core.ExecuteScriptAsync("document.title.indexOf('Compartir') === 0") == "true") Uncover(); } catch (Exception) { Uncover(); }
+        };
         core.NavigationCompleted += (s, a) => {
             if (a.IsSuccess || a.WebErrorStatus == CoreWebView2WebErrorStatus.OperationCanceled || a.HttpStatusCode != 0) return;
-            if (MessageBox.Show("Sem ligação ao Compartir. Verifica a internet.", "Compartir", MessageBoxButtons.RetryCancel, MessageBoxIcon.Warning) == DialogResult.Retry) core.Navigate(Home.AbsoluteUri);
+            if (MessageBox.Show("Sem ligação ao Compartir. Verifica a internet.", "Compartir", MessageBoxButtons.RetryCancel, MessageBoxIcon.Warning) == DialogResult.Retry) core.Navigate(Home.AbsoluteUri); else Uncover();
         };
+        slow.Start();
         core.Navigate(Home.AbsoluteUri);
     }
+
+    void Uncover() { slow.Stop(); cover.Visible = false; }
 
     static bool IsOwn(string uri) {
         Uri u;
