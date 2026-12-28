@@ -46,6 +46,7 @@ HAVE=$(lock initialized)   # set once a first copy of the database exists
 if [ -n "$HAVE" ]; then rm -rf "$DATA"/data.db* "$DATA"/.data.db*; fi
 litestream restore -config /tmp/litestream.yml -if-db-not-exists -if-replica-exists "$DATA/data.db" ||
   { echo "ERRO: a base de dados guardada no Supabase nao pode ser lida. Nada foi iniciado."; exit 1; }
+. /usr/local/bin/compartir-anexos; attachments
 if [ -n "$HAVE" ]; then
   [ -s "$DATA/data.db" ] || { echo "ERRO: ha dados guardados, mas nao foi possivel recupera-los. Nada foi iniciado."; exit 1; }
   rclone copy $FILTER "$R/files" "$DATA"
@@ -57,10 +58,11 @@ touch "$MARK"
 
 litestream replicate -config /tmp/litestream.yml -exec /usr/local/bin/pinn-start &
 APP=$!; RUN=1; OWN=1
+SKIP=/none; [ "$COMPARTIR_ANEXOS" = 0 ] || SKIP="$DATA/storage/*"
 trap 'RUN=0' TERM INT
 copy_new() {
   touch "$MARK.new"
-  if [ -n "$(find "$DATA" -type f ! -name '*.db' ! -name '*.db-*' ! -path '*litestream/*' ! -path '*/backups/*' ! -path '*/pinn_tiles/*' -newer "$MARK" 2>/dev/null | head -1)" ]; then
+  if [ -n "$(find "$DATA" -type f ! -name '*.db' ! -name '*.db-*' ! -path '*litestream/*' ! -path '*/backups/*' ! -path '*/pinn_tiles/*' ! -path "$SKIP" -newer "$MARK" 2>/dev/null | head -1)" ]; then
     rclone copy $FILTER "$DATA" "$R/files" && mv "$MARK.new" "$MARK" || echo "Aviso: copia dos ficheiros falhou, nova tentativa a seguir"
   fi
 }

@@ -33,7 +33,16 @@ docker stop -t 30 srv-b >/dev/null
 echo "4. falha brusca"; create 8100 FamiliaQuatro; sleep 6; docker kill srv-c >/dev/null; start srv-d 8101; up 8101 200
 T=$(login 8101 senha-inicial-1); has 8101 FamiliaUm srv-d; has 8101 FamiliaQuatro srv-d; docker stop -t 30 srv-d >/dev/null
 
-echo "5. nunca arrancar vazio"
+echo "5. anexos diretos: ligar, arrancar sem os descarregar, desligar"
+start srv-g 8104 -e ANEXOS_DIRETOS=1; up 8104 200
+[ "$(docker exec s3 cat /s3/compartir-anexos/x/foto.txt)" = ola ] || { echo "FALHOU: o anexo nao mudou"; docker logs srv-g | tail -20; exit 1; }
+docker exec srv-g test ! -e /pb_data/storage/x || { echo "FALHOU: o arranque descarregou anexos"; exit 1; }
+T=$(login 8104 senha-inicial-1); has 8104 FamiliaQuatro srv-g; docker stop -t 30 srv-g >/dev/null
+docker exec s3 test -e /s3/compartir/files/storage/x/foto.txt || { echo "FALHOU: a copia antiga desapareceu"; exit 1; }
+start srv-h 8105; up 8105 200; [ "$(docker exec srv-h cat /pb_data/storage/x/foto.txt)" = ola ] || { echo "FALHOU: o anexo nao voltou"; exit 1; }
+docker stop -t 30 srv-h >/dev/null; echo "  ok: mudam, ficam fora do arranque e voltam"
+
+echo "6. nunca arrancar vazio"
 refuses() {   # refuses <container> <port>: it must end by itself without ever answering
   for i in $(seq 1 60); do
     curl -fsS -m 1 "http://127.0.0.1:$2/api/health" >/dev/null 2>&1 && { echo "FALHOU: $1 arrancou"; docker logs "$1" 2>&1 | tail -15; exit 1; }

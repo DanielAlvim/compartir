@@ -46,6 +46,7 @@ RUN set -e; cd /tmp; \
     grep " $F\$" checksums.txt | sha256sum -c -; \
     tar -xzf "$F" -C /usr/local/bin litestream; rm -f /tmp/*; litestream version
 
+COPY compartir/render/anexos.sh /usr/local/bin/compartir-anexos
 COPY compartir/render/start.sh /usr/local/bin/compartir-start
 RUN chmod +x /usr/local/bin/compartir-start
 # Render sits behind Cloudflare: both may name the real visitor

@@ -47,6 +47,9 @@ function Restore-Database($db) {
 }
 function Get-Copies { @(Get-ChildItem $copies -Directory | Where-Object { $_.Name -match '^\d{4}-\d\d-\d\d_\d{6}$' } | Sort-Object Name) }
 
+# attachments in their own bucket (compartir/render/anexos.sh)?
+function Test-Direct { $l = & $rclone lsf "$r/lock"; if ($LASTEXITCODE) { throw 'O acesso ao Supabase falhou (lock).' }; @($l) -contains 'anexos' }
+
 function Save-Copy {
   Clear-Work; $last = Get-Copies | Select-Object -Last 1
   Write-Host 'A copiar a base de dados ...'; New-Item -ItemType Directory "$tmp\copia\ficheiros" | Out-Null
@@ -54,7 +57,10 @@ function Save-Copy {
   Write-Host 'A copiar os ficheiros ...'
   # what the last copy already has is taken from there: only new files are downloaded
   if ($last) { Get-ChildItem "$($last.FullName)\ficheiros" -Force | Copy-Item -Destination "$tmp\copia\ficheiros" -Recurse -Force }
-  Invoke-Rclone sync "$r/files" "$tmp\copia\ficheiros" '--exclude=/pinn_tiles/**' --delete-excluded
+  if (Test-Direct) {
+    Invoke-Rclone sync "$r/files" "$tmp\copia\ficheiros" '--exclude=/pinn_tiles/**' '--exclude=/storage/**'
+    Invoke-Rclone sync "$r-anexos" "$tmp\copia\ficheiros\storage"
+  } else { Invoke-Rclone sync "$r/files" "$tmp\copia\ficheiros" '--exclude=/pinn_tiles/**' --delete-excluded }
   $dest = "$copies\$(Get-Date -Format 'yyyy-MM-dd_HHmmss')"; Move-Item "$tmp\copia" $dest; $dest
 }
 
@@ -76,6 +82,8 @@ function Send-Copy {
   $old = "$r/antes-$(Get-Date -Format 'yyyy-MM-dd_HHmmss')"
   Write-Host 'A guardar primeiro os dados atuais ...'
   foreach ($d in 'db', 'files') { if (& $rclone lsf "$r/$d" --max-depth 1) { Invoke-Rclone copy "$r/$d" "$old/$d" } }
+  $direct = Test-Direct
+  if ($direct) { Invoke-Rclone sync "$r-anexos" "$old/files/storage" }
   $script:saved = $old
   if (& $rclone lsf "$r/db" --max-depth 1) { Invoke-Rclone delete "$r/db" }
   Write-Host 'A enviar a base de dados ...'
@@ -84,6 +92,8 @@ function Send-Copy {
   Write-Host 'A confirmar ...'; Clear-Work; Restore-Database "$tmp\data.db"
   if ((Get-Item "$tmp\data.db").Length -ne (Get-Item "$c\data.db").Length) { throw 'A base de dados enviada nao e igual a copia.' }
   Invoke-Rclone check "$c\ficheiros" "$r/files" --one-way
+  # the next start moves the attachments of this copy to their own bucket again
+  if ($direct) { Invoke-Rclone deletefile "$r/lock/anexos" }
   # the server may start right away and must never start empty
   [IO.File]::WriteAllText("$tmp\marca", 'reposto'); foreach ($m in 'owner', 'released', 'initialized') { Invoke-Rclone copyto "$tmp\marca" "$r/lock/$m" }
 }

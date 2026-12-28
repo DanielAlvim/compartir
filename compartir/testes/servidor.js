@@ -37,10 +37,11 @@ async function start(pb, port = 8097) {
   const cleanUp = () => { spawnSync('subst', [drive, '/D']); try { fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 }); } catch (e) { console.log('Pasta temporária por apagar: ' + dir); } };
   let log = '', exited = false, proc = null;
   const stop = async () => { if (proc && !exited) { proc.kill(); for (let i = 0; i < 50 && !exited; i++) await new Promise(r => setTimeout(r, 100)); } cleanUp(); };
+  let extra = {};
   const serve = async () => {
     exited = false;
     proc = spawn(exe, ['serve', '--http=127.0.0.1:' + port, '--dir=' + drive + '\\pb_data', '--publicDir=' + drive + '\\pb_public', '--hooksDir=' + drive + '\\pb_hooks', '--hooksWatch=false'],
-      { cwd: drive + '\\', env: { ...process.env, PINN_ADMIN_SENHA: ADMIN_PASSWORD, TZ: 'Europe/Lisbon' } });
+      { cwd: drive + '\\', env: { ...process.env, PINN_ADMIN_SENHA: ADMIN_PASSWORD, TZ: 'Europe/Lisbon', ...extra } });
     proc.stdout.on('data', d => { log += d; }); proc.stderr.on('data', d => { log += d; }); proc.on('exit', () => { exited = true; });
     let ok = false;
     for (let i = 0; i < 120 && !ok && !exited; i++) { try { ok = (await fetch(base + '/api/health')).ok; } catch (e) { /* not yet */ } if (!ok) await new Promise(r => setTimeout(r, 250)); }
@@ -48,6 +49,8 @@ async function start(pb, port = 8097) {
   };
   // like a power cut: ended in the middle of everything, then started again with the same data
   const crash = async () => { proc.kill('SIGKILL'); for (let i = 0; i < 100 && !exited; i++) await new Promise(r => setTimeout(r, 50)); await serve(); };
+  // started again with other settings; between = what happens while it is off
+  const restart = async (env, between) => { proc.kill(); for (let i = 0; i < 100 && !exited; i++) await new Promise(r => setTimeout(r, 50)); extra = env || {}; if (between) await between(); await serve(); };
   try {
     const su = spawnSync(exe, ['superuser', 'upsert', SU.identity, SU.password, '--dir=' + drive + '\\pb_data', '--hooksDir=' + drive + '\\none'], { cwd: drive + '\\', encoding: 'utf8' });
     if (su.status !== 0) throw new Error('superuser: ' + su.stdout + su.stderr);
@@ -69,7 +72,7 @@ async function start(pb, port = 8097) {
     if (!r.json || !r.json.token) throw new Error('login ' + username + ': ' + r.status + ' ' + r.text);
     return { token: r.json.token, user: r.json.record };
   };
-  return { base, dir, call, login, stop, crash, log: () => log, adminPassword: ADMIN_PASSWORD, superuser: async () => (await call('POST', '/api/collections/_superusers/auth-with-password', SU)).json.token };
+  return { base, dir, call, login, stop, crash, restart, log: () => log, adminPassword: ADMIN_PASSWORD, superuser: async () => (await call('POST', '/api/collections/_superusers/auth-with-password', SU)).json.token };
 }
 // All routes of the app and the add-ons as [method, path, former address?], read from the source
 function routes() {
