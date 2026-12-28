@@ -73,6 +73,51 @@ function ztClosePopup(popup) {
   } finally { window.confirm = confirmOfBrowser; }
 }
 
+/* ---------- keyboard and screen readers (Compartir) ----------
+   Every popup is announced as a window with its title, Tab stays inside the popup on top, Escape closes it like a tap beside it (with the
+   question if something was changed) and afterwards the focus is back where it was. One place for all popups, those of add-ons included. */
+const ZT_FOCUS = 'a[href], button:not([disabled]), input:not([disabled]):not([type=hidden]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+const ztReturn = new Map();   // open popup -> element that had the focus before
+let ztLastFocus = null;       // last element focused outside of popups
+function ztDialogs() {
+  const open = ztPopups();
+  open.forEach(p => {
+    if (ztReturn.has(p)) return;
+    ztReturn.set(p, ztLastFocus);
+    if (!p.getAttribute('role')) {
+      const h = p.querySelector('h1, h2, h3, h4');
+      p.setAttribute('role', 'dialog'); p.setAttribute('aria-modal', 'true');
+      if (h && !p.getAttribute('aria-label')) { if (!h.id) h.id = 'ztTitle' + ztReturn.size + Date.now(); p.setAttribute('aria-labelledby', h.id); }
+    }
+    // a label that stands directly before its field belongs to it, also for a screen reader
+    p.querySelectorAll('label:not([for])').forEach(l => { const f = l.nextElementSibling; if (f && f.id && f.matches('input, select, textarea') && !l.querySelector('input, select, textarea')) l.htmlFor = f.id; });
+  });
+  ztReturn.forEach((from, p) => {
+    if (open.includes(p)) return;
+    ztReturn.delete(p);
+    const now = document.activeElement;
+    if (from && from.isConnected && from.getClientRects().length && (!now || now === document.body || p.contains(now))) from.focus({ preventScroll: true });
+  });
+}
+document.addEventListener('focusin', (e) => { if (!ztPopups().some(p => p.contains(e.target))) ztLastFocus = e.target; });
+document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('button, a[href], [role=button]'); if (b && !ztPopups().some(p => p.contains(b))) ztLastFocus = b; }, true);
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Tab' || e.altKey || e.ctrlKey || e.metaKey) return;
+  const top = ztPopups().pop(); if (!top) return;
+  const all = Array.from(top.querySelectorAll(ZT_FOCUS)).filter(el => el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden');
+  if (!all.length) return;
+  const now = document.activeElement, first = all[0], last = all[all.length - 1];
+  if (!top.contains(now) || now === (e.shiftKey ? first : last)) { e.preventDefault(); (e.shiftKey ? last : first).focus(); }
+}, true);
+// after the handlers of the popups themselves: only what is still open then is closed here; never a popup below one that has just closed.
+let ztEscTop = null;
+window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && e.isTrusted) ztEscTop = ztPopups().pop() || null; }, true);
+window.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape' || !e.isTrusted || e.defaultPrevented) return;
+  const top = ztEscTop; ztEscTop = null;
+  if (top && ztIsOpen(top)) ztClosePopup(top);
+});
+
 /* ---------- levels ---------- */
 function ztMenuOpen() { try { return !!sidebarOpen; } catch (e) { return false; } }
 function ztCount(n) { n = Number(n); return n > 0 ? Math.floor(n) : 0; }
@@ -105,6 +150,7 @@ function ztStep() {
 // as many history entries as there are levels
 function ztSync() {
   ztTimer = 0;
+  try { ztDialogs(); } catch (e) { /* keyboard help only */ }
   if (ztReturning) return; // goes on in the popstate
   try {
     const want = ztLevels();

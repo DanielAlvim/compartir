@@ -64,7 +64,7 @@ html.dark .dash-cnt { box-shadow: 0 2px 8px rgba(0,0,0,.35); }
 /* the main colour is very dark - a lighter shade keeps the task chip visible on dark tiles */
 html.dark .dash-cnt.task { background: color-mix(in srgb, var(--c-pine) 72%, white); }
 .dash-name { font-family: var(--font-head); font-weight: 600; font-size: 1.3rem; line-height: 1.2; text-align: center; word-break: break-word; }
-.dash-badge { font-size: 11px; font-weight: 600; letter-spacing: .02em; padding: .2rem .6rem; border-radius: 999px; background: rgba(37,35,31,.07); color: rgba(37,35,31,.6); }
+.dash-badge { font-size: 11px; font-weight: 600; letter-spacing: .02em; padding: .2rem .6rem; border-radius: 999px; background: rgba(37,35,31,.07); color: rgba(37,35,31,0.66); }
 .dash-tile.kid .dash-badge { background: rgba(255,255,255,.75); color: #8A5A00; }
 .dash-lock { position: absolute; top: .8rem; right: .95rem; font-size: 15px; opacity: .45; }
 .dash-footer { padding-top: 2.5rem; display: flex; justify-content: center; }
@@ -130,7 +130,7 @@ html.dark .dash-busy { background: rgba(27,27,24,.85); }
 .dash-pw-box .dash-avatar { margin: 0 auto .75rem; border-color: rgba(255,255,255,.85); }
 .dash-pw-input { width: 100%; margin-top: 1.2rem; padding: .75rem 1rem; border-radius: 14px; border: 1px solid rgba(255,255,255,.45);
   background: rgba(255,255,255,.14); color: #fff; font: inherit; font-size: 16px; text-align: center; outline: none; }
-.dash-pw-input::placeholder { color: rgba(255,255,255,.6); }
+.dash-pw-input::placeholder { color: rgba(255,255,255,0.66); }
 .dash-pw-input:focus { border-color: #fff; background: rgba(255,255,255,.2); }
 .dash-pw-actions { display: flex; justify-content: center; gap: .75rem; margin-top: .9rem; }
 .dash-pw-btn { font: inherit; font-size: .95rem; padding: .6rem 1.4rem; border-radius: 999px; border: 1px solid #fff; background: #fff; color: #25231F; cursor: pointer; }

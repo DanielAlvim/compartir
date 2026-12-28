@@ -6,7 +6,7 @@
    It MUST stay the first script after js/storagemove.js (which only moves keys on the device and starts no timer): it replaces window.setInterval (intervals from 1 s only run while pinn. is visible,
    in idle mode at most every 5 minutes, missed runs are caught up) before any other file uses it.
    Contents: the setInterval/clearInterval wrapper, idle detection (class pinn-idle on <html>, see css/powersave.css),
-   the event pinn-wach and window.pinnIdle() (until 2.0.3 pinnRuhe, still there for add-ons). */
+   the event pinn-wach, the growing waiting time of the send queues (pinnRetryWait) and window.pinnIdle() (until 2.0.3 pinnRuhe, still there for add-ons). */
 
 (function () {
   var IDLE_MS = 3 * 60 * 1000;      // no interaction -> idle mode
@@ -78,6 +78,17 @@
     if (quiet) setQuiet(false); else catchUp();
   });
   nativeSI.call(window, check, 20 * 1000);
+
+  // Compartir: waiting time before the next attempt of a queue that could not send its changes. It doubles with every failure in a row
+  // (20 s, 40 s, 80 s … 10 minutes at most) and varies by up to 20 %, so that a server that is down or refuses a change is not asked
+  // for ever at the same pace by every device at once. pinnRetryOk: it worked, start again with the short time. A connection that
+  // comes back and every change made by hand still send at once, they do not wait for this.
+  var failures = {};
+  window.pinnRetryWait = function (queue, firstMs) {
+    var n = failures[queue] = (failures[queue] || 0) + 1;
+    return Math.round(Math.min(firstMs * Math.pow(2, Math.min(n, 10) - 1), 10 * 60 * 1000) * (0.8 + Math.random() * 0.4));
+  };
+  window.pinnRetryOk = function (queue) { delete failures[queue]; };
 
   // For other parts of pinn.: is idle mode active right now?
   window.pinnIdle = window.pinnRuhe = function () { return quiet; };

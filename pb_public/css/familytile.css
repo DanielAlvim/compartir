@@ -16,8 +16,8 @@
 .ov-fam-ava { display: block; width: 3.1rem; height: 3.1rem; border-radius: 9999px; overflow: hidden; border: 2px solid; background: rgba(37,35,31,0.05); }
 .ov-fam-ava > span { font-size: 1.45rem !important; }
 .ov-fam-star { position: absolute; right: -2px; bottom: -2px; font-size: 13px; line-height: 1; pointer-events: none; }
-.ov-fam-name { font-size: 11px; line-height: 1.2; color: rgba(37,35,31,0.6); max-width: 4.4rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-html.dark .ov-fam-name { color: rgba(255,255,255,0.6); }
+.ov-fam-name { font-size: 11px; line-height: 1.2; color: rgba(37,35,31,0.66); max-width: 4.4rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html.dark .ov-fam-name { color: rgba(255,255,255,0.66); }
 button.ov-fam-item { cursor: pointer; transition: transform .12s; }
 button.ov-fam-item:active { transform: scale(0.94); }
 button.ov-fam-item:hover .ov-fam-name { color: var(--c-pine); }
@@ -39,8 +39,8 @@ html.dark .ov-fam-badge { background: #3a3833; }
 .ov-fam-item.is-bday .ov-fam-ava { box-shadow: 0 0 0 3px #F4C430, 0 0 14px 2px rgba(244,196,48,0.55); }
 .ov-fam-item.is-sos .ov-fam-ava { box-shadow: 0 0 0 3px #E0322B; animation: ovFamSos 1s ease-in-out infinite; }
 .ov-fam-item.is-hw .ov-fam-ava { box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-pine) 70%, transparent); }
-.ov-fam-sub { font-size: 10px; line-height: 1.15; color: rgba(37,35,31,0.5); max-width: 4.6rem; min-height: 0.75rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: -0.15rem; }
-html.dark .ov-fam-sub { color: rgba(255,255,255,0.5); }
+.ov-fam-sub { font-size: 10px; line-height: 1.15; color: rgba(37,35,31,0.66); max-width: 4.6rem; min-height: 0.75rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: -0.15rem; }
+html.dark .ov-fam-sub { color: rgba(255,255,255,0.66); }
 .ov-fam-sub.sos { color: #E0322B; font-weight: 600; }
 .ov-fam-sub.bday { color: #B8860B; font-weight: 600; }
 .ov-fam-sub.live { color: #C0392B; }
@@ -60,9 +60,9 @@ html.dark .ov-fam-badge.stars { color: #F4C430; }
 html.dark .ofs-stars { color: #F4C430; }
 .ofs-chk { width: 22px; height: 22px; flex-shrink: 0; border-radius: 7px; border: 2px solid rgba(37,35,31,0.25); display: grid; place-items: center; font-size: 12px; }
 html.dark .ofs-chk { border-color: rgba(255,255,255,0.3); }
-.ofs-due { flex-shrink: 0; font-size: 11px; color: rgba(37,35,31,0.5); }
+.ofs-due { flex-shrink: 0; font-size: 11px; color: rgba(37,35,31,0.66); }
 .ofs-due.late { color: #C0392B; font-weight: 600; }
-html.dark .ofs-due { color: rgba(255,255,255,0.5); }
+html.dark .ofs-due { color: rgba(255,255,255,0.66); }
 
 /* Quick actions of a person (popup from the tile) */
 .ofs { display: flex; flex-direction: column; gap: 12px; }
@@ -78,8 +78,8 @@ html.dark .ofs-bday { background: linear-gradient(120deg, #4a4220, #4a2a36 55%, 
 .ofs-row { width: 100%; display: flex; align-items: center; gap: 10px; padding: 7px 2px; text-align: left; border-top: 1px solid rgba(37,35,31,0.06); }
 .ofs-row:first-of-type { border-top: 0; }
 html.dark .ofs-row { border-top-color: rgba(255,255,255,0.07); }
-.ofs-time { width: 3.2rem; flex-shrink: 0; font-size: 12px; font-variant-numeric: tabular-nums; color: rgba(37,35,31,0.55); }
-html.dark .ofs-time { color: rgba(255,255,255,0.55); }
+.ofs-time { width: 3.2rem; flex-shrink: 0; font-size: 12px; font-variant-numeric: tabular-nums; color: rgba(37,35,31,0.66); }
+html.dark .ofs-time { color: rgba(255,255,255,0.66); }
 .ofs-bar { height: 6px; border-radius: 999px; background: rgba(37,35,31,0.08); overflow: hidden; margin-top: 6px; }
 .ofs-bar > i { display: block; height: 100%; background: var(--c-pine); border-radius: 999px; }
 html.dark .ofs-bar { background: rgba(255,255,255,0.1); }
@@ -111,8 +111,8 @@ html.dark .bday-card { background: rgba(40,38,34,0.88); }
 }
 
 .fin-planned { opacity: 0.62; }
-.fin-plan-chip { display: inline-block; font-size: 10px; line-height: 1; padding: 2px 6px; border-radius: 999px; border: 1px dashed rgba(37,35,31,0.35); color: rgba(37,35,31,0.6); }
-html.dark .fin-plan-chip { border-color: rgba(255,255,255,0.35); color: rgba(255,255,255,0.65); }
+.fin-plan-chip { display: inline-block; font-size: 10px; line-height: 1; padding: 2px 6px; border-radius: 999px; border: 1px dashed rgba(37,35,31,0.35); color: rgba(37,35,31,0.66); }
+html.dark .fin-plan-chip { border-color: rgba(255,255,255,0.35); color: rgba(255,255,255,0.66); }
 .fin-trend-future .fin-trend-stack { opacity: 0.45; }
 
 .ov-bday-list { display: flex; flex-direction: column; gap: 0.45rem; }
@@ -137,7 +137,7 @@ html.dark .ov-bday-swipe .ov-bday-row { background: #2a2925; }
 .ov-bday-action { position: absolute; top: 0; right: 0; bottom: 0; width: 100%; display: flex; align-items: center; justify-content: flex-end;
   padding-right: 1rem; background: #E0453A; color: #fff; font-size: 0.78rem; font-weight: 600; border: 0; cursor: pointer; }
 .ov-bday-swipe.is-gone { max-height: 0; opacity: 0; margin-top: -0.45rem; }
-.ov-bday-x { display: none; flex-shrink: 0; width: 1.4rem; height: 1.4rem; border-radius: 999px; border: 0; background: rgba(37,35,31,0.06); color: rgba(37,35,31,0.5); font-size: 0.9rem; line-height: 1; cursor: pointer; }
+.ov-bday-x { display: none; flex-shrink: 0; width: 1.4rem; height: 1.4rem; border-radius: 999px; border: 0; background: rgba(37,35,31,0.06); color: rgba(37,35,31,0.66); font-size: 0.9rem; line-height: 1; cursor: pointer; }
 @media (hover: hover) and (pointer: fine) {
   .ov-bday-x { display: grid; place-items: center; opacity: 0; transition: opacity .15s; }
   .ov-bday-row:hover .ov-bday-x { opacity: 1; }
@@ -164,7 +164,7 @@ html.dark .ov-bday-when { color: #EDEAE2; }
 .ov-set-hint { font-size: 0.7rem; opacity: 0.72; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ov-set-move {
   width: 30px; height: 30px; flex-shrink: 0; border-radius: 9999px; display: grid; place-items: center;
-  border: 1px solid rgba(37,35,31,0.15); background: transparent; color: rgba(37,35,31,0.6); font-size: 0.7rem;
+  border: 1px solid rgba(37,35,31,0.15); background: transparent; color: rgba(37,35,31,0.66); font-size: 0.7rem;
   cursor: pointer; -webkit-tap-highlight-color: transparent;
 }
 .ov-set-move:not(:disabled):active { transform: scale(0.9); }

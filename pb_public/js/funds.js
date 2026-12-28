@@ -347,7 +347,7 @@ function fundsCapture() {
 }
 function fundsRetryLater() {
   clearTimeout(fundsRetryTimer);
-  fundsRetryTimer = setTimeout(fundsFlush, 20 * 1000);
+  fundsRetryTimer = setTimeout(fundsFlush, pinnRetryWait('funds', 20 * 1000));
 }
 async function fundsFlush() {
   if (fundsFlushing || fundsServer !== true) return;
@@ -372,6 +372,7 @@ async function fundsFlush() {
       const now = fundsPendingRead();
       const cur = now[id];
       if (res.ok && body.success) {
+        pinnRetryOk('funds');
         k.data = sent.local;
         k.updated = body.updated || k.updated;
         if (cur && cur.seq === sent.seq) delete now[id];

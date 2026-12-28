@@ -139,13 +139,13 @@ textarea { font-family: 'Inter', sans-serif; }
 .gs-txt { flex: 1; min-width: 0; }
 .gs-title { display: block; font-size: 0.875rem; font-weight: 500; color: #25231F; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .gs-title mark { background: color-mix(in srgb, var(--c-mustard) 26%, transparent); color: inherit; border-radius: 3px; padding: 0 1px; }
-.gs-sub { display: block; font-size: 0.72rem; color: rgba(37,35,31,0.5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+.gs-sub { display: block; font-size: 0.72rem; color: rgba(37,35,31,0.66); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
 .gs-type { font-weight: 600; color: var(--c-pine); }
 .gs-chev { flex-shrink: 0; color: rgba(37,35,31,0.25); font-size: 1.15rem; line-height: 1; }
-.gs-empty { flex-shrink: 0; padding: 0.85rem 1rem; font-size: 0.85rem; color: rgba(37,35,31,0.5); text-align: center; }
+.gs-empty { flex-shrink: 0; padding: 0.85rem 1rem; font-size: 0.85rem; color: rgba(37,35,31,0.66); text-align: center; }
 .gs-field { display: flex; align-items: stretch; border-radius: 0.75rem; border: 1px solid rgba(37,35,31,0.15); background: #fff; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.18); overflow: hidden; }
 .gs-field:focus-within { outline: 2px solid var(--c-pine); outline-offset: 2px; }
-.gs-field-icon { display: grid; place-items: center; padding-left: 0.85rem; color: rgba(37,35,31,0.45); }
+.gs-field-icon { display: grid; place-items: center; padding-left: 0.85rem; color: rgba(37,35,31,0.66); }
 #globalSearchInput { flex: 1; min-width: 0; border: 0; border-radius: 0; background: transparent; padding: 0.625rem 0.75rem; font-size: 16px; color: inherit; }
 #globalSearchInput:focus { outline: none; }
 .gs-close { flex-shrink: 0; width: 3rem; border: 0; background: var(--c-pine); color: #fff; font-size: 1.5rem; line-height: 1; display: grid; place-items: center; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
@@ -158,7 +158,7 @@ html.dark .gs-backdrop { background: rgba(0,0,0,0.38); }
 html.dark .gs-results, html.dark .gs-field { background: #2E2C28 !important; border-color: rgba(255,255,255,0.13) !important; }
 html.dark #globalSearchInput { background: transparent !important; border-color: transparent !important; color: #EDEAE2; }
 html.dark .gs-title { color: #EDEAE2; }
-html.dark .gs-sub, html.dark .gs-empty, html.dark .gs-field-icon { color: rgba(237,234,226,0.5); }
+html.dark .gs-sub, html.dark .gs-empty, html.dark .gs-field-icon { color: rgba(237,234,226,0.66); }
 html.dark .gs-type { color: var(--c-mustard); }
 html.dark .gs-chev { color: rgba(237,234,226,0.25); }
 html.dark .gs-ico { background: rgba(255,255,255,0.07); }
@@ -333,7 +333,7 @@ html.dark .text-ink, html.dark h1, html.dark h2, html.dark h3, html.dark h4, htm
 }
 html.dark .text-ink\/30, html.dark .text-ink\/35, html.dark .text-ink\/40,
 html.dark .text-ink\/50, html.dark .text-ink\/60, html.dark .text-ink\/70, html.dark .text-ink\/80 {
-  color: rgba(237,234,226,0.55) !important;
+  color: rgba(237,234,226,0.66) !important;
 }
 html.dark .bg-ink\/5 { background-color: rgba(255,255,255,0.08) !important; }
 html.dark ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.18); }
@@ -366,3 +366,8 @@ html.dark .doc-group-btn.active { color: #fff !important; }
 .empty-state p { margin: 0.35rem 0 1rem; font-size: 0.875rem; }
 html.dark .empty-state { border-color: rgba(255,255,255,0.2); }
 html.dark .empty-state b { color: #EDEAE2; }
+
+/* Compartir: the round tick and the small text buttons can be hit with a finger or an unsteady mouse - the area grows, the look stays */
+.task-toggle-done { position: relative; }
+.task-toggle-done::after { content: ''; position: absolute; inset: -12px; }
+.pa-tile-open, .fund-sub, .edit-task, .del-task, .chat-task { min-height: 24px; min-width: 24px; }

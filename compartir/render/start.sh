@@ -50,6 +50,8 @@ if [ -n "$HAVE" ]; then
   [ -s "$DATA/data.db" ] || { echo "ERRO: ha dados guardados, mas nao foi possivel recupera-los. Nada foi iniciado."; exit 1; }
   rclone copy $FILTER "$R/files" "$DATA"
 fi
+# Every start fetches everything again. That is the traffic the free plan of Supabase limits (5 GB a month, December 2026) - say so in the log.
+KB=$(du -sk "$DATA" | cut -f1); echo "Dados recebidos do Supabase: cerca de $((KB / 1024 + 1)) MB. O plano gratuito (5 GB por mes) da para cerca de $((5 * 1024 * 1024 / (KB + 1))) arranques destes por mes."
 mkdir -p "$DATA/pinn_konfig"; [ -e /pinn_konfig ] || ln -s "$DATA/pinn_konfig" /pinn_konfig
 touch "$MARK"
 

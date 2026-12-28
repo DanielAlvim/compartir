@@ -15,10 +15,10 @@
 .hp-row + .hp-row { border-top: 1px solid rgba(37,35,31,0.08); }
 .hp-tick { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; font-size: 14px; cursor: pointer; }
 .hp-tick input { width: 20px; height: 20px; flex-shrink: 0; accent-color: var(--c-pine); }
-.hp-time { flex-shrink: 0; min-width: 3.4em; font-size: 12px; color: rgba(37,35,31,0.55); font-variant-numeric: tabular-nums; }
+.hp-time { flex-shrink: 0; min-width: 3.4em; font-size: 12px; color: rgba(37,35,31,0.66); font-variant-numeric: tabular-nums; }
 .hp-edit { flex-shrink: 0; font-size: 13px; opacity: 0.6; padding: 2px 4px; }
 .hp-count { font-family: var(--font-head, Inter, system-ui, sans-serif); font-weight: 600; font-size: 28px; line-height: 1; min-width: 2.2em; }
-.hp-lbl { display: block; font-size: 12px; color: rgba(37,35,31,0.6); margin-bottom: 10px; }
+.hp-lbl { display: block; font-size: 12px; color: rgba(37,35,31,0.66); margin-bottom: 10px; }
 .hp-in { display: block; width: 100%; margin-top: 4px; border: 1px solid rgba(37,35,31,0.15); border-radius: 10px; padding: 8px 10px; font-size: 16px; background: #fff; color: #25231F; }
 .hp-block { padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(37,35,31,0.15); font-size: 13px; background: #fff; }
 .hp-block.on { background: var(--c-pine); border-color: var(--c-pine); color: #fff; }
@@ -26,7 +26,7 @@
 /* Reminder settings (push) */
 .hp-remind { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(37,35,31,0.08); }
 .hp-remind-opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0 2px 0; }
-.hp-remind-f { display: block; font-size: 11px; color: rgba(37,35,31,0.55); min-width: 0; }
+.hp-remind-f { display: block; font-size: 11px; color: rgba(37,35,31,0.66); min-width: 0; }
 .hp-remind-f .hp-in { margin-top: 2px; padding: 6px 8px; font-size: 15px; }
 
 /* Drink popup: first the drink, then the amount (the sheet .hp-overlay / .hp-sheet comes from pinn., css/shortcuts.css) */
@@ -36,35 +36,35 @@
 .hp-pick:hover { border-color: var(--c-pine); }
 .hp-pick .hp-vessel { width: 44px; height: 56px; }
 .hp-pick-t { font-size: 13px; font-weight: 600; color: #25231F; }
-.hp-vessel { color: rgba(37,35,31,0.55); display: block; }
+.hp-vessel { color: rgba(37,35,31,0.66); display: block; }
 
 html.dark .hp-goal, html.dark .hp-in, html.dark .hp-block { background: #2E2C28; border-color: rgba(255,255,255,0.15); color: #EDEAE2; }
 html.dark .hp-block.on { background: var(--c-pine); border-color: var(--c-pine); color: #fff; }
 html.dark .hp-progress, html.dark .hp-chip { background: rgba(255,255,255,0.08); }
 html.dark .hp-row + .hp-row { border-top-color: rgba(255,255,255,0.1); }
 html.dark .hp-remind { border-top-color: rgba(255,255,255,0.1); }
-html.dark .hp-remind-f { color: rgba(237,234,226,0.55); }
-html.dark .hp-time, html.dark .hp-lbl { color: rgba(237,234,226,0.6); }
+html.dark .hp-remind-f { color: rgba(237,234,226,0.66); }
+html.dark .hp-time, html.dark .hp-lbl { color: rgba(237,234,226,0.66); }
 html.dark .hp-pick { background: #2E2C28; border-color: rgba(255,255,255,0.12); color: #EDEAE2; }
 html.dark .hp-pick-t { color: #EDEAE2; }
-html.dark .hp-vessel { color: rgba(237,234,226,0.6); }
+html.dark .hp-vessel { color: rgba(237,234,226,0.66); }
 
 /* Folding "Settings" of the drink block (since 1.150.5): goal, today's drinks, reminder */
 .hp-fold { margin-top: 12px; border-top: 1px solid rgba(37,35,31,0.08); }
 .hp-fold-sum { display: flex; align-items: center; gap: 8px; padding: 10px 0 2px; cursor: pointer; list-style: none; font-size: 13px; font-weight: 600; color: #4A463E; -webkit-tap-highlight-color: transparent; }
 .hp-fold-sum::-webkit-details-marker { display: none; }
-.hp-fold-meta { margin-left: auto; font-size: 12px; font-weight: 400; color: rgba(37,35,31,0.5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.hp-fold-arrow { flex-shrink: 0; font-size: 18px; line-height: 1; color: rgba(37,35,31,0.4); transition: transform .2s ease; }
+.hp-fold-meta { margin-left: auto; font-size: 12px; font-weight: 400; color: rgba(37,35,31,0.66); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hp-fold-arrow { flex-shrink: 0; font-size: 18px; line-height: 1; color: rgba(37,35,31,0.66); transition: transform .2s ease; }
 .hp-fold[open] .hp-fold-arrow { transform: rotate(90deg); }
 .hp-fold-body { padding: 8px 0 2px; animation: hp-fold-in .2s ease-out; }
 @keyframes hp-fold-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 .hp-fold-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.hp-fold-l { font-size: 12px; color: rgba(37,35,31,0.6); }
+.hp-fold-l { font-size: 12px; color: rgba(37,35,31,0.66); }
 .hp-fold-row .hp-goal { font-size: 14px; padding: 6px 10px; }
 .hp-fold .hp-remind { margin-top: 14px; }
 html.dark .hp-fold { border-top-color: rgba(255,255,255,0.1); }
 html.dark .hp-fold-sum { color: #EDEAE2; }
-html.dark .hp-fold-meta, html.dark .hp-fold-l, html.dark .hp-fold-arrow { color: rgba(237,234,226,0.55); }
+html.dark .hp-fold-meta, html.dark .hp-fold-l, html.dark .hp-fold-arrow { color: rgba(237,234,226,0.66); }
 
 /* Health banner: since 1.162.0 in css/banner.css (.pn-health) */
 

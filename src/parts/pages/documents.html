@@ -14,14 +14,14 @@
           <button data-tk="doc.deadline2" id="docDueToggle" type="button" class="doc-due-toggle shrink-0 px-3 py-1.5 rounded-lg border border-ink/15 text-xs text-ink/60 transition whitespace-nowrap">⏰ With deadline</button>
         </div>
         <div class="flex items-center gap-2 mt-2 flex-wrap">
-          <div data-tk-attr="aria-label:pantry.sorting" class="inline-flex rounded-lg border border-ink/15 p-0.5 shrink-0" role="tablist" aria-label="Sorting">
+          <div data-tk-attr="aria-label:pantry.sorting" class="inline-flex rounded-lg border border-ink/15 p-0.5 shrink-0" role="group" aria-label="Sorting">
             <button data-tk="account.manage.category" type="button" data-dgroup="category" class="doc-group-btn px-3 py-1 rounded-md text-xs text-ink/60 transition">Category</button>
             <button data-tk="doc.newest" type="button" data-dgroup="date" class="doc-group-btn px-3 py-1 rounded-md text-xs text-ink/60 transition">Newest</button>
             <button type="button" data-dgroup="alpha" class="doc-group-btn px-3 py-1 rounded-md text-xs text-ink/60 transition">A–Z</button>
           </div>
           <div class="flex items-center gap-2 w-full sm:w-fit">
-            <select id="docCategoryFilter" class="min-w-0 flex-1 sm:flex-none rounded-lg border border-ink/15 px-2 py-1.5 text-xs bg-white"></select>
-            <select id="docMemberFilter" class="min-w-0 flex-1 sm:flex-none rounded-lg border border-ink/15 px-2 py-1.5 text-xs bg-white"></select>
+            <select id="docCategoryFilter" aria-label="Category" data-tk-attr="aria-label:account.manage.category" class="min-w-0 flex-1 sm:flex-none rounded-lg border border-ink/15 px-2 py-1.5 text-xs bg-white"></select>
+            <select id="docMemberFilter" aria-label="Member" data-tk-attr="aria-label:common.member" class="min-w-0 flex-1 sm:flex-none rounded-lg border border-ink/15 px-2 py-1.5 text-xs bg-white"></select>
           </div>
         </div>
       </div>

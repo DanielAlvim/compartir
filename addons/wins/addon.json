@@ -1,6 +1,6 @@
 {
   "id": "wins",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "minCore": "2.2.0",
   "icon": "🌱",
   "name": {
@@ -89,7 +89,7 @@
     },
     {
       "path": "pb_public/css/wins.css",
-      "sha256": "aee01a236ae0f45bdad7cb190d99ea2205a20583701c676125f74868cacf471f"
+      "sha256": "b5c895464812997f29a35da46970925edc85d23ce11e1c3707046e4b1dd5608c"
     },
     {
       "path": "pb_public/i18n/wins.cs.js",

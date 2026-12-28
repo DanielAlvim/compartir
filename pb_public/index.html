@@ -3,7 +3,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" id="themeColorMeta" content="#FFFBFB">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <!-- Not "black-translucent": with it, iOS 26 leaves a strip of status bar height OUTSIDE the
@@ -43,9 +43,9 @@
      ========================================================== -->
 <link rel="stylesheet" href="css/powersave.css?v=2.2.0-9f8b319e">
 <script src="js/storagemove.js?v=2.2.0-2e279a83"></script>
-<script src="js/idlemode.js?v=2.2.0-1fdcf95f"></script>
+<script src="js/idlemode.js?v=2.2.0-75fc5f42"></script>
 <script src="js/textcore.js?v=2.2.0-1e5b1d8f"></script>
-<script src="js/languages.js?v=2.2.0-3835e8ae"></script>
+<script src="js/languages.js?v=2.2.0-5902af53"></script>
 <script src="js/region.js?v=2.2.0-3a654c46"></script>
 <script src="vendor/pocketbase/pocketbase.umd.js"></script>
 <!-- If the file sits somewhere else on the NAS or has another name: try further places -->
@@ -142,39 +142,38 @@
     }
   });
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css?v=2.2.0-60fa653b">
-<link rel="stylesheet" href="css/mobile.css?v=2.2.0-a4b1cb09">
-<link rel="stylesheet" href="css/settings.css?v=2.2.0-0eb8eaf8">
+<link rel="stylesheet" href="vendor/fonts.css">
+<link rel="stylesheet" href="css/base.css?v=2.2.0-4e1db2a0">
+<link rel="stylesheet" href="css/mobile.css?v=2.2.0-d775a5d4">
+<link rel="stylesheet" href="css/settings.css?v=2.2.0-56aa01e7">
 <link rel="stylesheet" href="css/sidebar.css?v=2.2.0-1e6e9ce0">
-<link rel="stylesheet" href="css/finance.css?v=2.2.0-aba08720">
-<link rel="stylesheet" href="css/lists.css?v=2.2.0-0da6576e">
-<link rel="stylesheet" href="css/cooking.css?v=2.2.0-99b9f005">
-<link rel="stylesheet" href="css/contracts.css?v=2.2.0-d688e013">
-<link rel="stylesheet" href="css/vehicles.css?v=2.2.0-004e8f4c">
-<link rel="stylesheet" href="css/emergency.css?v=2.2.0-1eb4c6c0">
-<link rel="stylesheet" href="css/notices.css?v=2.2.0-4e960b02">
-<link rel="stylesheet" href="css/family.css?v=2.2.0-9b2587fd">
-<link rel="stylesheet" href="css/shortcuts.css?v=2.2.0-52f3b940">
-<link rel="stylesheet" href="css/documents.css?v=2.2.0-ccde6fae">
-<link rel="stylesheet" href="css/savings.css?v=2.2.0-1de558ab">
-<link rel="stylesheet" href="css/celebrations.css?v=2.2.0-be32c7e9">
-<link rel="stylesheet" href="css/dashboard.css?v=2.2.0-5e653d39">
+<link rel="stylesheet" href="css/finance.css?v=2.2.0-27fa24ec">
+<link rel="stylesheet" href="css/lists.css?v=2.2.0-476eb5dc">
+<link rel="stylesheet" href="css/cooking.css?v=2.2.0-9355cd95">
+<link rel="stylesheet" href="css/contracts.css?v=2.2.0-1a17fda9">
+<link rel="stylesheet" href="css/vehicles.css?v=2.2.0-5f6f95ee">
+<link rel="stylesheet" href="css/emergency.css?v=2.2.0-027b6608">
+<link rel="stylesheet" href="css/notices.css?v=2.2.0-aafab819">
+<link rel="stylesheet" href="css/family.css?v=2.2.0-35e1c0ef">
+<link rel="stylesheet" href="css/shortcuts.css?v=2.2.0-36dd1fa0">
+<link rel="stylesheet" href="css/documents.css?v=2.2.0-cdd5e7b5">
+<link rel="stylesheet" href="css/savings.css?v=2.2.0-ccc8b2df">
+<link rel="stylesheet" href="css/celebrations.css?v=2.2.0-c2ed2023">
+<link rel="stylesheet" href="css/dashboard.css?v=2.2.0-849b5058">
 <link rel="stylesheet" href="css/overview.css?v=2.2.0-2938ffda">
-<link rel="stylesheet" href="css/residence.css?v=2.2.0-2e8165d7">
-<link rel="stylesheet" href="css/familytile.css?v=2.2.0-ca026bb9">
-<link rel="stylesheet" href="css/weather.css?v=2.2.0-66422e95">
+<link rel="stylesheet" href="css/residence.css?v=2.2.0-43cdd9eb">
+<link rel="stylesheet" href="css/familytile.css?v=2.2.0-7e7aa7d5">
+<link rel="stylesheet" href="css/weather.css?v=2.2.0-9c39166e">
 <link rel="stylesheet" href="css/weathericons.css?v=2.2.0-b1517320">
 <link rel="stylesheet" href="css/symbolcolors.css?v=2.2.0-143571ea">
-<link rel="stylesheet" href="css/banner.css?v=2.2.0-8f502479">
+<link rel="stylesheet" href="css/banner.css?v=2.2.0-ad52ffd9">
 <link rel="stylesheet" href="css/tabarrows.css?v=2.2.0-e0d00fc9">
-<link rel="stylesheet" href="css/menubar.css?v=2.2.0-71090dec">
-<link rel="stylesheet" href="css/streaks.css?v=2.2.0-b5c2798e">
+<link rel="stylesheet" href="css/menubar.css?v=2.2.0-37a36435">
+<link rel="stylesheet" href="css/streaks.css?v=2.2.0-8fa5e9d2">
 <link rel="stylesheet" href="css/settingsmenu.css?v=2.2.0-1cd24f6d">
-<link rel="stylesheet" href="css/calendarlanes.css?v=2.2.0-e8437e85">
-<link rel="stylesheet" href="css/timewheel.css?v=2.2.0-319a3b04">
-<link rel="stylesheet" href="css/darkcolors.css?v=2.2.0-d06c4c54">
+<link rel="stylesheet" href="css/calendarlanes.css?v=2.2.0-9198459d">
+<link rel="stylesheet" href="css/timewheel.css?v=2.2.0-165959f5">
+<link rel="stylesheet" href="css/darkcolors.css?v=2.2.0-aa1e9b98">
 <link rel="stylesheet" href="css/winterlook.css?v=2.2.0-12d04f3b">
 </head>
 <body class="font-sans text-ink antialiased">
@@ -909,14 +908,14 @@
           <button data-tk="pantry.filterExpiring" id="pantryExpToggle" type="button" class="pantry-chip shrink-0 px-3 py-1.5 rounded-lg border border-ink/15 text-xs text-ink/60 transition whitespace-nowrap">⏳ Expiring</button>
         </div>
         <div class="flex items-center gap-2 mt-2 flex-wrap">
-          <div data-tk-attr="aria-label:pantry.sorting" class="inline-flex rounded-lg border border-ink/15 p-0.5 shrink-0" role="tablist" aria-label="Sorting">
+          <div data-tk-attr="aria-label:pantry.sorting" class="inline-flex rounded-lg border border-ink/15 p-0.5 shrink-0" role="group" aria-label="Sorting">
             <button data-tk="pantry.sortCategory" type="button" data-pgroup="category" class="pantry-group-btn px-3 py-1 rounded-md text-xs text-ink/60 transition">Category</button>
             <button data-tk="pantry.sortPlace" type="button" data-pgroup="location" class="pantry-group-btn px-3 py-1 rounded-md text-xs text-ink/60 transition">Place</button>
             <button type="button" data-pgroup="alpha" class="pantry-group-btn px-3 py-1 rounded-md text-xs text-ink/60 transition">A–Z</button>
             <button data-tk="pantry.sortBestBefore" type="button" data-pgroup="expiry" class="pantry-group-btn px-3 py-1 rounded-md text-xs text-ink/60 transition">Best before</button>
           </div>
-          <select id="pantryLocationFilter" class="min-w-0 flex-1 sm:flex-none rounded-lg border border-ink/15 px-2 py-1.5 text-xs bg-white"></select>
-          <select id="pantryCategoryFilter" class="min-w-0 flex-1 sm:flex-none rounded-lg border border-ink/15 px-2 py-1.5 text-xs bg-white"></select>
+          <select id="pantryLocationFilter" aria-label="Place" data-tk-attr="aria-label:pantry.sortPlace" class="min-w-0 flex-1 sm:flex-none rounded-lg border border-ink/15 px-2 py-1.5 text-xs bg-white"></select>
+          <select id="pantryCategoryFilter" aria-label="Category" data-tk-attr="aria-label:pantry.sortCategory" class="min-w-0 flex-1 sm:flex-none rounded-lg border border-ink/15 px-2 py-1.5 text-xs bg-white"></select>
         </div>
       </div>
       <div class="flex-1 min-h-0 overflow-y-auto px-4 sm:px-6 py-4">
@@ -1019,14 +1018,14 @@
           <button data-tk="doc.deadline2" id="docDueToggle" type="button" class="doc-due-toggle shrink-0 px-3 py-1.5 rounded-lg border border-ink/15 text-xs text-ink/60 transition whitespace-nowrap">⏰ With deadline</button>
         </div>
         <div class="flex items-center gap-2 mt-2 flex-wrap">
-          <div data-tk-attr="aria-label:pantry.sorting" class="inline-flex rounded-lg border border-ink/15 p-0.5 shrink-0" role="tablist" aria-label="Sorting">
+          <div data-tk-attr="aria-label:pantry.sorting" class="inline-flex rounded-lg border border-ink/15 p-0.5 shrink-0" role="group" aria-label="Sorting">
             <button data-tk="account.manage.category" type="button" data-dgroup="category" class="doc-group-btn px-3 py-1 rounded-md text-xs text-ink/60 transition">Category</button>
             <button data-tk="doc.newest" type="button" data-dgroup="date" class="doc-group-btn px-3 py-1 rounded-md text-xs text-ink/60 transition">Newest</button>
             <button type="button" data-dgroup="alpha" class="doc-group-btn px-3 py-1 rounded-md text-xs text-ink/60 transition">A–Z</button>
           </div>
           <div class="flex items-center gap-2 w-full sm:w-fit">
-            <select id="docCategoryFilter" class="min-w-0 flex-1 sm:flex-none rounded-lg border border-ink/15 px-2 py-1.5 text-xs bg-white"></select>
-            <select id="docMemberFilter" class="min-w-0 flex-1 sm:flex-none rounded-lg border border-ink/15 px-2 py-1.5 text-xs bg-white"></select>
+            <select id="docCategoryFilter" aria-label="Category" data-tk-attr="aria-label:account.manage.category" class="min-w-0 flex-1 sm:flex-none rounded-lg border border-ink/15 px-2 py-1.5 text-xs bg-white"></select>
+            <select id="docMemberFilter" aria-label="Member" data-tk-attr="aria-label:common.member" class="min-w-0 flex-1 sm:flex-none rounded-lg border border-ink/15 px-2 py-1.5 text-xs bg-white"></select>
           </div>
         </div>
       </div>
@@ -5275,7 +5274,7 @@ const APP_VERSION = '2.2.0';
 <script src="js/birthdays.js?v=2.2.0-ff66a93e"></script>
 <script src="js/overviewsettings.js?v=2.2.0-3a0f2260"></script>
 <script src="js/familysync.js?v=2.2.0-17ae456f"></script>
-<script src="js/areas.js?v=2.2.0-ea64c3a1"></script>
+<script src="js/areas.js?v=2.2.0-713053a5"></script>
 <script src="js/calendarsources.js?v=2.2.0-e18968d2"></script>
 <script src="js/icsparser.js?v=2.2.0-bcce83c9"></script>
 <script src="js/timelayout.js?v=2.2.0-2c110f7f"></script>
@@ -5304,7 +5303,7 @@ const APP_VERSION = '2.2.0';
 <script src="js/shoppinginput.js?v=2.2.0-604dad4c"></script>
 <script src="js/recipes.js?v=2.2.0-63f67c59"></script>
 <script src="js/recipeactions.js?v=2.2.0-7b0aaf6b"></script>
-<script src="js/offline.js?v=2.2.0-baf56cb3"></script>
+<script src="js/offline.js?v=2.2.0-8861c935"></script>
 <script src="js/taskextras.js?v=2.2.0-15bfcb12"></script>
 <script src="js/appbadge.js?v=2.2.0-5521b321"></script>
 <script src="js/trips.js?v=2.2.0-d65a4f73"></script>
@@ -5326,15 +5325,15 @@ const APP_VERSION = '2.2.0';
 <script src="js/autodark.js?v=2.2.0-f49de889"></script>
 <script src="js/winterlook.js?v=2.2.0-5fa566b0"></script>
 <script src="js/calendaraccount.js?v=2.2.0-883a1057"></script>
-<script src="js/finance.js?v=2.2.0-35422347"></script>
+<script src="js/finance.js?v=2.2.0-f7e8f37c"></script>
 <script src="js/bankimport.js?v=2.2.0-114b4a95"></script>
-<script src="js/funds.js?v=2.2.0-99a65ef9"></script>
+<script src="js/funds.js?v=2.2.0-4bb67bf2"></script>
 <script src="js/pantry.js?v=2.2.0-bde0c280"></script>
 <script src="js/pantry2.js?v=2.2.0-ccd43bf3"></script>
 <script src="js/savings.js?v=2.2.0-bba2f9dc"></script>
 <script src="js/contracts.js?v=2.2.0-71faa0f4"></script>
 <script src="js/formwindow.js?v=2.2.0-a3057202"></script>
-<script src="js/documents.js?v=2.2.0-41785edc"></script>
+<script src="js/documents.js?v=2.2.0-83a3857d"></script>
 <script src="js/pdfreader.js?v=2.2.0-0ab8ba2c"></script>
 <script src="js/resume.js?v=2.2.0-0ab3e268"></script>
 <script src="js/appstart.js?v=2.2.0-2add3e40"></script>
@@ -5345,7 +5344,7 @@ const APP_VERSION = '2.2.0';
 <script src="js/quickwindows.js?v=2.2.0-4f7dc0eb"></script>
 <script src="js/menubar.js?v=2.2.0-6fa9c305"></script>
 <script src="js/streaks.js?v=2.2.0-860a2349"></script>
-<script src="js/returnkey.js?v=2.2.0-95bd0aa4"></script>
+<script src="js/returnkey.js?v=2.2.0-6939e8b1"></script>
 <script src="js/settingsmenu.js?v=2.2.0-a2e61874"></script>
 <script src="js/notices.js?v=2.2.0-0de0465c"></script>
 <script src="js/help.js?v=2.2.0-3d7cab77"></script>
@@ -5361,7 +5360,7 @@ const APP_VERSION = '2.2.0';
      area automatically, so the input line is never hidden by the keyboard.
      ========================================================== -->
 <link rel="stylesheet" href="css/terminal.css?v=2.2.0-402c5971">
-<link rel="stylesheet" href="css/help.css?v=2.2.0-52b2dd47">
+<link rel="stylesheet" href="css/help.css?v=2.2.0-48469cbc">
 
 <div id="changelogTerminal" class="hidden fixed inset-0" data-no-term data-no-i18n role="dialog" aria-modal="true" aria-label="Version log">
   <div class="term-window" id="changelogTermWindow">
@@ -5389,6 +5388,6 @@ const APP_VERSION = '2.2.0';
     </div>
   </div>
 </div>
-<link rel="stylesheet" href="css/bell.css?v=2.2.0-83c847c1">
+<link rel="stylesheet" href="css/bell.css?v=2.2.0-1019acd4">
 </body>
 </html>

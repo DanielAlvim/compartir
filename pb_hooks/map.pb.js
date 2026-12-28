@@ -13,6 +13,16 @@ onBootstrap((e) => {
 });
 
 ["/api/pinn/map/tile/{z}/{x}/{y}", "/api/pinn/ortung/kachel/{z}/{x}/{y}"].forEach((path) => routerAdd("GET", path, (e) => {
+    // Compartir: this address needs no sign-in (pictures cannot send one). Without a limit anybody could load the maps of the whole world
+    // through this server and use up its free traffic and disk: 1500 tiles per visitor and hour are plenty for a family.
+    let key = "", n = 0;
+    try {
+        key = "pinnTiles:" + Math.floor(Date.now() / 3600000) % 2 + ":" + require(`${__hooks}/pinn-network.js`).lockKey(e);
+        const hour = String(Math.floor(Date.now() / 3600000)), was = String($app.store().get(key) || "").split("|");
+        n = was[0] === hour ? (Number(was[1]) || 0) + 1 : 1;
+        $app.store().set(key, hour + "|" + n);
+    } catch (err) { n = 0; }
+    if (n > 1500) return e.string(429, "");
     let bytes = null;
     try {
         bytes = require(`${__hooks}/pinn-map.js`).tile(e.request.pathValue("z"), e.request.pathValue("x"), e.request.pathValue("y"));

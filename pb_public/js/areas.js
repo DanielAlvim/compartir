@@ -307,7 +307,7 @@ function areasCapture(full) {
 }
 function areaRetryLater() {
   clearTimeout(areaRetryTimer);
-  areaRetryTimer = setTimeout(() => areasFlush(), 20 * 1000);
+  areaRetryTimer = setTimeout(() => { areaRetryTimer = null; areasFlush(); }, pinnRetryWait('areas', 20 * 1000));
 }
 async function areasFlush() {
   if (areaServer !== true) return;
@@ -340,6 +340,8 @@ async function areasFlush() {
       const now = areaPendingRead();
       const cur = now[name];
       if (res.ok && body.success) {
+        pinnRetryOk('areas');
+        clearTimeout(areaRetryTimer); areaRetryTimer = null;
         areaState[name] = { ...areaState[name], base: sent.local, updated: body.updated || areaState[name].updated };
         if (cur && cur.seq === sent.seq) delete now[name];
         else if (cur) { cur.base = sent.local; cur.baseUpdated = areaState[name].updated; }

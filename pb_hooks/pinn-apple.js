@@ -110,7 +110,9 @@ function encrypt(text) {
 
 // Returns { text, current } (current = decrypted with the current key) or null.
 function decrypt(cipher) {
-    if (!cipher) return null;
+    // Compartir: 12 bytes nonce + 16 bytes check value in base64 are at least 38 characters. PocketBase does not check that: a shorter,
+    // damaged value ended the whole calendar schedule – for all families.
+    if (String(cipher || "").length < 38) return null;
     const ks = keys();
     for (let i = 0; i < ks.length; i++) {
         try {

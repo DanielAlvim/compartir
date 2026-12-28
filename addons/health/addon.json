@@ -1,6 +1,6 @@
 {
   "id": "health",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "minCore": "2.0.4",
   "former": {
     "id": "gesundheit",
@@ -96,7 +96,7 @@
     },
     {
       "path": "pb_public/css/health.css",
-      "sha256": "2fcd502719f34ecf4154da1eb611e4c6c11f462cedf59bc2b852f053552e5e33"
+      "sha256": "fa9a898857d4305c3a120febcdc77eafea49a545ef9bc3a022cf6ff1d3d1c0e1"
     },
     {
       "path": "pb_public/i18n/health.cs.js",
@@ -156,7 +156,7 @@
     },
     {
       "path": "pb_public/i18n/health.pt-PT.js",
-      "sha256": "22f41de81d706a8aed68cfec751af88dd43a92f23868dc0b49d1d61ea4aed3af"
+      "sha256": "1560bb4c683a5c1722a2a18cb6e7ce9282868338efcdcf34047c1d96f795d301"
     },
     {
       "path": "pb_public/i18n/health.pt.js",

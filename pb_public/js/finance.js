@@ -371,7 +371,8 @@ async function finFlushQueue() {
     if (currentView === 'finance') renderFinance();
   }
   clearTimeout(finRetryTimer);
-  if (blocked && finQueueRead().length) finRetryTimer = setTimeout(finFlushQueue, 30 * 1000);
+  if (blocked && finQueueRead().length) finRetryTimer = setTimeout(finFlushQueue, pinnRetryWait('finance', 30 * 1000));
+  else pinnRetryOk('finance');
 }
 
 function finQueueSave(data) {

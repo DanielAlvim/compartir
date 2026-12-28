@@ -463,7 +463,8 @@ async function flushOutbox() {
   if (eventChanged) await syncAppleCalendarFile(false); // fetches the new calendar file and shows it
   else { rebuildEvents(); renderCalendar(); }
   clearTimeout(outboxRetryTimer);
-  if (blocked && outboxRead().length) outboxRetryTimer = setTimeout(flushOutbox, 20 * 1000);
+  if (blocked && outboxRead().length) outboxRetryTimer = setTimeout(flushOutbox, pinnRetryWait('outbox', 20 * 1000));
+  else pinnRetryOk('outbox');
   if (outboxRerun) { outboxRerun = false; flushOutbox(); }
 }
 window.addEventListener('online', () => flushOutbox());

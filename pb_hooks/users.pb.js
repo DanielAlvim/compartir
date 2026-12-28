@@ -187,7 +187,11 @@ routerAdd("POST", "/api/pinn/password", (e) => {
     if (newPassword.length < 8) return e.json(400, require(`${__hooks}/pinn-routes.js`).answer(e, { error: require(`${__hooks}/pinn-messages.js`).msg("srv.newPasswordShort") }));
     if (newPassword === oldPassword) return e.json(400, require(`${__hooks}/pinn-routes.js`).answer(e, { error: require(`${__hooks}/pinn-messages.js`).msg("srv.newPasswordSame") }));
     const rec = $app.findRecordById("profiles", e.auth.id);
-    if (!rec.validatePassword(oldPassword)) return e.json(400, require(`${__hooks}/pinn-routes.js`).answer(e, { error: srvMsg("srv.currentPasswordWrong") }));
+    // Compartir: a found, unlocked phone must not be able to try out passwords without limit (same lock as at the sign-in)
+    const dash = require(`${__hooks}/pinn-dashboard.js`), lockId = "own:" + rec.id, wait = dash.lockedFor(lockId);
+    if (wait) return e.json(429, require(`${__hooks}/pinn-routes.js`).answer(e, { error: srvMsg("srv.tooManyFails", { wait: dash.waitText(wait) }), lock: wait }));
+    if (!rec.validatePassword(oldPassword)) { sleep(500); dash.registerFail(lockId); return e.json(400, require(`${__hooks}/pinn-routes.js`).answer(e, { error: srvMsg("srv.currentPasswordWrong") })); }
+    dash.clearFails(lockId);
     rec.setPassword(newPassword);
     rec.set("mustChangePassword", false);
     try { rec.refreshTokenKey(); } catch (err) { /* setPassword renews it anyway */ }
@@ -366,7 +370,10 @@ routerAdd("POST", "/api/pinn/account/delete", (e) => {
     const rec = $app.findRecordById(lib.USERS, e.auth.id);
     const role = rec.getString("role"), famId = rec.getString("family");
     if ((role !== "admin" && role !== "member") || !famId) return answer(403, { error: srvMsg("srv.accountDeleteNotHere") });
-    if (!rec.validatePassword(String(body.password || ""))) { sleep(500); return answer(400, { error: srvMsg("srv.currentPasswordWrong") }); }
+    const dash = require(`${__hooks}/pinn-dashboard.js`), lockId = "own:" + rec.id, wait = dash.lockedFor(lockId);
+    if (wait) return answer(429, { error: srvMsg("srv.tooManyFails", { wait: dash.waitText(wait) }), lock: wait });
+    if (!rec.validatePassword(String(body.password || ""))) { sleep(500); dash.registerFail(lockId); return answer(400, { error: srvMsg("srv.currentPasswordWrong") }); }
+    dash.clearFails(lockId);
     const onlyAdmin = role === "admin" && lib.adminCount(famId) <= 1;
     if (onlyAdmin && body.family !== true) return answer(400, { error: srvMsg("srv.accountDeleteLastAdmin") });
     try {

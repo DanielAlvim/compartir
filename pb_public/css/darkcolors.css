@@ -87,7 +87,7 @@ html.dark .fz-due-row .text-ink\/55, html.dark .fz-due-row .text-ink\/45 { color
 html.dark .vt-chip { background: rgba(255, 255, 255, 0.08); color: rgba(237, 234, 226, 0.85); }
 html.dark .vt-chip.warn { background: var(--dk-gold-soft); color: var(--dk-gold); }
 html.dark .vt-chip.urgent { color: #F08A85; background: rgba(214, 69, 69, 0.22); }
-html.dark .vt-chip.muted { background: rgba(255, 255, 255, 0.08); color: rgba(237, 234, 226, 0.6); }
+html.dark .vt-chip.muted { background: rgba(255, 255, 255, 0.08); color: rgba(237, 234, 226, 0.66); }
 html.dark .vt-status-box { color: rgba(237, 234, 226, 0.85); border-color: rgba(255, 255, 255, 0.12); background: rgba(255, 255, 255, 0.05); }
 html.dark .vt-status-box.warn { color: var(--dk-gold); border-color: var(--dk-gold-line); background: var(--dk-gold-soft); }
 html.dark .vt-status-box.urgent { color: #F08A85; border-color: rgba(240, 138, 133, 0.4); background: rgba(214, 69, 69, 0.14); }

@@ -51,9 +51,8 @@ const OWN_CACHES = [SHELL_CACHE, IMG_CACHE, META_CACHE, 'pinn-data', 'pinn-daten
 const SHELL_URL = '/';
 const STATIC_FILES = ['/manifest.json', '/apple-touch-icon.png', '/favicon-32x32.png', '/favicon-16x16.png', '/pinn-logo.png', '/pinn-badge.png'];
 // Self-hosted libraries (pb_public/vendor/) - cached at installation
-const VENDOR_FILES = ['/vendor/pinn.css', '/vendor/pocketbase/pocketbase.umd.js'];
-// Only fonts still come from outside (no code)
-const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
+const VENDOR_FILES = ['/vendor/pinn.css', '/vendor/pocketbase/pocketbase.umd.js',
+  '/vendor/fonts.css', '/vendor/fonts/inter-latin.woff2', '/vendor/fonts/inter-latin-ext.woff2'];   // Compartir: nothing comes from outside any more
 const MAX_IMAGES = 400;
 
 async function precache() {
@@ -193,7 +192,6 @@ self.addEventListener('fetch', (event) => {
     if (url.pathname.indexOf('/css/') === 0) { event.respondWith(staleWhileRevalidate(event, req.url)); return; }
     return; // everything else (mainly /api/...) goes straight to the server
   }
-  if (FONT_HOSTS.indexOf(url.hostname) !== -1) event.respondWith(staleWhileRevalidate(event, req.url));
 });
 
 // ---------- Push notifications ----------

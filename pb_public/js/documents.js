@@ -502,7 +502,8 @@ async function docFlush() {
   }
   if (changed) { docsCacheWrite(); docReleaseBlobUrls(); docsChanged(); }
   if (remindCheck) docScheduleServerCheck();
-  if (retry) docFlushTimer = setTimeout(docFlush, 30 * 1000);
+  if (retry) docFlushTimer = setTimeout(docFlush, pinnRetryWait('documents', 30 * 1000));
+  else pinnRetryOk('documents');
 }
 function docScheduleServerCheck() {
   clearTimeout(docCheckTimer);

@@ -221,8 +221,8 @@
     },
     {
       "id": "health",
-      "version": "2.0.0",
-      "tag": "addon-health-2.0.0",
+      "version": "2.0.1",
+      "tag": "addon-health-2.0.1",
       "minCore": "2.0.4",
       "icon": "❤️",
       "name": {
@@ -271,7 +271,7 @@
         "fi": "Terveyssivu jokaiselle: juominen, lääkkeet varastoineen, rokotukset, lääkäriajat, tarkastukset ja muuta – pikakuvakkeilla ja push-muistutuksilla. Hätäkortti säilyy aina.",
         "hu": "Egészségoldal mindenkinek: folyadékbevitel, gyógyszerek készlettel, oltások, orvosi időpontok, szűrések és még több – gyorsgombokkal és push-emlékeztetőkkel. A segélykártya mindig megmarad."
       },
-      "sha256": "30fcf8320a50b0bc92ac1459c6d56df74270e68098036fbd2ecff532a8a5ba40",
+      "sha256": "606061d5e3f28d8917be3f3d002e01a17dd05dd8ab3cd2e557b36ec4930224d0",
       "former": "gesundheit"
     },
     {
@@ -1044,8 +1044,8 @@
     },
     {
       "id": "wins",
-      "version": "1.0.1",
-      "tag": "addon-wins-1.0.1",
+      "version": "1.0.2",
+      "tag": "addon-wins-1.0.2",
       "minCore": "2.2.0",
       "icon": "🌱",
       "name": {
@@ -1094,7 +1094,7 @@
         "fi": "A private place for small everyday wins: a garden that grows over the year, totals and past wins to remember.",
         "hu": "A private place for small everyday wins: a garden that grows over the year, totals and past wins to remember."
       },
-      "sha256": "b22ade81a4c3b0d2a14d59332caa78b9e1be103733c7bd1e42741e5116326e55"
+      "sha256": "ddff45240262d352c8035d9b1c62fe476f764437405084fbb66b625e0887d708"
     }
   ]
 }

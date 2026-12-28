@@ -14,7 +14,7 @@
 }
 html.dark .sr-celebrate { background: rgba(20,19,17,.55); }
 html.dark .sr-box { background: #2E2C28; color: #F1EDE4; }
-.sr-next { margin-top: 0.9rem; font-size: 0.75rem; color: rgba(37,35,31,.45); }
+.sr-next { margin-top: 0.9rem; font-size: 0.75rem; color: rgba(37,35,31,0.66); }
 html.dark .sr-next { color: rgba(241,237,228,.5); }
 
 /* the medal: two ribbons and a round disc with the icon of the area and the number of days */
@@ -52,7 +52,7 @@ html.dark .sr-row { border-top-color: rgba(241,237,228,.1); }
 .sr-row-ico { font-size: 1.35rem; width: 1.8rem; text-align: center; flex-shrink: 0; }
 .sr-row-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .sr-row-name { font-size: 0.9rem; font-weight: 600; }
-.sr-row-txt small { font-size: 0.72rem; color: rgba(37,35,31,.5); }
+.sr-row-txt small { font-size: 0.72rem; color: rgba(37,35,31,0.66); }
 html.dark .sr-row-txt small { color: rgba(241,237,228,.55); }
 .sr-row-medals { display: flex; gap: 3px; flex-shrink: 0; }
 .sr-mini { --m1: #E7B45A; --m2: #B07A1E; --m3: #FFF1C9; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center;
