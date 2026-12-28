@@ -27,6 +27,34 @@ function setSidebar(open) {
   if (shell) { if (open) shell.setAttribute('inert', ''); else shell.removeAttribute('inert'); }
 }
 document.getElementById('menuToggle').addEventListener('click', () => setSidebar(!sidebarOpen));
+// Icons of the menu entries (the same as in the menu bar at the bottom, add-ons included), who is signed in, and the door in the header.
+// Called by nbRefresh (js/menubar.js) whenever menus or rights change and by renderAccountAvatar (js/account.js).
+function navDecorate() {
+  document.querySelectorAll('#sidebarScroll > .nav-item').forEach(btn => {
+    const icon = nbIcon(nbTab(btn.dataset.view) || {});
+    let el = btn.querySelector('.nav-ico');
+    if (!el) {
+      el = document.createElement('span');
+      el.className = 'nav-ico';
+      el.setAttribute('aria-hidden', 'true');
+      el.setAttribute('data-keep-emoji', '');
+      btn.prepend(el);
+    }
+    if (el.dataset.icon !== icon) { el.dataset.icon = icon; el.innerHTML = nbIconHtml(icon); }
+  });
+  const u = currentUser(), m = currentMember(), name = (m && m.name) || (u && u.username) || '';
+  document.getElementById('navMeAvatar').innerHTML = memberAvatarInnerHTML(m || { name });
+  document.getElementById('navMeName').textContent = name;
+  const fam = document.querySelector('.nt-famname');
+  document.getElementById('navMeFamily').textContent = fam ? fam.textContent.trim().replace(/\s+/g, ' ') : '';
+  document.getElementById('homeDoorBtn').classList.toggle('hidden', !isViewAllowed('overview'));
+}
+// The door opens at once, then the overview comes
+document.getElementById('homeDoorBtn').addEventListener('click', (e) => {
+  const door = e.currentTarget;
+  door.classList.add('is-open');
+  setTimeout(() => { setView('overview'); setTimeout(() => door.classList.remove('is-open'), 350); }, 250);
+});
 
 // Menu open: every tap outside the menu only closes the menu - the page behind it
 // (incl. buttons, links, input fields, tab bar) does not react to it.
@@ -125,6 +153,8 @@ function setView(view) {
   const navView = view === 'household' ? 'tasks' : view; // Household belongs to "Tasks"
   document.querySelectorAll('.nav-item').forEach(btn => {
     const active = btn.dataset.view === navView;
+    btn.classList.toggle('is-on', active);
+    if (active) btn.setAttribute('aria-current', 'page'); else btn.removeAttribute('aria-current');
     btn.classList.toggle('bg-white/10', active);
     btn.classList.toggle('border-mustard', active);
     btn.classList.toggle('border-transparent', !active);

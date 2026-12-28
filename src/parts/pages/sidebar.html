@@ -1,20 +1,22 @@
   <!-- Sidebar menu -->
   <aside id="sidebar" class="w-0 shrink-0 overflow-hidden bg-pine text-white transition-all duration-300 ease-in-out">
     <nav class="w-64 h-full flex flex-col pt-6">
+      <!-- Who is signed in (navDecorate, js/views.js) -->
+      <div class="nav-me"><span id="navMeAvatar" class="nav-me-ava" aria-hidden="true"></span><span class="nav-me-text"><b id="navMeName"></b><small id="navMeFamily"></small></span></div>
       <!-- Menu items: scroll if the window is too low (the footer with settings/search stays at the bottom) -->
       <div id="sidebarScroll" class="sidebar-scroll flex flex-col">
-      <button data-tk="nav.overview" data-view="overview" class="nav-item text-left px-6 py-3.5 text-sm border-l-4 border-transparent hover:bg-white/10 transition">Overview</button>
+      <button data-view="overview" class="nav-item text-left px-6 py-3.5 text-sm border-l-4 border-transparent hover:bg-white/10 transition"><span class="nav-label" data-tk="nav.overview">Overview</span></button>
       <div class="nav-divider mx-6 my-3 border-t border-white/25" aria-hidden="true"></div>
-      <button data-tk="nav.calendar" data-view="calendar" class="nav-item text-left px-6 py-3.5 text-sm border-l-4 border-transparent hover:bg-white/10 transition">Calendar</button>
-      <button data-tk="nav.tasks" data-view="tasks" class="nav-item text-left px-6 py-3.5 text-sm border-l-4 border-transparent hover:bg-white/10 transition">Tasks</button>
-      <button data-tk="nav.family" data-view="family" class="nav-item text-left px-6 py-3.5 text-sm border-l-4 border-transparent hover:bg-white/10 transition">Family</button>
+      <button data-view="calendar" class="nav-item text-left px-6 py-3.5 text-sm border-l-4 border-transparent hover:bg-white/10 transition"><span class="nav-label" data-tk="nav.calendar">Calendar</span></button>
+      <button data-view="tasks" class="nav-item text-left px-6 py-3.5 text-sm border-l-4 border-transparent hover:bg-white/10 transition"><span class="nav-label" data-tk="nav.tasks">Tasks</span></button>
+      <button data-view="family" class="nav-item text-left px-6 py-3.5 text-sm border-l-4 border-transparent hover:bg-white/10 transition"><span class="nav-label" data-tk="nav.family">Family</span></button>
       <div class="nav-divider mx-6 my-3 border-t border-white/25" aria-hidden="true"></div>
-      <button data-tk="nav.recipes" data-view="recipes" class="nav-item text-left px-6 py-3.5 text-sm border-l-4 border-transparent hover:bg-white/10 transition">Recipes</button>
-      <button data-tk="nav.pantry" data-view="pantry" class="nav-item text-left px-6 py-3.5 text-sm border-l-4 border-transparent hover:bg-white/10 transition">Pantry</button>
-      <button data-tk="nav.lists" data-view="lists" class="nav-item text-left px-6 py-3.5 text-sm border-l-4 border-transparent hover:bg-white/10 transition">Lists</button>
+      <button data-view="recipes" class="nav-item text-left px-6 py-3.5 text-sm border-l-4 border-transparent hover:bg-white/10 transition"><span class="nav-label" data-tk="nav.recipes">Recipes</span></button>
+      <button data-view="pantry" class="nav-item text-left px-6 py-3.5 text-sm border-l-4 border-transparent hover:bg-white/10 transition"><span class="nav-label" data-tk="nav.pantry">Pantry</span></button>
+      <button data-view="lists" class="nav-item text-left px-6 py-3.5 text-sm border-l-4 border-transparent hover:bg-white/10 transition"><span class="nav-label" data-tk="nav.lists">Lists</span></button>
       <div class="nav-divider mx-6 my-3 border-t border-white/25" aria-hidden="true"></div>
-      <button data-tk="nav.finance" data-view="finance" class="nav-item text-left px-6 py-3.5 text-sm border-l-4 border-transparent hover:bg-white/10 transition">Finance</button>
-      <button data-tk="nav.documents" data-view="documents" class="nav-item text-left px-6 py-3.5 text-sm border-l-4 border-transparent hover:bg-white/10 transition">Documents</button>
+      <button data-view="finance" class="nav-item text-left px-6 py-3.5 text-sm border-l-4 border-transparent hover:bg-white/10 transition"><span class="nav-label" data-tk="nav.finance">Finance</span></button>
+      <button data-view="documents" class="nav-item text-left px-6 py-3.5 text-sm border-l-4 border-transparent hover:bg-white/10 transition"><span class="nav-label" data-tk="nav.documents">Documents</span></button>
       <div class="nav-divider mx-6 my-3 border-t border-white/25" aria-hidden="true"></div>
       <!-- Place of "Home" (add-on "home" since 1.179.0): add-ons whose menu entry goes "before": "home" (Vehicles) or the Home entry
            itself come in right above this mark; the divider above is hidden while nothing stands below it (navUpdateDividers) -->

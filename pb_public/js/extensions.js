@@ -237,7 +237,7 @@ function paMountNav(v, id) {
   // copy the classes of the neighbour without its "active" state - whole class names only, so "hover:bg-white/10" stays
   // (the mark of a menu that left the core is no menu entry: then the classes of "Documents")
   const proto = ref.classList.contains('nav-item') ? ref : (document.querySelector('#sidebarScroll > .nav-item[data-view="documents"]') || document.querySelector('.nav-item[data-view]') || ref);
-  btn.className = proto.className.split(/\s+/).filter(c => c && c !== 'bg-white/10' && c !== 'border-mustard' && c !== 'border-transparent').concat('border-transparent').join(' ');
+  btn.className = proto.className.split(/\s+/).filter(c => c && c !== 'is-on' && c !== 'bg-white/10' && c !== 'border-mustard' && c !== 'border-transparent').concat('border-transparent').join(' ');
   if (!/\bhover:bg-white\/10\b/.test(btn.className)) btn.className += ' hover:bg-white/10 transition';
   btn.dataset.view = v.id;
   btn.dataset.addon = id;

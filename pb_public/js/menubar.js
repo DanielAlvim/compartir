@@ -252,6 +252,7 @@ function nbOnView() {
 // Rights or menus changed (add-on switched on/off, guest menus, child lock): draw again
 function nbRefresh() {
   nbRender();
+  try { navDecorate(); } catch (e) { /* side menu (js/views.js): never without a menu because of an icon */ }
   const acc = document.getElementById('settingsNavBarAccordion');
   if (acc && acc.open) nbRenderSettings();
 }

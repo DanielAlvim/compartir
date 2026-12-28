@@ -11,6 +11,7 @@ let profileManageId = null; // profile currently being edited in the popup
 
 // Account header card: picture of the linked family member, otherwise the first letter of the profile
 function renderAccountAvatar() {
+  try { navDecorate(); } catch (e) { /* side menu not ready yet */ }
   const el = document.getElementById('accountAvatar');
   if (!el) return;
   const u = currentUser();

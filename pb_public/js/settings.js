@@ -8,7 +8,10 @@
 /* ==========================================================
    Settings
    ========================================================== */
-function renderLastName() { document.getElementById('lastNameDisplay').textContent = lastName; }
+function renderLastName() {
+  document.getElementById('lastNameDisplay').textContent = lastName;
+  try { navDecorate(); } catch (e) { /* side menu not ready yet */ }
+}
 
 /* ---------- Living arrangement: family or shared flat (WG) ----------
    Stored in the family data (field "wohnform"), so it applies to all profiles and devices.
