@@ -356,6 +356,39 @@ routerAdd("POST", "/api/pinn/users/delete", (e) => {
     return e.json(200, require(`${__hooks}/pinn-routes.js`).answer(e, { success: true }));
 }, $apis.requireAuth("profiles"));
 
+// Delete the own account: {password, family}. The only admin either hands over the role first or deletes the whole family
+// (family: true). Guests have no password (an admin deletes them), the main admin belongs to the server.
+routerAdd("POST", "/api/pinn/account/delete", (e) => {
+    const srvMsg = require(`${__hooks}/pinn-messages.js`).msg;
+    const lib = require(`${__hooks}/pinn-users.js`);
+    const answer = (status, obj) => e.json(status, require(`${__hooks}/pinn-routes.js`).answer(e, obj));
+    const body = require(`${__hooks}/pinn-routes.js`).input(e);
+    const rec = $app.findRecordById(lib.USERS, e.auth.id);
+    const role = rec.getString("role"), famId = rec.getString("family");
+    if ((role !== "admin" && role !== "member") || !famId) return answer(403, { error: srvMsg("srv.accountDeleteNotHere") });
+    if (!rec.validatePassword(String(body.password || ""))) { sleep(500); return answer(400, { error: srvMsg("srv.currentPasswordWrong") }); }
+    const onlyAdmin = role === "admin" && lib.adminCount(famId) <= 1;
+    if (onlyAdmin && body.family !== true) return answer(400, { error: srvMsg("srv.accountDeleteLastAdmin") });
+    try {
+        if (onlyAdmin) {
+            require(`${__hooks}/pinn-erase.js`).family($app.findRecordById(lib.FAMILIES, famId));
+        } else {
+            const member = rec.getString("member");
+            $app.delete(rec);
+            if (member) lib.removeFamilyMember(famId, member);
+        }
+    } catch (err) {
+        return answer(400, { error: srvMsg("srv.familyDeleteFailed", { error: err.message }) });
+    }
+    return answer(200, { success: true, family: onlyAdmin });
+}, $apis.requireAuth("profiles"));
+
+// Whoever deletes a profile: what only knows it as text goes with it (pinn-erase.js)
+onRecordAfterDeleteSuccess((e) => {
+    try { require(`${__hooks}/pinn-erase.js`).person(e.record); } catch (err) { console.log("[Delete account] " + err.message); }
+    e.next();
+}, "profiles");
+
 // ---------------------------------------------------------------------------------------------
 // Manage families (main admin only)
 // ---------------------------------------------------------------------------------------------
@@ -477,15 +510,11 @@ routerAdd("POST", "/api/pinn/users/delete", (e) => {
     const body = require(`${__hooks}/pinn-routes.js`).input(e);
     let fam = null;
     try { fam = $app.findRecordById(lib.FAMILIES, String(body.id || "")); } catch (err) { return e.json(404, require(`${__hooks}/pinn-routes.js`).answer(e, { error: srvMsg("srv.familyNotFound") })); }
-    const famId = fam.id;
     try {
-        $app.delete(fam); // The family's Apple credentials are deleted automatically
+        require(`${__hooks}/pinn-erase.js`).family(fam); // with the calendar file, the chat and the locations
     } catch (err) {
         return e.json(400, require(`${__hooks}/pinn-routes.js`).answer(e, { error: srvMsg("srv.familyDeleteFailed", { error: err.message }) }));
     }
-    // Remove the calendar file of the deleted family
-    try { require(`${__hooks}/calendar-sync.js`).removeCalendarFile(famId); } catch (err) { /* ignore */ }
-    try { $app.store().remove("pinnAppleSync:" + famId); } catch (err) { /* ignore */ }
     return e.json(200, require(`${__hooks}/pinn-routes.js`).answer(e, { success: true }));
 }, $apis.requireAuth("profiles")));
 

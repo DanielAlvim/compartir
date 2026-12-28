@@ -2,6 +2,7 @@
 
 Aplicação gratuita, sem anúncios e sem versão paga, para famílias, casais e pessoas que vivem juntas organizarem o dia a dia: calendário, tarefas, listas, receitas, despensa, finanças e documentos.
 
+- **Site:** [danielalvim.github.io/compartir](https://danielalvim.github.io/compartir/)
 - **Android:** app em `compartir/android` (APK e AAB)
 - **Windows:** app com janela própria em `compartir/windows` (`Compartir.exe`)
 - **Servidor:** PocketBase com Docker, instalado por ti; as duas apps usam os mesmos dados

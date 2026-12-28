@@ -37,6 +37,7 @@ const SETM_GROUPS = [
       ['account.changePassword', '#accountCard', { part: 'account', click: '#openChangePasswordBtn' }],
       ['devices.title', '#devicesSection'],
       ['common.logOut', '#accountCard', { part: 'account' }],
+      ['account.delete.title', '#accountCard', { part: 'account', click: '#openDeleteAccountBtn' }],
     ]],
     ['setm.s.lock', [
       ['setm.e.pin', SETM_LOCK, { part: 'pin' }],

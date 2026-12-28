@@ -31,6 +31,7 @@ async function renderAccountSettings() {
   document.getElementById('accountName').textContent = u ? u.username : '';
   document.getElementById('accountRole').textContent = u ? '(' + roleLabel(u.role) + ')' : '';
   document.getElementById('openChangePasswordBtn').classList.toggle('hidden', guest);
+  document.getElementById('openDeleteAccountBtn').classList.toggle('hidden', !canDeleteOwnAccount());
   document.getElementById('accountGuestHint').classList.toggle('hidden', !guest);
   renderAccountAvatar();
   // No personal notifications on a dashboard device and for guests
@@ -119,6 +120,56 @@ document.getElementById('accountChangePasswordBtn').addEventListener('click', as
   }
 });
 document.getElementById('logoutBtn').addEventListener('click', logout);
+
+/* ---------- Delete the own account (popup) ---------- */
+// Not for guests and the main admin (no family of their own) and not on the shared family dashboard
+function canDeleteOwnAccount() {
+  const u = currentUser();
+  return !!u && !!u.family && (u.role === 'admin' || u.role === 'member') && !isDashboardSession();
+}
+function closeDeleteAccountModal() { document.getElementById('deleteAccountModal').classList.add('hidden'); }
+document.getElementById('openDeleteAccountBtn').addEventListener('click', () => {
+  if (!canDeleteOwnAccount()) return;
+  const u = currentUser();
+  const onlyAdmin = u.role === 'admin' && !familyProfiles.some(p => p.role === 'admin' && p.id !== u.id);
+  document.getElementById('deleteAccountFamilyWrap').classList.toggle('hidden', !onlyAdmin);
+  document.getElementById('deleteAccountFamily').checked = false;
+  document.getElementById('deleteAccountPassword').value = '';
+  document.getElementById('deleteAccountStatus').textContent = '';
+  document.getElementById('deleteAccountModal').classList.remove('hidden');
+});
+document.getElementById('cancelDeleteAccount').addEventListener('click', closeDeleteAccountModal);
+wireModalOutsideClick('deleteAccountModal', closeDeleteAccountModal);
+document.getElementById('deleteAccountBtn').addEventListener('click', async (ev) => {
+  const btn = ev.currentTarget, status = document.getElementById('deleteAccountStatus');
+  status.textContent = '';
+  btn.disabled = true;
+  try {
+    await postJson('/api/pinn/account/delete', {
+      password: document.getElementById('deleteAccountPassword').value,
+      family: document.getElementById('deleteAccountFamily').checked,
+    });
+  } catch (e) {
+    status.textContent = e.message;
+    btn.disabled = false;
+    return;
+  }
+  // nothing of the account stays on this device
+  authExpiredHandled = true; remoteLogoutDone = true;
+  alert(tk('account.delete.done'));
+  await wipeThisDevice();
+  location.reload();
+});
+async function wipeThisDevice() {
+  try {
+    const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration();
+    const sub = reg && reg.pushManager && await reg.pushManager.getSubscription();
+    if (sub) await sub.unsubscribe();
+  } catch (e) { /* no notifications here */ }
+  try { pb.authStore.clear(); localStorage.clear(); sessionStorage.clear(); } catch (e) { /* blocked */ }
+  try { for (const k of await caches.keys()) await caches.delete(k); } catch (e) { /* no cache */ }
+  try { for (const d of await indexedDB.databases()) indexedDB.deleteDatabase(d.name); } catch (e) { /* not supported */ }
+}
 
 // Marks this file as loaded – the start check in index.html reports missing app files
 (window.PINN_PARTS = window.PINN_PARTS || []).push('account');

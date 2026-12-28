@@ -7,6 +7,8 @@
 (function (root) {
   'use strict';
   var T = {
+    "srv.accountDeleteLastAdmin": "You are the only admin. First make somebody else admin, or delete the family as well.",
+    "srv.accountDeleteNotHere": "This account can only be deleted by an admin.",
     "srv.actionFailed": "Action “{action}”: {error}",
     "srv.actionNotFound": "Action not found or incomplete.",
     "srv.addonBackupIncomplete": "The backup is incomplete: {file}",

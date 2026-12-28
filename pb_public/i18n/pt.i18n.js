@@ -1,4 +1,4 @@
-/* pinn. – texts Português (pt), key based – pb_public/i18n/pt.i18n.js
+/* pinn. – texts Português (Brasil) (pt), key based – pb_public/i18n/pt.i18n.js
    One line per key, sorted. A text is a string or an object with plural forms (one, other).
    Placeholders {name} are filled by the app. "<key>#wg" = variant for a flat share.
    English (en) is the reference. How to add or change texts: .github/CONTRIBUTING.md → "Texts". */
@@ -83,6 +83,12 @@ window.PINN_I18N && window.PINN_I18N.keys("pt", {
   "account.dashDevices.subtitle#wg": "Aparelhos configurados como painel da casa compartilhada",
   "account.dashDevices.thisDevice": "(este aparelho)",
   "account.dashDevices.title": "Aparelhos de painel",
+  "account.delete.done": "A conta foi excluída.",
+  "account.delete.family": "Excluir também a família: todos os perfis e todos os dados, de todas as pessoas",
+  "account.delete.family#wg": "Excluir também a casa compartilhada: todos os perfis e todos os dados, de todas as pessoas",
+  "account.delete.info": "A conta é excluída na hora e não pode ser recuperada, junto com seus dados pessoais: saúde, escalas, mensagens, localização, vitórias, alarmes e tudo o que só você podia ver. O que você compartilhou com a família, como o calendário e as tarefas, fica para os outros.",
+  "account.delete.info#wg": "A conta é excluída na hora e não pode ser recuperada, junto com seus dados pessoais: saúde, escalas, mensagens, localização, vitórias, alarmes e tudo o que só você podia ver. O que você compartilhou com a casa compartilhada, como o calendário e as tarefas, fica para os outros.",
+  "account.delete.title": "Excluir minha conta",
   "account.familyName": "Família {name}",
   "account.familyName#wg": "Casa compartilhada {name}",
   "account.guest.hint": "Um convidado aparece como uma imagem própria no painel da família e abre sem senha e sem PIN. Finanças, documentos e ajustes ficam bloqueados para convidados.",
@@ -3586,8 +3592,8 @@ window.PINN_I18N && window.PINN_I18N.keys("pt", {
   "overview.tileHint.members": "Todos os membros com localização ao vivo, aniversário e volta para casa – toque numa criança para a página infantil, nos outros para ações rápidas",
   "overview.tileHint.shortcuts": "Acesso rápido a apps como beber água ou registrar uma despesa",
   "overview.tileHint.tasks": "Tarefas da família",
-  "overview.tileHint.today": "Próximos compromissos e tarefas a vencer – só no celular",
   "overview.tileHint.tasks#wg": "Tarefas da casa compartilhada",
+  "overview.tileHint.today": "Próximos compromissos e tarefas a vencer – só no celular",
   "overview.tileHint.weather": "Previsão para hoje, amanhã e depois – como bloco no celular, no topo ao lado da data e hora no iPad e computador",
   "overview.todayFree": "Nada marcado. Aproveite o dia!",
   "overview.tomorrow": "Amanhã",
@@ -5435,6 +5441,9 @@ window.PINN_I18N && window.PINN_I18N.keys("pt", {
   "sr.subtitle": "Medalhas por dias seguidos",
   "sr.title": "Sequências e medalhas",
   "sr.year": "1 ano",
+  "srv.accountDeleteLastAdmin": "Você é o único administrador. Primeiro torne outra pessoa administradora ou exclua também a família.",
+  "srv.accountDeleteLastAdmin#wg": "Você é o único administrador. Primeiro torne outra pessoa administradora ou exclua também a casa compartilhada.",
+  "srv.accountDeleteNotHere": "Esta conta só pode ser excluída por um administrador.",
   "srv.actionFailed": "Ação “{action}”: {error}",
   "srv.actionNotFound": "Ação não encontrada ou incompleta.",
   "srv.addonBackupIncomplete": "O backup está incompleto: {file}",

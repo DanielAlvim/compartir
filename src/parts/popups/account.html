@@ -15,6 +15,24 @@
     </div>
   </div>
 
+  <!-- Delete the own account (popup) -->
+  <div id="deleteAccountModal" class="hidden fixed inset-0 bg-ink/30 backdrop-blur-sm z-[200] grid place-items-center p-6">
+    <div class="bg-white rounded-2xl p-6 w-full max-w-sm max-h-[90vh] overflow-y-auto fade-in" role="dialog" aria-modal="true" aria-labelledby="deleteAccountTitle">
+      <h3 data-tk="account.delete.title" id="deleteAccountTitle" class="font-head text-lg mb-3">Delete my account</h3>
+      <p data-tk="account.delete.info" class="text-sm text-ink/70 mb-3">The account is deleted immediately and cannot be restored, together with your personal data: health, shifts, messages, location, wins, alarms and everything only you could see. What you shared with the family, such as calendar and tasks, stays for the others.</p>
+      <div id="deleteAccountFamilyWrap" class="hidden mb-3">
+        <p data-tk="srv.accountDeleteLastAdmin" class="text-sm text-ink/70 mb-2">You are the only admin. First make somebody else admin, or delete the family as well.</p>
+        <label class="flex items-start gap-2 text-sm"><input id="deleteAccountFamily" type="checkbox" class="mt-1" /><span data-tk="account.delete.family">Delete the family as well: all profiles and all data of everybody</span></label>
+      </div>
+      <input id="deleteAccountPassword" type="password" autocomplete="current-password" class="w-full rounded-lg border border-ink/15 px-3 py-2 text-sm mb-3" data-tk-attr="placeholder:account.password.current;aria-label:account.password.current" placeholder="Current password" />
+      <p id="deleteAccountStatus" class="text-sm text-red-500 mb-2" role="alert"></p>
+      <div class="flex justify-end gap-2">
+        <button data-tk="common.cancel" type="button" id="cancelDeleteAccount" class="px-3 py-2 rounded-lg text-sm text-ink/60 hover:text-ink">Cancel</button>
+        <button data-tk="account.delete.title" type="button" id="deleteAccountBtn" class="px-4 py-2 rounded-lg text-white text-sm font-medium transition" style="background:#C62828">Delete my account</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Manage profile (popup): change role, reset password, delete -->
   <div id="profileManageModal" class="hidden fixed inset-0 bg-ink/30 backdrop-blur-sm z-[200] grid place-items-center p-6">
     <div class="bg-white rounded-2xl p-6 w-full max-w-sm max-h-[90vh] overflow-y-auto fade-in">
