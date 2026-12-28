@@ -1,0 +1,35 @@
+/* pinn. add-on "library" – styles (css/library.css): tabs, cards, video players, trainings */
+.lib-root { height: 100%; overflow-y: auto; }
+.lib-page { max-width: 68rem; margin: 0 auto; padding: 1rem 1rem 6rem; display: flex; flex-direction: column; gap: 0.75rem; }
+.lib-bar { display: flex; align-items: center; gap: 0.5rem; }
+.lib-filter { width: auto; max-width: 45%; }
+.lib-tabs { display: flex; gap: 0.25rem; padding: 0.25rem; border-radius: 0.9rem; background: rgba(37,35,31,0.06); }
+.lib-tabs button { flex: 1; min-width: 0; padding: 0.55rem 0.25rem; border-radius: 0.7rem; font-size: 0.85rem; }
+.lib-tabs .is-on { background: #fff; color: var(--c-pine); font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.12); }
+.lib-hint { font-size: 0.8rem; opacity: 0.65; margin: 0; }
+.lib-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr)); gap: 0.75rem; align-items: start; }
+.lib-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 1rem; align-items: start; }
+.lib-h { font-size: 0.95rem; font-weight: 600; margin: 0.5rem 0; }
+[data-lib-part]:not(.lib-grid) { display: flex; flex-direction: column; gap: 0.6rem; }
+.lib-card { background: #fff; border: 1px solid rgba(37,35,31,0.1); border-radius: 1rem; padding: 0.85rem; display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; }
+.lib-card h4 { margin: 0; font-weight: 600; font-size: 0.95rem; overflow-wrap: anywhere; }
+.lib-tag { display: inline-block; font-size: 0.68rem; font-weight: 500; padding: 0.1rem 0.45rem; border-radius: 99px; background: rgba(37,35,31,0.07); vertical-align: middle; }
+.lib-prompt, .lib-notes { margin: 0; font-size: 0.82rem; white-space: pre-line; overflow-wrap: anywhere; opacity: 0.8; }
+.lib-prompt { max-height: 9rem; overflow-y: auto; }
+.lib-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+.lib-foot small { font-size: 0.7rem; opacity: 0.6; }
+.lib-btn { padding: 0.4rem 0.65rem; border-radius: 0.6rem; border: 1px solid var(--c-pine); color: var(--c-pine); font-size: 0.78rem; }
+.lib-btn:hover { background: rgba(37,35,31,0.05); }
+.lib-link { font-size: 0.78rem; color: var(--c-pine); padding: 0.4rem; }
+.lib-video { position: relative; width: 100%; aspect-ratio: 9 / 16; max-height: 34rem; border-radius: 0.8rem; overflow: hidden; background: #111; }
+.lib-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.lib-video.is-facebook { aspect-ratio: 4 / 5; }
+.lib-video.is-instagram { background: #fff; }
+.lib-progress { display: flex; align-items: center; gap: 0.6rem; font-size: 0.78rem; }
+.lib-progress progress { flex: 1; height: 0.5rem; accent-color: var(--c-pine); }
+.lib-range { width: 100%; accent-color: var(--c-pine); }
+.lib-dates { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+html.dark .lib-card { background: #2E2C28; border-color: rgba(255,255,255,0.12); }
+html.dark .lib-tabs, html.dark .lib-tag { background: rgba(255,255,255,0.08); }
+html.dark .lib-tabs .is-on { background: rgba(255,255,255,0.14); color: var(--dk-gold); }
+html.dark .lib-btn, html.dark .lib-link { color: var(--dk-gold); border-color: var(--dk-gold); }

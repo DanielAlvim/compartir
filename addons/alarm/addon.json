@@ -1,0 +1,186 @@
+{
+  "id": "alarm",
+  "version": "1.0.0",
+  "minCore": "2.2.0",
+  "icon": "⏰",
+  "name": {
+    "de": "Alarm",
+    "en": "Alarm",
+    "fr": "Alarm",
+    "es": "Alarm",
+    "it": "Alarm",
+    "pt": "Alarme",
+    "pt-PT": "Alarme",
+    "zh": "Alarm",
+    "ja": "Alarm",
+    "ko": "Alarm",
+    "ru": "Alarm",
+    "nl": "Alarm",
+    "tr": "Alarm",
+    "pl": "Alarm",
+    "uk": "Alarm",
+    "cs": "Alarm",
+    "sv": "Alarm",
+    "da": "Alarm",
+    "nb": "Alarm",
+    "fi": "Alarm",
+    "hu": "Alarm"
+  },
+  "text": {
+    "de": "Alarm clock with weekdays, name, sound and snooze. Rings while Compartir is open; otherwise a notification comes.",
+    "en": "Alarm clock with weekdays, name, sound and snooze. Rings while Compartir is open; otherwise a notification comes.",
+    "fr": "Alarm clock with weekdays, name, sound and snooze. Rings while Compartir is open; otherwise a notification comes.",
+    "es": "Alarm clock with weekdays, name, sound and snooze. Rings while Compartir is open; otherwise a notification comes.",
+    "it": "Alarm clock with weekdays, name, sound and snooze. Rings while Compartir is open; otherwise a notification comes.",
+    "pt": "Despertador com dias da semana, nome, som e adiar. Toca com o Compartir aberto; com ele fechado chega uma notificação.",
+    "pt-PT": "Despertador com dias da semana, nome, som e adiar. Toca com o Compartir aberto; com ele fechado chega uma notificação.",
+    "zh": "Alarm clock with weekdays, name, sound and snooze. Rings while Compartir is open; otherwise a notification comes.",
+    "ja": "Alarm clock with weekdays, name, sound and snooze. Rings while Compartir is open; otherwise a notification comes.",
+    "ko": "Alarm clock with weekdays, name, sound and snooze. Rings while Compartir is open; otherwise a notification comes.",
+    "ru": "Alarm clock with weekdays, name, sound and snooze. Rings while Compartir is open; otherwise a notification comes.",
+    "nl": "Alarm clock with weekdays, name, sound and snooze. Rings while Compartir is open; otherwise a notification comes.",
+    "tr": "Alarm clock with weekdays, name, sound and snooze. Rings while Compartir is open; otherwise a notification comes.",
+    "pl": "Alarm clock with weekdays, name, sound and snooze. Rings while Compartir is open; otherwise a notification comes.",
+    "uk": "Alarm clock with weekdays, name, sound and snooze. Rings while Compartir is open; otherwise a notification comes.",
+    "cs": "Alarm clock with weekdays, name, sound and snooze. Rings while Compartir is open; otherwise a notification comes.",
+    "sv": "Alarm clock with weekdays, name, sound and snooze. Rings while Compartir is open; otherwise a notification comes.",
+    "da": "Alarm clock with weekdays, name, sound and snooze. Rings while Compartir is open; otherwise a notification comes.",
+    "nb": "Alarm clock with weekdays, name, sound and snooze. Rings while Compartir is open; otherwise a notification comes.",
+    "fi": "Alarm clock with weekdays, name, sound and snooze. Rings while Compartir is open; otherwise a notification comes.",
+    "hu": "Alarm clock with weekdays, name, sound and snooze. Rings while Compartir is open; otherwise a notification comes."
+  },
+  "client": {
+    "js": [
+      "js/alarm.js"
+    ],
+    "css": [
+      "css/alarm.css"
+    ],
+    "i18n": [
+      "alarm"
+    ],
+    "view": {
+      "id": "alarm",
+      "section": "alarmSection",
+      "icon": "⏰",
+      "after": "calendar",
+      "guests": false,
+      "kids": true
+    },
+    "links": [
+      "alarm"
+    ]
+  },
+  "data": {
+    "collections": [
+      "alarms"
+    ],
+    "areas": [],
+    "localStorage": []
+  },
+  "permissions": [
+    "push"
+  ],
+  "files": [
+    {
+      "path": "pb_hooks/alarms.pb.js",
+      "sha256": "b1f458cd6ed9eee57eecc695cb9d99fe5446585b599975196f1938c6b120b1cc"
+    },
+    {
+      "path": "pb_hooks/pinn-alarms.js",
+      "sha256": "9179db82a427fa41044b1e2150cd5c2b4b8c859a26a34f689255cd321e82abc2"
+    },
+    {
+      "path": "pb_public/css/alarm.css",
+      "sha256": "26f572c3ee091546f9772500c3b95c60dd02f0fa9b48ad1ccbc3e9ba9a179b6f"
+    },
+    {
+      "path": "pb_public/i18n/alarm.cs.js",
+      "sha256": "a70f3b3a10ea8c1e441f9cbdb212e15a3b1d2f210ac030bf34506661a2432c29"
+    },
+    {
+      "path": "pb_public/i18n/alarm.da.js",
+      "sha256": "9eb7b8feae3c265f826201aa952e024f4e6940ea723c4c7c9275c8ebed0e63d6"
+    },
+    {
+      "path": "pb_public/i18n/alarm.de.js",
+      "sha256": "edf473cfed1a34c36300f5095ea50290567022bd7889548293e57d530e5f2391"
+    },
+    {
+      "path": "pb_public/i18n/alarm.en.js",
+      "sha256": "61791ee165056c2024b28d8fb20dd1310e558be167857c656596dc2892a22ca5"
+    },
+    {
+      "path": "pb_public/i18n/alarm.es.js",
+      "sha256": "6ce459cc8bd84530f7a070e9edabf65c60a19b03a76f46e47e8837cbcc44b88e"
+    },
+    {
+      "path": "pb_public/i18n/alarm.fi.js",
+      "sha256": "1e9bb1d0bdacb68674aa0753125615a3f57e1ab05f024273273d64caa5ee72f9"
+    },
+    {
+      "path": "pb_public/i18n/alarm.fr.js",
+      "sha256": "23faab7d27ba2b03861628cf50f136176c36fd3756de7d88c270a619c833be20"
+    },
+    {
+      "path": "pb_public/i18n/alarm.hu.js",
+      "sha256": "95dfc72cf5d28500456507a6f5dd087bc8dadf955d979b96ab2acc38bd6f6400"
+    },
+    {
+      "path": "pb_public/i18n/alarm.it.js",
+      "sha256": "dc99e823512f75f92e20cbb473319d35e65190f794c79bd11b1e51cd348eae27"
+    },
+    {
+      "path": "pb_public/i18n/alarm.ja.js",
+      "sha256": "b190c373820916f79e97a6776f09034626042be178d93d13a79a843fb6758bb3"
+    },
+    {
+      "path": "pb_public/i18n/alarm.ko.js",
+      "sha256": "5d1ecf659bc52df81f6c8ff3b83575a627f4df49fec715347287434e6f6b1b52"
+    },
+    {
+      "path": "pb_public/i18n/alarm.nb.js",
+      "sha256": "67bfb2ac6ca5fe8db8751a1c18d039fbc488c32c5e6dd9a8350d06a8016facef"
+    },
+    {
+      "path": "pb_public/i18n/alarm.nl.js",
+      "sha256": "a76908a6c34721818d88380fdc8fa511a6d557bb730a8b9394ab806d8c4cd777"
+    },
+    {
+      "path": "pb_public/i18n/alarm.pl.js",
+      "sha256": "0c5ba3496de28940d95ea756ff4a0b18034b711bbff369976feea258e19dfa82"
+    },
+    {
+      "path": "pb_public/i18n/alarm.pt-PT.js",
+      "sha256": "4bc5fe96a329fea933dafab07057bb61730f8b8d16a8cc49f8d420f9452f5c2a"
+    },
+    {
+      "path": "pb_public/i18n/alarm.pt.js",
+      "sha256": "eeb83117e84e653a74b3b40457eef3c82823386e6c9d674e01414ebd0ffd3750"
+    },
+    {
+      "path": "pb_public/i18n/alarm.ru.js",
+      "sha256": "07389648c7c5a66e0fb6f1b56214740078e1c9b67692fe1661236865ee8f636a"
+    },
+    {
+      "path": "pb_public/i18n/alarm.sv.js",
+      "sha256": "af41f122addc8ed335451e80844e802a8a212c89922b6ec93205f97e34a1b695"
+    },
+    {
+      "path": "pb_public/i18n/alarm.tr.js",
+      "sha256": "787e44497247791cfac0ce5ce73df9ff718b2a75b24bea6ba8f95c2e18d07ed9"
+    },
+    {
+      "path": "pb_public/i18n/alarm.uk.js",
+      "sha256": "0b746171950b87356e2393bc6d2a5fa7ebbf8700f4f956980aca676b6f21a444"
+    },
+    {
+      "path": "pb_public/i18n/alarm.zh.js",
+      "sha256": "04462cde058ce97f7e1f1e2d90abb7af325d6fe3bee6d6f77f9828fc13781d53"
+    },
+    {
+      "path": "pb_public/js/alarm.js",
+      "sha256": "f8fd2b57804924086d70ce415f78fc23c328f407c7391ec5785581b3af742bdd"
+    }
+  ]
+}

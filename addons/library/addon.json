@@ -1,0 +1,183 @@
+{
+  "id": "library",
+  "version": "1.0.0",
+  "minCore": "2.2.0",
+  "icon": "📚",
+  "name": {
+    "de": "Library",
+    "en": "Library",
+    "fr": "Library",
+    "es": "Library",
+    "it": "Library",
+    "pt": "Biblioteca",
+    "pt-PT": "Biblioteca",
+    "zh": "Library",
+    "ja": "Library",
+    "ko": "Library",
+    "ru": "Library",
+    "nl": "Library",
+    "tr": "Library",
+    "pl": "Library",
+    "uk": "Library",
+    "cs": "Library",
+    "sv": "Library",
+    "da": "Library",
+    "nb": "Library",
+    "fi": "Library",
+    "hu": "Library"
+  },
+  "text": {
+    "de": "Prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest.",
+    "en": "Prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest.",
+    "fr": "Prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest.",
+    "es": "Prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest.",
+    "it": "Prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest.",
+    "pt": "Prompts para o Claude, vídeos do TikTok, Instagram e Facebook com pré-visualização, e formações em desenvolvimento ou de interesse.",
+    "pt-PT": "Prompts para o Claude, vídeos do TikTok, Instagram e Facebook com pré-visualização, e formações em desenvolvimento ou de interesse.",
+    "zh": "Prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest.",
+    "ja": "Prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest.",
+    "ko": "Prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest.",
+    "ru": "Prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest.",
+    "nl": "Prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest.",
+    "tr": "Prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest.",
+    "pl": "Prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest.",
+    "uk": "Prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest.",
+    "cs": "Prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest.",
+    "sv": "Prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest.",
+    "da": "Prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest.",
+    "nb": "Prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest.",
+    "fi": "Prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest.",
+    "hu": "Prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest."
+  },
+  "client": {
+    "js": [
+      "js/library.js"
+    ],
+    "css": [
+      "css/library.css"
+    ],
+    "i18n": [
+      "library"
+    ],
+    "view": {
+      "id": "library",
+      "section": "librarySection",
+      "icon": "📚",
+      "after": "documents",
+      "guests": false,
+      "kids": false
+    }
+  },
+  "data": {
+    "collections": [
+      "library_items"
+    ],
+    "areas": [],
+    "localStorage": []
+  },
+  "permissions": [
+    "network"
+  ],
+  "files": [
+    {
+      "path": "pb_hooks/library.pb.js",
+      "sha256": "2a67d85a842dac92b87bc2cb9ceb273473a63426f1178e0a520e38a1a1bcd12d"
+    },
+    {
+      "path": "pb_hooks/pinn-library.js",
+      "sha256": "3e1cb496a5f1fcd31e106ebefd9798a7675774c02a81288652aa7256c0422911"
+    },
+    {
+      "path": "pb_public/css/library.css",
+      "sha256": "62e2724ff012fdaab19f2407921445a6ced30fba3f28aff4af776e9727cc6786"
+    },
+    {
+      "path": "pb_public/i18n/library.cs.js",
+      "sha256": "335f1de793ee55e986a1dfb668b6c16c2e672d247a0281e1b5f405888a481df6"
+    },
+    {
+      "path": "pb_public/i18n/library.da.js",
+      "sha256": "a2bf62f923eeb9f08638aedf229b000afdf284d021783677b2dccbb205b23f34"
+    },
+    {
+      "path": "pb_public/i18n/library.de.js",
+      "sha256": "d0b0b985df1773eba6828134ab9890c788a602615f1a7a8a357f2dd0c92428c8"
+    },
+    {
+      "path": "pb_public/i18n/library.en.js",
+      "sha256": "9bfd1ee9b15eadb532a5d96ff2dc0344049ca799bc09a2dcd5b6a8f37d2995a8"
+    },
+    {
+      "path": "pb_public/i18n/library.es.js",
+      "sha256": "036929cd2581d845edd530100f2cb53666acf524f5de56d5435b773328048247"
+    },
+    {
+      "path": "pb_public/i18n/library.fi.js",
+      "sha256": "7d1e956aa5b9f3324609c82d59fb06c0db06c1dfaef2b7b7925e87431feb4b8e"
+    },
+    {
+      "path": "pb_public/i18n/library.fr.js",
+      "sha256": "41ca8030e3b712f1da53c4822fe5845ab3f3f9af7c532dafe95319de5655d78b"
+    },
+    {
+      "path": "pb_public/i18n/library.hu.js",
+      "sha256": "70b2d715802eb09b52ab81557fdd57e684bdec809f248ca03169c2ef8a5e3ee5"
+    },
+    {
+      "path": "pb_public/i18n/library.it.js",
+      "sha256": "b88ca30fa8983dd5bce32262015db36380e2c50d258e445e54891341dea1c56a"
+    },
+    {
+      "path": "pb_public/i18n/library.ja.js",
+      "sha256": "e003848b73591406a8cb0c4e32fbd8ce4984dd116b7056ff25fe40d195ba6ff7"
+    },
+    {
+      "path": "pb_public/i18n/library.ko.js",
+      "sha256": "019dd33c5adc237a6585a22aff7eac527b79a04615c42b6d43c88dcc9d0112bf"
+    },
+    {
+      "path": "pb_public/i18n/library.nb.js",
+      "sha256": "9ee100361e9dc6af5f52741c5686b6ef467dd4c4c219fa5556db971db6dfeb5d"
+    },
+    {
+      "path": "pb_public/i18n/library.nl.js",
+      "sha256": "f6092f1a48e9f0c8a62abf270ba7fcd87c13d96ba01595e98e09f585ec3fde52"
+    },
+    {
+      "path": "pb_public/i18n/library.pl.js",
+      "sha256": "974785e33f3d627612c80c8bf819721087e79d877db335974fa78a93928647fc"
+    },
+    {
+      "path": "pb_public/i18n/library.pt-PT.js",
+      "sha256": "f5515d4edee1efd9b3a9670ff4abecf3e68b2899453d2894e7ddc2210a57c2b8"
+    },
+    {
+      "path": "pb_public/i18n/library.pt.js",
+      "sha256": "48c7c7068a4944055771e4982d07278b0d21607c1d111b9e7b4cad7607e44b01"
+    },
+    {
+      "path": "pb_public/i18n/library.ru.js",
+      "sha256": "61701a3d8a60499465233a8b2faf3486e7a6da52a3d72e13215912541454cb30"
+    },
+    {
+      "path": "pb_public/i18n/library.sv.js",
+      "sha256": "34b331f699ba8d1d801bb4ab5a41b1d1ceb09376e6b45c94045147d8532811cb"
+    },
+    {
+      "path": "pb_public/i18n/library.tr.js",
+      "sha256": "531ee9d0b7be539c1bbe51ae362607bba70904f28ab14c4b1be767c562409e41"
+    },
+    {
+      "path": "pb_public/i18n/library.uk.js",
+      "sha256": "75b4ba12934ba7d116b882102af8a9914f3c1fa0a776df2e4cf479c1aaa2f11a"
+    },
+    {
+      "path": "pb_public/i18n/library.zh.js",
+      "sha256": "e24d202681236940f37a186cf5efdc1add945f0844b0f2b64b81ba3bdf86615e"
+    },
+    {
+      "path": "pb_public/js/library.js",
+      "sha256": "13f90c350d7f42333b63e286653536876963c341f4c1c0ce7c923ab6c609723d"
+    }
+  ]
+}

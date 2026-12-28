@@ -43,6 +43,10 @@ routerAdd("POST", "/api/create-calendar-event", (e) => {
             return e.json(200, require(`${__hooks}/pinn-routes.js`).answer(e, { error: err.message }));
         }
     }
+    // "Specific days": one event per day, but only the first one is announced (with "+n")
+    if (body.quiet === true) return e.json(200, require(`${__hooks}/pinn-routes.js`).answer(e, { success: true }));
+    const moreDays = Math.min(30, Math.max(0, parseInt(body.moreDays, 10) || 0));
+    if (moreDays) body.title = String(body.title) + " (+" + moreDays + ")";
     if (isPrivate) return e.json(200, require(`${__hooks}/pinn-routes.js`).answer(e, { success: true }));
 
     try {

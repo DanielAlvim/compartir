@@ -65,11 +65,13 @@ body.mobile-mode #calendarModeToggle .mode-btn { flex: 1 1 0; text-align: center
 .cal-agenda-empty { font-size: 0.72rem; font-style: italic; opacity: 0.35; }
 html.dark .cal-agenda-day { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.1); }
 html.dark .cal-agenda-num { background: rgba(255,255,255,0.1); }
-/* Month view on the phone: coloured dots instead of titles */
-.month-cell.cal-month-cell-m { min-height: 54px !important; padding: 0.3rem !important; }
-.cal-month-dots { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; }
-.cal-month-dots i { width: 7px; height: 7px; border-radius: 999px; display: block; }
-.cal-month-dots em { font-style: normal; font-size: 9px; opacity: 0.5; line-height: 1; }
+/* Month view on the phone: up to four short titles per day */
+.month-cell.cal-month-cell-m { min-height: 54px !important; min-width: 0; padding: 0.2rem !important; }
+.cal-month-mini { display: flex; flex-direction: column; gap: 1px; min-width: 0; width: 100%; }
+.cal-month-mini i { display: block; overflow: hidden; white-space: nowrap; font-style: normal; font-size: 9px; line-height: 1.35; padding: 0 1px 0 2px; border-left: 2px solid; border-radius: 3px; }
+.cal-month-mini i.minor { opacity: 0.7; }
+.cal-month-mini i.is-dim { opacity: 0.3; }
+.cal-month-mini em { font-style: normal; font-size: 9px; opacity: 0.55; line-height: 1.2; }
 /* School holidays and waste collection: smaller than normal events and always behind them */
 .cal-minor { font-size: 9px !important; line-height: 1.2 !important; padding-top: 1px !important; padding-bottom: 1px !important; border-radius: 5px !important; }
 .cal-minor-row { font-size: 11px !important; line-height: 1.25 !important; padding: 2px 8px !important; border-radius: 7px !important; }
@@ -83,7 +85,6 @@ html.dark .cal-agenda-num { background: rgba(255,255,255,0.1); }
 .cal-minor-card > div { padding-top: 0.2rem !important; padding-bottom: 0.2rem !important; }
 .cal-minor-card .text-base { font-size: 0.75rem !important; line-height: 1.2 !important; font-family: inherit !important; }
 .cal-minor-card .text-\[11px\] { font-size: 9px !important; }
-.cal-month-dots i.minor { width: 4px; height: 4px; }
 /* Own calendars (settings → calendar) */
 .pinn-cal-list { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 0.25rem; }
 .pinn-cal-list:empty { display: none; }

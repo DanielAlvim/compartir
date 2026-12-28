@@ -74,9 +74,63 @@ document.getElementById('eventAllDay').addEventListener('change', updateEventAll
 
 document.getElementById('eventRepeatSelect').addEventListener('change', () => {
   const val = document.getElementById('eventRepeatSelect').value;
-  document.getElementById('eventRepeatOptions').classList.toggle('hidden', val === 'none');
-  if (val !== 'none') document.getElementById('eventRepeatUnitLabel').textContent = REPEAT_UNIT_LABELS[val];
+  document.getElementById('eventRepeatOptions').classList.toggle('hidden', val === 'none' || val === 'dates');
+  evDatesShow(val === 'dates');
+  if (REPEAT_UNIT_LABELS[val]) document.getElementById('eventRepeatUnitLabel').textContent = REPEAT_UNIT_LABELS[val];
 });
+
+/* ---------- Repeat → "Specific days": pick any days, every day becomes an event of its own ---------- */
+const EV_DATES_MAX = 31;
+let evDates = [];        // chosen days (YYYY-MM-DD)
+let evDatesMonth = '';   // month on display (YYYY-MM)
+function evDatesShow(on) {
+  document.getElementById('eventDatesBox').classList.toggle('hidden', !on);
+  if (!on) return;
+  const start = document.getElementById('eventStartDate').value || isoDate(new Date());
+  if (!evDates.length) evDates = [start];
+  evDatesMonth = evDates[0].slice(0, 7);
+  evDatesRender();
+}
+function evDatesRender() {
+  const [y, m] = evDatesMonth.split('-').map(Number);
+  const today = isoDate(new Date());
+  document.getElementById('eventDatesMonth').textContent = new Date(y, m - 1, 1).toLocaleDateString(sysLocale(), { month: 'long', year: 'numeric' });
+  document.getElementById('eventDatesGrid').innerHTML = calWeekdayLabels('narrow').map(l => `<span class="text-[11px] text-ink/40" aria-hidden="true">${escapeHtml(l)}</span>`).join('')
+    + monthGridDays(y, m - 1).map(d => {
+      if (d.getMonth() !== m - 1) return '<span></span>';
+      const iso = isoDate(d), on = evDates.includes(iso);
+      return `<button type="button" data-ev-date="${iso}" aria-pressed="${on}" aria-label="${escapeHtml(d.toLocaleDateString(sysLocale(), { day: 'numeric', month: 'long', year: 'numeric' }))}" class="h-9 rounded-lg text-sm transition ${on ? 'bg-pine text-white font-medium' : 'hover:bg-ink/5'}${iso === today && !on ? ' text-pine font-medium' : ''}">${d.getDate()}</button>`;
+    }).join('');
+  document.getElementById('eventDatesList').textContent = evDates.length
+    ? tk('event.datesCount', { n: evDates.length }) + ' · ' + evDates.map(x => new Date(x + 'T00:00:00').toLocaleDateString(sysLocale(), { day: 'numeric', month: 'short' })).join(', ')
+    : tk('event.datesNone');
+}
+function evDatesToggle(iso) {
+  if (evDates.includes(iso)) evDates = evDates.filter(x => x !== iso);
+  else if (evDates.length < EV_DATES_MAX) evDates = evDates.concat(iso).sort();
+  evDatesRender();
+  const again = document.querySelector(`#eventDatesGrid [data-ev-date="${iso}"]`);
+  if (again) again.focus();   // the grid was drawn again: the keyboard stays on the day
+}
+function evDatesMove(step) {
+  const [y, m] = evDatesMonth.split('-').map(Number);
+  evDatesMonth = isoDate(new Date(y, m - 1 + step, 1)).slice(0, 7);
+  evDatesRender();
+}
+document.getElementById('eventDatesGrid').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-ev-date]');
+  if (b) evDatesToggle(b.dataset.evDate);
+});
+document.getElementById('eventDatesPrev').addEventListener('click', () => evDatesMove(-1));
+document.getElementById('eventDatesNext').addEventListener('click', () => evDatesMove(1));
+// One payload per day: same times and length as in the form. The family is told once (the others are "quiet").
+function evDatesPayloads(payload, dates) {
+  const day = (iso) => { const p = iso.split('-').map(Number); return Date.UTC(p[0], p[1] - 1, p[2]); };
+  const span = Math.max(0, Math.round((day(payload.endDate) - day(payload.startDate)) / 86400000));
+  return dates.map((iso, i) => Object.assign({}, payload, {
+    startDate: iso, endDate: new Date(day(iso) + span * 86400000).toISOString().slice(0, 10), repeat: 'none',
+  }, i ? { quiet: true } : { moreDays: dates.length - 1 }));
+}
 
 function renderEventAssigneeChips() {
   const wrap = document.getElementById('eventAssigneeChips');
@@ -120,6 +174,10 @@ function fillEventForm(data) {
   const startDT = getEventStartDT(), endDT = getEventEndDT();
   lastEventDurationMs = (startDT && endDT && endDT > startDT) ? (endDT - startDT) : 60 * 60000;
 
+  // "Specific days" only for new events: an existing event is one day
+  document.getElementById('eventRepeatDatesOption').hidden = document.getElementById('eventRepeatDatesOption').disabled = !!editingEventHref;
+  evDates = [];
+  evDatesShow(false);
   document.getElementById('eventRepeatSelect').value = data.repeat || 'none';
   document.getElementById('eventRepeatOptions').classList.toggle('hidden', !data.repeat || data.repeat === 'none');
   if (data.repeat && data.repeat !== 'none') document.getElementById('eventRepeatUnitLabel').textContent = REPEAT_UNIT_LABELS[data.repeat];
@@ -351,7 +409,10 @@ document.getElementById('saveAddEvent').addEventListener('click', async () => {
   // First queue the event on the device and show it right away; creating/changing it in iCloud runs
   // through the queue and is submitted automatically when there is no connection.
   const isEditing = !!editingEventHref;
+  const severalDays = !isEditing && payload.repeat === 'dates';
+  if (severalDays && !evDates.length) { statusEl.textContent = tk('event.datesNone'); return; }
   if (isEditing) queueEventUpdate(editingEventHref, editingEventUid, payload);
+  else if (severalDays) evDatesPayloads(payload, evDates).forEach(p => queueEventCreate(p));
   else queueEventCreate(payload);
   statusEl.textContent = '';
   document.getElementById('addEventModal').classList.add('hidden');
@@ -359,7 +420,7 @@ document.getElementById('saveAddEvent').addEventListener('click', async () => {
   renderCalendar();
   renderTasks();
   // event for add-ons (since 1.192.0): only what the form holds, never the address of the calendar
-  if (typeof paEmit === 'function') paEmit('event.saved', { title: payload.title, date: payload.startDate, time: payload.startTime || '', endDate: payload.endDate, endTime: payload.endTime || '', allDay: !!payload.allDay, isNew: !isEditing });
+  if (typeof paEmit === 'function') paEmit('event.saved', { title: payload.title, date: severalDays ? evDates[0] : payload.startDate, time: payload.startTime || '', endDate: payload.endDate, endTime: payload.endTime || '', allDay: !!payload.allDay, isNew: !isEditing });
   await flushOutbox();
   notifyIfQueuedOffline();
 });

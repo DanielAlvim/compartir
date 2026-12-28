@@ -1,0 +1,45 @@
+/* pinn. add-on "wins" – styles (css/wins.css): page, garden of the year, tile and the bar "save as a little win" */
+.wins-root { height: 100%; overflow-y: auto; }
+.wins-page { max-width: 46rem; margin: 0 auto; padding: 1rem 1rem 6rem; display: flex; flex-direction: column; gap: 0.75rem; }
+.wins-hint { font-size: 0.8rem; opacity: 0.65; margin: 0; }
+.wins-quick { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.wins-quick .fz-in { flex: 1 1 8rem; width: auto; }
+.wins-quick [name="text"] { flex: 1 1 100%; }
+.pa-tile-body .wins-quick { flex-wrap: nowrap; margin-top: 0.5rem; }
+.pa-tile-body .wins-quick [name="text"] { flex: 1 1 0; }
+.wins-two { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.wins-card, .wins-total { background: #fff; border: 1px solid rgba(37,35,31,0.1); border-radius: 1rem; padding: 0.85rem 1rem; }
+.wins-empty { text-align: center; }
+.wins-empty span { font-size: 2.2rem; display: block; }
+.wins-empty p { margin: 0.25rem 0 0; font-size: 0.875rem; opacity: 0.7; }
+.wins-totals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+.wins-total { text-align: center; padding: 0.6rem; }
+.wins-total b { display: block; font-size: 1.5rem; line-height: 1.2; color: var(--c-pine); }
+.wins-total span { font-size: 0.75rem; opacity: 0.65; }
+.wins-bar { display: flex; align-items: center; gap: 0.5rem; }
+.wins-bar h3 { margin: 0; }
+.wins-step { min-width: 2.25rem; height: 2.25rem; border-radius: 0.6rem; font-size: 1.15rem; line-height: 1; }
+.wins-step:hover { background: rgba(37,35,31,0.06); }
+.wins-step:disabled { opacity: 0.25; }
+.wins-link { font-size: 0.8rem; color: var(--c-pine); padding: 0.4rem 0.5rem; border-radius: 0.5rem; }
+.wins-link:hover { text-decoration: underline; }
+.wins-garden { width: 100%; height: auto; display: block; margin-top: 0.5rem; }
+.wins-stem { fill: none; stroke: #6B8F5E; stroke-width: 2; stroke-linecap: round; opacity: 0.5; }
+.wins-ground { fill: #A9825A; opacity: 0.45; }
+.wins-month { font-size: 15px; fill: currentColor; opacity: 0.6; }
+.wins-memory { min-height: 1.5rem; margin: 0.35rem 0 0; overflow-wrap: anywhere; }
+.wins-memory small, .wins-text small { display: block; font-size: 0.72rem; opacity: 0.6; }
+.wins-filter { width: auto; }
+.wins-h { font-size: 0.78rem; opacity: 0.65; margin: 0.5rem 0 0; }
+.wins-h::first-letter { text-transform: uppercase; }
+.wins-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.4rem; }
+.wins-row { display: flex; align-items: center; gap: 0.65rem; background: #fff; border: 1px solid rgba(37,35,31,0.08); border-radius: 0.85rem; padding: 0.5rem 0.65rem; }
+.wins-ico { width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; }
+.wins-text { flex: 1; min-width: 0; font-size: 0.9rem; overflow-wrap: anywhere; }
+.wins-offer { position: fixed; z-index: 400; left: 50%; bottom: calc(5.5rem + env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(30rem, calc(100vw - 1.5rem)); display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.5rem 0.5rem 0.9rem; border-radius: 1rem; background: #fff; border: 1px solid rgba(37,35,31,0.12); box-shadow: 0 10px 30px rgba(0,0,0,0.18); }
+.wins-offer .wins-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 0.85rem; }
+.wins-offer-ok { padding: 0.5rem 0.75rem; border-radius: 0.6rem; background: var(--c-pine); color: #fff; font-size: 0.8rem; font-weight: 500; }
+html.dark .wins-card, html.dark .wins-total, html.dark .wins-row, html.dark .wins-offer { background: #2E2C28; border-color: rgba(255,255,255,0.12); }
+html.dark .wins-link, html.dark .wins-total b { color: var(--dk-gold); }
+@media (max-width: 640px) { .wins-month { font-size: 25px; } .wins-offer { flex-wrap: wrap; } .wins-offer .wins-text { flex: 1 1 100%; } .wins-offer-ok { flex: 1; } }
+html.dark .wins-step:hover { background: rgba(255,255,255,0.08); }

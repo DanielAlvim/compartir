@@ -316,6 +316,7 @@ async function showNextNotificationInner(event) {
   }
   if (!msg) msg = { title: 'Compartir', text: FALLBACK_TEXT.pt, tag: 'pinn-allgemein', url: '/' };
   const sos = String(msg.tag || '').indexOf('sos-') === 0;
+  const alarm = String(msg.tag || '').indexOf('alarm-') === 0;   // add-on "alarm": stays until answered as well
   const opts = {
     body: msg.text || '',
     tag: msg.tag || undefined,
@@ -328,7 +329,7 @@ async function showNextNotificationInner(event) {
   // (backslashes doubled: this file is a template string)
   // Chat preview and, since 2.2.0, the door picture of the add-on "homeassistant" (both with a short-lived key in the address)
   if (picture && /^\\/api\\/pinn\\/(chat\\/vorschau|homeassistant\\/picture)\\?/.test(String(picture))) opts.image = picture;
-  if (sos) {
+  if (sos || alarm) {
     // Emergency call: stays until someone reacts, vibrates long and alerts again
     opts.requireInteraction = true;
     opts.renotify = true;

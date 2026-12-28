@@ -161,7 +161,7 @@ function access(e, wish) {
 
 // What a family admin may not see: { funds: {id:1}, calendars: {id:1}, count: {funds, calendars} }
 function lock(z) {
-    const s = { funds: {}, calendars: {}, count: { funds: 0, calendars: 0 } };
+    const s = { funds: {}, calendars: {}, count: { funds: 0, calendars: 0 }, user: z.user.id };
     if (z.complete) return s;
     try {
         if (findCol("funds")) {
@@ -179,7 +179,10 @@ function lock(z) {
     } catch (err) { console.log("[Export] Calendars could not be checked: " + err.message); }
     return s;
 }
+// Records only their owner sees (add-ons wins, alarm, library): never in the export of a family admin who is somebody else
+const OWNER_ONLY = { wins: () => true, alarms: () => true, library_items: (rec) => rec.getBool("private") };
 function allowed(name, rec, sp) {
+    if (OWNER_ONLY[name] && OWNER_ONLY[name](rec) && rec.getString("owner") !== sp.user) return false;
     if (name === "funds") return !sp.funds[rec.id];
     if (name === "calendars") return !sp.calendars[rec.id];
     if (name === "calendar_events") return !sp.calendars[rec.getString("calendar")];

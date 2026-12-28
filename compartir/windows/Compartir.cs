@@ -55,10 +55,13 @@ class Window : Form {
         Load += Start;
     }
 
+    // The alarm has to sound and be on time without a click and with the window minimised
+    static readonly CoreWebView2EnvironmentOptions Options = new CoreWebView2EnvironmentOptions("--autoplay-policy=no-user-gesture-required --disable-background-timer-throttling --disable-renderer-backgrounding --disable-features=IntensiveWakeUpThrottling,CalculateNativeWinOcclusion");
+
     async void Start(object sender, EventArgs e) {
         try {
             string data = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Compartir", "WebView");
-            await web.EnsureCoreWebView2Async(await CoreWebView2Environment.CreateAsync(null, data));
+            await web.EnsureCoreWebView2Async(await CoreWebView2Environment.CreateAsync(null, data, Options));
         } catch (Exception ex) {
             MessageBox.Show("Não foi possível abrir a janela do Compartir.\nInstala o “Microsoft Edge WebView2 Runtime” e tenta de novo.\n\n" + ex.Message, "Compartir", MessageBoxButtons.OK, MessageBoxIcon.Error);
             Close(); return;
@@ -72,6 +75,13 @@ class Window : Form {
         core.ContainsFullScreenElementChanged += (s, a) => {
             FormBorderStyle = core.ContainsFullScreenElement ? FormBorderStyle.None : FormBorderStyle.Sizable;
             WindowState = core.ContainsFullScreenElement ? FormWindowState.Maximized : FormWindowState.Normal;
+        };
+        // Add-on "alarm" rings: bring the window to the front (only messages of Compartir itself, never of an embedded video)
+        core.WebMessageReceived += (s, a) => {
+            string m; try { m = a.TryGetWebMessageAsString(); } catch (ArgumentException) { return; }
+            if (m != "alarm" || !IsOwn(a.Source)) return;
+            if (WindowState == FormWindowState.Minimized) WindowState = FormWindowState.Normal;
+            TopMost = true; Activate(); TopMost = false;
         };
         core.DOMContentLoaded += async (s, a) => {
             try { if (await core.ExecuteScriptAsync("document.title.indexOf('Compartir') === 0") == "true") Uncover(); } catch (Exception) { Uncover(); }

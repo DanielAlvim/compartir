@@ -1062,6 +1062,52 @@ function hookFile(name) {
   });
 }
 
+// Compartir: the own add-ons (wins, library, alarm), "Specific days" of the event form and the export of private records
+{
+  const own = (id, name) => loadModule(path.join('..', 'addons', id, 'pb_hooks', name), {});
+  const code = fn => { try { fn(); return 'ok'; } catch (e) { return e.pinnCode; } };
+  test('wins: text, date and category are checked', () => {
+    const W = own('wins', 'pinn-wins.js'), c = (o) => W.clean(Object.assign({ text: ' a  b ', date: '2026-12-28', category: 'health' }, o), '2026-12-29');
+    return eq([c({}), c({ category: 'x' }).category, c({ text: 'x'.repeat(400) }).text.length], [{ text: 'a b', date: '2026-12-28', category: 'health' }, '', 280])
+      || eq([code(() => c({ text: ' ' })), code(() => c({ date: '2026-02-30' })), code(() => c({ date: '2026-12-30' })), code(() => c({ date: '2026-12-29' }))], ['text', 'date', 'date', 'ok']);
+  });
+  test('library: players are only built for videos of TikTok, Instagram and Facebook', () => {
+    const V = own('library', 'pinn-library.js').videoOf, e = u => { const v = V(u); return v && v.embed; };
+    return eq(e('https://www.tiktok.com/@a.b/video/7301234567890123456?x=1'), 'https://www.tiktok.com/player/v1/7301234567890123456')
+      || eq(e('https://www.instagram.com/reels/DAbc_12-x/?igsh=1'), 'https://www.instagram.com/reel/DAbc_12-x/embed/')
+      || eq(e('https://www.instagram.com/some.one/reel/DAbc_12-x/'), 'https://www.instagram.com/reel/DAbc_12-x/embed/')
+      || eq(e('https://m.facebook.com/watch/?v=123456'), 'https://www.facebook.com/plugins/video.php?show_text=false&href=https%3A%2F%2Fwww.facebook.com%2Fwatch%2F%3Fv%3D123456')
+      || eq([e('https://vm.tiktok.com/ZMabc/'), e('https://fb.watch/abc/'), e('https://www.facebook.com/share/v/1AbC/')], ['', '', ''])
+      || eq(['https://tiktok.com.evil.com/video/7301234567890123456', 'http://www.tiktok.com/@a/video/7301234567890123456', 'https://evil.com/?https://www.tiktok.com/', 'https://user@www.tiktok.com/x', 'javascript:alert(1)', 'https://www.tiktok.com/"><script>'].map(V), [null, null, null, null, null, null]);
+  });
+  test('library: entries are checked', () => {
+    const L = own('library', 'pinn-library.js');
+    return eq(L.clean('training', { title: 'A', status: 'doing', progress: 140, embed: 'x' }), { title: 'A', status: 'doing', url: '', entity: '', start: '', end: '', progress: 100, notes: '' })
+      || eq([code(() => L.clean('prompt', { title: 'A' })), code(() => L.clean('training', { title: 'A', url: 'javascript:1' })), code(() => L.clean('training', { title: 'A', start: '2026-02-01', end: '2026-01-01' })), code(() => L.clean('video', { url: 'https://example.com/a' })), code(() => L.clean('x', {}))], ['text', 'url', 'dates', 'video', 'kind']);
+  });
+  test('alarm: rings on the right day and minute, once, also after snooze', () => {
+    const A = own('alarm', 'pinn-alarms.js'), w = (iso, wd, minutes) => ({ iso, wd, minutes });
+    const mo = A.clean({ time: '07:30', days: [7, 1, 1, 9] }), one = A.clean({ time: '07:30', date: '2026-12-28' });
+    return eq([mo.days, mo.date, one.date], [[1, 7], '', '2026-12-28'])
+      || eq([A.dueKey(mo, w('2026-12-28', 1, 450), 0), A.dueKey(mo, w('2026-12-27', 0, 454), 0), A.dueKey(mo, w('2026-12-28', 1, 449), 0), A.dueKey(mo, w('2026-12-28', 1, 455), 0), A.dueKey(mo, w('2026-12-29', 2, 450), 0)], ['2026-12-28 07:30', '2026-12-27 07:30', '', '', ''])
+      || eq([A.dueKey(one, w('2026-12-28', 1, 451), 0), A.dueKey(one, w('2026-12-29', 2, 450), 0), A.dueKey(Object.assign({}, one, { on: false }), w('2026-12-28', 1, 450), 0)], ['2026-12-28 07:30', '', ''])
+      || eq([A.dueKey(Object.assign({}, one, { snooze: 1000 }), w('2026-12-28', 1, 450), 999), A.dueKey(Object.assign({}, one, { snooze: 1000 }), w('2026-12-28', 1, 450), 1000)], ['', 'snooze 1000'])
+      || eq([code(() => A.clean({ time: '24:00', days: [1] })), code(() => A.clean({ time: '07:00' }))], ['time', 'date']);
+  });
+  test('export: private records of others stay out for a family admin', () => {
+    const src = read(path.join(HOOKS, 'pinn-export.js')), a = src.indexOf('const OWNER_ONLY'), b = src.indexOf('// ----', a);
+    const f = (new Function(src.slice(a, b) + ';return allowed;'))(), rec = (owner, priv) => ({ id: 'r', getString: k => (k === 'owner' ? owner : ''), getBool: () => priv });
+    const sp = { user: 'me', funds: {}, calendars: {} };
+    return eq([f('wins', rec('me'), sp), f('wins', rec('you'), sp), f('alarms', rec('you'), sp), f('library_items', rec('you', true), sp), f('library_items', rec('you', false), sp), f('shift_plans', rec('you'), sp)], [true, false, false, false, true, true]);
+  });
+  test('events: "Specific days" gives one event per day with the same length, announced once', () => {
+    const src = read(path.join(ROOT, 'pb_public', 'js', 'events.js')), a = src.indexOf('function evDatesPayloads'), b = src.indexOf('\n}', a) + 2;
+    const f = (new Function(src.slice(a, b) + ';return evDatesPayloads;'))();
+    const got = f({ title: 'T', startDate: '2026-12-23', endDate: '2026-12-24', startTime: '22:00', repeat: 'dates' }, ['2026-12-31', '2027-02-28', '2027-03-28']);
+    return eq(got.map(p => [p.startDate, p.endDate, p.repeat, p.startTime, p.moreDays, p.quiet]), [['2026-12-31', '2027-01-01', 'none', '22:00', 2, undefined], ['2027-02-28', '2027-03-01', 'none', '22:00', undefined, true], ['2027-03-28', '2027-03-29', 'none', '22:00', undefined, true]]);
+  });
+}
+
 r.info(tests + ' unit tests');
 
 

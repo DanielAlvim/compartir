@@ -1,0 +1,183 @@
+{
+  "id": "wins",
+  "version": "1.0.0",
+  "minCore": "2.2.0",
+  "icon": "🌱",
+  "name": {
+    "de": "Little Wins",
+    "en": "Little Wins",
+    "fr": "Little Wins",
+    "es": "Little Wins",
+    "it": "Little Wins",
+    "pt": "Pequenas Vitórias",
+    "pt-PT": "Pequenas Vitórias",
+    "zh": "Little Wins",
+    "ja": "Little Wins",
+    "ko": "Little Wins",
+    "ru": "Little Wins",
+    "nl": "Little Wins",
+    "tr": "Little Wins",
+    "pl": "Little Wins",
+    "uk": "Little Wins",
+    "cs": "Little Wins",
+    "sv": "Little Wins",
+    "da": "Little Wins",
+    "nb": "Little Wins",
+    "fi": "Little Wins",
+    "hu": "Little Wins"
+  },
+  "text": {
+    "de": "A private place for small everyday wins: a garden that grows over the year, totals and past wins to remember.",
+    "en": "A private place for small everyday wins: a garden that grows over the year, totals and past wins to remember.",
+    "fr": "A private place for small everyday wins: a garden that grows over the year, totals and past wins to remember.",
+    "es": "A private place for small everyday wins: a garden that grows over the year, totals and past wins to remember.",
+    "it": "A private place for small everyday wins: a garden that grows over the year, totals and past wins to remember.",
+    "pt": "Um lugar privado para as pequenas vitórias do dia a dia: um jardim que cresce ao longo do ano, totais e vitórias para recordar.",
+    "pt-PT": "Um lugar privado para as pequenas vitórias do dia a dia: um jardim que cresce ao longo do ano, totais e vitórias para recordar.",
+    "zh": "A private place for small everyday wins: a garden that grows over the year, totals and past wins to remember.",
+    "ja": "A private place for small everyday wins: a garden that grows over the year, totals and past wins to remember.",
+    "ko": "A private place for small everyday wins: a garden that grows over the year, totals and past wins to remember.",
+    "ru": "A private place for small everyday wins: a garden that grows over the year, totals and past wins to remember.",
+    "nl": "A private place for small everyday wins: a garden that grows over the year, totals and past wins to remember.",
+    "tr": "A private place for small everyday wins: a garden that grows over the year, totals and past wins to remember.",
+    "pl": "A private place for small everyday wins: a garden that grows over the year, totals and past wins to remember.",
+    "uk": "A private place for small everyday wins: a garden that grows over the year, totals and past wins to remember.",
+    "cs": "A private place for small everyday wins: a garden that grows over the year, totals and past wins to remember.",
+    "sv": "A private place for small everyday wins: a garden that grows over the year, totals and past wins to remember.",
+    "da": "A private place for small everyday wins: a garden that grows over the year, totals and past wins to remember.",
+    "nb": "A private place for small everyday wins: a garden that grows over the year, totals and past wins to remember.",
+    "fi": "A private place for small everyday wins: a garden that grows over the year, totals and past wins to remember.",
+    "hu": "A private place for small everyday wins: a garden that grows over the year, totals and past wins to remember."
+  },
+  "client": {
+    "js": [
+      "js/wins.js"
+    ],
+    "css": [
+      "css/wins.css"
+    ],
+    "i18n": [
+      "wins"
+    ],
+    "view": {
+      "id": "wins",
+      "section": "winsSection",
+      "icon": "🌱",
+      "after": "tasks",
+      "guests": false,
+      "kids": true
+    }
+  },
+  "data": {
+    "collections": [
+      "wins"
+    ],
+    "areas": [],
+    "localStorage": []
+  },
+  "permissions": [
+    "tasks"
+  ],
+  "files": [
+    {
+      "path": "pb_hooks/pinn-wins.js",
+      "sha256": "ca3fad1850270d0908143f2e56eb283cf9423f1196b08730607426512dc9a770"
+    },
+    {
+      "path": "pb_hooks/wins.pb.js",
+      "sha256": "70b98cbb6e52e0c18272c8cea37f447d35a3246ebf611ff73a1c0a3dcb9774fc"
+    },
+    {
+      "path": "pb_public/css/wins.css",
+      "sha256": "43db4af1741995ed27002c046ee73eb60666fa7c7979738d2ea2bd5e927a3701"
+    },
+    {
+      "path": "pb_public/i18n/wins.cs.js",
+      "sha256": "9cdddf46fe4390a14b040cf0b3d3dd5d84c6a24de8a995a707aaf0b00ae36e30"
+    },
+    {
+      "path": "pb_public/i18n/wins.da.js",
+      "sha256": "9273749f40908fa6a76c6b4bc7edd11f0aea05a50696311eb66219717f286545"
+    },
+    {
+      "path": "pb_public/i18n/wins.de.js",
+      "sha256": "ee4f67cde4e30830685c36a45abe50d7f97ac02af34e749244fe0cecabb7ea40"
+    },
+    {
+      "path": "pb_public/i18n/wins.en.js",
+      "sha256": "18835344eeeeefd0fa1e7bde394ff8818f71e54dc51f45e64a7347636c7f4ade"
+    },
+    {
+      "path": "pb_public/i18n/wins.es.js",
+      "sha256": "e09facda08c8ceed4644e40fd2e42e4d289c46dadf7efa2f1229e86e3e54beca"
+    },
+    {
+      "path": "pb_public/i18n/wins.fi.js",
+      "sha256": "53fc0a21783fd25ac252471a6c5907413a87afe6adf54d70d41ac8b4684ecfd0"
+    },
+    {
+      "path": "pb_public/i18n/wins.fr.js",
+      "sha256": "abecf7d2d368f04cd3d0324f0c387706f2629237e555c8879b3e28bf7293ebc0"
+    },
+    {
+      "path": "pb_public/i18n/wins.hu.js",
+      "sha256": "05f9cf04ef722ed96958e996654abeed8c46fae5919371c2ed6342c8db6e7c0e"
+    },
+    {
+      "path": "pb_public/i18n/wins.it.js",
+      "sha256": "b07766a39c70dd6662bc1482a0d9cb7e20d8c26671a4aeea82a90b0353d2ee65"
+    },
+    {
+      "path": "pb_public/i18n/wins.ja.js",
+      "sha256": "e9a883042f748bc994e210c440c68f9bb8814e8e2da36c5dc6b450d16f82d7de"
+    },
+    {
+      "path": "pb_public/i18n/wins.ko.js",
+      "sha256": "4cdf5e3c5da8b8245c069b7d44c6c308014326d117b75e1cec46ad5c2c961b8e"
+    },
+    {
+      "path": "pb_public/i18n/wins.nb.js",
+      "sha256": "e1b3f556d965084b93fde2cb3ef71a2566c1bb72cc2e928b3dc13515bde494b1"
+    },
+    {
+      "path": "pb_public/i18n/wins.nl.js",
+      "sha256": "be85639d7132656a10d08677697728eaa9fe9524d216232dceb584bab7fdddcb"
+    },
+    {
+      "path": "pb_public/i18n/wins.pl.js",
+      "sha256": "e649309e4dd234f3e7369243c3d7c489e333c2369fbf45a60bc5bce5c6140ad1"
+    },
+    {
+      "path": "pb_public/i18n/wins.pt-PT.js",
+      "sha256": "4fa76efb2aa70548675c86b31a14a0e816cbd8042a2e443332009563f7b8d780"
+    },
+    {
+      "path": "pb_public/i18n/wins.pt.js",
+      "sha256": "a622fa3effbafb4eac8608c21efe0d02f98b2844b3cfb86648f0987a7857508f"
+    },
+    {
+      "path": "pb_public/i18n/wins.ru.js",
+      "sha256": "b302bda6566001b2e33ff3969ea322c54789dac51bfefa2762a0824efb7cb12d"
+    },
+    {
+      "path": "pb_public/i18n/wins.sv.js",
+      "sha256": "05a9410cd98d6e3058c1c467741f05cc6d28bbe794ff5697cc596922e635e815"
+    },
+    {
+      "path": "pb_public/i18n/wins.tr.js",
+      "sha256": "4ac1735eb34bb356aa61f53a417b15931af4e9b9b6793798bd1b8bf6ae77e33b"
+    },
+    {
+      "path": "pb_public/i18n/wins.uk.js",
+      "sha256": "cec19367902e740e397fdf759416cf1e2503ea9f123573cec40263d20c884e04"
+    },
+    {
+      "path": "pb_public/i18n/wins.zh.js",
+      "sha256": "5acdb94852d33c4c9a88d54592b4334505aa5272e1fb79bea36cfcf4b158c33b"
+    },
+    {
+      "path": "pb_public/js/wins.js",
+      "sha256": "4f8a1fd8b119b387184b0f916c844e627eaff840ddfb7e7c6e16e5f8202361ea"
+    }
+  ]
+}
