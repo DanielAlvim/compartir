@@ -1100,6 +1100,20 @@ function hookFile(name) {
     const sp = { user: 'me', funds: {}, calendars: {} };
     return eq([f('wins', rec('me'), sp), f('wins', rec('you'), sp), f('alarms', rec('you'), sp), f('library_items', rec('you', true), sp), f('library_items', rec('you', false), sp), f('shift_plans', rec('you'), sp)], [true, false, false, false, true, true]);
   });
+  const cut = (file, name) => { const src = read(path.join(ROOT, 'pb_public', 'js', file)), a = src.indexOf('function ' + name + '('); return src.slice(a, src.indexOf('\n}', a) + 2); };
+  test('events: typed days belong to the month on display, a lower number to the next one', () => {
+    const f = (new Function(cut('events.js', 'evDatesParse') + ';return evDatesParse;'))(), d = (t, m) => f(t, m).dates.map(x => x.slice(5)).join(' ');
+    return eq([d('1,5,8,9,19', '2027-01'), d('23,24,1,2,4,8', '2026-12'), d('5 8 - 10; 9', '2027-01'), d('', '2027-01')], ['01-01 01-05 01-08 01-09 01-19', '12-23 12-24 01-01 01-02 01-04 01-08', '01-05 01-08 01-09 01-10 02-09', ''])
+      || eq(f('30, 31, x, 40, 28', '2027-04'), { dates: ['2027-04-30', '2027-05-28'], skipped: ['31', 'x', '40'] });
+  });
+  test('events: Monday to Friday leaves out weekends, counts, skips weeks and single days', () => {
+    const f = (new Function('parseICSDateField', 'pad2', cut('icsparser.js', 'parseRRule') + cut('icsparser.js', 'expandRecurrence') + ';return expandRecurrence;'))(s => { const m = /(\d{4})(\d\d)(\d\d)/.exec(s); return { date: m[1] + '-' + m[2] + '-' + m[3] }; }, n => String(n).padStart(2, '0'));
+    const now = new Date(), start = new Date(now.getFullYear(), now.getMonth(), now.getDate() + ((4 - now.getDay() + 7) % 7));   // a Thursday
+    const iso = n => { const x = new Date(start); x.setDate(x.getDate() + n); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); };
+    const go = (rule, ex) => f({ startDate: iso(0), rrule: 'FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR' + rule, exdates: ex }).map(o => o.startDate);
+    return eq(go(';COUNT=5'), [0, 1, 4, 5, 6].map(iso)) || eq(go(';INTERVAL=2;COUNT=4'), [0, 1, 11, 12].map(iso)) || eq(go(';COUNT=3', new Set([iso(1)])), [0, 4].map(iso))
+      || eq(go(';UNTIL=' + iso(4).replace(/-/g, '') + 'T000000Z'), [0, 1, 4].map(iso)) || (go('').length > 500 ? null : 'stops too early');
+  });
   test('events: "Specific days" gives one event per day with the same length, announced once', () => {
     const src = read(path.join(ROOT, 'pb_public', 'js', 'events.js')), a = src.indexOf('function evDatesPayloads'), b = src.indexOf('\n}', a) + 2;
     const f = (new Function(src.slice(a, b) + ';return evDatesPayloads;'))();

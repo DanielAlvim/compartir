@@ -16,6 +16,7 @@
 const REPEAT_UNIT_LABELS = {
   get daily() { return tk('repeat.unit.days'); },
   get weekly() { return tk('repeat.unit.weeks'); },
+  get weekdays() { return tk('repeat.unit.weeks'); },
   get monthly() { return tk('repeat.unit.months'); },
   get yearly() { return tk('repeat.unit.years'); },
 };
@@ -83,11 +84,16 @@ document.getElementById('eventRepeatSelect').addEventListener('change', () => {
 const EV_DATES_MAX = 31;
 let evDates = [];        // chosen days (YYYY-MM-DD)
 let evDatesMonth = '';   // month on display (YYYY-MM)
+let evDatesBase = [];    // chosen before the text field was filled in; the typed days are added to them
+let evDatesAuto = false; // the only day is the start date of the form, nobody chose it: typed days replace it
+let evDatesSkipped = []; // typed, but there is no such day
 function evDatesShow(on) {
   document.getElementById('eventDatesBox').classList.toggle('hidden', !on);
   if (!on) return;
   const start = document.getElementById('eventStartDate').value || isoDate(new Date());
-  if (!evDates.length) evDates = [start];
+  evDatesAuto = !evDates.length;
+  if (evDatesAuto) evDates = [start];
+  evDatesCommit();
   evDatesMonth = evDates[0].slice(0, 7);
   evDatesRender();
 }
@@ -104,10 +110,43 @@ function evDatesRender() {
   document.getElementById('eventDatesList').textContent = evDates.length
     ? tk('event.datesCount', { n: evDates.length }) + ' · ' + evDates.map(x => new Date(x + 'T00:00:00').toLocaleDateString(sysLocale(), { day: 'numeric', month: 'short' })).join(', ')
     : tk('event.datesNone');
+  if (evDatesSkipped.length) document.getElementById('eventDatesList').textContent += ' · ' + tk('event.datesSkipped', { list: evDatesSkipped.join(', ') });
+}
+// Typed days, "1, 5, 8-10": days of the month on display. A number lower than the one before belongs to the next month (23, 24, 1, 2).
+function evDatesParse(text, month) {
+  const out = [], skipped = [];
+  let [y, m] = month.split('-').map(Number), last = 0;
+  (String(text).replace(/\s*[-–]\s*/g, '-').match(/[^\s,;.]+/g) || []).forEach(part => {
+    const p = /^(\d{1,2})(?:-(\d{1,2}))?$/.exec(part), from = p ? Number(p[1]) : 0, to = p && p[2] ? Number(p[2]) : from;
+    if (from < 1 || to > 31 || to < from) { skipped.push(part); return; }
+    if (from < last) { m++; if (m > 12) { m = 1; y++; } }
+    last = to;
+    for (let d = from; d <= to; d++) {
+      if (d > new Date(y, m, 0).getDate()) { skipped.push(String(d)); continue; }
+      const iso = y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+      if (!out.includes(iso)) out.push(iso);
+    }
+  });
+  return { dates: out, skipped };
+}
+function evDatesTyped() {
+  const got = evDatesParse(document.getElementById('eventDatesText').value, evDatesMonth);
+  if (got.dates.length && evDatesAuto) { evDatesAuto = false; evDatesBase = []; }
+  evDates = [...new Set(evDatesBase.concat(got.dates))].slice(0, EV_DATES_MAX).sort();
+  evDatesSkipped = got.skipped;
+  evDatesRender();
+}
+// What was typed is chosen for good, the field is free for the next days (another month, or tapping)
+function evDatesCommit() {
+  evDatesBase = evDates.slice();
+  evDatesSkipped = [];
+  document.getElementById('eventDatesText').value = '';
 }
 function evDatesToggle(iso) {
   if (evDates.includes(iso)) evDates = evDates.filter(x => x !== iso);
   else if (evDates.length < EV_DATES_MAX) evDates = evDates.concat(iso).sort();
+  evDatesAuto = false;
+  evDatesCommit();
   evDatesRender();
   const again = document.querySelector(`#eventDatesGrid [data-ev-date="${iso}"]`);
   if (again) again.focus();   // the grid was drawn again: the keyboard stays on the day
@@ -115,12 +154,14 @@ function evDatesToggle(iso) {
 function evDatesMove(step) {
   const [y, m] = evDatesMonth.split('-').map(Number);
   evDatesMonth = isoDate(new Date(y, m - 1 + step, 1)).slice(0, 7);
+  evDatesCommit();
   evDatesRender();
 }
 document.getElementById('eventDatesGrid').addEventListener('click', (e) => {
   const b = e.target.closest('[data-ev-date]');
   if (b) evDatesToggle(b.dataset.evDate);
 });
+document.getElementById('eventDatesText').addEventListener('input', evDatesTyped);
 document.getElementById('eventDatesPrev').addEventListener('click', () => evDatesMove(-1));
 document.getElementById('eventDatesNext').addEventListener('click', () => evDatesMove(1));
 // One payload per day: same times and length as in the form. The family is told once (the others are "quiet").
@@ -294,6 +335,7 @@ function parseRawEventForEdit(icsText) {
       const rule = parseRRule(line.slice(line.indexOf(':') + 1));
       const freqMap = { DAILY: 'daily', WEEKLY: 'weekly', MONTHLY: 'monthly', YEARLY: 'yearly' };
       result.repeat = freqMap[rule.FREQ] || 'none';
+      if (['WEEKLY', 'DAILY'].includes(rule.FREQ) && String(rule.BYDAY || '').split(',').sort().join() === 'FR,MO,TH,TU,WE') result.repeat = 'weekdays';
       result.repeatInterval = rule.INTERVAL ? parseInt(rule.INTERVAL, 10) : 1;
       if (rule.COUNT) { result.repeatEnd = 'count'; result.repeatCount = parseInt(rule.COUNT, 10); }
       else if (rule.UNTIL) { result.repeatEnd = 'until'; result.repeatUntil = rule.UNTIL.slice(0, 4) + '-' + rule.UNTIL.slice(4, 6) + '-' + rule.UNTIL.slice(6, 8); }
@@ -406,6 +448,11 @@ document.getElementById('saveAddEvent').addEventListener('click', async () => {
     return;
   }
 
+  // Monday to Friday, but the start is on a weekend: begins on the Monday after
+  if (payload.repeat === 'weekdays') {
+    const wd = new Date(payload.startDate + 'T00:00:00').getDay(), add = wd === 6 ? 2 : wd === 0 ? 1 : 0;
+    if (add) { payload.startDate = addDaysToDateStr(payload.startDate, add); payload.endDate = addDaysToDateStr(payload.endDate, add); }
+  }
   // First queue the event on the device and show it right away; creating/changing it in iCloud runs
   // through the queue and is submitted automatically when there is no connection.
   const isEditing = !!editingEventHref;

@@ -864,8 +864,8 @@ function buildVEvent(uid, ev) {
     if (ev.notes) lines.push('DESCRIPTION:' + escapeICSText(String(ev.notes).slice(0, 8000)));
     if (ev.url) lines.push('URL:' + String(ev.url).replace(/[\r\n]/g, '').slice(0, 1000));
     const freq = String(ev.repeat || 'none').toLowerCase();
-    if (['daily', 'weekly', 'monthly', 'yearly'].indexOf(freq) !== -1) {
-        let rrule = 'FREQ=' + freq.toUpperCase();
+    if (['daily', 'weekdays', 'weekly', 'monthly', 'yearly'].indexOf(freq) !== -1) {
+        let rrule = 'FREQ=' + (freq === 'weekdays' ? 'WEEKLY;BYDAY=MO,TU,WE,TH,FR' : freq.toUpperCase());
         const interval = parseInt(ev.repeatInterval, 10);
         if (interval > 1) rrule += ';INTERVAL=' + Math.min(interval, 999);
         const count = parseInt(ev.repeatCount, 10);

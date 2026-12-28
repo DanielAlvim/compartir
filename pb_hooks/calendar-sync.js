@@ -1285,7 +1285,7 @@ function buildVEventICS(uid, dtstampUtc, ev, tzid) {
     if (ev.notes) lines.push('DESCRIPTION:' + escapeICSText(ev.notes));
     if (ev.url) lines.push('URL:' + ev.url);
     if (ev.repeat && ev.repeat !== 'none') {
-        let rrule = 'FREQ=' + ev.repeat.toUpperCase();
+        let rrule = 'FREQ=' + (ev.repeat === 'weekdays' ? 'WEEKLY;BYDAY=MO,TU,WE,TH,FR' : ev.repeat.toUpperCase());
         if (ev.repeatInterval && ev.repeatInterval > 1) rrule += ';INTERVAL=' + ev.repeatInterval;
         if (ev.repeatEnd === 'count' && ev.repeatCount) rrule += ';COUNT=' + ev.repeatCount;
         if (ev.repeatEnd === 'until' && ev.repeatUntil) rrule += ';UNTIL=' + ev.repeatUntil.replace(/-/g, '') + 'T000000Z';

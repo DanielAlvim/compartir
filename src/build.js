@@ -19,8 +19,9 @@
    - An include marker is a line that contains nothing but  <!-- @include <path> -->  (path relative to
      src/parts/). The whole line is replaced by the part, exactly as it is (indentation included). Parts may
      include other parts. Every file under src/parts/ must be used exactly once.
-   - {{VERSION}} is replaced by the version from src/version.txt (APP_VERSION and the ?v= of every
-     js/ and css/ file, so browsers load the new files after an update).
+   - {{VERSION}} is replaced by the version from src/version.txt (APP_VERSION).
+   - The ?v= of every js/ and css/ file also gets a mark of its content (withContentMarks), so devices load a changed file at the first
+     start even if the version stayed the same. js/languages.js passes its mark on to the texts in i18n/.
    - {{PINN_APP_PARTS}} and {{PINN_APP_STYLES}} (lists of the start check) are filled in from the
      <script src="js/…"> and <link rel="stylesheet" href="css/…"> lines in document order. A new file in js/ or
      css/ therefore only needs its line in src/frame.html – plus its name in pinn-setup.sh (checked here).
@@ -30,6 +31,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 
 const ROOT = path.resolve(__dirname, '..');
 const SRC = __dirname;
@@ -97,6 +99,17 @@ function fileNames(html, re) {
   return names;
 }
 
+// ?v=2.2.0 -> ?v=2.2.0-1a2b3c4d (content of the file; for js/languages.js also of every text file in i18n/, which it loads)
+function withContentMarks(html) {
+  const pub = path.join(ROOT, 'pb_public');
+  return html.replace(/((?:src|href)=")((?:js|css|vendor)\/[a-z0-9/.]+\.(?:js|css))\?v=([^"]*)"/g, (all, attr, file, version) => {
+    if (!fs.existsSync(path.join(pub, file))) return all; // reported below
+    const hash = crypto.createHash('sha256').update(read(path.join(pub, file)));
+    if (file === 'js/languages.js') fs.readdirSync(path.join(pub, 'i18n')).sort().forEach(n => { if (n.endsWith('.js')) hash.update(n).update(read(path.join(pub, 'i18n', n))); });
+    return `${attr}${file}?v=${version}-${hash.digest('hex').slice(0, 8)}"`;
+  });
+}
+
 function build() {
   const version = read(VERSION_FILE).trim();
   if (!/^\d+\.\d+\.\d+(-[0-9A-Za-z.]+)?$/.test(version)) fail('src/version.txt: "' + version + '" is not a version like 1.101.0');
@@ -107,7 +120,7 @@ function build() {
   const unused = listParts(PARTS_DIR, '').filter(n => !used.has(n));
   if (unused.length) fail('parts not included anywhere: ' + unused.map(n => 'src/parts/' + n).join(', '));
 
-  html = html.split('{{VERSION}}').join(version);
+  html = withContentMarks(html.split('{{VERSION}}').join(version));
   const scriptRe = /<script src="js\/([a-z0-9]+)\.js\?v=[^"]*"><\/script>/g;
   const styleRe = /<link rel="stylesheet" href="css\/([a-z0-9]+)\.css\?v=[^"]*">/g;
   const scripts = fileNames(html, scriptRe);

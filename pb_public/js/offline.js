@@ -255,7 +255,7 @@ function buildLocalEventIcs(ev, uid, href) {
   if (ev.notes) lines.push('DESCRIPTION:' + escapeLocalICSText(ev.notes));
   if (ev.url) lines.push('URL:' + ev.url);
   if (ev.repeat && ev.repeat !== 'none') {
-    let rrule = 'FREQ=' + String(ev.repeat).toUpperCase();
+    let rrule = 'FREQ=' + (ev.repeat === 'weekdays' ? 'WEEKLY;BYDAY=MO,TU,WE,TH,FR' : String(ev.repeat).toUpperCase());
     if (ev.repeatInterval && ev.repeatInterval > 1) rrule += ';INTERVAL=' + ev.repeatInterval;
     if (ev.repeatEnd === 'count' && ev.repeatCount) rrule += ';COUNT=' + ev.repeatCount;
     if (ev.repeatEnd === 'until' && ev.repeatUntil) rrule += ';UNTIL=' + d(ev.repeatUntil) + 'T000000Z';

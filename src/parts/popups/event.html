@@ -60,6 +60,7 @@
     <select id="eventRepeatSelect" class="w-full rounded-lg border border-ink/15 px-3 py-2 text-sm mb-3">
       <option data-tk="common.none" value="none">None</option>
       <option data-tk="repeat.daily" value="daily">Daily</option>
+      <option data-tk="repeat.weekdays" value="weekdays">On weekdays (Monday to Friday)</option>
       <option data-tk="repeat.weekly" value="weekly">Weekly</option>
       <option data-tk="repeat.monthly" value="monthly">Monthly</option>
       <option data-tk="repeat.yearly" value="yearly">Yearly</option>
@@ -73,6 +74,8 @@
         <span id="eventDatesMonth" class="text-sm font-medium" aria-live="polite"></span>
         <button id="eventDatesNext" type="button" class="w-9 h-9 rounded-lg hover:bg-ink/5 text-lg leading-none">›</button>
       </div>
+      <label data-tk="event.datesInput" for="eventDatesText" class="block text-xs text-ink/60 mb-1">Days of this month, e.g. 1, 5, 8-10</label>
+      <input id="eventDatesText" type="text" autocomplete="off" maxlength="120" placeholder="1, 5, 8, 9, 19" class="w-full rounded-lg border border-ink/15 px-3 py-2 text-sm mb-2" />
       <div id="eventDatesGrid" class="grid grid-cols-7 gap-1 text-center"></div>
       <p id="eventDatesList" class="text-xs text-ink/60 mt-2" aria-live="polite"></p>
     </div>

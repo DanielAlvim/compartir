@@ -47,7 +47,8 @@ function parseRRule(str) {
 // Creates several occurrences from a base appointment with RRULE within a time window
 // of -1 to +2 years around today. NOTE/limitation: only supports FREQ=DAILY/WEEKLY/
 // MONTHLY/YEARLY with INTERVAL/COUNT/UNTIL as well as single exceptions (EXDATE, e.g. if only
-// one appointment of a series was deleted). BYDAY, BYMONTHDAY and the like are not evaluated - for
+// one appointment of a series was deleted) and, for DAILY/WEEKLY, BYDAY with plain weekdays (e.g. Monday to
+// Friday). BYMONTHDAY, BYDAY of months and the like are not evaluated - for
 // the vast majority of simple recurring appointments (e.g. "every 3 weeks") that is enough, for
 // more complex rules (e.g. "every 2nd Tuesday of the month") it is not.
 function expandRecurrence(base) {
@@ -66,6 +67,20 @@ function expandRecurrence(base) {
   let cur = new Date(y, mo - 1, d);
   const results = [];
   let n = 0;
+  // Weekdays of a weekly rule: go day by day, only the named weekdays of every n-th week count (weeks begin on Monday)
+  const codes = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'];
+  const byday = freq === 'WEEKLY' || freq === 'DAILY' ? String(rule.BYDAY || '').split(',').map(c => codes.indexOf(c)).filter(i => i >= 0) : [];
+  if (byday.length) {
+    const every = freq === 'WEEKLY' ? interval : 1, lead = (cur.getDay() + 6) % 7;
+    for (let i = 0; cur <= windowEnd && i < 20000 && (!count || n < count); i++, cur.setDate(cur.getDate() + 1)) {
+      if (!byday.includes(cur.getDay()) || Math.floor((i + lead) / 7) % every) continue;
+      const iso = `${cur.getFullYear()}-${pad2(cur.getMonth() + 1)}-${pad2(cur.getDate())}`;
+      if (untilDate && iso > untilDate) break;
+      n++;
+      if (cur >= windowStart && !(base.exdates && base.exdates.has(iso))) results.push({ ...base, startDate: iso });
+    }
+    return results;
+  }
   while (cur <= windowEnd && n < 500 && (!count || n < count)) {
     const curISO = `${cur.getFullYear()}-${pad2(cur.getMonth() + 1)}-${pad2(cur.getDate())}`;
     if (untilDate && curISO > untilDate) break;
