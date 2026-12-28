@@ -18,6 +18,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys('pt', {
   "alarm.stop": "Parar",
   "alarm.snooze": "Adiar {n} minutos",
   "alarm.empty": "Ainda não há alarmes.",
+  "alarm.emptyHint": "Escolha a hora e os dias em que deve tocar.",
   "alarm.toClock": "Pôr no relógio do telemóvel",
   "alarm.clockOnly24": "O relógio do telemóvel só aceita dias da semana ou as próximas 24 horas.",
   "alarm.updateApp": "Atualize a app Compartir para usar o relógio do telemóvel.",

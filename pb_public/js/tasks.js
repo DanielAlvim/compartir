@@ -10,6 +10,7 @@
    only runs on DOMContentLoaded, after all files in js/ have loaded – so it is safe that they live here. */
 
 function renderTasks() {
+  try { renderTodayTile(); } catch (e) { /* overview not built yet */ }
   try { ntRefresh(); } catch (e) { /* Bell not ready yet */ }
   updateAppBadge();
   const list = document.getElementById('taskList');
@@ -73,7 +74,7 @@ function renderTasks() {
     const taskPlan = shoppingPlanForTask(task.id);
     const opensShopping = !taskAct && !!(taskPlan && taskPlan.listIds.some(id => getShoppingList(id)) && isViewAllowed('lists'));
     const card = document.createElement('div');
-    card.className = 'rounded-xl border border-ink/10 bg-white overflow-hidden fade-in flex' + (opensShopping || taskAct ? ' task-card-shopping' : '') + (task.done ? ' opacity-50' : '') + (matchesActiveMemberFilter(task) ? '' : ' opacity-30');
+    card.className = 'rounded-xl border border-ink/10 bg-white overflow-hidden fade-in flex' + (opensShopping || taskAct ? ' task-card-shopping' : '') + (task.done ? ' task-is-done' : '') + (matchesActiveMemberFilter(task) ? '' : ' opacity-30');
     card.innerHTML = `
       <div class="w-1.5 shrink-0 flex flex-col">${barSegments}</div>
       <div class="flex-1 min-w-0 px-3 py-2.5">

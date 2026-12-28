@@ -24,13 +24,16 @@ body.nb-replace #menuToggle { display: none !important; }
 .nb-row { height: var(--nb-h); max-width: 560px; margin: 0 auto; display: flex; align-items: stretch; justify-content: space-around; padding: 0 6px; }
 .nb-item {
   position: relative; flex: 1 1 0; min-width: 0; display: grid; place-items: center; border-radius: 14px; margin: 6px 2px;
-  color: rgba(37,35,31,0.55); transition: color .15s ease, background-color .15s ease; -webkit-tap-highlight-color: transparent;
+  color: rgba(37,35,31,0.68); transition: color .15s ease, background-color .15s ease; -webkit-tap-highlight-color: transparent;
 }
 .nb-item:hover { color: var(--c-pine); }
 .nb-item.on { color: var(--c-pine); background: color-mix(in srgb, var(--c-pine) 10%, transparent); }
 .nb-item:focus-visible, .nb-setup:focus-visible, .nb-tile:focus-visible { outline: 2px solid var(--c-pine); outline-offset: 1px; }
 .nb-i { width: 25px; height: 25px; display: block; }
 .nb-emo { font-size: 22px; line-height: 1; }
+.nb-item:has(.nb-name) { align-content: center; gap: 2px; }
+.nb-item:has(.nb-name) .nb-i { width: 22px; height: 22px; }
+.nb-name { max-width: 100%; padding: 0 2px; font-size: 11px; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .nb-badge {
   position: absolute; top: 4px; left: calc(50% + 6px); min-width: 17px; height: 17px; padding: 0 4px; border-radius: 999px;
   background: #D64545; color: #fff; font-size: 10px; font-weight: 600; line-height: 17px; text-align: center;

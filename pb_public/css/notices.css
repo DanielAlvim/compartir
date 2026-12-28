@@ -126,7 +126,7 @@ html.dark .ab-b-ic::after { border-color: #2E2C28; }
 .ab-foot { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding: 6px 0 4px; }
 .ab-empty { text-align: center; padding: 26px 12px; color: rgba(37,35,31,0.55); font-size: 13.5px; line-height: 1.5; }
 .ab-empty .i { font-size: 34px; display: block; margin-bottom: 6px; }
-.ab-load { opacity: .5; font-size: 12px; }
+.ab-load { opacity: 0.72; font-size: 12px; }
 html.dark .ab-sheet { background: #24221F; color: #EDEAE2; }
 html.dark .ab-card { background: #2E2C28; border-color: rgba(255,255,255,0.07); }
 html.dark .ab-h2 small, html.dark .ab-hl small, html.dark .ab-day-wd small, html.dark .ab-day-wx, html.dark .ab-it .t, html.dark .ab-it .who,

@@ -18,6 +18,10 @@
   --font-serif: 'Inter', system-ui, sans-serif;
   --font-head: 'Inter', system-ui, sans-serif;
 }
+/* Readable secondary text: the light greys of the utilities had a contrast of about 2.4 on white, now at least 4.5. No more specific
+   than the utilities themselves (:where), so every active or coloured state still wins; the dark mode has its own greys below. */
+:where(html:not(.dark)) :is(.text-ink\/30, .text-ink\/35, .text-ink\/40, .text-ink\/45, .text-ink\/50, .text-ink\/55) { color: rgba(37,35,31,0.66); }
+:where(html:not(.dark)) .text-ink\/60 { color: rgba(37,35,31,0.72); }
 /* Headings (class font-head; the old class font-serif of add-ons and of private add-ons looks the same) */
 .font-head, .font-serif { font-family: var(--font-head) !important; font-weight: 600; letter-spacing: -0.011em; }
 /* overflow: hidden + overscroll-behavior: the document itself must never scroll. Otherwise a quick
@@ -352,3 +356,13 @@ header,
 .rounded-full.border { border-width: 1px !important; }
 .border-ink\/10, .border-ink\/15 { border-color: rgba(37,35,31,0.08) !important; }
 html.dark .border-ink\/10, html.dark .border-ink\/15 { border-color: rgba(255,255,255,0.08) !important; }
+
+.task-is-done { opacity: 0.92; background: rgba(37,35,31,0.03) !important; }
+/* Empty pages (emptyStateFill, js/members.js) */
+.empty-state { max-width: 24rem; margin: 1.5rem auto; padding: 1.75rem 1.25rem; text-align: center; font-style: normal; border: 1px dashed rgba(37,35,31,0.2); border-radius: 1rem; }
+.empty-state > span { display: grid; justify-items: center; font-size: 2.4rem; line-height: 1.2; }
+html.dark .doc-group-btn.active { color: #fff !important; }
+.empty-state b { display: block; margin-top: 0.4rem; font-size: 1rem; font-weight: 600; color: var(--c-ink); }
+.empty-state p { margin: 0.35rem 0 1rem; font-size: 0.875rem; }
+html.dark .empty-state { border-color: rgba(255,255,255,0.2); }
+html.dark .empty-state b { color: #EDEAE2; }

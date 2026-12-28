@@ -1,6 +1,6 @@
 {
   "id": "alarm",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "minCore": "2.2.0",
   "icon": "⏰",
   "name": {
@@ -92,95 +92,95 @@
     },
     {
       "path": "pb_public/css/alarm.css",
-      "sha256": "26f572c3ee091546f9772500c3b95c60dd02f0fa9b48ad1ccbc3e9ba9a179b6f"
+      "sha256": "53a75ec75bd63271288b65051dfe8b69a7f91b02bb399752d31cc46fa660a8a4"
     },
     {
       "path": "pb_public/i18n/alarm.cs.js",
-      "sha256": "a70f3b3a10ea8c1e441f9cbdb212e15a3b1d2f210ac030bf34506661a2432c29"
+      "sha256": "028a2a79ee70788ae547be0c87d7cf72ad68f4f735834ab0aaef5ed18a9b17ea"
     },
     {
       "path": "pb_public/i18n/alarm.da.js",
-      "sha256": "9eb7b8feae3c265f826201aa952e024f4e6940ea723c4c7c9275c8ebed0e63d6"
+      "sha256": "e394db1476825f483e91ed298a2ae8cc143a14b65aa4400c0e2a5c09820e5bb0"
     },
     {
       "path": "pb_public/i18n/alarm.de.js",
-      "sha256": "edf473cfed1a34c36300f5095ea50290567022bd7889548293e57d530e5f2391"
+      "sha256": "dab5ebcca51dcbf09eb48fee9bd7a81fa2c3932ec06d849fe5b741f0dc951e62"
     },
     {
       "path": "pb_public/i18n/alarm.en.js",
-      "sha256": "61791ee165056c2024b28d8fb20dd1310e558be167857c656596dc2892a22ca5"
+      "sha256": "c41f81a993ac23618a31bb658158d98bb286e3716f6488080d618fde062eb577"
     },
     {
       "path": "pb_public/i18n/alarm.es.js",
-      "sha256": "6ce459cc8bd84530f7a070e9edabf65c60a19b03a76f46e47e8837cbcc44b88e"
+      "sha256": "3c18d18a82af32ed1e649dea1962bcb7f7b4bcbd87dbee92876390fc07787848"
     },
     {
       "path": "pb_public/i18n/alarm.fi.js",
-      "sha256": "1e9bb1d0bdacb68674aa0753125615a3f57e1ab05f024273273d64caa5ee72f9"
+      "sha256": "166c2f8de069c596f60f301f15207b84c17eae61b40cdae311f9973a4c016a1c"
     },
     {
       "path": "pb_public/i18n/alarm.fr.js",
-      "sha256": "23faab7d27ba2b03861628cf50f136176c36fd3756de7d88c270a619c833be20"
+      "sha256": "4b5e4aa93c7eee77df2e1f4cb36bfe2f63301cfe744263c0472cdabb6d2236f3"
     },
     {
       "path": "pb_public/i18n/alarm.hu.js",
-      "sha256": "95dfc72cf5d28500456507a6f5dd087bc8dadf955d979b96ab2acc38bd6f6400"
+      "sha256": "781ce2d7935efe737a04486be7bcff948385a3bc835bfc86e6725d91dcd80f37"
     },
     {
       "path": "pb_public/i18n/alarm.it.js",
-      "sha256": "dc99e823512f75f92e20cbb473319d35e65190f794c79bd11b1e51cd348eae27"
+      "sha256": "5bbbe00053025abe9f0c18719a3673339b7a5bc6a0a7d08cc954aba73981d92b"
     },
     {
       "path": "pb_public/i18n/alarm.ja.js",
-      "sha256": "b190c373820916f79e97a6776f09034626042be178d93d13a79a843fb6758bb3"
+      "sha256": "9297a4c62517562c17dbd3d4719b99c40f6e8ff42778bbf408ec15d7d24618a0"
     },
     {
       "path": "pb_public/i18n/alarm.ko.js",
-      "sha256": "5d1ecf659bc52df81f6c8ff3b83575a627f4df49fec715347287434e6f6b1b52"
+      "sha256": "af68796af4d770a00b32582678da3f127e1dc966b300f63c3d7df65ecfe88cc6"
     },
     {
       "path": "pb_public/i18n/alarm.nb.js",
-      "sha256": "67bfb2ac6ca5fe8db8751a1c18d039fbc488c32c5e6dd9a8350d06a8016facef"
+      "sha256": "17136e28a60b02e81e3170f2fa4058e2f3b75b36c8b664286be22b4e94c1464d"
     },
     {
       "path": "pb_public/i18n/alarm.nl.js",
-      "sha256": "a76908a6c34721818d88380fdc8fa511a6d557bb730a8b9394ab806d8c4cd777"
+      "sha256": "6341ab7e5304a75e50bb0cf9667e11417d78410caed6435e48eceb59021b9983"
     },
     {
       "path": "pb_public/i18n/alarm.pl.js",
-      "sha256": "0c5ba3496de28940d95ea756ff4a0b18034b711bbff369976feea258e19dfa82"
+      "sha256": "27ee6247376ea0cb75641ecc0fbb003359e5cac5b5ef2367e0cbd08474ceb86c"
     },
     {
       "path": "pb_public/i18n/alarm.pt-PT.js",
-      "sha256": "4bc5fe96a329fea933dafab07057bb61730f8b8d16a8cc49f8d420f9452f5c2a"
+      "sha256": "e848bffc4f11b756e0c6b1d063ae75f279e29150e62e78d5c5958c10335945fd"
     },
     {
       "path": "pb_public/i18n/alarm.pt.js",
-      "sha256": "eeb83117e84e653a74b3b40457eef3c82823386e6c9d674e01414ebd0ffd3750"
+      "sha256": "8b673240603bb16113bc6504c6a6921fbeeb9a9619f5c5c0035deb65ed101256"
     },
     {
       "path": "pb_public/i18n/alarm.ru.js",
-      "sha256": "07389648c7c5a66e0fb6f1b56214740078e1c9b67692fe1661236865ee8f636a"
+      "sha256": "be3d4bd1ebee8f18d683d59860c329539cbf98b7462ca063c11ecc1939cae620"
     },
     {
       "path": "pb_public/i18n/alarm.sv.js",
-      "sha256": "af41f122addc8ed335451e80844e802a8a212c89922b6ec93205f97e34a1b695"
+      "sha256": "f8a88db5d1d09a12dcc77428c86f10701d95731b3ad076e83b884597ee16b242"
     },
     {
       "path": "pb_public/i18n/alarm.tr.js",
-      "sha256": "787e44497247791cfac0ce5ce73df9ff718b2a75b24bea6ba8f95c2e18d07ed9"
+      "sha256": "d4b3efe49e77c5b1efd2c70a9cecc46da490e2b7feaf57b71d9d651e58545835"
     },
     {
       "path": "pb_public/i18n/alarm.uk.js",
-      "sha256": "0b746171950b87356e2393bc6d2a5fa7ebbf8700f4f956980aca676b6f21a444"
+      "sha256": "ab8457793a82935c11d42775d25a69c7287b1de9a4fd50eb7a3bbd408d89bb22"
     },
     {
       "path": "pb_public/i18n/alarm.zh.js",
-      "sha256": "04462cde058ce97f7e1f1e2d90abb7af325d6fe3bee6d6f77f9828fc13781d53"
+      "sha256": "f5dab3e3a2ff30b6ffc2e3f3388dbb03fa064b4915ce33ffd9933d6618783a58"
     },
     {
       "path": "pb_public/js/alarm.js",
-      "sha256": "f8fd2b57804924086d70ce415f78fc23c328f407c7391ec5785581b3af742bdd"
+      "sha256": "c62fa3e3ce85a51ef3c24af14706b924a5e8480a89014f7b9fe22ad948715db9"
     }
   ]
 }

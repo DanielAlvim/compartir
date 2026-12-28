@@ -101,8 +101,7 @@ function libGrid(el, list) {
   }));
 }
 function libRender(root) {
-  root.innerHTML = `<div class="lib-page">
-    <div class="lib-bar"><h2 class="font-head text-lg">${escapeHtml(tk('library.title'))}</h2><span class="flex-1"></span><button type="button" class="px-4 py-2 rounded-lg bg-pine text-white text-sm font-medium" data-lib-new></button></div>
+  root.innerHTML = `<div class="px-4 sm:px-6 pt-4 pb-3 border-b border-ink/10 flex items-center justify-between gap-2"><h2 class="font-head text-lg">${escapeHtml(tk('library.title'))}</h2><button type="button" class="px-3 py-1.5 rounded-lg bg-pine text-white text-xs font-medium hover:bg-pine/90 transition whitespace-nowrap" data-lib-new></button></div><div class="lib-page">
     <div class="lib-tabs" role="tablist" aria-label="${escapeHtml(tk('library.title'))}">${LIB_TABS.map(t => `<button type="button" role="tab" id="libTab_${t.id}" aria-controls="libList" data-lib-tab="${t.id}">${t.icon} ${escapeHtml(tk(`library.tab.${t.id}`))}</button>`).join('')}</div>
     <div class="lib-bar"><input type="search" class="fz-in" data-lib-search autocomplete="off" placeholder="${escapeHtml(tk('library.search'))}" aria-label="${escapeHtml(tk('library.search'))}" /><select class="fz-in lib-filter" data-lib-category aria-label="${escapeHtml(tk('library.category'))}"></select></div>
     <div id="libList" role="tabpanel"></div></div>`;

@@ -116,22 +116,23 @@ function winsGarden(year) {
   const days = {};
   winsAll.forEach(w => { if (w.date.slice(0, 4) === String(year)) (days[w.date] = days[w.date] || []).push(w); });
   const total = Object.values(days).reduce((n, l) => n + l.length, 0);
-  const G = 292, step = 8.2;
+  // one leaf per day with a win, the oldest at the bottom: the stem grows with every one, an empty month is only a sprout
+  const months = [...Array(12)].map((_, m) => Object.keys(days).filter(d => Number(d.slice(5, 7)) === m + 1).sort());
+  const most = Math.max(...months.map(l => l.length)), step = Math.min(20, 250 / (most + 1)), G = Math.max(70, 30 + (most + 1) * step);
   let out = '';
-  for (let m = 0; m < 12; m++) {
-    const x = 30 + m * 60, len = new Date(year, m + 1, 0).getDate(), top = G - (len + 1) * step;
-    out += `<path class="wins-stem" d="M${x} ${G}C${x - 5} ${G - 90} ${x + 5} ${top + 90} ${x} ${top}"/>`;
-    for (let d = 1; d <= len; d++) {
-      const iso = `${year}-${pad2(m + 1)}-${pad2(d)}`, l = days[iso];
-      if (!l) continue;
-      const t = (d + 1) / (len + 1), u = 1 - t, y = G - d * step - step / 2;
-      const sx = x - 15 * u * u * t + 15 * u * t * t;                 // the stem bends: the leaf starts on it
-      const side = d % 2 ? 1 : -1, w = 23 + Math.min(l.length - 1, 3) * 3;
+  months.forEach((list, m) => {
+    const x = 30 + m * 60, high = 12 + list.length * step, top = G - high, bend = Math.min(5, high / 18);
+    out += `<path class="wins-stem" d="M${x} ${G}C${x - bend} ${G - high / 3} ${x + bend} ${top + high / 3} ${x} ${top}"/>`;
+    if (!list.length) out += `<circle class="wins-bud" cx="${x}" cy="${top}" r="3"/>`;
+    list.forEach((iso, i) => {
+      const l = days[iso], y = top + (list.length - 1 - i) * step + 4, t = (G - y) / high, u = 1 - t;
+      const sx = x - 3 * bend * u * u * t + 3 * bend * u * t * t;      // the stem bends: the leaf starts on it
+      const side = i % 2 ? 1 : -1, w = 23 + Math.min(l.length - 1, 3) * 3;
       out += `<path class="wins-leaf" style="fill:${winsCat(l[0].category).c}" d="M${sx.toFixed(1)} ${y.toFixed(1)}q${side * w * 0.35} ${-w * 0.62} ${side * w} ${-w * 0.42}q${-side * w * 0.3} ${w * 0.62} ${-side * w} ${w * 0.42}z"><title>${escapeHtml(winsDay(iso) + ': ' + l.map(q => q.text).join(' · '))}</title></path>`;
-    }
-    out += `<text class="wins-month" x="${x}" y="${G + 24}" text-anchor="middle">${escapeHtml(new Date(year, m, 1).toLocaleDateString(sysLocale(), { month: 'short' }).replace('.', ''))}</text>`;
-  }
-  return `<svg class="wins-garden" viewBox="0 0 720 326" role="img" aria-label="${escapeHtml(tk('wins.gardenLabel', { n: total, year }))}"><path class="wins-ground" d="M0 ${G}Q360 ${G - 8} 720 ${G}V${G + 5}H0z"/>${out}</svg>`;
+    });
+    out += `<text class="wins-month" x="${x}" y="${G + 26}" text-anchor="middle">${escapeHtml(new Date(year, m, 1).toLocaleDateString(sysLocale(), { month: 'short' }).replace('.', ''))}</text>`;
+  });
+  return `<svg class="wins-garden" viewBox="0 0 720 ${G + 36}" role="img" aria-label="${escapeHtml(tk('wins.gardenLabel', { n: total, year }))}"><path class="wins-ground" d="M0 ${G}Q360 ${G - 8} 720 ${G}V${G + 5}H0z"/>${out}</svg>`;
 }
 
 /* ---------- Page ---------- */
@@ -164,8 +165,7 @@ function winsRender(root) {
   // what is being typed survives a redraw
   const old = root.querySelector('[data-wins-quick]'), typed = old && ['text', 'date', 'category'].map(n => old.elements[n].value);
   const card = (label, n) => `<div class="wins-total"><b>${n}</b><span>${escapeHtml(label)}</span></div>`;
-  root.innerHTML = `<div class="wins-page">
-    <h2 class="font-head text-lg">${escapeHtml(tk('wins.title'))}</h2>
+  root.innerHTML = `<div class="px-4 sm:px-6 pt-4 pb-3 border-b border-ink/10 flex items-center justify-between gap-2"><h2 class="font-head text-lg">${escapeHtml(tk('wins.title'))}</h2></div><div class="wins-page">
     <p class="wins-hint">🔒 ${escapeHtml(tk('wins.intro'))}</p>
     ${winsQuickHtml(true)}
     ${winsAll.length ? '' : `<div class="wins-card wins-empty"><span aria-hidden="true">🌱</span><b>${escapeHtml(tk('wins.emptyTitle'))}</b><p>${escapeHtml(tk('wins.emptyText'))}</p></div>`}

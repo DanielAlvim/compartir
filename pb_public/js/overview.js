@@ -18,6 +18,7 @@
      tile comes before it), all other tiles next to it one below the other.
    ========================================================== */
 const OVERVIEW_TILES = [
+  { id: 'today', icon: '☀️', get label() { return tk('common.today'); }, get hint() { return tk('overview.tileHint.today'); }, big: false },
   { id: 'weather', icon: '🌤️', get label() { return tk('overview.tile.weather'); }, get hint() { return tk('overview.tileHint.weather'); }, big: false },
   { id: 'birthdays', icon: '🎂', get label() { return tk('overview.tile.birthdays'); }, get hint() { return tk('overview.tileHint.birthdays'); }, big: false },
   { id: 'family', get icon() { return PINN_I18N.famIcon(); }, get label() { return tk('overview.tile.members'); }, get hint() { return tk('overview.tileHint.members'); }, big: false },
@@ -30,6 +31,7 @@ const OVERVIEW_TILES = [
 ];
 const OVERVIEW_DEFAULT_ORDER = OVERVIEW_TILES.map(t => t.id);
 const OVERVIEW_SECTION_IDS = {
+  today: 'todayTileSection',
   calendar: 'calendarSection', meals: 'recipeSection', tasks: 'taskSection',
   weather: 'weatherTileSection', birthdays: 'birthdayTileSection', contracts: 'contractTileSection',
   family: 'familyTileSection', shortcuts: 'shortcutsTileSection',
@@ -107,6 +109,7 @@ function overviewTileAvailable(id) {
   if (typeof paIsAddonTile === 'function' && paIsAddonTile(id)) return typeof paTileAvailable === 'function' && paTileAvailable(id); // tile of an add-on (since 1.172.0 also with its old id, e.g. "pinnwand")
   if (!overviewTile(id)) return false; // a remembered tile of an add-on that is not there (switched off)
   if (typeof mlsHidden === 'function' && mlsHidden(OVERVIEW_LOCK_KEYS[id])) return false;
+  if (id === 'today') return isMobile() && (todayTileCan('calendar') || todayTileCan('tasks'));   // bigger screens show both next to each other
   if (id === 'calendar') return !isCalendarHiddenForGuest();
   if (id === 'birthdays') {
     if (isCurrentUserGuest()) return false;
@@ -128,6 +131,42 @@ function visibleOverviewTiles() {
   if (!v.length) v = ['calendar', 'meals', 'tasks'].filter(overviewTileAvailable);
   return v;
 }
+
+// Tile "Today" (phone): the next appointments of the coming week and the open tasks that are due
+function todayTileCan(what) {
+  if (typeof mlsHidden === 'function' && mlsHidden(what)) return false;
+  return what === 'calendar' ? !isCalendarHiddenForGuest() : isViewAllowed(what);
+}
+// { events, tasks }: running and coming appointments up to 7 days ahead, tasks due today or earlier
+function todayTileData(evs, tasks, today, time, last) {
+  return {
+    events: evs.filter(e => e.date >= today && e.date <= last && !(e.date === today && e.time && !e.fullDayFiller && (e.endTime || e.time) < time))
+      .sort((a, b) => (a.date + (a.fullDayFiller ? '' : a.time || '')).localeCompare(b.date + (b.fullDayFiller ? '' : b.time || ''))),
+    tasks: tasks.filter(t => !t.done && t.dueDate && t.dueDate <= today),
+  };
+}
+function renderTodayTile() {
+  const body = document.getElementById('todayTileBody');
+  if (!body) return;
+  const now = new Date(), today = isoDate(now), week = new Date(now);
+  week.setDate(week.getDate() + 6);
+  const d = todayTileData(todayTileCan('calendar') ? events.filter(e => isEventVisibleAsCalendarEntry(e) && !isMinorCalEvent(e)) : [],
+    todayTileCan('tasks') ? deriveTasks() : [], today, pad2(now.getHours()) + ':' + pad2(now.getMinutes()), isoDate(week));
+  const when = e => {
+    const t = e.time && !e.fullDayFiller ? e.time : '';
+    return e.date === today ? t || tk('cal.allDay') : new Date(e.date + 'T00:00:00').toLocaleDateString(sysLocale(), { weekday: 'short' }).replace('.', '') + (t ? ' ' + t : '');
+  };
+  const row = (attr, color, lead, title) => `<button type="button" class="ov-today-row" ${attr}><i style="background:${escapeHtml(color)}"></i><span class="ov-today-when">${escapeHtml(lead)}</span><span class="ov-today-what">${escapeHtml(title)}</span></button>`;
+  const more = (n, view) => (n > 0 ? `<button type="button" class="ov-today-more" data-today-view="${view}">+${n}</button>` : '');
+  body.innerHTML = d.events.slice(0, 3).map(e => row(`data-today-day="${escapeHtml(e.date)}"`, colorForCalendarEvent(e), when(e), e.title)).join('') + more(d.events.length - 3, 'calendar')
+    + d.tasks.slice(0, 3).map(t => row('data-today-view="tasks"', (assigneesForTask(t)[0] || {}).color || 'var(--c-pine)', '✓ ' + (t.dueDate < today ? new Date(t.dueDate + 'T00:00:00').toLocaleDateString(sysLocale(), { day: 'numeric', month: 'numeric' }) : tk('common.today')), i18nT(t.title))).join('') + more(d.tasks.length - 3, 'tasks')
+    || `<p class="ov-today-free">${escapeHtml(tk('overview.todayFree'))}</p>`;
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('#todayTileBody button');
+  if (!b) return;
+  if (b.dataset.todayDay) jumpToDayView(b.dataset.todayDay); else setView(b.dataset.todayView);
+});
 
 // Builds the grid of the overview (without redrawing contents)
 function applyOverviewLayout() {
@@ -237,6 +276,7 @@ function applyOverviewLayout() {
 // coming up), adjust the grid of the open overview.
 function refreshOverviewTiles() {
   try {
+    renderTodayTile();
     renderWeatherTile();
     renderBirthdayTile();
     renderFamilyTile();

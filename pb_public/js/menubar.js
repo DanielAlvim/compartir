@@ -1,7 +1,7 @@
 /* pinn. – Menu bar at the bottom (js/menubar.js, since 1.181.0)
    A bar with 3 to 5 menus at the bottom edge of the screen that every profile puts together itself. It is stored with the personal
    design of the profile (js/design.js: nbOn, nbPhone, nbTablet, nbDesktop, nbMode, nbItems, nbSet), so it follows the profile to every
-   device. Until the profile has chosen its menus, the bar only shows "Set up", which opens Settings → Menu bar.
+   device. Until the profile has chosen its menus, the bar shows a useful start (NB_START); Settings → Menu bar changes it.
    Modes: "add" = the bar comes in addition to the side menu; "replace" = the ☰ button disappears and the last place is "More", which opens
    a grid of every menu (add-ons included), the settings and the search.
    Behaviour: slides away while scrolling down and comes back while scrolling up or at the end of a page; scroll areas that reach the
@@ -15,9 +15,10 @@
 const NB_MIN = 3;
 const NB_MAX = 5;
 const NB_MODES = ['add', 'replace'];
+const NB_START = ['overview', 'calendar', 'tasks', 'lists', 'chat'];   // until the profile chooses its own
 const NB_DEVICE_KEYS = { phone: 'navbar.phone', tablet: 'navbar.tablet', desktop: 'navbar.desktop' };
 // Default since the update to 1.181.0: switched on for phones, in addition to the side menu, nothing chosen yet ("Set up")
-let nbPrefs = { on: true, phone: true, tablet: false, desktop: false, mode: 'add', items: [], set: false };
+let nbPrefs = { on: true, phone: true, tablet: false, desktop: false, mode: 'add', items: NB_START.slice(), set: false };
 let nbAway = false;
 let nbLastTop = new WeakMap();
 let nbPadTimer = 0;
@@ -40,7 +41,7 @@ function nbApplyPrefs(w) {
     tablet: bool('nbTablet', false),
     desktop: bool('nbDesktop', false),
     mode: NB_MODES.includes(w.nbMode) ? w.nbMode : 'add',
-    items,
+    items: w.nbSet === true ? items : NB_START.slice(),
     set: w.nbSet === true && items.length > 0,
   };
   nbRender();
@@ -81,7 +82,7 @@ function nbActive() { return nbAllowed() && nbPrefs.on && nbDeviceOn(); }
 function nbMaxMenus() { return nbPrefs.mode === 'replace' ? NB_MAX - 1 : NB_MAX; }
 function nbMinMenus() { return nbPrefs.mode === 'replace' ? NB_MIN - 1 : NB_MIN; }
 // Chosen often enough? (an add-on switched off later does not bring "Set up" back – its place is simply left out)
-function nbConfigured() { return nbPrefs.set && nbPrefs.items.length >= nbMinMenus(); }
+function nbConfigured() { return nbPrefs.set ? nbPrefs.items.length >= nbMinMenus() : nbShownItems().length > 1; }
 function nbReplacing() { return nbActive() && nbPrefs.mode === 'replace' && nbConfigured(); }
 
 function nbTab(id) {
@@ -200,7 +201,7 @@ function nbRender() {
       }
       const on = cur === t.id;
       return `<button type="button" class="nb-item${on ? ' on' : ''}" data-nb-view="${escapeHtml(t.id)}" aria-label="${escapeHtml(label)}" title="${escapeHtml(label)}"${on ? ' aria-current="page"' : ''}>`
-        + `${nbIconHtml(nbIcon(t))}<span class="nb-badge hidden" aria-hidden="true"></span></button>`;
+        + `${nbIconHtml(nbIcon(t))}<span class="nb-name" aria-hidden="true">${escapeHtml(label)}</span><span class="nb-badge hidden" aria-hidden="true"></span></button>`;
     }).join('');
     if (nbPrefs.mode === 'replace') {
       const label = tk('navbar.more');

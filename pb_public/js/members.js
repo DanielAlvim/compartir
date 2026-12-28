@@ -89,6 +89,11 @@ function memberAvatarInnerHTML(m) {
   const initial = (m.name || '?').trim().charAt(0).toUpperCase() || '?';
   return `<span class="flex items-center justify-center w-full h-full text-white text-xs font-semibold" style="background:${escapeHtml(bg)}">${escapeHtml(initial)}</span>`;
 }
+// Empty page: icon, one line, a short hint and the button that starts it (presses the button at the top of the page)
+function emptyStateFill(el, icon, title, hint, label, buttonId) {
+  el.innerHTML = `<div class="empty-state"><span aria-hidden="true">${icon}</span><b>${escapeHtml(title)}</b><p>${escapeHtml(hint)}</p><button type="button" class="px-4 py-2 rounded-lg bg-pine text-white text-sm font-medium">${escapeHtml(label)}</button></div>`;
+  el.querySelector('button').addEventListener('click', () => document.getElementById(buttonId).click());
+}
 function memberBorderColor(m) { return (!m.color || m.color === 'transparent') ? 'transparent' : m.color; }
 
 function renderMemberChips() {

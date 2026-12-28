@@ -54,7 +54,7 @@ html.km-open, html.km-open body { overflow: hidden; }
 .km-ring-x { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 999px; background: rgba(255,255,255,.2); color: #fff; font-size: 24px; line-height: 1; }
 @keyframes km-ring-in { from { transform: translate(-50%, -20px); opacity: 0; } to { transform: translate(-50%, 0); opacity: 1; } }
 @keyframes km-shake { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-14deg); } 75% { transform: rotate(14deg); } }
-.km-thint { flex-basis: 100%; font-size: 12px; opacity: .6; margin-top: 2px; }
+.km-thint { flex-basis: 100%; font-size: 12px; opacity: 0.72; margin-top: 2px; }
 @media (prefers-reduced-motion: reduce) { .km-trow.is-done, .km-pill.is-done, .km-ring-ico { animation: none; } }
 html.dark .km-root { background: #141B19; color: #ECE7DC; }
 html.dark .km-icon { color: rgba(236,231,220,.7); }

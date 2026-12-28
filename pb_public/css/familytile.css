@@ -123,10 +123,10 @@ html.dark .fin-plan-chip { border-color: rgba(255,255,255,0.35); color: rgba(255
 .ov-bday-row.is-today { background: color-mix(in srgb, var(--c-mustard) 14%, #fff); border-color: color-mix(in srgb, var(--c-mustard) 45%, transparent); }
 .ov-bday-date { width: 2.5rem; flex-shrink: 0; text-align: center; line-height: 1.1; }
 .ov-bday-date b { display: block; font-size: 1.1rem; font-weight: 600; }
-.ov-bday-date span { display: block; font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.55; }
+.ov-bday-date span { display: block; font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.72; }
 .ov-bday-text { flex: 1; min-width: 0; }
 .ov-bday-name { font-size: 0.875rem; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ov-bday-sub { font-size: 0.72rem; opacity: 0.55; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ov-bday-sub { font-size: 0.72rem; opacity: 0.72; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ov-bday-when { flex-shrink: 0; font-size: 0.72rem; font-weight: 600; color: var(--c-pine); white-space: nowrap; }
 .ov-bday-row.is-today .ov-bday-when { color: var(--c-mustard); }
 .ov-bday-swipe { position: relative; border-radius: 14px; overflow: hidden; transition: max-height .22s ease, opacity .22s ease, margin .22s ease; max-height: 6rem; }
@@ -161,7 +161,7 @@ html.dark .ov-bday-when { color: #EDEAE2; }
 .ov-set-icon { font-size: 1.1rem; width: 1.6rem; text-align: center; flex-shrink: 0; }
 .ov-set-text { flex: 1; min-width: 0; }
 .ov-set-label { font-size: 0.875rem; font-weight: 500; }
-.ov-set-hint { font-size: 0.7rem; opacity: 0.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ov-set-hint { font-size: 0.7rem; opacity: 0.72; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ov-set-move {
   width: 30px; height: 30px; flex-shrink: 0; border-radius: 9999px; display: grid; place-items: center;
   border: 1px solid rgba(37,35,31,0.15); background: transparent; color: rgba(37,35,31,0.6); font-size: 0.7rem;

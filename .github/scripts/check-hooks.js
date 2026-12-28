@@ -1106,6 +1106,13 @@ function hookFile(name) {
     return eq([d('1,5,8,9,19', '2027-01'), d('23,24,1,2,4,8', '2026-12'), d('5 8 - 10; 9', '2027-01'), d('', '2027-01')], ['01-01 01-05 01-08 01-09 01-19', '12-23 12-24 01-01 01-02 01-04 01-08', '01-05 01-08 01-09 01-10 02-09', ''])
       || eq(f('30, 31, x, 40, 28', '2027-04'), { dates: ['2027-04-30', '2027-05-28'], skipped: ['31', 'x', '40'] });
   });
+  test('overview: "Today" leaves out what is over and tasks without a date', () => {
+    const f = (new Function(cut('overview.js', 'todayTileData') + ';return todayTileData;'))();
+    const e = (date, time, endTime, fullDayFiller) => ({ date, time, endTime, fullDayFiller }), D = '2027-01-05';
+    const r = f([e('2027-01-06', '08:00'), e(D, '10:00', '11:00'), e(D, '14:00', '15:00'), e(D, '06:00', '22:00', true), e(D, '11:30', '12:30'), e('2027-01-12', '09:00')],
+      [{ id: 1, dueDate: D }, { id: 2, dueDate: '' }, { id: 3, dueDate: D, done: true }, { id: 4, dueDate: '2027-01-02' }, { id: 5, dueDate: '2027-01-06' }], D, '12:00', '2027-01-11');
+    return eq([r.events.map(x => x.date.slice(8) + ' ' + x.time), r.tasks.map(x => x.id)], [['05 06:00', '05 11:30', '05 14:00', '06 08:00'], [1, 4]]);
+  });
   test('events: Monday to Friday leaves out weekends, counts, skips weeks and single days', () => {
     const f = (new Function('parseICSDateField', 'pad2', cut('icsparser.js', 'parseRRule') + cut('icsparser.js', 'expandRecurrence') + ';return expandRecurrence;'))(s => { const m = /(\d{4})(\d\d)(\d\d)/.exec(s); return { date: m[1] + '-' + m[2] + '-' + m[3] }; }, n => String(n).padStart(2, '0'));
     const now = new Date(), start = new Date(now.getFullYear(), now.getMonth(), now.getDate() + ((4 - now.getDay() + 7) % 7));   // a Thursday

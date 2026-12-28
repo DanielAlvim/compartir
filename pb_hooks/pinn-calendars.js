@@ -52,7 +52,7 @@ const ID_RE = /^[a-z0-9]{15}$/;
 const MAX_ICS = 60000;
 const LINKED = ["apple", "google", "caldav"];
 const LINKED_FILTER = "(source = 'apple' || source = 'google' || source = 'caldav')";
-const COLORS = ["#2F4B41", "#3E7CA6", "#7A5C8E", "#B85C5C", "#B9842E", "#5C8A3E", "#2A9D8F", "#C0567A", "#D9822B", "#546E7A"];
+const COLORS = ["#1C8C62", "#3E7CA6", "#7A5C8E", "#B85C5C", "#B9842E", "#5C8A3E", "#2A9D8F", "#C0567A", "#D9822B", "#546E7A"];
 
 // ---------------------------------------------------------------------------------------------
 // Helpers

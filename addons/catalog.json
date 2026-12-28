@@ -4,8 +4,8 @@
   "addons": [
     {
       "id": "alarm",
-      "version": "1.0.0",
-      "tag": "addon-alarm-1.0.0",
+      "version": "1.0.1",
+      "tag": "addon-alarm-1.0.1",
       "minCore": "2.2.0",
       "icon": "⏰",
       "name": {
@@ -54,7 +54,7 @@
         "fi": "Alarm clock with weekdays, name, sound and snooze. Rings while Compartir is open; otherwise a notification comes.",
         "hu": "Alarm clock with weekdays, name, sound and snooze. Rings while Compartir is open; otherwise a notification comes."
       },
-      "sha256": "404ddd937e9362a1648e74078d833c13b030ffbdf0a0b6607a2bd773654bacac"
+      "sha256": "836e2f3e2e270c96309ff5fc3911272cfd725c5c521f57ec2da375b033f8deb0"
     },
     {
       "id": "baby",
@@ -167,8 +167,8 @@
     },
     {
       "id": "chat",
-      "version": "2.0.0",
-      "tag": "addon-chat-2.0.0",
+      "version": "2.0.1",
+      "tag": "addon-chat-2.0.1",
       "minCore": "2.0.3",
       "icon": "💬",
       "name": {
@@ -217,7 +217,7 @@
         "fi": "Perheen chat päästä päähän -salauksella: ryhmät, kuvat ja videot, ääniviestit, sijainnit, kyselyt ja ”keskustele chatissa”.",
         "hu": "Végpontok közötti titkosítású családi csevegés: csoportok, fotók és videók, hangüzenetek, helyek, szavazások és „beszéljük meg a csevegésben”."
       },
-      "sha256": "e1f2bc4b5cd60741f6d0fa56ff40a3f9283b51abecfd4598461cfc54b89e6613"
+      "sha256": "135bb84d6872801cebe86349e446a1c90ecfe4063bdf7ee0780de0ba7d18a7c0"
     },
     {
       "id": "health",
@@ -495,8 +495,8 @@
     },
     {
       "id": "library",
-      "version": "1.0.0",
-      "tag": "addon-library-1.0.0",
+      "version": "1.0.1",
+      "tag": "addon-library-1.0.1",
       "minCore": "2.2.0",
       "icon": "📚",
       "name": {
@@ -545,7 +545,7 @@
         "fi": "Prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest.",
         "hu": "Prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest."
       },
-      "sha256": "3269a3c73978f810812107df78442f00e9748d1fab0566adf86251b529e2575e"
+      "sha256": "b409148f1632da00765931fdcf18c20bf0b9436a9261700ff10fd644ac0f3dbd"
     },
     {
       "id": "location",
@@ -1044,8 +1044,8 @@
     },
     {
       "id": "wins",
-      "version": "1.0.0",
-      "tag": "addon-wins-1.0.0",
+      "version": "1.0.1",
+      "tag": "addon-wins-1.0.1",
       "minCore": "2.2.0",
       "icon": "🌱",
       "name": {
@@ -1094,7 +1094,7 @@
         "fi": "A private place for small everyday wins: a garden that grows over the year, totals and past wins to remember.",
         "hu": "A private place for small everyday wins: a garden that grows over the year, totals and past wins to remember."
       },
-      "sha256": "cc6f84a1a534ccb89f4d44c107aff4f3c3c0d2ace4227c89b6a0f59d7df0565e"
+      "sha256": "b22ade81a4c3b0d2a14d59332caa78b9e1be103733c7bd1e42741e5116326e55"
     }
   ]
 }

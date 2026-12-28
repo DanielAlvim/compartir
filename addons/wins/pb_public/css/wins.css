@@ -25,6 +25,7 @@
 .wins-link:hover { text-decoration: underline; }
 .wins-garden { width: 100%; height: auto; display: block; margin-top: 0.5rem; }
 .wins-stem { fill: none; stroke: #6B8F5E; stroke-width: 2; stroke-linecap: round; opacity: 0.5; }
+.wins-bud { fill: #6B8F5E; opacity: 0.7; }
 .wins-ground { fill: #A9825A; opacity: 0.45; }
 .wins-month { font-size: 15px; fill: currentColor; opacity: 0.6; }
 .wins-memory { min-height: 1.5rem; margin: 0.35rem 0 0; overflow-wrap: anywhere; }
@@ -41,5 +42,5 @@
 .wins-offer-ok { padding: 0.5rem 0.75rem; border-radius: 0.6rem; background: var(--c-pine); color: #fff; font-size: 0.8rem; font-weight: 500; }
 html.dark .wins-card, html.dark .wins-total, html.dark .wins-row, html.dark .wins-offer { background: #2E2C28; border-color: rgba(255,255,255,0.12); }
 html.dark .wins-link, html.dark .wins-total b { color: var(--dk-gold); }
-@media (max-width: 640px) { .wins-month { font-size: 25px; } .wins-offer { flex-wrap: wrap; } .wins-offer .wins-text { flex: 1 1 100%; } .wins-offer-ok { flex: 1; } }
+@media (max-width: 640px) { .wins-root .wins-quick button { flex: 1 1 100%; min-height: 2.5rem; } .wins-link, .wins-step { min-height: 2.5rem; min-width: 2.5rem; } .wins-month { font-size: 25px; } .wins-offer { flex-wrap: wrap; } .wins-offer .wins-text { flex: 1 1 100%; } .wins-offer-ok { flex: 1; } }
 html.dark .wins-step:hover { background: rgba(255,255,255,0.08); }

@@ -311,7 +311,8 @@ function renderPantry() {
 
   if (!items.length) {
     listEl.innerHTML = '';
-    emptyEl.textContent = pantryItems.length ? tk('pantry.noneSelected') : tk('pantry.empty');
+    if (pantryItems.length) emptyEl.textContent = tk('pantry.noneSelected');
+    else emptyStateFill(emptyEl, '🥫', tk('pantry.empty'), tk('pantry.emptyHint'), tk('pantry.addItemBtn'), 'openPantryItemBtn');
     emptyEl.classList.remove('hidden');
     return;
   }

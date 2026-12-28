@@ -35,7 +35,9 @@ function hexToRgba(hex, alpha) {
    X-PINN-KALENDER lines at the same time (so also offline from the cached file).
    In the app the calendars are called „pinn:<id>“ (X-PINN-CALNAME), their appointments „pinn-termin:<id>“. */
 const PINN_CAL_PREFIX = 'pinn:';
-const PINN_CAL_COLORS = ['#2F4B41', '#3E7CA6', '#7A5C8E', '#B85C5C', '#B9842E', '#5C8A3E', '#2A9D8F', '#C0567A', '#D9822B', '#546E7A'];
+// The former first colour was so dark that its tint looked grey, like a switched-off appointment: shown as the new green
+const PINN_CAL_DULL = '#2F4B41';
+const PINN_CAL_COLORS = ['#1C8C62', '#3E7CA6', '#7A5C8E', '#B85C5C', '#B9842E', '#5C8A3E', '#2A9D8F', '#C0567A', '#D9822B', '#546E7A'];
 let pinnCals = [];
 function isPinnCalName(n) { return typeof n === 'string' && /^pinn:[a-z0-9]{15}$/.test(n); }
 function pinnCalByName(n) { return isPinnCalName(n) ? (pinnCals.find(c => PINN_CAL_PREFIX + c.id === n) || null) : null; }
@@ -50,6 +52,7 @@ function readPinnCalsFromIcs(text) {
 function setPinnCals(list) {
   // English keys since 2.0.0; a calendar file cached by an older version still has the former ones (geteilt, quelle …)
   const next = (Array.isArray(list) ? list : []).map(c => (window.PINN_API_KEYS ? PINN_API_KEYS.toNew(c) : c));
+  next.forEach(c => { if (String(c.color || '').toUpperCase() === PINN_CAL_DULL) c.color = PINN_CAL_COLORS[0]; });
   const changed = JSON.stringify(next) !== JSON.stringify(pinnCals);
   pinnCals = next;
   if (changed) { try { renderPinnCalSettings(); } catch (e) { /* settings not built yet */ } }

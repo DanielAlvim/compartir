@@ -45,7 +45,7 @@
 <script src="js/storagemove.js?v=2.2.0-2e279a83"></script>
 <script src="js/idlemode.js?v=2.2.0-1fdcf95f"></script>
 <script src="js/textcore.js?v=2.2.0-1e5b1d8f"></script>
-<script src="js/languages.js?v=2.2.0-e3744845"></script>
+<script src="js/languages.js?v=2.2.0-4f652beb"></script>
 <script src="js/region.js?v=2.2.0-3a654c46"></script>
 <script src="vendor/pocketbase/pocketbase.umd.js"></script>
 <!-- If the file sits somewhere else on the NAS or has another name: try further places -->
@@ -144,35 +144,35 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css?v=2.2.0-44df0514">
-<link rel="stylesheet" href="css/mobile.css?v=2.2.0-d34a8ea3">
-<link rel="stylesheet" href="css/settings.css?v=2.2.0-388f3058">
+<link rel="stylesheet" href="css/base.css?v=2.2.0-60fa653b">
+<link rel="stylesheet" href="css/mobile.css?v=2.2.0-a4b1cb09">
+<link rel="stylesheet" href="css/settings.css?v=2.2.0-0eb8eaf8">
 <link rel="stylesheet" href="css/sidebar.css?v=2.2.0-1e6e9ce0">
 <link rel="stylesheet" href="css/finance.css?v=2.2.0-aba08720">
 <link rel="stylesheet" href="css/lists.css?v=2.2.0-0da6576e">
-<link rel="stylesheet" href="css/cooking.css?v=2.2.0-dccc7a29">
+<link rel="stylesheet" href="css/cooking.css?v=2.2.0-99b9f005">
 <link rel="stylesheet" href="css/contracts.css?v=2.2.0-d688e013">
 <link rel="stylesheet" href="css/vehicles.css?v=2.2.0-004e8f4c">
 <link rel="stylesheet" href="css/emergency.css?v=2.2.0-1eb4c6c0">
-<link rel="stylesheet" href="css/notices.css?v=2.2.0-111577cd">
+<link rel="stylesheet" href="css/notices.css?v=2.2.0-4e960b02">
 <link rel="stylesheet" href="css/family.css?v=2.2.0-9b2587fd">
-<link rel="stylesheet" href="css/shortcuts.css?v=2.2.0-d321a1ec">
+<link rel="stylesheet" href="css/shortcuts.css?v=2.2.0-52f3b940">
 <link rel="stylesheet" href="css/documents.css?v=2.2.0-ccde6fae">
 <link rel="stylesheet" href="css/savings.css?v=2.2.0-1de558ab">
 <link rel="stylesheet" href="css/celebrations.css?v=2.2.0-be32c7e9">
 <link rel="stylesheet" href="css/dashboard.css?v=2.2.0-5e653d39">
-<link rel="stylesheet" href="css/overview.css?v=2.2.0-acebc7fc">
-<link rel="stylesheet" href="css/residence.css?v=2.2.0-15fe6510">
-<link rel="stylesheet" href="css/familytile.css?v=2.2.0-01f52aca">
-<link rel="stylesheet" href="css/weather.css?v=2.2.0-84a12267">
+<link rel="stylesheet" href="css/overview.css?v=2.2.0-2938ffda">
+<link rel="stylesheet" href="css/residence.css?v=2.2.0-2e8165d7">
+<link rel="stylesheet" href="css/familytile.css?v=2.2.0-ca026bb9">
+<link rel="stylesheet" href="css/weather.css?v=2.2.0-66422e95">
 <link rel="stylesheet" href="css/weathericons.css?v=2.2.0-b1517320">
 <link rel="stylesheet" href="css/symbolcolors.css?v=2.2.0-143571ea">
 <link rel="stylesheet" href="css/banner.css?v=2.2.0-8f502479">
 <link rel="stylesheet" href="css/tabarrows.css?v=2.2.0-e0d00fc9">
-<link rel="stylesheet" href="css/menubar.css?v=2.2.0-a6dbfba1">
+<link rel="stylesheet" href="css/menubar.css?v=2.2.0-71090dec">
 <link rel="stylesheet" href="css/streaks.css?v=2.2.0-b5c2798e">
-<link rel="stylesheet" href="css/settingsmenu.css?v=2.2.0-465373e6">
-<link rel="stylesheet" href="css/calendarlanes.css?v=2.2.0-e1689e1f">
+<link rel="stylesheet" href="css/settingsmenu.css?v=2.2.0-1cd24f6d">
+<link rel="stylesheet" href="css/calendarlanes.css?v=2.2.0-e8437e85">
 <link rel="stylesheet" href="css/timewheel.css?v=2.2.0-319a3b04">
 <link rel="stylesheet" href="css/darkcolors.css?v=2.2.0-d06c4c54">
 <link rel="stylesheet" href="css/winterlook.css?v=2.2.0-12d04f3b">
@@ -600,7 +600,7 @@
         </div>
         <div class="px-6 py-4">
           <div id="recipeList" class="flex flex-col gap-3"></div>
-          <p data-tk="recipe.empty" id="emptyRecipes" class="text-sm text-ink/40 italic mt-2">No recipes yet – add one.</p>
+          <div data-tk="recipe.empty" id="emptyRecipes" class="text-sm text-ink/40 italic mt-2">No recipes yet – add one.</div>
           <!-- Recycle bin: deleted recipes for 7 days (js/recipeactions.js, since 1.118.3) -->
           <button type="button" id="recipeTrashBtn" class="hidden mt-4 px-3 py-1.5 rounded-lg border border-ink/15 text-xs text-ink/50 hover:text-pine hover:border-pine transition"></button>
         </div>
@@ -680,6 +680,14 @@
       <div class="flex-1 min-h-0 overflow-y-auto px-6 py-4">
         <div id="taskList" class="flex flex-col gap-3"></div>
         <p data-tk="tasks.empty" id="emptyTasks" class="text-sm text-ink/40 italic mt-2">No tasks yet – add one.</p>
+      </div>
+    </section>
+
+    <!-- Overview tile (phone): next appointments and tasks that are due -->
+    <section id="todayTileSection" class="hidden min-h-0 flex flex-col bg-white/40 border-ink/10">
+      <div class="px-6 pt-4 pb-4">
+        <h2 class="font-head text-lg mb-2" data-tk="common.today">Today</h2>
+        <div id="todayTileBody"></div>
       </div>
     </section>
 
@@ -918,7 +926,7 @@
         </div>
         <div id="pantryLowInfo" class="hidden max-w-3xl mx-auto mb-3 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700"></div>
         <div id="pantryList" class="max-w-3xl mx-auto flex flex-col gap-4"></div>
-        <p id="pantryEmpty" class="hidden text-sm text-ink/40 italic mt-6 text-center"></p>
+        <div id="pantryEmpty" class="hidden text-sm text-ink/40 italic mt-6 text-center"></div>
       </div>
     </section>
 
@@ -5241,7 +5249,7 @@ const APP_VERSION = '2.2.0';
 <script src="js/design.js?v=2.2.0-64da4fc9"></script>
 <script src="js/langsettings.js?v=2.2.0-2452686f"></script>
 <script src="js/standardnames.js?v=2.2.0-4e05ba62"></script>
-<script src="js/overview.js?v=2.2.0-5875b808"></script>
+<script src="js/overview.js?v=2.2.0-7c92704b"></script>
 <script src="js/familytile.js?v=2.2.0-3ed69f02"></script>
 <script src="js/birthdayparty.js?v=2.2.0-8208c588"></script>
 <script src="js/weathertile.js?v=2.2.0-70729284"></script>
@@ -5249,7 +5257,7 @@ const APP_VERSION = '2.2.0';
 <script src="js/overviewsettings.js?v=2.2.0-3a0f2260"></script>
 <script src="js/familysync.js?v=2.2.0-17ae456f"></script>
 <script src="js/areas.js?v=2.2.0-ea64c3a1"></script>
-<script src="js/calendarsources.js?v=2.2.0-e55fbef8"></script>
+<script src="js/calendarsources.js?v=2.2.0-e18968d2"></script>
 <script src="js/icsparser.js?v=2.2.0-bcce83c9"></script>
 <script src="js/timelayout.js?v=2.2.0-2c110f7f"></script>
 <script src="js/eventdetails.js?v=2.2.0-1611ed74"></script>
@@ -5258,11 +5266,11 @@ const APP_VERSION = '2.2.0';
 <script src="js/residence.js?v=2.2.0-36faeabd"></script>
 <script src="js/holidays.js?v=2.2.0-396d7b48"></script>
 <script src="js/wastecalendar.js?v=2.2.0-54ab3f04"></script>
-<script src="js/members.js?v=2.2.0-e7c552b4"></script>
+<script src="js/members.js?v=2.2.0-4474650d"></script>
 <script src="js/profilepicture.js?v=2.2.0-ccc9f802"></script>
 <script src="js/member.js?v=2.2.0-ac993199"></script>
 <script src="js/kidsdata.js?v=2.2.0-d9a0c4ae"></script>
-<script src="js/calendarview.js?v=2.2.0-85717aa7"></script>
+<script src="js/calendarview.js?v=2.2.0-320abf64"></script>
 <script src="js/calendarlanes.js?v=2.2.0-4b248739"></script>
 <script src="js/mealplan.js?v=2.2.0-8d845f00"></script>
 <script src="js/recipeparser.js?v=2.2.0-ba3e1831"></script>
@@ -5275,7 +5283,7 @@ const APP_VERSION = '2.2.0';
 <script src="js/recipeplus.js?v=2.2.0-379da7aa"></script>
 <script src="js/cookmode.js?v=2.2.0-6dd38b3b"></script>
 <script src="js/shoppinginput.js?v=2.2.0-604dad4c"></script>
-<script src="js/recipes.js?v=2.2.0-eff717aa"></script>
+<script src="js/recipes.js?v=2.2.0-63f67c59"></script>
 <script src="js/recipeactions.js?v=2.2.0-7b0aaf6b"></script>
 <script src="js/offline.js?v=2.2.0-baf56cb3"></script>
 <script src="js/taskextras.js?v=2.2.0-15bfcb12"></script>
@@ -5284,7 +5292,7 @@ const APP_VERSION = '2.2.0';
 <script src="js/taskdata.js?v=2.2.0-60e61711"></script>
 <script src="js/household.js?v=2.2.0-79e63791"></script>
 <script src="js/rotation.js?v=2.2.0-ff03d8b7"></script>
-<script src="js/tasks.js?v=2.2.0-9a07b6cc"></script>
+<script src="js/tasks.js?v=2.2.0-85144077"></script>
 <script src="js/smarthome.js?v=2.2.0-5048c28a"></script>
 <script src="js/events.js?v=2.2.0-f2a6850d"></script>
 <script src="js/views.js?v=2.2.0-f0930437"></script>
@@ -5297,12 +5305,12 @@ const APP_VERSION = '2.2.0';
 <script src="js/versionlog.js?v=2.2.0-34210fc4"></script>
 <script src="js/settings.js?v=2.2.0-e1e388be"></script>
 <script src="js/autodark.js?v=2.2.0-f49de889"></script>
-<script src="js/winterlook.js?v=2.2.0-a432d494"></script>
+<script src="js/winterlook.js?v=2.2.0-5fa566b0"></script>
 <script src="js/calendaraccount.js?v=2.2.0-883a1057"></script>
 <script src="js/finance.js?v=2.2.0-35422347"></script>
 <script src="js/bankimport.js?v=2.2.0-114b4a95"></script>
 <script src="js/funds.js?v=2.2.0-99a65ef9"></script>
-<script src="js/pantry.js?v=2.2.0-be2af3e5"></script>
+<script src="js/pantry.js?v=2.2.0-bde0c280"></script>
 <script src="js/pantry2.js?v=2.2.0-ccd43bf3"></script>
 <script src="js/savings.js?v=2.2.0-bba2f9dc"></script>
 <script src="js/contracts.js?v=2.2.0-71faa0f4"></script>
@@ -5316,7 +5324,7 @@ const APP_VERSION = '2.2.0';
 <script src="js/timezone.js?v=2.2.0-9c47078f"></script>
 <script src="js/shortcuts.js?v=2.2.0-852adb0c"></script>
 <script src="js/quickwindows.js?v=2.2.0-4f7dc0eb"></script>
-<script src="js/menubar.js?v=2.2.0-0d2f3bd5"></script>
+<script src="js/menubar.js?v=2.2.0-6fa9c305"></script>
 <script src="js/streaks.js?v=2.2.0-860a2349"></script>
 <script src="js/returnkey.js?v=2.2.0-95bd0aa4"></script>
 <script src="js/settingsmenu.js?v=2.2.0-4e145b00"></script>

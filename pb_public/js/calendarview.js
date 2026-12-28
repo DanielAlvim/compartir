@@ -65,6 +65,7 @@ document.addEventListener('click', (e) => {
 });
 
 function renderCalendar() {
+  try { renderTodayTile(); } catch (e) { /* overview not built yet */ }
   try {
     // timeline / split view (since 1.185.0, js/calendarlanes.js): mode button and the scroll position of the lanes
     if (typeof clnSyncModeBtn === 'function') clnSyncModeBtn();
@@ -640,8 +641,9 @@ function renderMonthGrid() {
   const base = new Date();
   base.setMonth(base.getMonth() + monthOffset);
   const year = base.getFullYear(), monthIndex = base.getMonth();
-  document.getElementById('periodLabel').classList.add('truncate');
-  document.getElementById('periodLabel').textContent = base.toLocaleDateString(sysLocale(), { month: 'long', year: 'numeric' });
+  document.getElementById('periodLabel').classList.toggle('truncate', !isMobile());   // phone: rather two lines than "janei…"
+  const monthLabel = base.toLocaleDateString(sysLocale(), { month: 'long', year: 'numeric' });
+  document.getElementById('periodLabel').textContent = isMobile() ? monthLabel.replace(' de ', ' ') : monthLabel;
 
   const todayISO = isoDate(new Date());
   // timeline / split view (since 1.187.0, js/calendarlanes.js): every day of the month, people as rows or columns
@@ -651,15 +653,16 @@ function renderMonthGrid() {
     return;
   }
   const cells = monthGridDays(year, monthIndex);
-  const weekdayLabels = calWeekdayLabels('short');
   const mobileMonth = isMobile();
+  // some languages have no real short form ("segunda"): three letters fit on every phone
+  const weekdayLabels = calWeekdayLabels('short').map(l => (mobileMonth && l.length > 4 ? l.slice(0, 3) : l));
 
   const body = document.getElementById('calendarBody');
   body.innerHTML = `
     <div class="grid grid-cols-7 text-center text-[11px] uppercase tracking-wide text-ink/40 px-2 pt-2">
       ${weekdayLabels.map(l => `<div class="py-1">${l}</div>`).join('')}
     </div>
-    <div class="grid grid-cols-7 flex-1 gap-px bg-ink/10 px-2 pb-2 mt-1 rounded-lg overflow-hidden">
+    <div class="cal-month-grid grid grid-cols-7 flex-1 gap-px bg-ink/10 px-2 pb-2 mt-1 rounded-lg">
       ${cells.map(d => {
         const dISO = isoDate(d);
         const inMonth = d.getMonth() === monthIndex;

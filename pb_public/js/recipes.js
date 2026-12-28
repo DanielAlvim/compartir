@@ -397,8 +397,8 @@ function renderFullRecipeList() {
   count.textContent = visible.length
     ? tk('recipe.count', { n: visible.length }) + (isFiltered ? ' ' + tk('recipe.filteredOf', { total: recipes.length }) : '')
     : '';
-  empty.textContent = !recipes.length ? tk('recipe.empty')
-    : recipeOnlyFavoritesFilter() ? tk('recipe.noFav')
+  if (!recipes.length) emptyStateFill(empty, '🍳', tk('recipe.empty'), tk('recipe.emptyHint'), tk('recipe.addBtn'), 'openRecipeModalBtn');
+  else empty.textContent = recipeOnlyFavoritesFilter() ? tk('recipe.noFav')
     : isFiltered ? tk('recipe.noneMatch') : tk('recipe.empty');
   list.innerHTML = '';
   empty.classList.toggle('hidden', visible.length > 0);

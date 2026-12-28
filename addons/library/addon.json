@@ -1,6 +1,6 @@
 {
   "id": "library",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "minCore": "2.2.0",
   "icon": "📚",
   "name": {
@@ -89,7 +89,7 @@
     },
     {
       "path": "pb_public/css/library.css",
-      "sha256": "62e2724ff012fdaab19f2407921445a6ced30fba3f28aff4af776e9727cc6786"
+      "sha256": "afb63d71efbd7563d6be810e4b0cf65b42bfbf02c6c6f63cec21fad587834d10"
     },
     {
       "path": "pb_public/i18n/library.cs.js",
@@ -177,7 +177,7 @@
     },
     {
       "path": "pb_public/js/library.js",
-      "sha256": "13f90c350d7f42333b63e286653536876963c341f4c1c0ce7c923ab6c609723d"
+      "sha256": "60821b4274831e65f881034f02445d70d704c60ae229b4a644db32fdd2b625b5"
     }
   ]
 }

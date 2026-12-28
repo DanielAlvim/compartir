@@ -18,6 +18,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys('es', {
   "alarm.stop": "Stop",
   "alarm.snooze": "Snooze {n} minutes",
   "alarm.empty": "No alarms yet.",
+  "alarm.emptyHint": "Choose a time and the days on which it should ring.",
   "alarm.toClock": "Put into the phone’s clock",
   "alarm.clockOnly24": "The phone’s clock only takes weekdays or the next 24 hours.",
   "alarm.updateApp": "Please update the Compartir app to use the phone’s clock.",

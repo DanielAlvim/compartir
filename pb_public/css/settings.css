@@ -18,11 +18,11 @@
 .set-ico.danger { background: rgba(220,38,38,0.1); }
 .set-head { flex: 1; min-width: 0; }
 .set-head .sa-title { display: block; font-size: 0.9rem; font-weight: 600; line-height: 1.25; text-transform: none; letter-spacing: 0; color: inherit; margin: 0; }
-.set-head small { display: block; font-size: 0.72rem; opacity: 0.55; line-height: 1.3; margin-top: 0.1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.set-head small { display: block; font-size: 0.72rem; opacity: 0.72; line-height: 1.3; margin-top: 0.1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .set-body { padding: 0.9rem 0.95rem 1.05rem; border-top: 1px solid rgba(37,35,31,0.07); }
 .set-head-row + .set-body { border-top: 0; padding-top: 0.1rem; }
 .set-sub { padding-top: 1rem; margin-top: 1rem; border-top: 1px solid rgba(37,35,31,0.07); }
-.set-sub-title { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.45; margin-bottom: 0.5rem; }
+.set-sub-title { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.72; margin-bottom: 0.5rem; }
 .set-hint:not(.hidden) { display: flex; }
 .set-hint { align-items: flex-start; gap: 0.6rem; border-radius: 12px; padding: 0.6rem 0.75rem; font-size: 0.75rem; line-height: 1.4; background: color-mix(in srgb, var(--c-mustard) 12%, transparent); border: 1px solid color-mix(in srgb, var(--c-mustard) 30%, transparent); margin-bottom: 0.6rem; }
 .set-hint.ok { background: color-mix(in srgb, var(--c-pine) 7%, transparent); border-color: color-mix(in srgb, var(--c-pine) 20%, transparent); }
@@ -33,13 +33,13 @@
 #sysMaintModal { padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom)); }
 .sm-box { position: relative; max-width: 30rem; max-height: min(88vh, 46rem); display: flex; flex-direction: column; overflow: hidden; }
 .sm-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 1rem 1.1rem 0.6rem; }
-.sm-x { width: 2rem; height: 2rem; border-radius: 999px; display: grid; place-items: center; font-size: 1.25rem; line-height: 1; opacity: 0.45; transition: background .15s, opacity .15s; }
+.sm-x { width: 2rem; height: 2rem; border-radius: 999px; display: grid; place-items: center; font-size: 1.25rem; line-height: 1; opacity: 0.72; transition: background .15s, opacity .15s; }
 .sm-x:hover { opacity: 0.9; background: rgba(37,35,31,0.06); }
 .sm-scroll { overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 0.2rem 1.1rem 1.2rem; overscroll-behavior: contain; }
 .sm-sec { border: 1px solid rgba(37,35,31,0.1); background: #fff; border-radius: 16px; padding: 0.85rem 0.9rem; margin-bottom: 0.75rem; }
 .sm-sec-head { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; margin-bottom: 0.5rem; }
-.sm-sec-title { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.5; font-weight: 600; }
-.sm-mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.72rem; opacity: 0.6; }
+.sm-sec-title { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.72; font-weight: 600; }
+.sm-mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.72rem; opacity: 0.72; }
 .sm-btn { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.42rem 0.8rem; border-radius: 10px; border: 1px solid rgba(37,35,31,0.15); font-size: 0.82rem; color: rgba(37,35,31,0.7); background: transparent; transition: border-color .15s, color .15s, background .15s, opacity .15s; white-space: nowrap; }
 .sm-btn:hover { border-color: var(--c-pine); color: var(--c-pine); }
 .sm-btn:disabled { opacity: 0.45; pointer-events: none; }
@@ -59,14 +59,14 @@
 .sm-row-ico { flex-shrink: 0; width: 2rem; height: 2rem; border-radius: 10px; display: grid; place-items: center; font-size: 1rem; background: color-mix(in srgb, var(--c-pine) 10%, transparent); }
 .sm-row-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .sm-row-title { font-size: 0.82rem; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sm-row-sub { font-size: 0.68rem; opacity: 0.55; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sm-row-sub { font-size: 0.68rem; opacity: 0.72; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sm-more { margin-top: 0.5rem; font-size: 0.74rem; color: var(--c-pine); }
-.sm-empty { font-size: 0.78rem; opacity: 0.55; padding: 0.4rem 0; }
+.sm-empty { font-size: 0.78rem; opacity: 0.72; padding: 0.4rem 0; }
 .sm-opt { display: flex; gap: 0.6rem; align-items: flex-start; padding: 0.65rem 0.75rem; border-radius: 12px; border: 1px solid rgba(37,35,31,0.12); margin-bottom: 0.5rem; cursor: pointer; }
 .sm-opt:has(input:checked) { border-color: var(--c-pine); background: color-mix(in srgb, var(--c-pine) 6%, transparent); }
 .sm-opt input { margin-top: 0.2rem; accent-color: var(--c-pine); flex-shrink: 0; }
 .sm-opt-title { display: block; font-size: 0.85rem; font-weight: 600; }
-.sm-opt small { display: block; font-size: 0.72rem; opacity: 0.6; line-height: 1.35; margin-top: 0.1rem; }
+.sm-opt small { display: block; font-size: 0.72rem; opacity: 0.72; line-height: 1.35; margin-top: 0.1rem; }
 .sm-tag { display: inline-block; font-size: 0.62rem; font-weight: 600; padding: 0.05rem 0.4rem; border-radius: 999px; margin-left: 0.3rem; background: color-mix(in srgb, var(--c-pine) 15%, transparent); color: var(--c-pine); vertical-align: middle; }
 .sm-check { display: flex; gap: 0.55rem; align-items: flex-start; font-size: 0.8rem; margin-top: 0.75rem; cursor: pointer; }
 .sm-check input { margin-top: 0.15rem; accent-color: #dc2626; flex-shrink: 0; }
@@ -146,7 +146,7 @@ html.dark .el-details { background: rgba(255,255,255,0.06); }
 .avc-stage canvas { position: absolute; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; }
 .avc-ring { position: absolute; left: 8%; top: 8%; width: 84%; height: 84%; border-radius: 9999px; pointer-events: none; box-shadow: 0 0 0 999px rgba(255,255,255,0.72); border: 2px solid #fff; }
 html.dark .avc-ring { box-shadow: 0 0 0 999px rgba(255,255,255,0.6); }
-.acc-hero-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.45; }
+.acc-hero-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.72; }
 .acc-hero-name { font-size: 1.05rem; font-weight: 600; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; }
 .acc-hero-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0 1rem 1rem; }
 html.dark .set-card { background-color: #2E2C28; border-color: rgba(255,255,255,0.12); }

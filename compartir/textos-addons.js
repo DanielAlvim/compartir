@@ -141,6 +141,7 @@ const ADDONS = {
       'stop': ['Stop', 'Parar'],
       'snooze': ['Snooze {n} minutes', 'Adiar {n} minutos'],
       'empty': ['No alarms yet.', 'Ainda não há alarmes.'],
+      'emptyHint': ['Choose a time and the days on which it should ring.', 'Escolha a hora e os dias em que deve tocar.'],
       'toClock': ['Put into the phone’s clock', 'Pôr no relógio do telemóvel'],
       'clockOnly24': ['The phone’s clock only takes weekdays or the next 24 hours.', 'O relógio do telemóvel só aceita dias da semana ou as próximas 24 horas.'],
       'updateApp': ['Please update the Compartir app to use the phone’s clock.', 'Atualize a app Compartir para usar o relógio do telemóvel.'],
