@@ -113,7 +113,7 @@
     },
     {
       "path": "pb_public/css/board.css",
-      "sha256": "6c8acdb925a6cd44c4cc714e691b84d31d354c07cbee7edbff9eb18ce7f86a96"
+      "sha256": "2ae3595ece369017cfff08e8b1e333f2fff529bf94e283d11640c405b813b846"
     },
     {
       "path": "pb_public/i18n/board.cs.js",
@@ -173,7 +173,7 @@
     },
     {
       "path": "pb_public/i18n/board.pt-PT.js",
-      "sha256": "fce97af95ae0d4a84f04fc933a6418c2f4c22b6b77344302afab00105ebaa362"
+      "sha256": "5b1831f85fec5804f10039edfe3c0899b0668e964d384cc7b212ed844e34f8c5"
     },
     {
       "path": "pb_public/i18n/board.pt.js",

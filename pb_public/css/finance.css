@@ -37,15 +37,15 @@ html.dark .fin-trend-budgetline { border-top-color: #EDEAE2; }
 .pantry-row, .pantry-chip, .pantry-step { -webkit-tap-highlight-color: transparent; }
 .pantry-chip.active { border-color: var(--c-pine) !important; background: color-mix(in srgb, var(--c-pine) 10%, transparent); color: var(--c-pine); }
 .pantry-low-bar { background: #D64545; }
-.pantry-tag { display:inline-flex; align-items:center; gap:2px; font-size:10px; line-height:1; padding:2px 6px; border-radius:999px; background: color-mix(in srgb, var(--c-mustard) 16%, transparent); color: var(--c-mustard); font-family: 'IBM Plex Sans', system-ui, sans-serif; white-space:nowrap; }
+.pantry-tag { display:inline-flex; align-items:center; gap:2px; font-size:12px; line-height:1; padding:2px 6px; border-radius:999px; background: color-mix(in srgb, var(--c-mustard) 16%, transparent); color: var(--c-mustard); font-family: 'IBM Plex Sans', system-ui, sans-serif; white-space:nowrap; }
 .plan-item-row .plan-item-dot { transition: background .15s, border-color .15s; }
 /* Pantry 2.0: best-before dates, scanner, what can I cook? */
-.pantry-exp-pill { display:inline-flex; align-items:center; gap:2px; font-size:10px; line-height:1; padding:3px 7px; border-radius:999px; white-space:nowrap; font-family: 'IBM Plex Sans', system-ui, sans-serif; }
+.pantry-exp-pill { display:inline-flex; align-items:center; gap:2px; font-size:12px; line-height:1; padding:3px 7px; border-radius:999px; white-space:nowrap; font-family: 'IBM Plex Sans', system-ui, sans-serif; }
 .pantry-exp-soon { background: color-mix(in srgb, var(--c-mustard) 18%, transparent); color: color-mix(in srgb, var(--c-mustard) 80%, #000); }
 .pantry-exp-bad { background: #FDE8E8; color: #B42318; }
 .pantry-exp-info { border-color: color-mix(in srgb, var(--c-mustard) 45%, transparent); background: color-mix(in srgb, var(--c-mustard) 12%, #fff); color: color-mix(in srgb, var(--c-mustard) 75%, #000); }
 .pantry-exp-info.bad { border-color: #F5C2C0; background: #FEF3F2; color: #B42318; }
-.pantry-bc-chip { display:inline-flex; align-items:center; gap:4px; font-size:11px; padding:3px 4px 3px 8px; border-radius:8px; border:1px solid rgba(37,35,31,0.15); color: rgba(37,35,31,0.66); }
+.pantry-bc-chip { display:inline-flex; align-items:center; gap:4px; font-size:12px; padding:3px 4px 3px 8px; border-radius:8px; border:1px solid rgba(37,35,31,0.15); color: rgba(37,35,31,0.66); }
 .pantry-bc-rm { width:18px; height:18px; border-radius:999px; display:grid; place-items:center; color: rgba(37,35,31,0.66); font-size:14px; line-height:1; }
 .pantry-bc-rm:hover { color:#D64545; background:#FDE8E8; }
 .pscan-stage { position:relative; width:100%; aspect-ratio: 4 / 3; border-radius: 1rem; overflow:hidden; background:#111; transition: box-shadow .2s; isolation: isolate; transform: translateZ(0); -webkit-transform: translateZ(0); }
@@ -72,9 +72,9 @@ html.dark .fin-trend-budgetline { border-top-color: #EDEAE2; }
 .pcook-card { border:1px solid rgba(37,35,31,0.1); border-radius: .9rem; padding: .8rem .85rem; background:#fff; }
 .pcook-ring { width:2.6rem; height:2.6rem; border-radius:999px; display:grid; place-items:center; background: conic-gradient(var(--c-pine) calc(var(--p) * 1%), rgba(37,35,31,0.1) 0); }
 .pcook-ring span { width:2.05rem; height:2.05rem; border-radius:999px; background:#fff; display:grid; place-items:center; font-size:10px; font-weight:600; color: rgba(37,35,31,0.75); }
-.pcook-exp { font-size:11px; color: color-mix(in srgb, var(--c-mustard) 75%, #000); }
-.pcook-ok { font-size:11px; font-weight:500; color: var(--c-pine); }
-.pcook-chip { font-size:10.5px; line-height:1; padding:3px 7px; border-radius:999px; }
+.pcook-exp { font-size:12px; color: color-mix(in srgb, var(--c-mustard) 75%, #000); }
+.pcook-ok { font-size:12px; font-weight:500; color: var(--c-pine); }
+.pcook-chip { font-size:12px; line-height:1; padding:3px 7px; border-radius:999px; }
 .pcook-miss { background:#FEF3F2; color:#B42318; }
 .pcook-short { background: color-mix(in srgb, var(--c-mustard) 16%, transparent); color: color-mix(in srgb, var(--c-mustard) 75%, #000); }
 html.dark .pscan-card, html.dark .pcook-card { background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.12); }
@@ -88,7 +88,7 @@ html.dark .pcook-ring span { background: #1f1d1a; color: rgba(255,255,255,0.8); 
 .shop-row-main:active { background: rgba(37,35,31,0.04); }
 .shop-check { flex-shrink: 0; width: 1.6rem; height: 1.6rem; border-radius: 999px; border: 2px solid rgba(37,35,31,0.28); display: grid; place-items: center; color: #fff; font-size: .8rem; font-weight: 700; line-height: 1; transition: background .15s, border-color .15s; }
 .shop-name { font-size: 0.975rem; font-weight: 500; color: rgba(37,35,31,0.88); }
-.shop-note { font-size: 0.72rem; color: rgba(37,35,31,0.66); margin-top: 1px; }
+.shop-note { font-size: 0.75rem; color: rgba(37,35,31,0.66); margin-top: 1px; }
 .shop-qty-btn { width: 2.1rem; height: 2.1rem; border-radius: 999px; border: 1px solid rgba(37,35,31,0.15); color: rgba(37,35,31,0.66); display: grid; place-items: center; font-size: 1.15rem; line-height: 1; -webkit-tap-highlight-color: transparent; touch-action: manipulation; transition: color .15s, border-color .15s, background .15s; }
 .shop-qty-btn:hover, .shop-qty-btn:active { color: var(--c-pine); border-color: var(--c-pine); }
 .shop-qty-btn:active { background: color-mix(in srgb, var(--c-pine) 10%, transparent); }

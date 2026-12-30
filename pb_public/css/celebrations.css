@@ -14,7 +14,7 @@ html.dark .hh-fair { background: rgba(255,255,255,.04); }
 .hh-fair-bar { height: 6px; border-radius: 99px; background: rgba(37,35,31,.07); overflow: hidden; margin-top: 4px; }
 html.dark .hh-fair-bar { background: rgba(255,255,255,.08); }
 .hh-fair-bar > span { display: block; height: 100%; border-radius: 99px; transition: width .4s ease; }
-.hh-fair-chip { padding: 3px 9px; border-radius: 999px; border: 1px solid rgba(37,35,31,.12); font-size: 11px; color: rgba(37,35,31,0.66); background: transparent; cursor: pointer; }
+.hh-fair-chip { padding: 3px 9px; border-radius: 999px; border: 1px solid rgba(37,35,31,.12); font-size: 12px; color: rgba(37,35,31,0.66); background: transparent; cursor: pointer; }
 html.dark .hh-fair-chip { border-color: rgba(255,255,255,.12); color: rgba(255,255,255,0.66); }
 .hh-fair-chip.active { background: var(--c-pine); border-color: var(--c-pine); color: #fff; }
 .hh-fair-rules { margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(37,35,31,.1); display: flex; flex-direction: column; gap: 4px; }

@@ -57,12 +57,12 @@
 @keyframes hsGlow { from { opacity: .55; } to { opacity: 1; } }
 /* Shopping list: hide the unit of pantry items on the phone (weight/amount stays) */
 @media (max-width: 639px) { .sq-u-hide { display: none; } }
-.fz-h { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: rgba(37,35,31,0.66); margin-bottom: 0.6rem; }
+.fz-h { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: rgba(37,35,31,0.66); margin-bottom: 0.6rem; }
 .fz-kind-btn, .fz-drive-btn, .fz-type-chip, .fz-member-chip, .fz-filter-chip { border: 1px solid rgba(37,35,31,0.15); border-radius: 12px; background: #fff; transition: background .15s, border-color .15s, color .15s; }
 .fz-kind-btn.active, .fz-drive-btn.active, .fz-type-chip.active, .fz-member-chip.active, .fz-filter-chip.active { border-color: var(--c-pine); background: color-mix(in srgb, var(--c-pine) 12%, transparent); color: var(--c-pine); box-shadow: 0 0 0 1px var(--c-pine) inset; }
 .fz-type-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
 .fz-type-row::-webkit-scrollbar { display: none; }
-.fz-type-chip { flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 68px; padding: 7px 6px; font-size: 11px; line-height: 1.15; }
+.fz-type-chip { flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 68px; padding: 7px 6px; font-size: 12px; line-height: 1.15; }
 .fz-type-chip .fz-ti { font-size: 20px; line-height: 1; }
 .fz-color-btn { width: 30px; height: 30px; border-radius: 9999px; border: 2px solid transparent; box-shadow: 0 0 0 1px rgba(0,0,0,.08) inset; }
 .fz-color-btn.active { border-color: #fff; box-shadow: 0 0 0 2px var(--c-pine); }
@@ -87,7 +87,7 @@ select.fz-in { font-size: 0.875rem; }
 .fz-note-box.ok { border-color: color-mix(in srgb, var(--c-pine) 25%, transparent); background: color-mix(in srgb, var(--c-pine) 6%, transparent); }
 .fz-mini-btn { flex-shrink: 0; padding: 5px 10px; border-radius: 9px; font-size: 12px; border: 1px solid rgba(37,35,31,0.15); background: #fff; white-space: nowrap; }
 .fz-mini-btn.primary { background: var(--c-pine); border-color: var(--c-pine); color: #fff; }
-.fz-act-btn { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 9px 4px; border-radius: 14px; border: 1px solid rgba(37,35,31,0.12); background: #fff; font-size: 11px; white-space: nowrap; transition: border-color .15s; }
+.fz-act-btn { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 9px 4px; border-radius: 14px; border: 1px solid rgba(37,35,31,0.12); background: #fff; font-size: 12px; white-space: nowrap; transition: border-color .15s; }
 .fz-act-btn:hover { border-color: var(--c-pine); }
 .fz-act-btn .fz-ti { font-size: 20px; line-height: 1; }
 .fz-act-btn.primary { background: var(--c-pine); border-color: var(--c-pine); color: #fff; }
@@ -100,7 +100,7 @@ select.fz-in { font-size: 0.875rem; }
 .fz-bar-track { position: relative; width: 100%; max-width: 30px; display: flex; align-items: flex-end; justify-content: center; }
 .fz-bar-track > span { display: block; width: 100%; border-radius: 6px 6px 3px 3px; min-height: 2px; transition: height .4s ease; }
 .fz-avg-line { position: absolute; left: 0; right: 0; border-top: 1.5px dashed color-mix(in srgb, var(--c-mustard) 80%, transparent); pointer-events: none; }
-.fz-avg-tag { position: absolute; right: 0; transform: translateY(-100%); font-size: 10px; color: #8A6412; background: rgba(255,255,255,.85); padding: 0 4px; border-radius: 4px; }
+.fz-avg-tag { position: absolute; right: 0; transform: translateY(-100%); font-size: 12px; color: #8A6412; background: rgba(255,255,255,.85); padding: 0 4px; border-radius: 4px; }
 .fz-tool summary { list-style: none; cursor: pointer; user-select: none; }
 .fz-tool summary::-webkit-details-marker { display: none; }
 .fz-tool summary::after { content: '▾'; float: right; opacity: .45; transition: transform .2s; }

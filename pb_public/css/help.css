@@ -50,7 +50,7 @@ body.hlp-open { overflow: hidden; }
 /* Menu step: the opened side menu stays visible – the card sits at the bottom (phone) or to the right of the menu (wide screens) */
 .hlp-card { width: 100%; max-width: 26rem; background: var(--c-paper, #FFFBFB); color: #25231F; border-radius: 1.4rem; padding: 1.1rem 1.25rem 1.2rem; box-shadow: 0 24px 60px rgba(20,20,15,0.3); text-align: center; }
 .hlp-card-top { display: flex; align-items: center; justify-content: space-between; min-height: 1.6rem; }
-.hlp-card-progress { font-size: 0.72rem; color: rgba(37,35,31,0.66); }
+.hlp-card-progress { font-size: 0.75rem; color: rgba(37,35,31,0.66); }
 .hlp-card-skip { border: 0; background: transparent; color: rgba(37,35,31,0.66); font-size: 0.8rem; cursor: pointer; padding: 0.2rem 0.4rem; }
 .hlp-card-skip:hover { color: var(--c-pine); }
 .hlp-card-icon { font-size: 2.4rem; line-height: 1; margin: 0.4rem 0 0.5rem; }
@@ -67,7 +67,7 @@ body.hlp-open { overflow: hidden; }
 .hlp-inv { visibility: hidden; }
 
 /* ---------- Group headers in the global search (own entries | help) ---------- */
-.gs-group { flex-shrink: 0; padding: 0.4rem 0.85rem 0.3rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(37,35,31,0.66); background: rgba(37,35,31,0.045); border-top: 1px solid rgba(37,35,31,0.07); border-bottom: 1px solid rgba(37,35,31,0.07); }
+.gs-group { flex-shrink: 0; padding: 0.4rem 0.85rem 0.3rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(37,35,31,0.66); background: rgba(37,35,31,0.045); border-top: 1px solid rgba(37,35,31,0.07); border-bottom: 1px solid rgba(37,35,31,0.07); }
 .gs-group-help { color: var(--c-pine); }
 
 @media (prefers-reduced-motion: reduce) { .hlp-chev { transition: none; } }

@@ -1571,7 +1571,7 @@
     test_google_network: "Não é possível aceder a o Google a partir do NAS.",
     test_google_missing: "Indique o ID do cliente e a chave secreta do cliente.",
     t_ai: "IA para receitas (Google Gemini)",
-    i_ai: "Opcional. A IA lê muito melhor receitas a partir de texto, fotos, PDFs e links e encontra o seu calendário de coleta de lixo. A chave é gratuita e fica no NAS – as apps nunca falam diretamente com o Google.",
+    i_ai: "Opcional. A IA lê muito melhor receitas a partir de texto, fotos, PDFs e links e encontra o seu calendário de recolha de lixo. A chave é gratuita e fica no NAS – as apps nunca falam diretamente com o Google.",
     L_PINN_GEMINI_KEY: "Chave de API do Gemini",
     L_PINN_GEMINI_MODELL: "Modelo fixo",
     h_model: "Vazio = automaticamente o modelo Flash atual.",

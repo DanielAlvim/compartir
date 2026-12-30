@@ -7,7 +7,7 @@
    Utility classes (Tailwind) live in vendor/pinn.css, not here. */
 
 /* ---------- Finances → contracts ---------- */
-@media (max-width: 420px) { .fin-tab-btn { padding-left: 0.5rem !important; padding-right: 0.5rem !important; font-size: 11px; } }
+@media (max-width: 420px) { .fin-tab-btn { padding-left: 0.5rem !important; padding-right: 0.5rem !important; font-size: 12px; } }
 .contract-status-btn { -webkit-tap-highlight-color: transparent; white-space: nowrap; }
 .contract-status-btn.active { background: var(--c-pine); color: #fff; }
 .vt-due-toggle { -webkit-tap-highlight-color: transparent; }
@@ -19,7 +19,7 @@ html.dark .vt-due-toggle.active { color: #F1C96B; }
 .vt-bar { height: 8px; border-radius: 9999px; overflow: hidden; background: rgba(37,35,31,0.07); }
 .vt-bar > span { display: block; height: 100%; border-radius: 9999px; transition: width .4s ease; }
 html.dark .vt-bar { background: rgba(255,255,255,0.10); }
-.vt-chip { display: inline-flex; align-items: center; font-size: 11px; line-height: 1.2; font-weight: 600; padding: 3px 8px; border-radius: 9999px; white-space: nowrap; background: color-mix(in srgb, var(--c-pine) 12%, transparent); color: var(--c-pine); }
+.vt-chip { display: inline-flex; align-items: center; font-size: 12px; line-height: 1.2; font-weight: 600; padding: 3px 8px; border-radius: 9999px; white-space: nowrap; background: color-mix(in srgb, var(--c-pine) 12%, transparent); color: var(--c-pine); }
 .vt-chip.warn { background: color-mix(in srgb, var(--c-mustard) 20%, transparent); color: #8A6412; }
 .vt-chip.urgent { background: rgba(214,69,69,0.14); color: #B3302B; }
 .vt-chip.muted { background: rgba(37,35,31,0.07); color: rgba(37,35,31,0.66); }
@@ -34,7 +34,7 @@ html.dark .vt-status-box { color: #9FD3BE; }
 html.dark .vt-status-box.warn { color: #F1C96B; }
 html.dark .vt-status-box.urgent { color: #F08A85; }
 html.dark .vt-status-box.muted { color: rgba(237,234,226,0.7); border-color: rgba(255,255,255,0.12); background: rgba(255,255,255,0.05); }
-.vt-detail-h, .vt-form-h { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: rgba(37,35,31,0.66); margin: 1.25rem 0 0.5rem; padding-top: 0.9rem; border-top: 1px solid rgba(37,35,31,0.08); }
+.vt-detail-h, .vt-form-h { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: rgba(37,35,31,0.66); margin: 1.25rem 0 0.5rem; padding-top: 0.9rem; border-top: 1px solid rgba(37,35,31,0.08); }
 html.dark .vt-detail-h, html.dark .vt-form-h { color: rgba(237,234,226,0.66) !important; border-top-color: rgba(255,255,255,0.1); }
 .vt-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 6px 0; font-size: 0.8125rem; border-bottom: 1px dashed rgba(37,35,31,0.1); }
 .vt-row:last-child { border-bottom: 0; }

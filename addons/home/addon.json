@@ -80,7 +80,7 @@
   "files": [
     {
       "path": "pb_public/css/home.css",
-      "sha256": "025982e42bb0426f4f126d5bb77d2aa960512c6e632259b82b04205db4dee8ac"
+      "sha256": "d8e339e86c087fe2bc310e12f34322707e05535fd0258d178cd08556038c5312"
     },
     {
       "path": "pb_public/i18n/home.cs.js",
@@ -140,7 +140,7 @@
     },
     {
       "path": "pb_public/i18n/home.pt-PT.js",
-      "sha256": "b69af71d46d6036bab57136e8762a6276953b33c9689c27c011be6dccb572011"
+      "sha256": "55aa5c897de670dd2f5919a114a770ff851ed8589d05e450e04d86b07bb22ebf"
     },
     {
       "path": "pb_public/i18n/home.pt.js",

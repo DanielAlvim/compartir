@@ -123,7 +123,7 @@
     },
     {
       "path": "pb_public/css/location.css",
-      "sha256": "0157a7614ce5d7145c7debce86603f78766f2d47a6c41f3f936c82e2392a2a06"
+      "sha256": "57e67969b77076a16902c4712d4c588dc5ac16310b0de7d114b90f9ebc5f2f8c"
     },
     {
       "path": "pb_public/i18n/location.cs.js",
@@ -183,7 +183,7 @@
     },
     {
       "path": "pb_public/i18n/location.pt-PT.js",
-      "sha256": "a0433677da525ed5e5f9f44cb779dc6f127ae8437d4fb294fed307ffe7030603"
+      "sha256": "2c083ad148f5e294bee37a470e77a2bfa77979fb6abc2e964b9ee2c4c009d66c"
     },
     {
       "path": "pb_public/i18n/location.pt.js",

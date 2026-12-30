@@ -20,8 +20,11 @@
 }
 /* Readable secondary text: the light greys of the utilities had a contrast of about 2.4 on white, now at least 4.5. No more specific
    than the utilities themselves (:where), so every active or coloured state still wins; the dark mode has its own greys below. */
-:where(html:not(.dark)) :is(.text-ink\/30, .text-ink\/35, .text-ink\/40, .text-ink\/45, .text-ink\/50, .text-ink\/55) { color: rgba(37,35,31,0.66); }
-:where(html:not(.dark)) .text-ink\/60 { color: rgba(37,35,31,0.72); }
+:where(html:not(.dark)) :is(.text-ink\/30, .text-ink\/35, .text-ink\/40, .text-ink\/45, .text-ink\/50, .text-ink\/55) { color: rgba(37,35,31,0.76); }
+:where(html:not(.dark)) .text-ink\/60 { color: rgba(37,35,31,0.8); }
+/* nothing below 12 px, notes and dates 13 px (since 2.3.0) */
+.text-xs { font-size: 0.8125rem; line-height: 1.1rem; }
+:is(.text-\[9px\], .text-\[10px\], .text-\[11px\]) { font-size: 12px; }
 /* Headings (class font-head; the old class font-serif of add-ons and of private add-ons looks the same) */
 .font-head, .font-serif { font-family: var(--font-head) !important; font-weight: 600; letter-spacing: -0.011em; }
 /* overflow: hidden + overscroll-behavior: the document itself must never scroll. Otherwise a quick
@@ -139,7 +142,7 @@ textarea { font-family: 'IBM Plex Sans', sans-serif; }
 .gs-txt { flex: 1; min-width: 0; }
 .gs-title { display: block; font-size: 0.875rem; font-weight: 500; color: #25231F; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .gs-title mark { background: color-mix(in srgb, var(--c-mustard) 26%, transparent); color: inherit; border-radius: 3px; padding: 0 1px; }
-.gs-sub { display: block; font-size: 0.72rem; color: rgba(37,35,31,0.66); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+.gs-sub { display: block; font-size: 0.75rem; color: rgba(37,35,31,0.66); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
 .gs-type { font-weight: 600; color: var(--c-pine); }
 .gs-chev { flex-shrink: 0; color: rgba(37,35,31,0.25); font-size: 1.15rem; line-height: 1; }
 .gs-empty { flex-shrink: 0; padding: 0.85rem 1rem; font-size: 0.85rem; color: rgba(37,35,31,0.66); text-align: center; }

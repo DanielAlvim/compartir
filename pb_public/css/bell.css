@@ -22,7 +22,7 @@
 .nt-card.nt-dragging { user-select: none; -webkit-user-select: none; cursor: grabbing; }
 .nt-del { display: none; position: absolute; top: 6px; right: 6px; width: 24px; height: 24px; border-radius: 9999px; place-items: center; font-size: 17px; line-height: 1; color: rgba(37,35,31,0.66); z-index: 1; }
 .nt-del:hover { background: rgba(37,35,31,0.07); color: rgba(37,35,31,0.85); }
-.nt-swipe-tip { text-align: center; font-size: 11px; color: rgba(37,35,31,0.66); margin-top: 4px; }
+.nt-swipe-tip { text-align: center; font-size: 12px; color: rgba(37,35,31,0.66); margin-top: 4px; }
 .nt-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
 .nt-clear { font-size: 12px; font-weight: 600; color: #C0392B; padding: 5px 10px; border-radius: 9999px; background: rgba(192,57,43,0.08); transition: background .15s; }
 .nt-clear:hover { background: rgba(192,57,43,0.15); }
@@ -33,10 +33,10 @@
 .nt-act-row { display: flex; align-items: flex-start; gap: 10px; }
 .nt-act-ico { width: 30px; height: 30px; border-radius: 9999px; display: grid; place-items: center; font-size: 15px; flex-shrink: 0; background: rgba(37,35,31,0.06); }
 .nt-act-main { font-size: 13px; line-height: 1.35; }
-.nt-act-sub { font-size: 11px; line-height: 1.35; color: rgba(37,35,31,0.66); margin-top: 2px; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-.nt-act-time { font-size: 10.5px; color: rgba(37,35,31,0.66); margin-top: 3px; }
+.nt-act-sub { font-size: 12px; line-height: 1.35; color: rgba(37,35,31,0.66); margin-top: 2px; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.nt-act-time { font-size: 12px; color: rgba(37,35,31,0.66); margin-top: 3px; }
 .nt-act-sub.long { -webkit-line-clamp: 6; }
-.nt-act-bal { font-size: 11.5px; line-height: 1.35; color: var(--c-pine); margin-top: 3px; }
+.nt-act-bal { font-size: 12px; line-height: 1.35; color: var(--c-pine); margin-top: 3px; }
 .nt-act-ico.nt-ava { overflow: hidden; border: 2px solid transparent; padding: 0; }
 .nt-card.push { border-color: color-mix(in srgb, var(--c-pine) 22%, transparent); }
 .nt-card.news { cursor: pointer; }

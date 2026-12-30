@@ -52,15 +52,15 @@ body.mobile-mode #calendarModeToggle .mode-btn { flex: 1 1 0; text-align: center
 .cal-agenda-num { width: 2rem; height: 2rem; border-radius: 999px; display: grid; place-items: center; font-weight: 600; font-size: 0.95rem; background: rgba(37,35,31,0.06); flex-shrink: 0; }
 .cal-agenda-day.is-today .cal-agenda-num { background: var(--c-pine); color: #fff; }
 .cal-agenda-wd { flex: 1; min-width: 0; font-size: 0.85rem; font-weight: 600; line-height: 1.15; }
-.cal-agenda-wd small { display: block; font-size: 0.68rem; font-weight: 400; opacity: 0.72; }
+.cal-agenda-wd small { display: block; font-size: 0.75rem; font-weight: 400; opacity: 0.72; }
 .cal-agenda-badge { font-size: 0.65rem; font-weight: 600; color: var(--c-pine); text-transform: uppercase; letter-spacing: 0.05em; }
 .cal-agenda-items { display: flex; flex-direction: column; gap: 0.35rem; padding: 0 0.75rem 0.65rem 3.35rem; }
 .cal-agenda-ev { display: flex; align-items: baseline; gap: 0.5rem; padding: 0.35rem 0.55rem; border-radius: 9px; border-left: 3px solid; font-size: 0.8rem; min-width: 0; -webkit-user-select: none; user-select: none; }
 .cal-agenda-ev.is-dim { opacity: 0.3; }
-.cal-agenda-time { flex-shrink: 0; font-size: 0.68rem; opacity: 0.72; min-width: 4.6rem; }
+.cal-agenda-time { flex-shrink: 0; font-size: 0.75rem; opacity: 0.72; min-width: 4.6rem; }
 .cal-agenda-title { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
 .cal-agenda-meal { font-size: 0.75rem; padding: 0.3rem 0.55rem; border-radius: 9px; background: color-mix(in srgb, var(--c-mustard) 16%, transparent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.cal-agenda-empty { font-size: 0.72rem; font-style: italic; opacity: 0.72; }
+.cal-agenda-empty { font-size: 0.75rem; font-style: italic; opacity: 0.72; }
 html.dark .cal-agenda-day { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.1); }
 html.dark .cal-agenda-num { background: rgba(255,255,255,0.1); }
 /* Month view on the phone: up to four short titles per day */
@@ -107,7 +107,7 @@ html.dark .cal-month-days { background: #211F1C; }
 .pinn-cal-item .pc-dot { width: 0.8rem; height: 0.8rem; border-radius: 999px; flex-shrink: 0; }
 .pinn-cal-item .pc-txt { flex: 1; min-width: 0; font-size: 0.85rem; }
 .pinn-cal-item .pc-txt b { display: block; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pinn-cal-item .pc-txt small { display: block; font-size: 0.7rem; opacity: 0.72; }
+.pinn-cal-item .pc-txt small { display: block; font-size: 0.75rem; opacity: 0.72; }
 .pinn-cal-item .pc-edit { font-size: 0.75rem; color: var(--c-pine); font-weight: 500; flex-shrink: 0; padding: 0.25rem 0.4rem; }
 .pinn-cal-colors { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .pinn-cal-colors button { width: 1.9rem; height: 1.9rem; border-radius: 999px; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(37,35,31,0.15); }
@@ -130,7 +130,7 @@ html.dark .cal-month-days { background: #211F1C; }
 .pinn-cal-src input, .pinn-cal-src select { width: 100%; border-radius: 9px; border: 1px solid rgba(37,35,31,0.15); padding: 0.45rem 0.6rem; font-size: 0.85rem; background: #fff; margin-bottom: 0.45rem; }
 .pinn-cal-src .pcs-btn { width: 100%; padding: 0.5rem; border-radius: 9px; background: var(--c-pine); color: #fff; font-weight: 500; font-size: 0.8rem; }
 .pinn-cal-src .pcs-btn:disabled { opacity: 0.6; }
-.pinn-cal-src small { display: block; font-size: 0.7rem; opacity: 0.72; line-height: 1.35; }
+.pinn-cal-src small { display: block; font-size: 0.75rem; opacity: 0.72; line-height: 1.35; }
 .pinn-cal-src .pcs-err { color: #DC2626; font-size: 0.75rem; }
 .pinn-cal-item .pc-txt small.err { color: #DC2626; opacity: 1; }
 html.dark .pinn-cal-src { background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.12); }
@@ -149,35 +149,35 @@ html.dark .pinn-cal-colors button.on { box-shadow: 0 0 0 2px #fff; }
 .pca-ico { font-size: 1rem; flex-shrink: 0; }
 .pca-txt { flex: 1; min-width: 0; font-size: 0.8rem; }
 .pca-txt b { display: block; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pca-txt small { display: block; font-size: 0.68rem; opacity: 0.72; }
+.pca-txt small { display: block; font-size: 0.75rem; opacity: 0.72; }
 .pca-row.err .pca-txt small { color: #DC2626; opacity: 1; }
 .pca-row .pc-edit { font-size: 0.75rem; color: var(--c-pine); font-weight: 500; flex-shrink: 0; padding: 0.25rem 0.4rem; }
 .pinn-cal-list:not(:empty) + .pinn-cal-fam, .pinn-cal-accs + .pinn-cal-list:not(:empty) { margin-top: 0.4rem; }
 .pinn-cal-fam { border-radius: 12px; padding: 0.55rem 0.75rem; margin: 0.25rem 0 0.6rem; background: color-mix(in srgb, var(--c-pine) 6%, transparent); border: 1px solid color-mix(in srgb, var(--c-pine) 18%, transparent); }
-.pinn-cal-fam .pcf-title { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.72; margin-bottom: 0.35rem; }
+.pinn-cal-fam .pcf-title { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.72; margin-bottom: 0.35rem; }
 .pinn-cal-fam .pcf-row { display: flex; align-items: center; gap: 0.55rem; padding: 0.25rem 0; }
 .pinn-cal-fam .pc-dot { width: 0.7rem; height: 0.7rem; border-radius: 999px; flex-shrink: 0; }
 .pinn-cal-fam .pcf-txt { flex: 1; min-width: 0; font-size: 0.78rem; }
 .pinn-cal-fam .pcf-txt b { font-weight: 500; }
-.pinn-cal-fam .pcf-txt small { display: block; font-size: 0.68rem; opacity: 0.72; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pinn-cal-fam .pcf-txt small { display: block; font-size: 0.75rem; opacity: 0.72; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pcs-tbl { display: flex; flex-direction: column; }
 .pcs-row { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, 3.35rem); align-items: center; gap: 0.25rem; padding: 0.45rem 0; border-top: 1px solid rgba(37,35,31,0.07); }
-.pcs-row.head { border-top: 0; padding: 0 0 0.3rem; font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.04em; opacity: 0.72; }
+.pcs-row.head { border-top: 0; padding: 0 0 0.3rem; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; opacity: 0.72; }
 .pcs-row.head span:not(:first-child) { text-align: center; letter-spacing: 0; }
 .pcs-who { display: flex; flex-wrap: wrap; gap: 0.35rem; padding: 0.1rem 0 0.6rem; }
-.pcs-who small { flex-basis: 100%; font-size: 0.7rem; opacity: 0.72; }
+.pcs-who small { flex-basis: 100%; font-size: 0.75rem; opacity: 0.72; }
 .pcs-who .fund-chip { opacity: .6; }
 .pcs-who .fund-chip.on { opacity: 1; }
 .pcs-who-empty { padding: 0 0 0.6rem; font-size: 0.75rem; opacity: 0.72; }
 .pcs-name { min-width: 0; font-size: 0.82rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.pcs-name small { display: inline; margin-left: 0.35rem; font-size: 0.65rem; opacity: 0.72; }
+.pcs-name small { display: inline; margin-left: 0.35rem; font-size: 0.75rem; opacity: 0.72; }
 .pcs-chk { justify-self: center; width: 1.45rem; height: 1.45rem; border-radius: 7px; border: 1.5px solid rgba(37,35,31,0.25); background: #fff; display: grid; place-items: center; transition: background .15s, border-color .15s; }
 .pcs-chk.on { background: var(--c-pine); border-color: var(--c-pine); }
 .pcs-chk.on::after { content: ''; width: 0.38rem; height: 0.72rem; border: solid #fff; border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg); }
 .pcs-chk:disabled { opacity: 0.4; }
 .pinn-cal-vis .pcs-row:not(.head) { border-top: 0; }
 .pinn-cal-src .pcs-ok { color: var(--c-pine); font-size: 0.75rem; }
-.pinn-cal-src .pcs-code { display: block; font-family: ui-monospace, Menlo, monospace; font-size: 0.68rem; word-break: break-all; -webkit-user-select: all; user-select: all; background: rgba(37,35,31,0.05); border-radius: 7px; padding: 0.35rem 0.5rem; margin-bottom: 0.4rem; }
+.pinn-cal-src .pcs-code { display: block; font-family: ui-monospace, Menlo, monospace; font-size: 0.75rem; word-break: break-all; -webkit-user-select: all; user-select: all; background: rgba(37,35,31,0.05); border-radius: 7px; padding: 0.35rem 0.5rem; margin-bottom: 0.4rem; }
 html.dark .pca-row { background: rgba(255,255,255,0.05); }
 html.dark .pinn-cal-fam { background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.12); }
 html.dark .pcs-row { border-top-color: rgba(255,255,255,0.08); }
@@ -241,13 +241,13 @@ body.child-lock #settingsGithubAccordion { display: none; }
 .fin-empty-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 10px; }
 .fin-empty-btn { padding: 11px 20px; border-radius: 14px; background: var(--c-pine); color: #fff; font-size: 14px; font-weight: 500; transition: opacity .15s; }
 .fin-empty-btn:hover { opacity: .9; }
-.fin-empty-hint { font-size: 11px; color: rgba(37,35,31,0.68); max-width: 24rem; line-height: 1.45; margin-top: 6px; }
+.fin-empty-hint { font-size: 12px; color: rgba(37,35,31,0.68); max-width: 24rem; line-height: 1.45; margin-top: 6px; }
 .dark .fin-empty { background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.15); }
 .dark .fin-empty-text { color: rgba(255,255,255,0.66); }
 .dark .fin-empty-hint { color: rgba(255,255,255,0.66); }
-.fin-diag { width: 100%; max-width: 34rem; max-height: 40vh; overflow: auto; margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: rgba(37,35,31,0.05); text-align: left; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; line-height: 1.45; white-space: pre-wrap; word-break: break-all; color: rgba(37,35,31,0.8); }
+.fin-diag { width: 100%; max-width: 34rem; max-height: 40vh; overflow: auto; margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: rgba(37,35,31,0.05); text-align: left; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; line-height: 1.45; white-space: pre-wrap; word-break: break-all; color: rgba(37,35,31,0.8); }
 .dark .fin-diag { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.8); }
-.fund-quick-btn { padding: 2px 9px; border-radius: 8px; border: 1px solid rgba(37,35,31,0.15); font-size: 11px; color: rgba(37,35,31,0.66); transition: color .15s, border-color .15s; }
+.fund-quick-btn { padding: 2px 9px; border-radius: 8px; border: 1px solid rgba(37,35,31,0.15); font-size: 12px; color: rgba(37,35,31,0.66); transition: color .15s, border-color .15s; }
 .fund-quick-btn:hover { color: var(--c-pine); border-color: var(--c-pine); }
 .dark .fund-quick-btn { border-color: rgba(255,255,255,0.2); color: rgba(255,255,255,0.66); }
 .fund-sub .fund-sub-dot { width: 7px; height: 7px; border-radius: 999px; flex-shrink: 0; background: var(--k, var(--c-pine)); }
@@ -274,7 +274,7 @@ html.dark .member-lock-row { color: rgba(237,234,226,0.7); }
 /* Adult or child per family member (settings, since 1.134.0) */
 .member-type-wrap { margin-top: 0.45rem; }
 .member-type-wrap.is-disabled { opacity: 0.45; }
-.member-type-seg { display: inline-flex; align-items: center; gap: 0.15rem; padding: 0.15rem; border-radius: 999px; background: rgba(37,35,31,0.06); font-size: 0.72rem; }
+.member-type-seg { display: inline-flex; align-items: center; gap: 0.15rem; padding: 0.15rem; border-radius: 999px; background: rgba(37,35,31,0.06); font-size: 0.75rem; }
 .member-type-btn { font: inherit; border: 0; background: transparent; color: rgba(37,35,31,0.66); padding: 0.2rem 0.7rem; border-radius: 999px; cursor: pointer; transition: background .15s, color .15s; }
 .member-type-btn.active { background: var(--c-pine); color: #fff; }
 .member-type-btn:disabled { cursor: default; }
@@ -293,7 +293,7 @@ html.dark .member-type-btn.active { color: #fff; }
 html.dark .shopping-combined-logos > * { box-shadow: 0 0 0 2px #1f1e1b; }
 .task-card-shopping { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .task-card-shopping:active { transform: scale(.995); }
-.task-shopping-open { display:inline-flex; align-items:center; gap:2px; font-size:11px; line-height:1; padding:4px 8px; border-radius:999px; background: color-mix(in srgb, var(--c-pine) 12%, transparent); color: var(--c-pine); font-weight:600; white-space:nowrap; }
+.task-shopping-open { display:inline-flex; align-items:center; gap:2px; font-size:12px; line-height:1; padding:4px 8px; border-radius:999px; background: color-mix(in srgb, var(--c-pine) 12%, transparent); color: var(--c-pine); font-weight:600; white-space:nowrap; }
 /* On the phone there is little room between the arrow/today buttons and clipboard/+ - the
    date heading stays bold (font-serif is already semi-bold), but gets smaller, so that it
    is not cut off with "...". */

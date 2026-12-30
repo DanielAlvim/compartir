@@ -52,10 +52,10 @@ html.dark .sr-row { border-top-color: rgba(241,237,228,.1); }
 .sr-row-ico { font-size: 1.35rem; width: 1.8rem; text-align: center; flex-shrink: 0; }
 .sr-row-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .sr-row-name { font-size: 0.9rem; font-weight: 600; }
-.sr-row-txt small { font-size: 0.72rem; color: rgba(37,35,31,0.66); }
+.sr-row-txt small { font-size: 0.75rem; color: rgba(37,35,31,0.66); }
 html.dark .sr-row-txt small { color: rgba(241,237,228,.55); }
 .sr-row-medals { display: flex; gap: 3px; flex-shrink: 0; }
 .sr-mini { --m1: #E7B45A; --m2: #B07A1E; --m3: #FFF1C9; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center;
-  font-size: 8.5px; font-weight: 800; color: rgba(40,28,6,.8); background: radial-gradient(circle at 35% 30%, var(--m3), var(--m1) 50%, var(--m2)); }
+  font-size: 12px; font-weight: 800; color: rgba(40,28,6,.8); background: radial-gradient(circle at 35% 30%, var(--m3), var(--m1) 50%, var(--m2)); }
 .sr-switch { width: 1.15rem; height: 1.15rem; flex-shrink: 0; accent-color: var(--c-pine); }
 @media (max-width: 380px) { .sr-row-medals { display: none; } }
