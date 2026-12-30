@@ -79,6 +79,9 @@
       "gesundheit"
     ]
   },
+  "server": {
+    "module": "pinn-health.js"
+  },
   "data": {
     "collections": [
       "health",
@@ -99,7 +102,7 @@
     },
     {
       "path": "pb_hooks/pinn-health.js",
-      "sha256": "2e220dda2f8b0179569122c5c13fb8fa5a946646c2c6f68f70e9bed7e2a98a23"
+      "sha256": "8799ad82e72d9042118331d6df5a147452d78f3886e66d211e6b70ec71014205"
     },
     {
       "path": "pb_public/css/health.css",

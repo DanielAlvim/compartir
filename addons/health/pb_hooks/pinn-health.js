@@ -545,4 +545,4 @@ function runCron() {
     return { sent: sent };
 }
 
-module.exports = { COL, ensureSchema, isChild, visibleMembers, list, listFormer, save, runCron, remindSettings, dueReminders };
+module.exports = { COL, ensureSchema, isChild, familyContext, visibleMembers, list, listFormer, save, runCron, remindSettings, dueReminders };

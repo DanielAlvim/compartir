@@ -16,8 +16,8 @@
 //   - Main admin: every family, complete (also private funds and "only for me" calendars) -
 //     intended for moving to another NAS.
 //   - Family admin: only the own family and only what they may see in the app, too. Funds of
-//     which they are not a member (including bookings, receipts and documents of these funds) and
-//     "only for me" calendars of other profiles stay out. The app shows how much is missing.
+//     which they are not a member (including bookings, receipts and documents of these funds),
+//     "only for me" calendars of other profiles and the health data of other adults stay out. The app shows how much is missing.
 //   - Everyone else: no export.
 //
 // Never in the export: passwords (not even as a checksum), sign-in keys, dashboard PINs,
@@ -179,12 +179,19 @@ function lock(z) {
                 { f: z.family, u: z.user.id, m: "|" + z.user.id + "|" }).forEach(r => { s.calendars[r.id] = 1; s.count.calendars++; });
         }
     } catch (err) { console.log("[Export] Calendars could not be checked: " + err.message); }
+    // health data: the same people as on the health page (own person, for adults also the children); without the add-on only the own
+    s.health = [z.user.getString("member")];
+    try {
+        const h = require(`${__hooks}/pinn-addons.js`).serverModule("health", { evenOff: true });
+        if (h && h.familyContext) s.health = h.visibleMembers({ auth: z.user }, h.familyContext(z.family));
+    } catch (err) { console.log("[Export] Health data could not be checked: " + err.message); }
     return s;
 }
 // Records only their owner sees (add-ons wins, alarm, library): never in the export of a family admin who is somebody else
 const OWNER_ONLY = { wins: () => true, alarms: () => true, library_items: (rec) => rec.getBool("private") };
 function allowed(name, rec, sp) {
     if (OWNER_ONLY[name] && OWNER_ONLY[name](rec) && rec.getString("owner") !== sp.user) return false;
+    if (name === "health") return sp.health.indexOf(rec.getString("member")) >= 0;
     if (name === "funds") return !sp.funds[rec.id];
     if (name === "calendars") return !sp.calendars[rec.id];
     if (name === "calendar_events") return !sp.calendars[rec.getString("calendar")];

@@ -27,6 +27,9 @@ Reserved names: add-on id `health` (former `gesundheit`), collection `health`, r
 tick|checkup>&person=<member>` (the former `?gesundheit=trinken …` still opens), push tags `health-…`, shortcut ids `drink`, `hands`, `meds`
 (old ids `trinken`, `haende`, `medikamente` as `legacyId`).
 
+The export of pinn. (`pinn-export.js`) calls `visibleMembers` and `familyContext` of `pinn-health.js` (since 2.1.0): a family admin only exports
+the health data they see on the health page.
+
 ## Answers of the routes
 
 - `GET /api/pinn/health` → `{ people: [{ member, child, data, updated }], me }`; switched off: `{ people: [], off: true }`.

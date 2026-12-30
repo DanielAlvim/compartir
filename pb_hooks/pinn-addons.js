@@ -1364,6 +1364,7 @@ function setAuto(id, on) {
 //   afterAreaSave(area, familyId, saved, actorUserId)   after a data area of the add-on (data.areas) was saved
 //   bellAfterSave(oldData, newData, ctx)                  entries for the bell from a saved family state (pinn-notices.js)
 //   unreadCountsForFamily(familyId, profileIds)           numbers for the family dashboard (pinn-dashboard.js, add-on "chat")
+//   visibleMembers(e, familyContext(familyId))            whose health data a profile may see (pinn-export.js, add-on "health")
 //   outlookPush(lang, art, key)                           text of an outlook push (pinn-outlook.js, add-on "review")
 // serverModule(id) returns the module only while the add-on is installed and switched on (opts.evenOff: also when switched off).
 function serverModule(id, opts) {
