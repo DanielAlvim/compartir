@@ -639,7 +639,7 @@ function renderDayView() {
 
 function renderMonthGrid() {
   const base = new Date();
-  base.setMonth(base.getMonth() + monthOffset);
+  base.setMonth(base.getMonth() + monthOffset, 1);   // the 1st: from the 30th on, February would be skipped
   const year = base.getFullYear(), monthIndex = base.getMonth();
   document.getElementById('periodLabel').classList.toggle('truncate', !isMobile());   // phone: rather two lines than "janei…"
   const monthLabel = base.toLocaleDateString(sysLocale(), { month: 'long', year: 'numeric' });
@@ -659,27 +659,19 @@ function renderMonthGrid() {
 
   const body = document.getElementById('calendarBody');
   body.innerHTML = `
-    <div class="grid grid-cols-7 text-center text-[11px] uppercase tracking-wide text-ink/40 px-2 pt-2">
-      ${weekdayLabels.map(l => `<div class="py-1">${l}</div>`).join('')}
-    </div>
-    <div class="cal-month-grid grid grid-cols-7 flex-1 gap-px bg-ink/10 px-2 pb-2 mt-1 rounded-lg">
+    <div class="cal-month-days">${weekdayLabels.map(l => `<div>${l}</div>`).join('')}</div>
+    <div class="cal-month-grid">
       ${cells.map(d => {
         const dISO = isoDate(d);
-        const inMonth = d.getMonth() === monthIndex;
-        const isToday = dISO === todayISO;
         const dayEvents = events.filter(e => e.date === dISO && isEventVisibleAsCalendarEntry(e))
           .sort(calListCompare);
-        const shown = dayEvents.slice(0, 4);   // up to four events a day, on the phone as short titles
-        const more = dayEvents.length - shown.length;
+        // three events are always readable: up to three get two lines each, from four on one line each and "+n"
+        const more = dayEvents.length - 3;
         const hasMeals = calShowMeals() && mealPlan.some(p => p.date === dISO);
-        return `<button class="month-cell text-left p-1.5 bg-paper hover:bg-pine/5 transition flex flex-col gap-1 min-h-[76px]${mobileMonth ? ' cal-month-cell-m' : ''} ${inMonth ? '' : 'opacity-35'}" data-day="${dISO}">
-          <span class="text-xs flex items-center justify-between">
-            <span class="${isToday ? 'inline-flex w-5 h-5 rounded-full bg-pine text-white items-center justify-center' : ''}">${d.getDate()}</span>
-            ${hasMeals ? '<span title="' + tk('cal.mealPlanned') + '" class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-mustard-50 shadow-sm shrink-0 leading-none">🍽</span>' : ''}
-          </span>
-          ${mobileMonth
-            ? `<span class="cal-month-mini">${shown.map(ev => `<i class="${isMinorCalEvent(ev) ? 'minor' : ''}${matchesActiveMemberFilter(ev) ? '' : ' is-dim'}" style="background:${hexToRgba(colorForCalendarEvent(ev), 0.26)};border-left-color:${colorForCalendarEvent(ev)}">${escapeHtml(ev.title)}</i>`).join('')}${more > 0 ? `<em>+${more}</em>` : ''}</span>`
-            : `${shown.map(ev => `<span class="block truncate text-[10px] rounded px-1 py-0.5 text-ink${isMinorCalEvent(ev) ? ' cal-minor' : ''}${matchesActiveMemberFilter(ev) ? '' : ' opacity-30'}" style="background:${hexToRgba(colorForCalendarEvent(ev), isMinorCalEvent(ev) ? 0.16 : 0.26)};border:1px solid ${hexToRgba(colorForCalendarEvent(ev), 0.55)}">${escapeHtml(ev.title)}</span>`).join('')}${more > 0 ? `<span class="text-[10px] text-ink/40">${escapeHtml(tk('cal.lanes.more', { n: more }))}</span>` : ''}`}
+        return `<button class="month-cell${d.getMonth() === monthIndex ? '' : ' is-other'}${dISO === todayISO ? ' is-today' : ''}${more > 0 ? ' is-full' : ''}" data-day="${dISO}">
+          <span class="cal-month-top"><b>${d.getDate()}</b>${hasMeals ? '<span title="' + tk('cal.mealPlanned') + '">🍽</span>' : ''}</span>
+          ${dayEvents.slice(0, 3).map(ev => `<i class="${isMinorCalEvent(ev) ? 'minor' : ''}${matchesActiveMemberFilter(ev) ? '' : ' is-dim'}" style="background:${hexToRgba(colorForCalendarEvent(ev), 0.22)};border-left-color:${colorForCalendarEvent(ev)}">${escapeHtml(ev.title)}</i>`).join('')}
+          ${more > 0 ? `<em>${escapeHtml(tk('cal.lanes.more', { n: more }))}</em>` : ''}
         </button>`;
       }).join('')}
     </div>

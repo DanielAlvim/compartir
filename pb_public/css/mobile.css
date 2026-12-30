@@ -19,15 +19,6 @@ body.mobile-mode #clock { display: none !important; }
   position: fixed; top: 0; left: 0; right: 0; bottom: auto;
   height: 100%;
 }
-/* Sidebar: move menu items below the status bar (clock), footer above the
-   home indicator. */
-#sidebar > nav {
-  padding-top: calc(env(safe-area-inset-top, 0px) + 1.5rem);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-}
-/* When opening, the sidebar pushes the page out of the screen to the right instead of squeezing it:
-   #appShell always keeps the full screen width and does not shrink.
-   #appRoot (overflow: hidden) simply clips the part sticking out on the right. */
 #appShell {
   flex: 0 0 100%;
   width: 100%;
@@ -36,11 +27,18 @@ body.mobile-mode #clock { display: none !important; }
 /* Calendar on the phone: the day/week/month/year switch in its own row; back/forward by swiping or with the small arrows next to
    "Today" (since 1.189.0, wish of the user – before only swiping) */
 body.mobile-mode #prevPeriod, body.mobile-mode #nextPeriod { width: 1.9rem; height: 1.9rem; font-size: 1.05rem; }
-body.mobile-mode #calendarTopRow > div:first-child { gap: 0.3rem; flex-shrink: 0; }
-body.mobile-mode #todayBtn { padding: 0 0.6rem; height: 1.9rem; }
-body.mobile-mode #calendarTopRow { flex-wrap: wrap; row-gap: 0.6rem; }
+body.mobile-mode #calendarTopRow > div:first-child { display: contents; }
+body.mobile-mode #nextPeriod { order: 1; }
+body.mobile-mode #periodLabel { order: 2; text-align: left; }
+#periodLabel::first-letter { text-transform: uppercase; }
+body.mobile-mode :is(#calendarBody, #calendarSection) { scrollbar-width: none; }
+body.mobile-mode :is(#calendarBody, #calendarSection)::-webkit-scrollbar { display: none; }
+body.mobile-mode #todayBtn { order: 3; padding: 0 0.6rem; }
+body.mobile-mode #calendarTopRight > * { order: 4; }
+body.mobile-mode #calendarTopRow { flex-wrap: wrap; gap: 0.5rem 0.35rem; margin-bottom: 0.4rem; }
+body.mobile-mode #calendarSection > div:first-child { padding: 0.5rem 0.6rem 0.4rem; }
 body.mobile-mode #calendarTopRight { display: contents; }
-body.mobile-mode #calendarModeToggle { order: 10; flex: 1 0 100%; width: 100%; }
+body.mobile-mode #calendarTopRight > #calendarModeToggle { order: 10; flex: 1 0 100%; width: 100%; }
 body.mobile-mode #calendarModeToggle .mode-btn { flex: 1 1 0; text-align: center; padding: 0.45rem 0; font-size: 0.8rem; }
 @keyframes calSwipeL { from { opacity: .35; transform: translateX(28px); } to { opacity: 1; transform: none; } }
 @keyframes calSwipeR { from { opacity: .35; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
@@ -67,13 +65,28 @@ html.dark .cal-agenda-day { background: rgba(255,255,255,0.05); border-color: rg
 html.dark .cal-agenda-num { background: rgba(255,255,255,0.1); }
 /* Month view on the phone: up to four short titles per day */
 /* Month: a week is as high as its fullest day, the rest of the screen is shared; scrolls only if it really does not fit */
-.cal-month-grid { grid-auto-rows: minmax(max-content, 1fr); min-height: 0; overflow-x: hidden; overflow-y: auto; }
-.month-cell.cal-month-cell-m { min-height: 0 !important; gap: 1px !important; min-width: 0; padding: 0.2rem !important; }
-.cal-month-mini { display: flex; flex-direction: column; gap: 1px; min-width: 0; width: 100%; }
-.cal-month-mini i { display: block; overflow: hidden; white-space: nowrap; font-style: normal; font-size: 9px; line-height: 1.35; padding: 0 1px 0 2px; border-left: 2px solid; border-radius: 3px; }
-.cal-month-mini i.minor { opacity: 0.7; }
-.cal-month-mini i.is-dim { opacity: 0.3; }
-.cal-month-mini em { font-style: normal; font-size: 9px; opacity: 0.72; line-height: 1.2; }
+.cal-month-days, .cal-month-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.cal-month-days { position: sticky; top: 0; z-index: 2; flex-shrink: 0; text-align: center; font-size: 12px; font-weight: 600; line-height: 26px; color: var(--menu-sub); background: var(--c-paper); border-bottom: 1px solid var(--menu-line); }
+html.dark .cal-month-days { background: #211F1C; }
+.cal-month-grid { flex: 1 0 auto; grid-auto-rows: minmax(max-content, 1fr); }
+.month-cell { display: flex; flex-direction: column; gap: 2px; min-width: 0; min-height: 92px; padding: 2px 1px; overflow: hidden; text-align: left; border-right: 1px solid var(--menu-line); border-bottom: 1px solid var(--menu-line); }
+.month-cell:nth-child(7n) { border-right: 0; }
+.month-cell:hover { background: color-mix(in srgb, var(--c-pine) 6%, transparent); }
+.month-cell.is-other { opacity: 0.5; }
+.cal-month-top { display: flex; align-items: center; justify-content: space-between; min-height: 20px; font-size: 12px; }
+.cal-month-top b { min-width: 20px; padding: 0 3px; border-radius: 10px; font-weight: 600; line-height: 20px; text-align: center; }
+.is-today .cal-month-top b { background: var(--c-pine); color: #fff; }
+.month-cell i { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; flex-shrink: 0; padding: 0 0 0 2px; border-left: 2px solid; border-radius: 2px; font: 500 12px/15px 'IBM Plex Sans Condensed', 'IBM Plex Sans', sans-serif; overflow-wrap: anywhere; hyphens: auto; }
+.month-cell.is-full i { display: block; white-space: nowrap; }
+.month-cell i.minor { opacity: 0.8; }
+.month-cell i.is-dim { opacity: 0.3; }
+.month-cell em { font: 500 12px/15px 'IBM Plex Sans Condensed', 'IBM Plex Sans', sans-serif; color: var(--menu-sub); white-space: nowrap; }
+@media (min-width: 900px) { .month-cell { padding: 4px; } .month-cell i { font-size: 13px; line-height: 17px; padding-left: 5px; } }
+/* low screens: the whole page scrolls, otherwise the month would be a slit */
+@media (max-height: 560px) {
+  #calendarSection:has(.cal-month-grid) { overflow-y: auto; }
+  #calendarSection:has(.cal-month-grid) #calendarBody { flex: none; overflow: visible; }
+}
 /* School holidays and waste collection: smaller than normal events and always behind them */
 .cal-minor { font-size: 9px !important; line-height: 1.2 !important; padding-top: 1px !important; padding-bottom: 1px !important; border-radius: 5px !important; }
 .cal-minor-row { font-size: 11px !important; line-height: 1.25 !important; padding: 2px 8px !important; border-radius: 7px !important; }
@@ -285,10 +298,6 @@ html.dark .shopping-combined-logos > * { box-shadow: 0 0 0 2px #1f1e1b; }
    date heading stays bold (font-serif is already semi-bold), but gets smaller, so that it
    is not cut off with "...". */
 body.mobile-mode #periodLabel { font-size: 0.9375rem; line-height: 1.25; padding: 0; }
-
-/* Phone: the bell is fixed at the right edge of the header (the family name takes the free space) */
-body.mobile-mode .nt-head-title { flex: 1 1 auto; min-width: 0; }
-body.mobile-mode .nt-head-title > .nt-famname { flex: 1 1 auto; }
 
 /* Phone: comfortable to tap, one common margin, filters in full words */
 body.mobile-mode #appShell > header ~ * .px-6 { padding-left: 1rem; padding-right: 1rem; }
