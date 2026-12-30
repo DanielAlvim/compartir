@@ -81,3 +81,4 @@ im selben Schritt das Add-on „Zuhause“ anpassen (neue Add-on-Version, neuer 
   the page redraws after changes in Documents, Contracts and the funds, contracts for levies, categories of energy, insurance and loan costs; the costs of a year count every booking of a contract.
 - 2.0.1 (Compartir 2.3.0, which no longer has the page Documents): links to the page Documents, uploads and their buttons are gone.
 - 2.0.1 also (Compartir 2.3.0): the maintenance templates are gone, only “+ New maintenance” is left; entries made from a template stay as they are and keep `tpl`.
+- 2.0.1 also (Compartir 2.3.0): a microphone beside the add button (`data-voice`, js/speech.js of the app); in older versions of the app it is not shown.

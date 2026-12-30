@@ -587,7 +587,7 @@ initLanguageSettings();
 // this meta tag instead of automatically following the rest of the page.
 function updateThemeColorMeta() {
   const isDark = document.documentElement.classList.contains('dark');
-  document.getElementById('themeColorMeta').setAttribute('content', isDark ? '#1B1B18' : '#FFFBFB');
+  document.getElementById('themeColorMeta').setAttribute('content', isDark ? '#242320' : '#FFFFFF');
 }
 
 function setDarkMode(on) {

@@ -140,7 +140,7 @@ html.dark .hp-block.on { border-color: var(--dk-gold-line); color: var(--dk-gold
 .hg-big { margin: 6px 0 14px; font-size: 2.5rem; font-weight: 600; line-height: 1.1; }
 .hg-big small { font-size: 1rem; font-weight: 500; color: #51646A; }
 .hg-btn { display: block; width: 100%; min-height: 50px; padding: 8px 12px; border-radius: 10px; background: var(--c-pine); color: #fff; font-weight: 600; font-size: 1rem; }
-.hg-btn + .hg-btn { margin-top: 8px; }
+.hg-new { display: flex; gap: 8px; } .hg-new .vz-add { width: 50px; height: auto; } .hg-new + .hg-btn, .hg-btn + .hg-btn { margin-top: 8px; }
 .hg-btn:disabled { opacity: 0.6; }
 .hg-alt { background: none; color: var(--c-pine); border: 1px solid currentColor; }
 .hg-plain { background: none; color: var(--c-pine); }

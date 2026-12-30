@@ -194,7 +194,7 @@
     },
     {
       "path": "pb_public/css/chat.css",
-      "sha256": "7df11428a75643e14de0833ede619ecb970f98cdfeff84841e7cce13d715e20b"
+      "sha256": "a16f136e0224903c67932b016228eb05afd129de442c899d7c33cff0d0b1432a"
     },
     {
       "path": "pb_public/i18n/chat.cs.js",
@@ -282,7 +282,7 @@
     },
     {
       "path": "pb_public/js/chat.js",
-      "sha256": "44f94f7bed3ce0afb7061a5fd189c0d8c9dc7d73e9357718154ff2ae5d460789"
+      "sha256": "d616d74dc832db41e12fb2fd50b11705d0cd7b30af3f387590935dbbf8aa17d2"
     },
     {
       "path": "pb_public/js/chatextras.js",

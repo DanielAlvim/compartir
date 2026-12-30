@@ -1,17 +1,17 @@
 /* pinn. – header and Menu (css/menu.css, since 2.3.0; script js/menu.js, markup src/parts/pages/menu.html)
    Works from 300 x 400 px: 2 columns up to 349 px, 3 on phones, more on tablets and computers. */
-:root { --menu-bg: #F4F6F6; --menu-card: #fff; --menu-line: #D9E0E1; --menu-red: #B3261E; --menu-sub: #51646A; }
-html.dark { --menu-bg: #101A1C; --menu-card: #1B282B; --menu-line: #33464A; --menu-sub: #B4C2C5; }
+:root { --menu-card: #fff; --menu-line: #D9E0E1; --menu-red: #B3261E; --menu-sub: #51646A; }
+html.dark { --menu-card: #1B282B; --menu-line: #33464A; --menu-sub: #B4C2C5; }
 
 /* ---------- Header ---------- */
-.app-header { display: flex; align-items: center; gap: 4px; flex-shrink: 0; min-height: calc(60px + env(safe-area-inset-top, 0px)); padding: env(safe-area-inset-top, 0px) 8px 0 14px; background: var(--c-paper); border-bottom: 1px solid var(--menu-line); border-radius: 0 !important; }
-html.dark .app-header { background: var(--menu-bg) !important; }
+.app-header { display: flex; align-items: center; gap: 4px; flex-shrink: 0; min-height: calc(60px + env(safe-area-inset-top, 0px)); padding: env(safe-area-inset-top, 0px) 8px 0 14px; border-bottom: 1px solid var(--menu-line); border-radius: 0 !important; }
 .app-brand { display: none; flex: 1; min-width: 0; align-items: center; gap: 10px; }
 .on-menu .app-brand { display: flex; }
 .on-menu .home-door, .on-menu .page-title { display: none; }
 .app-brand img { width: 32px; height: 32px; border-radius: 8px; }
-.nt-famname { flex: 1; min-width: 0; font-size: 1.2rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.page-title { flex: 1; min-width: 0; text-align: center; font-size: 1.2rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* a long name takes two lines before it is cut */
+:is(.nt-famname, .page-title) { flex: 1; min-width: 0; font-size: 1.2rem; line-height: 1.15; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.page-title { text-align: center; }
 .app-clock { flex-shrink: 0; margin: 0 8px; font-size: 0.875rem; color: var(--menu-sub); }
 .app-ico { position: relative; flex-shrink: 0; width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; }
 .app-ico.hidden { display: none; }
@@ -46,7 +46,7 @@ html.dark .hd-leaf svg { background: color-mix(in srgb, currentColor 78%, #000);
 @media (prefers-reduced-motion: reduce) { .hd-leaf, .hd-leaf::after { animation: none; } .hd-leaf { transform: rotateY(-48deg); } }
 
 /* ---------- Menu ---------- */
-.menu-view { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 14px 14px calc(16px + env(safe-area-inset-bottom, 0px)); background: var(--menu-bg); }
+.menu-view { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 14px 14px calc(16px + env(safe-area-inset-bottom, 0px)); }
 body.mobile-mode .menu-view { scrollbar-width: none; }
 body.mobile-mode .menu-view::-webkit-scrollbar { display: none; }
 .menu-view.hidden { display: none; }
@@ -88,7 +88,7 @@ html.dark .menu-sos .menu-pic, html.dark .menu-sos:hover { color: #fff; }
 @media (max-width: 599.98px) { .menu-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 349.98px) {
   .app-header { min-height: calc(50px + env(safe-area-inset-top, 0px)); padding-left: 10px; padding-right: 2px; }
-  .app-ico { width: 42px; } .home-door { height: 42px; gap: 6px; padding: 0 9px 0 7px; margin-left: -4px; }
+  .app-ico { width: 42px; } .home-door { height: 42px; gap: 6px; padding: 0 9px 0 7px; margin-left: -4px; } .hd-t { display: none; }
   .nt-famname, .page-title { font-size: 1.05rem; }
   .menu-view { padding: 10px 10px 14px; } .menu-top { margin-bottom: 10px; gap: 6px; } .menu-members { gap: 4px; }
   .menu-member { width: 46px; } .menu-weather { font-size: 1.2rem; gap: 3px; }

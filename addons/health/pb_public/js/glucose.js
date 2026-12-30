@@ -65,7 +65,7 @@ function ghGlucoseCardHtml() {
       <h3 class="hg-h">${tk('gh.glucose.title')}</h3>
       ${last ? `<p class="hg-sub">${escapeHtml(hgDay(hgAt(last)))}, ${escapeHtml(hgTime(hgAt(last)))}</p><p class="hg-big">${last.value} <small>mg/dL</small></p>`
         : `<p class="hg-sub hg-gap">${d ? tk('gh.glucose.none') : hgError ? escapeHtml(hgError) : tk('common.loading')}</p>`}
-      <button type="button" class="hg-btn" data-hgact="new">${tk('gh.glucose.enter')}</button>
+      <div class="hg-new"><button type="button" class="hg-btn" data-hgact="new">${tk('gh.glucose.enter')}</button><button type="button" class="vz-add" data-voice="health" aria-label="${tk('say.add')}" title="${tk('say.add')}"></button></div>
       ${last ? `<button type="button" class="hg-btn hg-alt" data-hgact="history">${tk('gh.glucose.viewHistory')}</button>` : ''}
     </div>
     ${hgPrivacyHtml()}

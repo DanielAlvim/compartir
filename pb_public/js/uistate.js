@@ -46,7 +46,7 @@ function activeCategories() {
 }
 
 function applyTheme() {
-  document.documentElement.style.setProperty('--c-paper', themeColors.paper);
+  document.documentElement.style.setProperty('--c-paper', /^#fffbfb$/i.test(themeColors.paper) ? '#FFFFFF' : themeColors.paper); // #FFFBFB = the default until 2.2.0, still stored in families
   document.documentElement.style.setProperty('--c-pine', themeColors.pine);
   document.documentElement.style.setProperty('--c-mustard', themeColors.mustard);
 }

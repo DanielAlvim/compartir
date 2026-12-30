@@ -67,3 +67,4 @@ im selben Schritt das Chat-Add-on anpassen (neue Add-on-Version, neuer Release `
   error texts, file names `chatmedia.js`, `chatvoice.js`, `chatgroups.js`; the language of a push message comes from the profile. pinn. 2.0.3
   installs it by itself, also with automatic updates off.
 - 2.0.2 (Compartir 2.3.0, which no longer has the page Documents): filing chat files in Documents and sharing documents are gone.
+- 2.0.2 also (Compartir 2.3.0): a microphone beside the add button (`data-voice`, js/speech.js of the app); in older versions of the app it is not shown. The conversation shows the background of the app.

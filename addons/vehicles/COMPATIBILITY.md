@@ -64,3 +64,4 @@ im selben Schritt das Add-on „Fahrzeuge“ anpassen (neue Add-on-Version, neue
 - 2.0.0 (pinn. 2.0.4): new ID `vehicles` (was `fahrzeuge`), English kinds, drives, log types, tires and inspection results, file names, page and links.
 - 2.0.1 (Compartir 2.3.0, which no longer has the page Documents): links to the page Documents, uploads and the takeover of older files are gone; existing receipts are still shown.
 - 2.0.1 also (Compartir 2.3.0): kinds `tractor` and `mower` – `odo` counts hours of use for them, the plate is optional.
+- 2.0.1 also (Compartir 2.3.0): a microphone beside the add button (`data-voice`, js/speech.js of the app); in older versions of the app it is not shown.

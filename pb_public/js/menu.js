@@ -118,6 +118,7 @@ function menuSosPaint() {
 
 /* ---------- Header: on the Menu the name of the family, elsewhere the door and the title of the page ---------- */
 function menuOnView() {
+  vzSync();   // microphones (js/speech.js)
   const home = currentView === 'overview';
   document.body.classList.toggle('on-menu', home);
   document.getElementById('menuView').classList.toggle('hidden', !home);

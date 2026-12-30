@@ -195,7 +195,7 @@ function defaultFamilyData() {
     lastName: '',
     housing: 'family',       // 'family' or 'shared_flat' (settings → family members → type of household; until 2.0.0 "wohnform")
     darkMode: false,
-    themeColors: { paper: '#FFFBFB', pine: '#006F6E', mustard: '#BF5517' },
+    themeColors: { paper: '#FFFFFF', pine: '#006F6E', mustard: '#BF5517' },
     categoryActive: Object.fromEntries(CATEGORIES.map(c => [c, true])),
     recipeCategories: [...CATEGORIES], // stored, extendable copy - CATEGORIES stays only the initial suggestion
     appleCalendar: { selectedCalendars: [], calendarColors: {}, taskCalendarName: '', showTaskCalendarAsEvents: false },
@@ -283,7 +283,7 @@ let documentCategories = []; // former page Documents (removed): only passed on,
 let tasks = [];
 let lastName = '';
 let householdType = 'family'; // type of household: 'family' or 'shared_flat' (until 2.0.0 'familie' / 'wg') – controls the labels (js/languages.js)
-let themeColors = { paper: '#FFFBFB', pine: '#006F6E', mustard: '#BF5517' };
+let themeColors = { paper: '#FFFFFF', pine: '#006F6E', mustard: '#BF5517' };
 let categoryActive = Object.fromEntries(CATEGORIES.map(c => [c, true]));
 let recipeCategories = [...CATEGORIES];
 let appleCalendar = { selectedCalendars: [], calendarColors: {}, taskCalendarName: '', showTaskCalendarAsEvents: false };

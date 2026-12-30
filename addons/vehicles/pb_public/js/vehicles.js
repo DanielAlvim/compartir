@@ -2495,7 +2495,7 @@ const FZ_PAGE = `
             <button data-tk-attr="aria-label:fin.switchFund" id="fundPillFz" type="button" class="fund-sub hidden" aria-label="Switch fund"></button>
           </div>
           <div class="flex items-center gap-2 shrink-0">
-            <button data-tk="vehicle.vehicle3" id="fzHeaderBtn" type="button" class="px-3 py-1.5 rounded-lg bg-pine text-white text-xs font-medium hover:bg-pine/90 transition whitespace-nowrap">+ Vehicle</button>
+            <button type="button" class="vz-add" data-voice="vehicles" aria-label="Add by voice" title="Add by voice" data-tk-attr="aria-label:say.add;title:say.add"></button><button data-tk="vehicle.vehicle3" id="fzHeaderBtn" type="button" class="px-3 py-1.5 rounded-lg bg-pine text-white text-xs font-medium hover:bg-pine/90 transition whitespace-nowrap">+ Vehicle</button>
           </div>
         </div>
         <!-- Switch: vehicles / balance / calculator -->

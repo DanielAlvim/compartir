@@ -799,6 +799,7 @@ function renderFinance() {
   const emptyKind = finEmptyKind();
   document.getElementById('finPeriodBar').classList.toggle('hidden', finTab !== 'expenses' || !!emptyKind);
   document.getElementById('openExpenseModalBtn').classList.toggle('hidden', !!emptyKind);
+  document.getElementById('finVoiceBtn').classList.toggle('hidden', finTab !== 'expenses' || !!emptyKind);
   finSettingsBtn.classList.toggle('hidden', !!emptyKind && emptyKind !== 'depot');
   if (finTab === 'expenses' && emptyKind) {
     document.getElementById('finBudgetCard').innerHTML = finEmptyStateHtml(emptyKind);

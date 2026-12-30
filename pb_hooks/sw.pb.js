@@ -132,7 +132,7 @@ async function appShell(req) {
     if (cached) return cached;
     try { return await network; } catch (e2) { /* nothing available */ }
     return new Response('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Compartir</title>' +
-      '<body style="font-family:system-ui;padding:2rem;text-align:center;color:#006F6E;background:#FFFBFB">' +
+      '<body style="font-family:system-ui;padding:2rem;text-align:center;color:#006F6E;background:#FFFFFF">' +
       '<h2>O Compartir não está acessível neste momento</h2><p>Verifique a ligação e volte a abrir.</p></body>',
       { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
   }

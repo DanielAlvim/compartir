@@ -106,7 +106,7 @@
     },
     {
       "path": "pb_public/css/health.css",
-      "sha256": "4a41eacfe44eb0253c68475199de5ebd6aa26e55341464970cf0edb5850ad586"
+      "sha256": "3690896523a1461dd6873a578c502d4d48a14f386d0ef0031cd38c484b689398"
     },
     {
       "path": "pb_public/i18n/health.cs.js",
@@ -194,7 +194,7 @@
     },
     {
       "path": "pb_public/js/glucose.js",
-      "sha256": "14f897ba169c0d62fb7da2523af33b11df0829bd961f68ff0cbee09b9059cf4e"
+      "sha256": "6e3251cef8f50930143879cbca55e26c61d5e64339eb26c8b3bc2c16985158b8"
     },
     {
       "path": "pb_public/js/health.js",

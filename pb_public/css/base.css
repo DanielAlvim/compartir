@@ -10,7 +10,7 @@
 
 :root {
   /* Customisable theme colours (can be changed in the settings) */
-  --c-paper: #FFFBFB;
+  --c-paper: #FFFFFF;
   --c-pine: #006F6E;
   --c-mustard: #BF5517;
   /* Since 1.186.0 the app has no serif font any more: headings and numbers use IBM Plex Sans (semibold). Old rules of add-ons that ask for
@@ -32,10 +32,6 @@
    and afterwards every hit area is off by that offset. Inner areas still scroll. */
 html, body { height: 100%; touch-action: manipulation; overflow: hidden; overscroll-behavior: none; }
 body {
-  background:
-    radial-gradient(1200px 500px at 100% -10%, color-mix(in srgb, var(--c-pine) 6%, transparent), transparent),
-    radial-gradient(1200px 500px at -10% 110%, color-mix(in srgb, var(--c-mustard) 7%, transparent), transparent),
-    var(--c-paper);
   touch-action: manipulation; /* Disable double-tap zoom on the iPad, pinch zoom still works */
 }
 ::-webkit-scrollbar { width: 8px; height: 8px; }
@@ -282,12 +278,8 @@ html.dark {
   background: #242320;
 }
 html.dark body {
-  background: #1B1B18;
   color: #EDEAE2;
 }
-html.dark header,
-html.dark section,
-html.dark #settingsView,
 html.dark .bg-white,
 html.dark .bg-paper,
 html.dark .bg-paper\/80,
@@ -341,7 +333,20 @@ html.dark .bg-ink\/5 { background-color: rgba(255,255,255,0.08) !important; }
 html.dark ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.18); }
 
 /* ---------- Design (formerly the "Minimal" theme, now the only, fixed design) ---------- */
-body { background: var(--c-paper); }
+/* The background of the whole app (since 2.3.0): white with two light circles. It is drawn once, on <body>; the pages are transparent.
+   Bars that stay while a page scrolls paint the same picture at the same place (fixed), so nothing shows through them. */
+:root {
+  --bg-tint: color-mix(in srgb, var(--c-pine) 9%, #fff);
+  --bg-circles: radial-gradient(circle 165px at calc(100% - 15px) -5px, var(--bg-tint) 99.4%, transparent), radial-gradient(circle 75px at -30px 245px, var(--bg-tint) 98.8%, transparent);
+  --bg-page: radial-gradient(circle 165px at calc(100% - 15px) -5px, var(--bg-tint) 99.4%, transparent) fixed, radial-gradient(circle 75px at -30px 245px, var(--bg-tint) 98.8%, transparent) fixed, var(--c-paper);
+}
+html.dark { --bg-tint: color-mix(in srgb, var(--c-pine) 20%, #242320); --bg-page: radial-gradient(circle 165px at calc(100% - 15px) -5px, var(--bg-tint) 99.4%, transparent) fixed, radial-gradient(circle 75px at -30px 245px, var(--bg-tint) 98.8%, transparent) fixed, #242320; }
+body, .pinn-auth-screen.bg-paper { background: var(--bg-page) !important; }
+section[id$="Section"], #settingsView { background: transparent !important; }
+:is(.cln-axis, .cln-rows .cln-name, .cln-shead, .cln-gutter-head, .cln-gutter, .cln-wcorner, .cln-dayhead, .cln-wname, .cal-meals, .cal-month-days, .setm-list.setm-detail, #recipeDetailBackBtn) { background: var(--bg-page) !important; }
+/* iOS does not know fixed backgrounds: there the bars are plain */
+@supports (-webkit-touch-callout: none) { :root { --bg-page: var(--bg-circles), var(--c-paper); } html.dark { --bg-page: var(--bg-circles), #242320; }
+  :is(.cln-axis, .cln-rows .cln-name, .cln-shead, .cln-gutter-head, .cln-gutter, .cln-wcorner, .cln-dayhead, .cln-wname, .cal-meals, .cal-month-days, .setm-list.setm-detail, #recipeDetailBackBtn) { background: var(--c-paper) !important; } }
 .font-serif { font-family: 'IBM Plex Sans', system-ui, sans-serif !important; font-weight: 600; }
 .recipe-card,
 section,

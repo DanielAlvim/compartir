@@ -1,0 +1,86 @@
+/* pinn. – Adding by voice (css/speech.css, since 2.3.0; script js/speech.js): microphone buttons, listening screen, confirmation.
+   Works from 300 x 400 px. */
+:root { --vz-mic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='3' width='6' height='11' rx='3'/%3E%3Cpath d='M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M8.5 21h7'/%3E%3C/svg%3E");
+  --vz-dict: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='3' width='5' height='9' rx='2.5'/%3E%3Cpath d='M2.5 10a5 5 0 0 0 10 0M7.5 15v3M15 7h7M16 11.5h6M14.5 16h7.5M5 21h17'/%3E%3C/svg%3E"); }
+[data-voice] { display: none; }
+.vz-on [data-voice] { display: grid; place-items: center; flex-shrink: 0; }
+[data-voice]::before, .vz-ico { content: ''; display: block; width: 24px; height: 24px; background: currentColor; -webkit-mask: var(--vz-mic) center / contain no-repeat; mask: var(--vz-mic) center / contain no-repeat; }
+.vz-btns + .vz-link { margin: -8px 0 8px; }
+[data-voice].hidden { display: none !important; }
+.vz-top { width: 44px; height: 44px; margin-left: 4px; border-radius: 10px; color: var(--c-pine); background: color-mix(in srgb, var(--c-pine) 12%, transparent); }
+.on-menu .vz-top { margin-left: 0; }
+.vz-add { width: 44px; height: 44px; border: 1.5px solid var(--c-pine); border-radius: 10px; color: var(--c-pine); background: var(--menu-card); }
+.vz-add.vz-in { border: 0; border-radius: 0; background: none; height: auto; }
+.vz-add.vz-round { border-radius: 50%; }
+.vz-add.vz-fab { width: 56px; height: 56px; border-radius: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.18); }
+.vz-add.vz-say::before { -webkit-mask-image: var(--vz-dict); mask-image: var(--vz-dict); }
+:is(.vz-top, .vz-add):focus-visible, #vzModal :is(button, input, select):focus-visible { outline: 3px solid var(--c-pine); outline-offset: 2px; }
+html.dark :is(.vz-top, .vz-add) { color: #7CCBC6; border-color: #7CCBC6; }
+
+/* ---------- Windows ---------- */
+#vzModal { z-index: 340; color: #1d2526; }
+#vzModal.hidden { display: none; }
+#vzModal h2 { font-size: 20px; font-weight: 600; line-height: 1.25; }
+#vzModal p { margin-top: 6px; font-size: 15px; line-height: 1.45; color: var(--menu-sub); }
+#vzModal p.vz-bad { color: var(--menu-red); font-weight: 600; }
+.vz-sheet { display: flex; align-items: flex-end; justify-content: center; background: rgba(20,30,32,0.45); }
+.vz-card { width: 100%; max-width: 560px; max-height: 100%; overflow-y: auto; padding: 20px 18px 0; border-radius: 18px 18px 0 0; background: var(--menu-card); }
+@media (min-width: 640px) { .vz-sheet { align-items: center; } .vz-card { border-radius: 18px; } }
+.vz-lab { font-size: 14px; color: var(--menu-sub); }
+.vz-link { display: block; width: 100%; min-height: 48px; margin-top: 4px; font-size: 16px; font-weight: 600; }
+.vz-btns { position: sticky; bottom: 0; display: flex; gap: 10px; margin-top: 14px; padding: 4px 0 calc(14px + env(safe-area-inset-bottom, 0px)); background: var(--menu-card); }
+.vz-btns button { flex: 1; min-height: 50px; padding: 0 8px; border: 1.5px solid var(--menu-line); border-radius: 12px; font-size: 16px; font-weight: 600; background: var(--menu-card); }
+.vz-btns .vz-main { flex: 1.5; border-color: var(--c-pine); background: var(--c-pine); color: #fff; }
+.vz-btns .vz-main:disabled { opacity: 0.6; }
+
+/* Listening */
+.vz-full { display: flex; flex-direction: column; padding: calc(18px + env(safe-area-inset-top, 0px)) 18px calc(14px + env(safe-area-inset-bottom, 0px)); background: var(--bg-circles), var(--c-paper); }
+html.dark .vz-full { background: var(--bg-circles), #242320; }
+.vz-x { align-self: flex-end; flex-shrink: 0; width: 48px; height: 48px; border-radius: 50%; font-size: 24px; line-height: 1; background: var(--menu-card); box-shadow: 0 3px 12px rgba(0,0,0,0.14); }
+.vz-mid { flex: 1; min-height: 0; width: 100%; max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
+#vzModal .vz-live { display: flex; align-items: center; gap: 8px; font-size: 17px; color: var(--menu-sub) !important; }
+.vz-live::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: #C62828; }
+.vz-bars { flex-shrink: 0; display: flex; align-items: center; gap: 7px; height: 84px; }
+.vz-bars i { width: 7px; max-height: 100%; border-radius: 4px; background: #9CCFCB; transform: scaleY(0.35); transition: transform 0.25s; }
+.vz-bars i:nth-child(4n+2) { background: var(--c-pine); } .vz-bars i:nth-child(4n+3) { background: #5B7F95; } .vz-bars i:nth-child(4n) { background: #D8743F; }
+.vz-bars.on i { animation: vzBar 0.7s ease-in-out infinite alternate; }
+.vz-bars.on i:nth-child(3n) { animation-delay: -0.45s; } .vz-bars.on i:nth-child(3n+1) { animation-delay: -0.2s; }
+@keyframes vzBar { from { transform: scaleY(0.4); } to { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) { .vz-bars.on i { animation: none; transform: none; } }
+.vz-heard { align-self: stretch; min-height: 70px; padding: 20px; overflow-y: auto; border: 1px solid var(--menu-line); border-radius: 22px; background: var(--menu-card); box-shadow: 0 6px 22px rgba(0,0,0,0.08); font-size: 21px; font-weight: 500; line-height: 1.4; }
+.vz-hint { font-size: 17px; font-weight: 400; color: var(--menu-sub); }
+.vz-done { flex-shrink: 0; width: 100%; max-width: 560px; min-height: 56px; margin: 12px auto 0; border-radius: 28px; background: var(--c-pine); color: #fff; font-size: 18px; font-weight: 600; }
+
+/* Confirmation */
+.vz-said { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 6px 6px 6px 12px; border-radius: 12px; background: color-mix(in srgb, var(--c-pine) 6%, var(--menu-card)); font-size: 16px; line-height: 1.35; }
+.vz-said > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.vz-said button { flex-shrink: 0; min-height: 44px; padding: 0 8px; display: flex; align-items: center; gap: 4px; font-size: 15px; font-weight: 600; color: var(--c-pine); }
+.vz-said .vz-ico { width: 18px; height: 18px; }
+.vz-item { margin-top: 10px; padding: 2px 14px; border: 1px solid var(--menu-line); border-radius: 14px; }
+.vz-kind { display: flex; align-items: center; justify-content: space-between; min-height: 42px; font-size: 15px; font-weight: 600; color: var(--c-pine); }
+.vz-kind button { min-height: 44px; padding: 0 4px; font-weight: 600; color: var(--menu-sub); }
+.vz-row { display: flex; align-items: center; gap: 10px; min-height: 50px; border-top: 1px solid var(--menu-line); font-size: 17px; }
+.vz-row > .vz-lab { flex: 0 0 78px; }
+.vz-row > b { flex: 1; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+.vz-row > button { flex-shrink: 0; min-width: 44px; min-height: 44px; font-size: 14px; font-weight: 600; color: var(--c-pine); }
+#vzModal :is(input, select) { flex: 1; min-width: 0; width: 100%; height: 44px; padding: 0 10px; border: 1.5px solid var(--menu-line); border-radius: 10px; font-size: 16px; background: var(--menu-card); }
+#vzModal [aria-invalid] { border-color: var(--menu-red); }
+.vz-dt { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 0; }
+#vzModal .vz-dt input { flex: 1 1 100px; }
+#vzModal #vzType { height: 50px; margin-top: 4px; }
+#vzModal form { margin-top: 12px; }
+.vz-ex { display: block; width: 100%; min-height: 46px; margin-top: 8px; padding: 10px 12px; border-radius: 12px; font-size: 16px; text-align: left; background: color-mix(in srgb, var(--c-pine) 6%, var(--menu-card)); }
+html.dark #vzModal { color: #EDEAE2; }
+html.dark :is(.vz-said button, .vz-kind, .vz-row > button) { color: #7CCBC6; }
+
+@media (max-width: 349.98px), (max-height: 480px) {
+  .vz-card { padding: 12px 14px 0; }
+  #vzModal h2 { font-size: 18px; }
+  .vz-full { padding: 10px 14px 6px; }
+  .vz-x { width: 44px; height: 44px; margin-bottom: -34px; position: relative; z-index: 1; }
+  .vz-mid { gap: 8px; } .vz-bars { height: 48px; }
+  .vz-heard { min-height: 56px; padding: 12px 14px; border-radius: 16px; font-size: 17px; } .vz-hint { font-size: 15px; }
+  .vz-done { min-height: 48px; margin-top: 6px; } .vz-link { min-height: 44px; margin-top: 0; }
+  .vz-row { min-height: 44px; font-size: 16px; } .vz-row > .vz-lab { flex-basis: 68px; }
+}
+@media (max-width: 349.98px) { .vz-top { width: 42px; height: 42px; margin-left: 3px; } .vz-add { width: 40px; } .vz-round { height: 40px; } }
