@@ -85,7 +85,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys("pt-PT", {
   "board.pin": "Fixar",
   "board.pin2": "📌 Fixar",
   "board.pinAgain": "↩︎ Fixar de novo",
-  "board.pinMessageShoppingPacking": "Fixe uma mensagem, uma lista de compras ou de mala, uma foto, uma sondagem (“O que vamos comer no sábado?”), um agradecimento ou uma contagem regressiva para as próximas férias.",
+  "board.pinMessageShoppingPacking": "Deixe aqui um recado, uma lista ou uma fotografia para a família.",
   "board.pinOptions": "Fixar com opções",
   "board.pinTop": "📌 Fixar no topo",
   "board.pinned": "📌 Fixado",

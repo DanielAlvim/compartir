@@ -53,5 +53,32 @@
   "cal.lanes.more": {
     "one": "+{n} mais",
     "other": "+{n} mais"
-  }
+  },
+  "shop.list.website": "Site da loja (para o logótipo, opcional)",
+  "shop.list.websiteHint": "O logótipo vem do site da loja. Uma imagem própria tem prioridade.",
+  "recipe.own": "As nossas",
+  "fund.empty.text": "Crie uma caixa e escolha quem a vê. Só essas pessoas veem as despesas.",
+  "fund.empty.hint": "Pode criar mais caixas quando quiser.",
+  "pantry.empty": "A despensa está vazia",
+  "pantry.emptyHint": "Adicione o que tem em casa e saiba o que está a acabar.",
+  "recipe.empty": "Ainda não há receitas",
+  "recipe.emptyHint": "Guarde aqui as receitas preferidas da família.",
+  "board.pinMessageShoppingPacking": "Deixe aqui um recado, uma lista ou uma fotografia para a família.",
+  "home.tenancyPurchaseContractDeposit": "Guarde contratos, avarias, contadores e manutenção num só lugar.",
+  "home.weRent": "🔑 Casa arrendada",
+  "home.weOwn": "🏡 Casa própria",
+  "home.weLetOut": "🤝 Arrendamos a outros",
+  "home.eGSofaLiving": "ex.: sofá, chão da sala, torneira",
+  "vehicle.carsECarsMotorbikes": "Registe abastecimentos, oficina, seguro e inspeção. A app lembra os prazos.",
+  "vehicle.carsECarsMotorbikes#wg": "Registe abastecimentos, oficina, seguro e inspeção. A app lembra os prazos.",
+  "vehicle.kind.trailer": "Reboques",
+  "vehicle.kind.camper": "Autocaravana e carrinha",
+  "vehicle.kind.ebike": "Bicicleta elétrica",
+  "vehicle.kind.escooter": "Trotinete elétrica e ciclomotor",
+  "vehicle.licencePlate": "Matrícula",
+  "vehicle.plateStyle": "Estilo da matrícula",
+  "qdone.vkPlate": "Matrícula nova",
+  "qdone.vkTitle": "Nova chapa de seguro {year}",
+  "event.datesHint": "Toque nos dias, também de meses diferentes (até 31). Cada dia fica como um evento independente.",
+  "shop.addr.searchMore": "Procurar outra loja, por exemplo, Pingo Doce Avenida da Liberdade"
 }

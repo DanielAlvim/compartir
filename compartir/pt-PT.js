@@ -130,6 +130,14 @@ rules.push(s => s.split(/([.!?:;–(,\n…]|→| e )/).map(c => c.replace(new Re
 rules.push(s => s.replace(new RegExp(B + `(a|ao) se ([${L}]+[aei]r)` + E, 'g'), '$1 $2-se')
   .replace(/\b(precisa|precisam) (?=(ser|ter|estar|existir|saber)\b)/g, '$1 de ')
   .replace(/primeiro login/g, 'primeiro início de sessão').replace(/^(📱 )?Meus aparelhos/u, '$1Os meus aparelhos').replace(/^Minha caixa$/, 'A minha caixa'));
+/* 6b. Brazilian words left (2.3.0) */
+const PT = [[/\b(está|estão|estava) (\p{L}+?)(ando|endo|indo)(?!\p{L})/giu, (m, a, b, c) => a + ' a ' + b + { ando: 'ar', endo: 'er', indo: 'ir' }[c.toLowerCase()]],
+  [/^(🔎 )?(?:A buscar|Buscar) …$/u, (m, a) => (a || '') + 'Procurar …'], [/(vai|vão|e|Levar e|\/) buscar(?!\p{L})/giu, m => m.replace(/buscar/, '\ue001')],
+  [/(?<!\p{L})Buscar(?! às)(?!\p{L})/gu, 'Procurar'], [/(?<!\p{L})buscar(?!\p{L})/gu, 'procurar'], [/\ue001/g, 'buscar'],
+  [/medidor/g, 'contador'], [/Medidor/g, 'Contador'], [/chegou em casa/g, 'chegou a casa'], [/chegaram em casa/g, 'chegaram a casa'], [/encerrou/g, 'terminou'], [/checagem/g, 'verificação'],
+  [/coleta de lixo/g, 'recolha de lixo'], [/economiza/g, 'poupa'], [/^Economia/g, 'Poupança'], [/torneira externa/g, 'torneira exterior'], [/Todo domingo/g, 'Todos os domingos'],
+  [/na semana que vem/g, 'na próxima semana'], [/e recarga/g, 'e carregamento'], [/, recarga,/g, ', carregamento,'], [/(?<!\p{L})logo da /g, 'logótipo da '], [/precisa chegar/g, 'tem de chegar'], [/vira (um|uma|a) /g, 'passa a ser $1 ']];
+rules.push(s => PT.reduce((t, [a, b]) => t.replace(a, b), s));
 /* 7. tidy up */
 rules.push(s => s.replace(/\bde a (sua|seu)/g, 'da $1').replace(/\ba a (sua) /g, 'à $1 ').replace(/\bem a (sua)/g, 'na $1').replace(/([Dd])efinições de definições/g, '$1efinições').replace(/([Dd])os bases/g, '$1as bases').replace(/  +/g, ' '));
 
