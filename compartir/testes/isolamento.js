@@ -11,6 +11,8 @@ const id15 = () => Array.from({ length: 15 }, () => 'abcdefghijklmnopqrstuvwxyz0
 async function pool(list, n, fn) { let i = 0; await Promise.all(Array.from({ length: n }, async () => { while (i < list.length) await fn(list[i++]); })); }
 
 (async () => {
+  // the server cleans up files once a day, at minute 0, 10, 20 …: if that happened during the test, the clean-up asked for in part 5 would do nothing
+  const left = 600 - (Date.now() / 1000) % 600; if (left < 150) await new Promise(r => setTimeout(r, (left + 2) * 1000));
   const s = await start(process.argv[2]);
   try {
     const main = await s.login('', 'Admin', s.adminPassword);
