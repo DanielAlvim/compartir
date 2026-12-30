@@ -16,12 +16,7 @@
         </div>
         <div id="pinboardChips" class="pw-chips mt-3"></div>
       </div>
-      <div id="pinboardScroll" class="flex-1 min-h-0 overflow-y-auto px-4 sm:px-6 py-6">
-        <div id="pinboardQuick" class="pw-quick">
-          <input data-tk-attr="placeholder:board.quicklyPinSomethingEveryone;aria-label:board.quicklyPinSomething" id="pinboardQuickInput" type="text" enterkeyhint="send" autocomplete="off" autocapitalize="sentences" maxlength="2000" placeholder="Quickly pin something for everyone …" aria-label="Quickly pin something" />
-          <button data-tk-attr="aria-label:board.pinOptions;title:board.optionsTypeColourWhom" id="pinboardQuickMore" type="button" aria-label="Pin with options" title="With options (type, colour, for whom, reminder …)">⋯</button>
-          <button data-tk-attr="aria-label:board.pin;title:board.pin" id="pinboardQuickAdd" type="button" class="pw-quick-add" aria-label="Pin" title="Pin">+</button>
-        </div>
+      <div id="pinboardScroll" tabindex="0" class="flex-1 min-h-0 overflow-y-auto px-4 sm:px-6 py-6">
         <div data-tk="board.dragReleaseNotesTap" id="pinboardArrangeHint" class="pw-arr-hint hidden">✋ Drag and release notes – tap an empty spot or “Done” to finish</div>
         <div id="pinboardBoard"></div>
       </div>

@@ -468,7 +468,6 @@ function renderPinboard() {
   }
   if (pwFilter === 'archive' && pwArr.on) { pwArr.on = false; }
   renderPinboardChips();
-  document.getElementById('pinboardQuick').classList.toggle('hidden', pwFilter === 'archive');
   const list = pwVisibleNotes();
   if (!list.length) {
     const text = pwFilter === 'archive'
@@ -833,22 +832,6 @@ function pwCreatePoll(title, texts) {
   persistState();
   pwRerenderAll();
   return n;
-}
-function pwQuickAdd() {
-  const input = document.getElementById('pinboardQuickInput');
-  const text = input.value.trim();
-  if (!text) { openPinboardEditor(null, 'note'); return; }
-  const n = pwNewNoteBase('note');
-  n.text = text.slice(0, 2000);
-  const soft = PW_COLORS.slice(0, 6);
-  n.color = soft[Math.floor(Math.random() * soft.length)].id;
-  pinboard = [n, ...pinboard];
-  input.value = '';
-  pwFilter = 'all';
-  persistState();
-  pwRerenderAll();
-  const sc = document.getElementById('pinboardScroll');
-  if (sc) sc.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 /* ---------- Editor ---------- */
@@ -1574,16 +1557,6 @@ function pwSaveOrder(id, order) {
 
 (function initPinboardUi() {
   document.getElementById('openPinboardEditorBtn').addEventListener('click', () => openPinboardEditor(null, 'note'));
-  document.getElementById('pinboardQuickAdd').addEventListener('click', pwQuickAdd);
-  document.getElementById('pinboardQuickMore').addEventListener('click', () => {
-    const input = document.getElementById('pinboardQuickInput');
-    const text = input.value.trim();
-    input.value = '';
-    openPinboardEditor(null, 'note', text);
-  });
-  document.getElementById('pinboardQuickInput').addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); pwQuickAdd(); }
-  });
   document.getElementById('pinboardChips').addEventListener('click', (e) => {
     const b = e.target.closest('[data-pw-filter]');
     if (!b) return;

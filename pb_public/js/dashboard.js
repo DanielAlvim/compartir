@@ -175,7 +175,7 @@ const CHILD_LOCK_EDIT_SELECTOR = [
   '#openTaskModalBtn', '.edit-task', '#openSmartHomeBtn', '#openHouseholdSettingsBtn', '#openRoomModalBtn',
   '.edit-room-btn', '.edit-schedule-btn', '.add-schedule-btn', '.edit-bin-btn', '.add-bin-btn',
   // pin board
-  '#pinboardArrangeBtn', '#openPinboardEditorBtn', '#pinboardQuick', '#pinboardReplyWrap', '.pw-react', '.pw-add-item',
+  '#pinboardArrangeBtn', '#openPinboardEditorBtn', '#pinboardReplyWrap', '.pw-react', '.pw-add-item',
   '[data-pw-act="edit"]', '[data-pw-act="pin"]', '[data-pw-act="archive"]', '[data-pw-act="unarchive"]', '[data-pw-act="cleanup"]',
   // lists & shopping
   '#openShoppingPlanBtn', '#openNewShoppingListBtn', '#openShoppingMoveBtn', '#editShoppingListBtn', '#clearDoneShoppingItemsBtn',

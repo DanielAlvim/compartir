@@ -36,24 +36,6 @@ html.dark #pinboardScroll { background-image: radial-gradient(rgba(255,255,255,0
 html.dark .pw-chip { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.14); color: rgba(237,234,226,0.75); }
 html.dark .pw-chip.active { background: var(--c-pine); color: #fff; }
 
-/* Quick note */
-.pw-quick {
-  display: flex; align-items: stretch; gap: 0; max-width: 40rem; margin: 0 auto 1.25rem; border-radius: 14px; overflow: hidden;
-  background: #FFF6C9; box-shadow: 0 1px 1px rgba(0,0,0,.04), 0 10px 22px -14px rgba(90,70,10,.55); transform: rotate(-0.4deg);
-}
-.pw-quick input { flex: 1; min-width: 0; border: 0; background: transparent; padding: 0.8rem 1rem; font-size: 16px; color: #3A3526; }
-.pw-quick input::placeholder { color: rgba(58,53,38,0.45); }
-.pw-quick input:focus { outline: none; }
-.pw-quick button { flex-shrink: 0; width: 2.9rem; display: grid; place-items: center; font-size: 1.15rem; color: rgba(58,53,38,0.6); transition: background .15s; }
-.pw-quick button:hover { background: rgba(0,0,0,0.05); }
-.pw-quick .pw-quick-add { background: var(--c-pine); color: #fff; font-size: 1.5rem; width: 3.1rem; }
-.pw-quick .pw-quick-add:hover { background: color-mix(in srgb, var(--c-pine) 88%, #000); }
-html.dark .pw-quick { background: #4A4430; }
-html.dark .pw-quick input { color: #F3EBCB; }
-html.dark .pw-quick input::placeholder { color: rgba(243,235,203,0.45); }
-html.dark .pw-quick button { color: rgba(243,235,203,0.7); }
-html.dark .pw-quick .pw-quick-add { color: #fff; }
-
 /* Board (masonry across columns) */
 .pw-board { column-width: 15rem; column-gap: 1.25rem; max-width: 80rem; margin: 0 auto; }
 @media (max-width: 640px) { .pw-board { column-width: 9.6rem; column-gap: 0.8rem; } }
