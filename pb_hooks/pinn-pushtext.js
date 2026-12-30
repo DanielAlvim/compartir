@@ -542,7 +542,7 @@ const DE_GROUPS = [
         [/^von ([^·]+)$/, "push.assign.from", { name: "<1>" }],
     ] },
     // --- Children: task done / everything done ---
-    { tag: /^child-/, rules: [
+    { tag: /^(child|task-done)-/, rules: [
         [/^(.+) hat eine Aufgabe erledigt ✅$/, "push.kid.taskDone", { name: "<1>" }],
         [/^(.+) hat alles geschafft! 🏆$/, "push.kid.allDone", { name: "<1>" }],
         [/^Alle Aufgaben bis jetzt sind erledigt\.$/, "push.kid.allSoFar", {}],

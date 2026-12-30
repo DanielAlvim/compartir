@@ -46,8 +46,6 @@ html.dark .hw-day.is-today { background: color-mix(in srgb, var(--c-pine) 28%, t
 .week-slider-card.is-compact .recipe-fav-badge { width: 18px; height: 18px; }
 .week-slider-card.is-compact .recipe-fav-badge svg { width: 10px; height: 10px; }
 /* Task counter (done/total): small, next to the heading on iPad & computer, below it on the phone */
-#taskCount { font-variant-numeric: tabular-nums; }
-body.mobile-mode #taskCount { flex-basis: 100%; }
 
 /* Tablet/PC: the tiles next to the calendar lie one below the other in a scrolling column (#ovSideCol, js/overview.js).
    Each tile has a maximum height; when its content is longer it scrolls inside the tile. Nothing overlaps. */

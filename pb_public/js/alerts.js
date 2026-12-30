@@ -382,6 +382,7 @@ function fillPushSettingsForm(st) {
   document.getElementById('pushOptDailyHousehold').checked = st.dailyHousehold !== false;
   document.getElementById('pushOptAssignments').checked = !!st.assignments;
   document.getElementById('pushOptUnassigned').checked = !!st.unassigned;
+  document.getElementById('pushOptTaskDone').checked = st.taskDone !== false;
   document.getElementById('pushOptAllDone').checked = st.allDone !== false;
   document.getElementById('pushOptKidTask').checked = st.kidTask !== false;
   document.getElementById('pushOptKidAllDone').checked = st.kidAllDone !== false;
@@ -411,6 +412,7 @@ function readPushSettingsForm() {
     assignments: document.getElementById('pushOptAssignments').checked,
     unassigned: document.getElementById('pushOptUnassigned').checked,
     animation: !(pushConfig && pushConfig.settings && pushConfig.settings.animation === false), // set under Settings → task animation
+    taskDone: document.getElementById('pushOptTaskDone').checked,
     allDone: document.getElementById('pushOptAllDone').checked,
     kidTask: document.getElementById('pushOptKidTask').checked,
     kidAllDone: document.getElementById('pushOptKidAllDone').checked,

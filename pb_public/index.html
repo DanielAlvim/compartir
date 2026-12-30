@@ -45,7 +45,7 @@
 <script src="js/storagemove.js?v=2.2.0-05544000"></script>
 <script src="js/idlemode.js?v=2.2.0-75fc5f42"></script>
 <script src="js/textcore.js?v=2.2.0-1e5b1d8f"></script>
-<script src="js/languages.js?v=2.2.0-1582980f"></script>
+<script src="js/languages.js?v=2.2.0-45035370"></script>
 <script src="js/region.js?v=2.2.0-3a654c46"></script>
 <script src="vendor/pocketbase/pocketbase.umd.js"></script>
 <!-- If the file sits somewhere else on the NAS or has another name: try further places -->
@@ -143,8 +143,8 @@
   });
 </script>
 <link rel="stylesheet" href="vendor/fonts.css">
-<link rel="stylesheet" href="css/base.css?v=2.2.0-0478afe5">
-<link rel="stylesheet" href="css/mobile.css?v=2.2.0-6e0cc11f">
+<link rel="stylesheet" href="css/base.css?v=2.2.0-07c4512b">
+<link rel="stylesheet" href="css/mobile.css?v=2.2.0-22da2f91">
 <link rel="stylesheet" href="css/settings.css?v=2.2.0-b22a2c67">
 <link rel="stylesheet" href="css/sidebar.css?v=2.2.0-a94e6799">
 <link rel="stylesheet" href="css/finance.css?v=2.2.0-f3cac63a">
@@ -159,7 +159,7 @@
 <link rel="stylesheet" href="css/savings.css?v=2.2.0-66bb68f3">
 <link rel="stylesheet" href="css/celebrations.css?v=2.2.0-8d46dc6f">
 <link rel="stylesheet" href="css/dashboard.css?v=2.2.0-171f6079">
-<link rel="stylesheet" href="css/overview.css?v=2.2.0-c9343444">
+<link rel="stylesheet" href="css/overview.css?v=2.2.0-afa9879d">
 <link rel="stylesheet" href="css/residence.css?v=2.2.0-9648cb3d">
 <link rel="stylesheet" href="css/familytile.css?v=2.2.0-1586e553">
 <link rel="stylesheet" href="css/weather.css?v=2.2.0-02e82169">
@@ -619,26 +619,22 @@
     <section id="taskSection" class="min-h-0 flex flex-col bg-white/40 border-l border-ink/10">
 
       <div class="px-6 pt-4 pb-3 border-b border-ink/10 shrink-0">
-        <div class="flex items-center justify-between gap-3">
-          <div class="flex items-baseline gap-2 flex-wrap min-w-0">
-            <h2 data-tk="tasks.title" class="font-head text-lg">Tasks</h2>
-            <span id="taskCount" class="text-xs text-ink/40" data-tk-attr="title:tasks.doneOfTotal" title="Done / total"></span>
+        <div class="flex items-center gap-3 flex-wrap">
+          <h2 data-tk="tasks.title" class="font-head text-lg">Tasks</h2>
+          <div class="ls-tabs task-kind-tabs is-off" role="tablist" data-tk-attr="aria-label:tasks.tabsLabel" aria-label="Tasks or household" id="taskKindTabsMain">
+            <button data-tk="tasks.tabTasks" type="button" class="ls-tab" data-task-kind="tasks" role="tab">✅ Tasks</button>
+            <button data-tk="tasks.tabHousehold" type="button" class="ls-tab" data-task-kind="household" role="tab">🧹 Household</button>
           </div>
-          <button id="openTaskModalBtn" class="px-3 py-1.5 rounded-lg bg-pine text-white text-xs font-medium hover:bg-pine/90 transition whitespace-nowrap shrink-0" data-tk-attr="title:tasks.add" title="Add task">+<span class="hidden sm:inline"> <span data-tk="tasks.add">Add task</span></span></button>
+          <button data-tk="shop.filter.button" id="taskFilterBtn" type="button" class="task-filter-btn" aria-expanded="false" aria-controls="memberChipsTasks">Filter</button>
         </div>
-        <div class="ls-tabs task-kind-tabs mt-3 is-off" role="tablist" data-tk-attr="aria-label:tasks.tabsLabel" aria-label="Tasks or household" id="taskKindTabsMain">
-          <button data-tk="tasks.tabTasks" type="button" class="ls-tab" data-task-kind="tasks" role="tab">✅ Tasks</button>
-          <button data-tk="tasks.tabHousehold" type="button" class="ls-tab" data-task-kind="household" role="tab">🧹 Household</button>
-        </div>
-        <div class="flex items-center gap-2 flex-wrap mt-2">
-          <div id="memberChipsTasks" class="flex items-center gap-2 flex-wrap"></div>
-        </div>
+        <div id="memberChipsTasks" class="hidden flex items-center gap-2 flex-wrap mt-3"></div>
       </div>
 
-      <div class="flex-1 min-h-0 overflow-y-auto px-6 py-4">
-        <div id="taskList" class="flex flex-col gap-3"></div>
-        <p data-tk="tasks.empty" id="emptyTasks" class="text-sm text-ink/40 italic mt-2">No tasks yet – add one.</p>
+      <div class="task-scroll flex-1 min-h-0 overflow-y-auto px-6 py-4">
+        <div id="taskList"></div>
+        <p data-tk="tasks.empty" id="emptyTasks" class="text-sm text-ink/60 mt-2">No tasks yet – add one.</p>
       </div>
+      <button id="openTaskModalBtn" type="button" class="task-fab" data-tk-attr="aria-label:tasks.add" aria-label="Add task"><span aria-hidden="true">+</span> <span data-tk="search.type.task">Task</span></button>
     </section>
 
     <!-- Overview tile (phone): next appointments and tasks that are due -->
@@ -1614,6 +1610,14 @@
           <span data-tk="account.push.unassigned" class="text-sm">Also events without assignment (for the whole family)</span>
         </label>
         <h4 data-set-part="tasks" data-tk="account.push.completedTitle" class="text-xs uppercase tracking-wide text-ink/40 mt-2 -mb-1">Completed tasks</h4>
+        <label data-set-part="tasks" class="flex items-center gap-3 cursor-pointer w-fit">
+          <span class="relative inline-block w-11 h-6 shrink-0">
+            <input id="pushOptTaskDone" type="checkbox" class="push-opt peer sr-only" />
+            <span class="absolute inset-0 rounded-full bg-ink/20 peer-checked:bg-pine transition"></span>
+            <span class="absolute left-0.5 top-0.5 w-5 h-5 rounded-full bg-white transition peer-checked:translate-x-5"></span>
+          </span>
+          <span data-tk="account.push.taskDone" class="text-sm">When someone completes a task</span>
+        </label>
         <label data-set-part="tasks" class="flex items-center gap-3 cursor-pointer w-fit">
           <span class="relative inline-block w-11 h-6 shrink-0">
             <input id="pushOptAllDone" type="checkbox" class="push-opt peer sr-only" />
@@ -4563,15 +4567,14 @@
     <!-- COMMENTED OUT (tasks are stored on the NAS now) - the element stays hidden -->
     <p id="taskNoListHint" class="hidden text-xs text-red-600 bg-red-50 rounded-lg px-3 py-2 mb-3"></p>
 
-    <label data-tk="event.notes" class="block text-xs uppercase tracking-wide text-ink/40 mb-1">Notes</label>
-    <textarea id="taskNotesInput" rows="3" class="w-full rounded-lg border border-ink/15 px-3 py-2 text-sm mb-3 resize-none"></textarea>
+    <label data-tk="tasks.dueOn" class="block text-xs uppercase tracking-wide text-ink/40 mb-1">Due on</label>
+    <input id="taskDueDate" type="date" class="w-full rounded-lg border border-ink/15 px-2 py-2 text-sm mb-3" />
 
     <label data-tk="tasks.assignedTo" class="block text-xs uppercase tracking-wide text-ink/40 mb-2">Assigned to</label>
     <div id="taskAssigneeList" class="flex flex-col gap-1.5 mb-4"></div>
 
-    <label data-tk="tasks.dueOn" class="block text-xs uppercase tracking-wide text-ink/40 mb-1">Due on</label>
-    <input id="taskDueDate" type="date" class="w-full rounded-lg border border-ink/15 px-2 py-2 text-sm mb-3" />
-
+    <details id="taskMore" class="task-more">
+      <summary data-tk="tasks.moreOptions">More options</summary>
     <label class="flex items-center gap-2 text-sm mb-3 cursor-pointer">
       <input id="taskTimeWindowCheckbox" type="checkbox" class="w-4 h-4" />
       <span data-tk="tasks.timeWindow">Set time window</span>
@@ -4589,6 +4592,9 @@
     </div>
 
     <div id="taskRemindPicker" class="mb-3"></div>
+    <label data-tk="event.notes" class="block text-xs uppercase tracking-wide text-ink/40 mb-1">Notes</label>
+    <textarea id="taskNotesInput" rows="3" class="w-full rounded-lg border border-ink/15 px-3 py-2 text-sm mb-3 resize-none"></textarea>
+    </details>
 
     <p id="taskFormStatus" class="text-xs text-ink/40 mb-2"></p>
     <div class="flex justify-end gap-2">
@@ -4940,7 +4946,7 @@ const APP_VERSION = '2.2.0';
 <script src="js/timewheel.js?v=2.2.0-551eb680"></script>
 <script src="js/connection.js?v=2.2.0-4a901827"></script>
 <script src="js/user.js?v=2.2.0-17e72ba1"></script>
-<script src="js/alerts.js?v=2.2.0-bc169649"></script>
+<script src="js/alerts.js?v=2.2.0-dac8c20b"></script>
 <script src="js/apikeys.js?v=2.2.0-05674b3f"></script>
 <script src="js/vocab.js?v=2.2.0-817cd543"></script>
 <script src="js/servermessages.js?v=2.2.0-16605ec5"></script>
@@ -5012,7 +5018,7 @@ const APP_VERSION = '2.2.0';
 <script src="js/taskdata.js?v=2.2.0-60e61711"></script>
 <script src="js/household.js?v=2.2.0-79e63791"></script>
 <script src="js/rotation.js?v=2.2.0-ff03d8b7"></script>
-<script src="js/tasks.js?v=2.2.0-f8e77188"></script>
+<script src="js/tasks.js?v=2.2.0-a0cdcc3b"></script>
 <script src="js/smarthome.js?v=2.2.0-5048c28a"></script>
 <script src="js/events.js?v=2.2.0-f2a6850d"></script>
 <script src="js/views.js?v=2.2.0-c13e5173"></script>

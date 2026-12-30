@@ -416,7 +416,7 @@ function evaluateDone(familyId, rec, actorUserId, withChildren) {
         const c = m.id === memberId ? own : allDoneUntilNow(familyId, assignedTo(m.id));
         return { memberId: m.id, allDone: c.allDone, signature: c.signature };
     });
-    return { members: members, memberId: memberId, taskIsOwn: taskIsOwn, own: own, children: children };
+    return { members: members, memberId: memberId, taskIsOwn: taskIsOwn, own: own, children: children, assignedIds: assign.memberIds };
 }
 
 // Send the queued message after the 10 seconds have passed (called from pinn-push.js).
@@ -434,6 +434,7 @@ function notifyDoneDelayed(entry) {
         actorMemberId: ev.memberId,
         task: { id: rec.id, title: rec.getString("title"), stamp: entry.stamp },
         taskIsOwn: ev.taskIsOwn,
+        assignedIds: ev.assignedIds,
         allDone: ev.own.allDone,
         allSignature: ev.own.signature,
         children: ev.children,

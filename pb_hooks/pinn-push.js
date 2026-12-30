@@ -900,6 +900,7 @@ function cleanupOldMessages() {
 // dailySummary (tagesuebersicht): daily overview at summaryTime (uhrzeit)
 // dailyHousehold (tagesHaushalt): include household tasks (rotation/cleaning plan) in the daily overview (default: yes)
 // assignments (zuweisungen):  notice when someone assigns you a task
+// taskDone:                   notice when someone completes a task (Compartir 2.3)
 // allDone (alleErledigt):     notice when someone (not a child) has completed all tasks that are due so far
 // kidTask (kindAufgabe):      notice when a child has completed a task (kids' page or task list)
 // kidAllDone (kindAlle):      notice when a child has completed all tasks
@@ -910,8 +911,8 @@ function cleanupOldMessages() {
 // boardReminder (pwErinnerung): pinboard - reminders attached to a note
 // pantry (vorrat):            pantry - items expire soon (best-before date, pinn-pantry.js)
 // waste (muell):              waste collection - reminder on the day before at wasteTime (muellZeit) (waste calendar, since 1.31)
-const DEFAULT_SETTINGS = { events: true, lead: 30, unassigned: true, dailySummary: true, summaryTime: "07:00", dailyHousehold: true, assignments: true, allDone: true, kidTask: true, kidAllDone: true, animation: true, boardAll: true, boardMe: true, boardReplies: true, boardReminder: true, chat: true, pantry: true, waste: true, wasteTime: "18:00", updates: true };
-const BOOL_SETTINGS = ["events", "unassigned", "dailySummary", "dailyHousehold", "assignments", "allDone", "kidTask", "kidAllDone", "animation", "boardAll", "boardMe", "boardReplies", "boardReminder", "chat", "pantry", "waste", "updates"];
+const DEFAULT_SETTINGS = { events: true, lead: 30, unassigned: true, dailySummary: true, summaryTime: "07:00", dailyHousehold: true, assignments: true, taskDone: true, allDone: true, kidTask: true, kidAllDone: true, animation: true, boardAll: true, boardMe: true, boardReplies: true, boardReminder: true, chat: true, pantry: true, waste: true, wasteTime: "18:00", updates: true };
+const BOOL_SETTINGS = ["events", "unassigned", "dailySummary", "dailyHousehold", "assignments", "taskDone", "allDone", "kidTask", "kidAllDone", "animation", "boardAll", "boardMe", "boardReplies", "boardReminder", "chat", "pantry", "waste", "updates"];
 function normalizeSettings(raw) {
     const src = require(`${__hooks}/pinn-former.js`).toNew("push", (raw && typeof raw === "object" && !Array.isArray(raw)) ? raw : {});
     const s = Object.assign({}, DEFAULT_SETTINGS, src);
@@ -1543,6 +1544,29 @@ function sendChildProgress(familyId, members, child, info) {
     return result;
 }
 
+// "Rui completed a task: Mow the lawn" to the others of the family (Compartir 2.3). One message per person and task: whoever gets the
+// message about a child's task or "all tasks finished" (it names the task as well) does not get this one. Children only hear of tasks that
+// are theirs too, as in the task list.
+function sendTaskDone(ctx, members, actor) {
+    if (!actor || (ctx.children || []).length) return;
+    const key = "pinnTaskDone:" + ctx.task.id + ":" + ctx.task.stamp;
+    if (alreadySent(key)) return;
+    const all = ctx.taskIsOwn && ctx.allDone && !isChildMember(actor);
+    subscribedPeople(ctx.familyId, members).forEach(p => {
+        if (p.userId === ctx.actorUserId || p.memberId === actor.id || !p.settings.taskDone || (all && p.settings.allDone)) return;
+        const m = members.find(x => x.id === p.memberId);
+        if (!m || (isChildMember(m) && (ctx.assignedIds || []).indexOf(m.id) < 0)) return;
+        notifyUser(p.userId, {
+            title: pushText("push.kid.taskDone", { name: actor.name }),
+            text: ctx.task.title,
+            url: "/?task=" + encodeURIComponent(ctx.task.id),
+            tag: "task-done-" + ctx.task.id,
+            notice: false, // the bell already says who ticked it off (pinn-notices.js taskDone)
+        });
+    });
+    markSent(key);
+}
+
 // After ticking off a task in the task list.
 // ctx: { familyId, members, actorUserId, actorMemberId, task: {id, title},
 //        taskIsOwn, allDone, allSignature,           <- for the person ticking off
@@ -1568,8 +1592,9 @@ function notifyTaskDone(ctx) {
             });
         });
 
-        // "All completed" for adults
         const actor = ctx.actorMemberId ? members.find(m => m.id === ctx.actorMemberId) : null;
+        sendTaskDone(ctx, members, actor);
+        // "All completed" for adults
         if (!actor || isChildMember(actor) || !ctx.taskIsOwn || !ctx.allDone) return;
         const key = "pinnAllDone:" + actor.id + ":" + today + ":" + ctx.allSignature;
         if (alreadySent(key)) return;

@@ -1,4 +1,11 @@
 {
+  "help.ch.tasks.quick": "Toque em “+ Tarefa”, escreva o que há a fazer, para quem e para quando.\nHoras, lembrete e notas estão em Mais opções.\nToque no círculo para marcar como concluída; os outros são avisados.\nEditar e Eliminar estão em cada tarefa; Filtrar mostra só as de uma pessoa.\nCasa: divisões, limpezas e contentores.",
+  "help.ch.tasks.detail": "Tarefas::Título, para quem e para quando; horas, lembrete e notas estão em Mais opções. Quando alguém conclui uma tarefa, os outros recebem um aviso (Definições → Notificações). As tarefas criadas offline são enviadas automaticamente mais tarde.\nCasa::Divisões com limpezas em intervalos fixos, com um responsável ou à vez, e contentores com o seu ritmo de recolha. Na véspera de uma recolha é criada uma tarefa.\nTarefas automáticas::Inspeção, troca de pneus, manutenção ou cuidado das plantas aparecem como tarefas, muitas vezes com um botão direto.\nCasa inteligente::Uma tarefa pode ligar um aparelho através dos Atalhos da Apple ou do Home Assistant – ver Definições → Casa e tecnologia.\nSequências e medalhas::Conclua todas as tarefas do dia vários dias seguidos e ganha medalhas – após 3, 7, 30, 100, 200 e 300 dias, após um ano e depois a cada 100 dias. Com complementos também contam a meta de hidratação, os medicamentos e as rotinas das crianças. Ligue e desligue em Definições → Aparência.\nNotificações::Para atribuições, tarefas feitas pelas crianças e no resumo do dia – definir em Definições → Notificações.",
+  "tasks.dueOn": "Para quando",
+  "tasks.assignedTo": "Para quem",
+  "tasks.markDone": "Marcar como concluída",
+  "tasks.tabTasks": "Tarefas",
+  "tasks.tabHousehold": "Casa",
   "account.profiles.you": "(eu)",
   "home.aiFailedEnterSelf": "IA: {msg} – introduza a leitura manualmente.",
   "loc.familySeesLiveDuration": "A família vê a sua localização em direto no mapa – com duração, termina sozinho.",

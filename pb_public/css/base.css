@@ -358,7 +358,6 @@ header,
 .border-ink\/10, .border-ink\/15 { border-color: rgba(37,35,31,0.08) !important; }
 html.dark .border-ink\/10, html.dark .border-ink\/15 { border-color: rgba(255,255,255,0.08) !important; }
 
-.task-is-done { opacity: 0.92; background: rgba(37,35,31,0.03) !important; }
 /* Empty pages (emptyStateFill, js/members.js) */
 .empty-state { max-width: 24rem; margin: 1.5rem auto; padding: 1.75rem 1.25rem; text-align: center; font-style: normal; border: 1px dashed rgba(37,35,31,0.2); border-radius: 1rem; }
 .empty-state > span { display: grid; justify-items: center; font-size: 2.4rem; line-height: 1.2; }
@@ -370,4 +369,4 @@ html.dark .empty-state b { color: #EDEAE2; }
 /* Compartir: the round tick and the small text buttons can be hit with a finger or an unsteady mouse - the area grows, the look stays */
 .task-toggle-done { position: relative; }
 .task-toggle-done::after { content: ''; position: absolute; inset: -12px; }
-.pa-tile-open, .fund-sub, .edit-task, .del-task, .chat-task { min-height: 24px; min-width: 24px; }
+.pa-tile-open, .fund-sub { min-height: 24px; min-width: 24px; }

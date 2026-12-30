@@ -2,7 +2,7 @@
    Part of the app code that used to be a single block in index.html. Classic script, no build step:
    it is loaded right after the inline script of index.html and before the other files in js/
    (the load order is listed at the bottom of index.html and in pinn-setup.sh).
-   Contents: the task list (renderTasks – sorting, counter, missed count, smart-home start buttons, shopping and input
+   Contents: the task list (renderTasks – groups overdue / today / later / done, filter by person, missed count, smart-home start buttons, shopping and input
    tasks), checking off (toggleTaskDone – queue, planned shopping → Finance, celebration animation, "On check-off"
    smart-home action), the "all tasks done" celebration and the task popup (openTaskModal, openEditTaskModal, saving –
    also offline). Two old variants for the Apple tasks calendar are kept commented out.
@@ -15,7 +15,6 @@ function renderTasks() {
   updateAppBadge();
   const list = document.getElementById('taskList');
   const empty = document.getElementById('emptyTasks');
-  const count = document.getElementById('taskCount');
   list.innerHTML = '';
 
   const taskItems = deriveTasks();
@@ -33,7 +32,7 @@ function renderTasks() {
     const ad = a.dueDate ? a.dueDate + 'T' + (a.fromTime || '23:59') : '9999';
     const bd = b.dueDate ? b.dueDate + 'T' + (b.fromTime || '23:59') : '9999';
     return ad.localeCompare(bd);
-  }).sort((a, b) => memberFilterSortWeight(a) - memberFilterSortWeight(b));
+  });
 
   /* COMMENTED OUT (tasks calendar):
   if (!appleCalendar.taskCalendarName) {
@@ -44,22 +43,25 @@ function renderTasks() {
   }
   */
   if (!taskRecordsLoaded) {
-    count.textContent = '';
     empty.textContent = tk('tasks.loading');
     empty.classList.remove('hidden');
     return;
   }
-  // Counter: done / all displayed tasks (e.g. 3/8)
-  const doneCount = visibleItems.filter(t => t.done).length;
-  count.textContent = visibleItems.length ? `${doneCount}/${visibleItems.length}` : '';
-  empty.textContent = tk('tasks.empty');
-  empty.classList.toggle('hidden', visibleItems.length > 0);
+  // Filter by person: only their tasks
+  const shown = sorted.filter(matchesActiveMemberFilter);
+  empty.textContent = tk(sorted.length ? 'tasks.emptyFilter' : 'tasks.empty');
+  empty.classList.toggle('hidden', shown.length > 0);
+  taskFilterButton();
 
-  sorted.forEach(task => {
+  const today = isoDate(new Date()), boxes = {};
+  shown.forEach(task => {
+    const late = !task.done && !!task.dueDate && task.dueDate < today;
+    const group = task.done ? 'done' : late ? 'overdue' : task.dueDate === today ? 'today' : 'later';
+    if (!boxes[group]) {
+      list.insertAdjacentHTML('beforeend', `<h3 class="task-group${late ? ' is-late' : ''}">${escapeHtml(group === 'today' ? tk('common.today') : tk('tasks.group.' + group))}</h3><div class="task-box"></div>`);
+      boxes[group] = list.lastElementChild;
+    }
     const assignees = assigneesForTask(task);
-    const barSegments = assignees.length
-      ? assignees.map(m => `<span class="flex-1" style="background:${m.color}"></span>`).join('')
-      : `<span class="flex-1 bg-ink/15"></span>`;
     const notesDisplay = stripAssignedLine(task.description);
     // How often a household task was not done before - as a separate field at the bottom right.
     const missCount = task.missed || 0;
@@ -74,33 +76,27 @@ function renderTasks() {
     const taskPlan = shoppingPlanForTask(task.id);
     const opensShopping = !taskAct && !!(taskPlan && taskPlan.listIds.some(id => getShoppingList(id)) && isViewAllowed('lists'));
     const card = document.createElement('div');
-    card.className = 'rounded-xl border border-ink/10 bg-white overflow-hidden fade-in flex' + (opensShopping || taskAct ? ' task-card-shopping' : '') + (task.done ? ' task-is-done' : '') + (matchesActiveMemberFilter(task) ? '' : ' opacity-30');
+    card.className = 'task-row' + (opensShopping || taskAct ? ' task-card-shopping' : '') + (task.done ? ' task-is-done' : '');
+    const when = [taskDayLabel(task.dueDate), task.hasTimeWindow ? tk('cal.timeRange', { from: task.fromTime, to: task.toTime }) : ''].filter(Boolean).join(', ');
     card.innerHTML = `
-      <div class="w-1.5 shrink-0 flex flex-col">${barSegments}</div>
-      <div class="flex-1 min-w-0 px-3 py-2.5">
-        <div class="flex items-start justify-between gap-2">
-          <button class="task-toggle-done shrink-0 w-5 h-5 rounded-full border-2 mt-0.5 ${task.done ? 'bg-pine border-pine' : 'border-ink/25'}" data-id="${task.id}" aria-label="${escapeHtml(tk('tasks.markDone'))}"></button>
-          <div class="flex-1 min-w-0">
-            <div class="font-head text-base truncate ${task.done ? 'line-through' : ''}">${escapeHtml(displayTitle)}</div>
-            ${notesDisplay ? `<div class="text-xs text-ink/60 mt-0.5 whitespace-pre-line">${escapeHtml(localizeNotes(notesDisplay))}</div>` : ''}
-            ${shoppingPlanBadgeHtml(task)}
-            ${smartAuto ? `<div class="text-[11px] text-ink/50 mt-1.5">${escapeHtml(tk('tasks.autoStarts', { icon: smartAuto.device.icon, action: smartAuto.action.label, time: smartAuto.time }))}</div>` : ''}
-            ${taskAct ? `<div class="flex flex-wrap gap-1.5 mt-2"><button type="button" class="task-act-btn sh-run">${escapeHtml(taskAct.label)}</button></div>` : ''}
-            ${smartStart.length ? `<div class="flex flex-wrap gap-1.5 mt-2">${smartStart.map(x => `<button type="button" class="smart-run-btn sh-run" data-action="${escapeHtml(x.action.id)}">▶ ${escapeHtml(x.device.icon)} ${escapeHtml(x.action.label)}</button>`).join('')}</div>` : ''}
-            <div class="text-[11px] text-ink/40 mt-1.5">
-              ${assignees.map(m => escapeHtml(memberLabel(m))).join(', ') || escapeHtml(tk('tasks.unassigned'))}
-            </div>
-            ${task.dueDate ? `<div class="text-[11px] text-ink/50 font-medium">${escapeHtml(tk('tasks.due', { date: task.hasTimeWindow ? fmtDateTime(task.dueDate, null) + ', ' + tk('cal.timeRange', { from: task.fromTime, to: task.toTime }) : fmtDateTime(task.dueDate, null) }))}</div>` : ''}
-            ${task.remindAt && !task.done ? `<div class="text-[11px] text-ink/45">${escapeHtml(tk('tasks.remindAt', { time: task.remindAt }))}</div>` : ''}
-            ${task.pending && outboxBlocked ? `<div class="text-[10px] text-mustard font-medium mt-0.5">${PENDING_MARK}${escapeHtml(tk('tasks.pendingSync'))}</div>` : ''}
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            ${(!task.pending && typeof paCanShare === 'function' && paCanShare()) ? `<button class="chat-task text-ink/30 hover:text-pine text-xs" data-id="${task.id}" aria-label="${escapeHtml(tk('chat.discuss'))}" title="${escapeHtml(tk('chat.discuss'))}">💬</button>` : ''}
-            <button class="edit-task text-ink/30 hover:text-pine text-xs" data-id="${task.id}">${escapeHtml(tk('common.edit'))}</button>
-            <button class="del-task text-ink/30 hover:text-red-500 text-xs" data-id="${task.id}">×</button>
-          </div>
-        </div>
-        ${missCount > 0 ? `<div class="flex justify-end mt-1.5"><span class="px-2.5 py-1 rounded-lg border border-ink/15 text-[11px] text-ink/60">${escapeHtml(tk('tasks.missed', { n: missCount }))}</span></div>` : ''}
+      <button type="button" class="task-toggle-done" data-id="${task.id}" aria-pressed="${!!task.done}" aria-label="${escapeHtml(tk('tasks.markDone') + ': ' + displayTitle)}"></button>
+      <div class="task-main">
+        <div class="task-title">${escapeHtml(displayTitle)}</div>
+        ${when ? `<div class="task-sub${late ? ' is-late' : ''}">${escapeHtml(when)}</div>` : ''}
+        ${notesDisplay ? `<div class="task-sub whitespace-pre-line">${escapeHtml(localizeNotes(notesDisplay))}</div>` : ''}
+        ${shoppingPlanBadgeHtml(task)}
+        ${smartAuto ? `<div class="task-sub">${escapeHtml(tk('tasks.autoStarts', { icon: smartAuto.device.icon, action: smartAuto.action.label, time: smartAuto.time }))}</div>` : ''}
+        ${taskAct ? `<div class="flex flex-wrap gap-1.5 mt-2"><button type="button" class="task-act-btn sh-run">${escapeHtml(taskAct.label)}</button></div>` : ''}
+        ${smartStart.length ? `<div class="flex flex-wrap gap-1.5 mt-2">${smartStart.map(x => `<button type="button" class="smart-run-btn sh-run" data-action="${escapeHtml(x.action.id)}">▶ ${escapeHtml(x.device.icon)} ${escapeHtml(x.action.label)}</button>`).join('')}</div>` : ''}
+        ${task.remindAt && !task.done ? `<div class="task-sub">${escapeHtml(tk('tasks.remindAt', { time: task.remindAt }))}</div>` : ''}
+        ${missCount > 0 ? `<div class="task-sub">${escapeHtml(tk('tasks.missed', { n: missCount }))}</div>` : ''}
+        ${task.pending && outboxBlocked ? `<div class="task-sub">${PENDING_MARK}${escapeHtml(tk('tasks.pendingSync'))}</div>` : ''}
+      </div>
+      <div class="task-who">${assignees.length > 1 && assignees.length === members.length ? escapeHtml(tk('tasks.everyone')) : assignees.map(m => `<span><i style="background:${escapeHtml(m.color || '#9A9A92')}"></i>${escapeHtml(memberLabel(m))}</span>`).join('')}</div>
+      <div class="task-btns">
+        ${(!task.pending && typeof paCanShare === 'function' && paCanShare()) ? `<button type="button" class="chat-task" data-id="${task.id}" aria-label="${escapeHtml(tk('chat.discuss'))}" title="${escapeHtml(tk('chat.discuss'))}">💬</button>` : ''}
+        <button type="button" class="edit-task" data-id="${task.id}" aria-label="${escapeHtml(tk('common.edit') + ': ' + displayTitle)}">${escapeHtml(tk('common.edit'))}</button>
+        <button type="button" class="del-task" data-id="${task.id}" aria-label="${escapeHtml(tk('common.delete') + ': ' + displayTitle)}">${escapeHtml(tk('common.delete'))}</button>
       </div>
     `;
     if (pendingTaskToggles.has(task.id)) {
@@ -137,9 +133,30 @@ function renderTasks() {
       await flushOutbox();
       notifyIfQueuedOffline();
     });
-    list.appendChild(card);
+    boxes[group].appendChild(card);
   });
 }
+// "Yesterday", "Today", "Tomorrow", otherwise the weekday with the date (the year only if it is another one)
+function taskDayLabel(iso) {
+  if (!iso) return '';
+  const day = new Date(iso + 'T12:00:00'), now = new Date(isoDate(new Date()) + 'T12:00:00'), diff = Math.round((day - now) / 864e5);
+  const text = Math.abs(diff) <= 1 ? new Intl.RelativeTimeFormat(sysLocale(), { numeric: 'auto' }).format(diff, 'day')
+    : day.toLocaleDateString(sysLocale(), Math.abs(diff) > 300 ? { day: 'numeric', month: 'long', year: 'numeric' } : { weekday: 'long', day: 'numeric', month: 'long' });
+  return text.charAt(0).toLocaleUpperCase(sysLocale()) + text.slice(1);
+}
+// The button "Filter" shows the people; it stays open while somebody is chosen, so nobody wonders where the other tasks are
+let taskFilterOpen = false;
+function taskFilterButton() {
+  const btn = document.getElementById('taskFilterBtn'), n = activeMemberFilter.size, open = taskFilterOpen || n > 0;
+  btn.classList.toggle('hidden', members.length < 2 && !n);
+  btn.textContent = tk('shop.filter.button') + (n ? ` (${n})` : '');
+  btn.setAttribute('aria-expanded', String(open));
+  document.getElementById('memberChipsTasks').classList.toggle('hidden', !open);
+}
+document.getElementById('taskFilterBtn').addEventListener('click', () => {
+  taskFilterOpen = document.getElementById('memberChipsTasks').classList.contains('hidden');
+  if (!taskFilterOpen && activeMemberFilter.size) { activeMemberFilter.clear(); renderMemberChips(); renderCalendar(); renderTasks(); } else taskFilterButton();
+});
 
 // Builds the assignment line from the chosen people (as for events; language of the app since 1.185.1).
 function buildAssignedNotes(baseNotes, assigneeIds) {
@@ -347,6 +364,7 @@ function openTaskModal() {
   if (childLockActive() && currentMember()) pendingTaskAssignees = [currentMember().id];
   renderTaskAssigneeOptions();
   taskRemindLoad('taskRemindPicker', 'task', '');
+  document.getElementById('taskMore').open = false;
 
   // COMMENTED OUT (tasks calendar): the notice "no tasks calendar" is no longer needed.
   document.getElementById('taskNoListHint').classList.add('hidden');
@@ -394,6 +412,7 @@ function openEditTaskModal(task) {
   pendingTaskAssignees = assigneeIdsFromNotes(a.notes);
   renderTaskAssigneeOptions();
   taskRemindLoad('taskRemindPicker', 'task', a.remindAt || '');
+  document.getElementById('taskMore').open = hasTimeWindow || !!a.remindAt || !!stripAssignedLine(a.notes);   // nothing that is set stays hidden
   // Planned shopping: show the choice of shopping lists as well and make it changeable
   const plan = shoppingPlanForTask(a.id);
   setTaskShoppingMode(!!plan, plan ? plan.listIds.filter(id => getShoppingList(id)) : []);
@@ -413,7 +432,7 @@ document.getElementById('taskDoneBtn').addEventListener('click', async () => {
 
 document.getElementById('saveTask').addEventListener('click', async () => {
   const title = document.getElementById('taskTitleInput').value.trim();
-  if (!title) return;
+  if (!title) { document.getElementById('taskTitleInput').focus(); return; }
   // Child lock: your own person always stays assigned, otherwise the task would be invisible afterwards
   if (childLockActive() && currentMember() && !pendingTaskAssignees.includes(TASK_ALL) && !pendingTaskAssignees.includes(currentMember().id)) {
     pendingTaskAssignees = [...pendingTaskAssignees, currentMember().id];
