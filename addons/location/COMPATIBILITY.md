@@ -12,6 +12,8 @@ What stays in the core: the **SOS** (`pb_hooks/sos.pb.js` + `pinn-sos.js`, butto
 (`famCreateMap` in `js/family.js`, tiles and address search: `pb_hooks/map.pb.js` + `pinn-map.js`, same addresses as before) and the stacking
 of the notices at the top (`hwLayout`, `hwBannerOffset` in `js/notices.js`).
 
+Version 2.0.1 needs **2.3.0 or newer** (`minCore`): it is released together with that version, so an older server does not install it.
+
 ## Own files
 
 | File | Purpose |

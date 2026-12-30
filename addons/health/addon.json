@@ -1,7 +1,7 @@
 {
   "id": "health",
   "version": "2.1.0",
-  "minCore": "2.0.4",
+  "minCore": "2.3.0",
   "former": {
     "id": "gesundheit",
     "collections": [

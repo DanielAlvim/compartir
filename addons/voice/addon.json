@@ -1,7 +1,7 @@
 {
   "id": "voice",
   "version": "2.0.2",
-  "minCore": "2.0.3",
+  "minCore": "2.3.0",
   "former": {
     "id": "sprache",
     "collections": [

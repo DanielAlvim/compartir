@@ -1,7 +1,7 @@
 {
   "id": "library",
   "version": "1.0.2",
-  "minCore": "2.2.0",
+  "minCore": "2.3.0",
   "icon": "📚",
   "name": {
     "de": "Library",

@@ -6,6 +6,8 @@ Until pinn. 1.173 Vehicles was part of the core; from pinn. 1.174.0 it was the a
 It changes no file of pinn. If a pinn. change touches one of the points below, the add-on must be adapted in the same step (new add-on
 version, `node .github/scripts/check-addons.js --write`).
 
+Version 2.0.1 needs **2.3.0 or newer** (`minCore`): it is released together with that version, so an older server does not install it.
+
 ## Own files
 
 | File | Purpose |

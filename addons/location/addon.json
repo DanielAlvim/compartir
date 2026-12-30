@@ -1,7 +1,7 @@
 {
   "id": "location",
   "version": "2.0.1",
-  "minCore": "2.0.4",
+  "minCore": "2.3.0",
   "former": {
     "id": "ortung",
     "collections": [

@@ -24,6 +24,20 @@
    ========================================================== */
 const PINN_CHANGELOG = [
   {
+    // Compartir: in Portuguese for everybody, so there is no English text for it (i18n/versionlog.en.js)
+    v: '2.3', date: '30.12.2026', title: 'Menu com fotografias, voz e páginas mais simples',
+    points: [
+      ['new', 'Menu simples com fotografias, no lugar da barra e do menu lateral. A porta leva sempre de volta ao Menu.'],
+      ['new', 'Adicionar por voz: toque no microfone, diga o que quer e confirme antes de guardar.'],
+      ['new', 'Saúde: registo da glicemia, com histórico e gráfico. Só a própria pessoa vê, a não ser que escolha partilhar.'],
+      ['new', 'SOS: mensagem SMS preparada com a localização aproximada.'],
+      ['info', 'Calendário: a vista do mês mostra 3 acontecimentos por dia.'],
+      ['info', 'Tarefas, Casa, Viaturas, Despensa e Receitas mais simples, com botões maiores. A família é avisada quando uma tarefa fica concluída.'],
+      ['info', 'A página Documentos saiu. Os documentos já guardados mantêm-se e vão na exportação.'],
+      ['fix', 'Chat, exportação e fuso horário corrigidos.'],
+    ],
+  },
+  {
     v: '2.2', date: '25.12.2026', title: 'Home Assistant als Hausbild, Kategorien je Laden',
     points: [
       ['new', 'Home Assistant 2.1.0: Über den Räumen steht jetzt dein Haus. Fenster leuchten mit dem Licht, Tür, Garage, Rollläden und Roboter bewegen sich mit, Tag, Nacht und Wetter stimmen. Antippen öffnet den Raum oder das Gerät.'],

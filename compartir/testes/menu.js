@@ -32,7 +32,7 @@ const ORDER = "[...document.querySelectorAll('#menuGrid .menu-tile')].filter(b=>
       const list = await p.eval(ORDER);
       ok(list[0] === 'sos', t('SOS é o primeiro botão'), list);
       ok(['tasks', 'lists', 'calendar', 'chat', 'board', 'pantry', 'recipes', 'finance', 'home', 'vehicles', 'health', 'family'].every(v => list.includes(v)), t('todas as páginas têm botão'), list);
-      ok(await p.eval("[...document.querySelectorAll('#menuGrid img')].every(i=>i.naturalWidth>0)"), t('todas as fotografias abrem'));
+      ok(await p.until("[...document.querySelectorAll('#menuGrid img')].every(i=>i.naturalWidth>0)", 10000), t('todas as fotografias abrem'));
       ok(await p.eval("document.documentElement.scrollWidth<=innerWidth"), t('nada sai do ecrã'));
       const cut = await p.eval("[...document.querySelectorAll('#menuGrid .nav-label,#menuGrid .pa-nav-label')].filter(e=>e.offsetWidth&&(e.scrollWidth>e.clientWidth+1||e.scrollHeight>e.clientHeight+1)).map(e=>e.textContent)");
       ok(!cut.length, t('nenhum nome cortado'), cut);

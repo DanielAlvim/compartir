@@ -114,7 +114,7 @@
       "id": "board",
       "version": "2.0.1",
       "tag": "addon-board-2.0.1",
-      "minCore": "2.0.4",
+      "minCore": "2.3.0",
       "icon": "📌",
       "name": {
         "de": "Pinnwand",
@@ -162,14 +162,14 @@
         "fi": "Lappuja, listoja, kuvia, kyselyjä, kiitoslappuja ja laskureita koko perheelle – muistutuksin, arkistolla ja yleiskatsauksen ruudulla.",
         "hu": "Cetlik, listák, fotók, szavazások, köszönőcetlik és visszaszámlálók az egész családnak – emlékeztetőkkel, archívummal és csempével az áttekintésben."
       },
-      "sha256": "c0afb874c9af4b333170ac48a2b8a9f6c4fa0cb2966566c686d2ef8498521286",
+      "sha256": "1b9afa01eb40c31b318aee543e023d5791f52167f6e9f69d1f53bdbdd71bc7c2",
       "former": "pinnwand"
     },
     {
       "id": "chat",
       "version": "2.0.2",
       "tag": "addon-chat-2.0.2",
-      "minCore": "2.0.3",
+      "minCore": "2.3.0",
       "icon": "💬",
       "name": {
         "de": "Chat",
@@ -217,13 +217,13 @@
         "fi": "Perheen chat päästä päähän -salauksella: ryhmät, kuvat ja videot, ääniviestit, sijainnit, kyselyt ja ”keskustele chatissa”.",
         "hu": "Végpontok közötti titkosítású családi csevegés: csoportok, fotók és videók, hangüzenetek, helyek, szavazások és „beszéljük meg a csevegésben”."
       },
-      "sha256": "6c2b8969c18b5c3cfb5592e0d1c1bb6c17483b4e539fa03bfc3ac50e86e73f29"
+      "sha256": "d113c8b2208c248a32db9beaf0a7f839f4530c2bbf84e39b35baba477d63c7c0"
     },
     {
       "id": "health",
       "version": "2.1.0",
       "tag": "addon-health-2.1.0",
-      "minCore": "2.0.4",
+      "minCore": "2.3.0",
       "icon": "❤️",
       "name": {
         "de": "Gesundheit",
@@ -271,14 +271,14 @@
         "fi": "Terveyssivu jokaiselle: juominen, lääkkeet varastoineen, rokotukset, lääkäriajat, tarkastukset ja muuta – pikakuvakkeilla ja push-muistutuksilla. Hätäkortti säilyy aina.",
         "hu": "Egészségoldal mindenkinek: folyadékbevitel, gyógyszerek készlettel, oltások, orvosi időpontok, szűrések és még több – gyorsgombokkal és push-emlékeztetőkkel. A segélykártya mindig megmarad."
       },
-      "sha256": "119fd45ed9a822795bbe9157d0a3718a4703015470866fa8a591f8b898ffb8a4",
+      "sha256": "ff604dd208af7f43c2e3696bbfe77ebc2513b2d5c8ed6914354ec053fd4fc28e",
       "former": "gesundheit"
     },
     {
       "id": "home",
       "version": "2.0.1",
       "tag": "addon-home-2.0.1",
-      "minCore": "2.0.4",
+      "minCore": "2.3.0",
       "icon": "🏡",
       "name": {
         "de": "Zuhause",
@@ -326,7 +326,7 @@
         "fi": "Asunto tai talo – vuokralla, omistuksessa tai vuokrattuna: viat, kulut ja remontit, mittarilukemat ennusteineen, huoltosuunnitelma, puutarha ja kasvit ja avaimet.",
         "hu": "Lakás vagy ház – bérelt, saját vagy kiadott: hibák, költségek és felújítás, mérőállások előrejelzéssel, karbantartási terv, kert és növények és kulcsok."
       },
-      "sha256": "dba0dd74c31a19119199366f9b6a7f71754234321b6f6af8fbd5f3fe44591cd9",
+      "sha256": "01b2f6951df127830a9c76d4c33ced9fd01e76021ed71ca121af0b3868acb51a",
       "former": "zuhause"
     },
     {
@@ -497,7 +497,7 @@
       "id": "library",
       "version": "1.0.2",
       "tag": "addon-library-1.0.2",
-      "minCore": "2.2.0",
+      "minCore": "2.3.0",
       "icon": "📚",
       "name": {
         "de": "Library",
@@ -545,13 +545,13 @@
         "fi": "Prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest.",
         "hu": "Prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest."
       },
-      "sha256": "0af402dceda1770416ab11fcf558e5ad398152750203d272bf2c2ab4b6f2b99e"
+      "sha256": "fa04fb6b0cdcac2105e552eb7ef413160d1a0b376be8bb9547db9e1f14d525fd"
     },
     {
       "id": "location",
       "version": "2.0.1",
       "tag": "addon-location-2.0.1",
-      "minCore": "2.0.4",
+      "minCore": "2.3.0",
       "icon": "📍",
       "name": {
         "de": "Ortung",
@@ -599,14 +599,14 @@
         "fi": "Perhekartta reaaliaikaisilla sijainneilla, paikat push-ilmoituksella saapuessa ja lähtiessä, ”Olen matkalla kotiin”, ”Missä olet?”, kaupat osoitteineen ja GPS-paikantimet – SOS jää pinn.iin.",
         "hu": "Családi térkép élő helyzettel, helyek push-értesítéssel érkezéskor és távozáskor, „Úton vagyok haza”, „Hol vagy?”, címmel ellátott boltok és GPS-nyomkövetők – az SOS a Compartir-ben marad."
       },
-      "sha256": "84cb1520d30d89f8936c2aff75d77086e0678fecaa9a8411f96a8a80e96a22a3",
+      "sha256": "812e1a5fee6e1df7e3e13825cb28dab98a10513901916e21986fe4bafb1d5d98",
       "former": "ortung"
     },
     {
       "id": "pets",
       "version": "2.0.1",
       "tag": "addon-pets-2.0.1",
-      "minCore": "2.0.4",
+      "minCore": "2.3.0",
       "icon": "🐾",
       "name": {
         "de": "Haustiere",
@@ -654,7 +654,7 @@
         "fi": "Lemmikkiprofiilit ruokinnalla, ulkoilulla, rokotuksilla ja hoidolla, päiväkirjalla, vuorolistalla, painolla, ruoka-automaatilla, hoitajan lapulla ja kadonnut-julisteella – push-muistutuksin.",
         "hu": "Kisállatprofilok etetéssel, sétával, oltásokkal és gondozással, naplóval, beosztással, testsúllyal, etetőautomatával, gondozói cetlivel és eltűnési plakáttal – push-emlékeztetőkkel."
       },
-      "sha256": "364c56fc1c169c17d410f1a292dcf5f0666364a1333030aa92bd4d8dec430d90",
+      "sha256": "56b9364de634232c7b60214ca81f06aa907fbddf412580e0833c5c99fc711efc",
       "former": "haustiere"
     },
     {
@@ -936,7 +936,7 @@
       "id": "vehicles",
       "version": "2.0.1",
       "tag": "addon-vehicles-2.0.1",
-      "minCore": "2.0.4",
+      "minCore": "2.3.0",
       "icon": "🚗",
       "name": {
         "de": "Fahrzeuge",
@@ -984,14 +984,14 @@
         "fi": "Autot, moottoripyörät, matkailuautot, perävaunut ja polkupyörät: tankkaus ja lataus, korjaamo, renkaat, katsastus ja huolto, kulutase, laskurit ja automaattiset tehtävät.",
         "hu": "Autók, motorok, lakóautók, utánfutók és kerékpárok: tankolás és töltés, szerviz, gumik, műszaki vizsga és karbantartás, költségmérleg, kalkulátorok és automatikus feladatok."
       },
-      "sha256": "3d8cb2b1e872159f2b664fa34a30410a6d8fd2e72d565c8f95da829814ba6059",
+      "sha256": "ebed0f534319d7e8dec79ed7ac85d3bff619b7b3b176673ea380c36a575e193e",
       "former": "fahrzeuge"
     },
     {
       "id": "voice",
       "version": "2.0.2",
       "tag": "addon-voice-2.0.2",
-      "minCore": "2.0.3",
+      "minCore": "2.3.0",
       "icon": "🎙️",
       "name": {
         "de": "Sprache & Widgets",
@@ -1039,14 +1039,14 @@
         "fi": "Siri- ja Android-pikakomennot (”maito ostoslistalle”), widgetit iPhonelle ja Androidille sekä Apple Watch – henkilökohtaisen linkin kautta.",
         "hu": "Siri- és Android-parancsok („tej a bevásárlólistára”), widgetek iPhone-ra és Androidra, valamint Apple Watch – személyes linken keresztül."
       },
-      "sha256": "b33a62aded33f27365fe9bdf6667b2757944d3470d2c8034d3de997bf0e3edf2",
+      "sha256": "51832008b8cf23807cdd39e1ecdd7c4ffb5c8196575b241f94cf508fded4082e",
       "former": "sprache"
     },
     {
       "id": "wins",
       "version": "1.0.2",
       "tag": "addon-wins-1.0.2",
-      "minCore": "2.2.0",
+      "minCore": "2.3.0",
       "icon": "🌱",
       "name": {
         "de": "Little Wins",
@@ -1094,7 +1094,7 @@
         "fi": "A private place for small everyday wins: a garden that grows over the year, totals and past wins to remember.",
         "hu": "A private place for small everyday wins: a garden that grows over the year, totals and past wins to remember."
       },
-      "sha256": "ddff45240262d352c8035d9b1c62fe476f764437405084fbb66b625e0887d708"
+      "sha256": "2069c5f328e8a2cb202a311842b0ca212fe0cc151ab68cdff00ce96b74ba0f52"
     }
   ]
 }

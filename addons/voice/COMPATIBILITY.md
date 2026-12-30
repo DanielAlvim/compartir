@@ -6,6 +6,8 @@ manifest names the former ID and collection (`"former": { "id": "sprache", "coll
 { "benutzer": "profile", "familie": "family" }]] }`): pinn. replaces an installed `sprache` by it on its own and renames the collection –
 every personal link stays valid.
 
+Version 2.0.2 needs **2.3.0 or newer** (`minCore`): it is released together with that version, so an older server does not install it.
+
 ## Public API – never break it
 Siri shortcuts, Android "HTTP Shortcuts", Scriptable widgets and home automations of the users call these addresses; the ones of version 1.x
 stay for good and answer in their former form:

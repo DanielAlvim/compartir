@@ -9,6 +9,8 @@ touches one of the points below, the add-on must be adapted in the same step (ne
 
 Since 2.0.2: two devices of one person that open the chat for the first time at once - the slower one asks for the recovery code.
 
+Version 2.0.2 needs **2.3.0 or newer** (`minCore`): it is released together with that version, so an older server does not install it.
+
 ## Own files
 
 | File | Purpose |
