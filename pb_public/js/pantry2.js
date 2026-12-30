@@ -62,12 +62,6 @@ function pantryShortDate(iso) {
   const [y, m, d] = iso.split('-').map(Number);
   return new Date(y, m - 1, d).toLocaleDateString(sysLocale(), { day: '2-digit', month: '2-digit' });
 }
-function pantryExpiryPillHtml(p) {
-  const d = pantryExpiryDays(p);
-  if (d === null || d > pantrySettings.mhdDays) return '';
-  const cls = d < 0 ? 'pantry-exp-bad' : 'pantry-exp-soon';
-  return `<span class="pantry-exp-pill ${cls} shrink-0">⏳ ${escapeHtml(pantryExpiryLabel(d))}</span>`;
-}
 // The earlier date wins (several packs); if nothing was left, the new date applies
 function pantryMergeBestBefore(p, iso) {
   if (!pantryIsoValid(iso)) return (pantryNum(p.qty) || 0) > 0 ? (p.bestBefore || '') : '';
@@ -1138,7 +1132,6 @@ document.getElementById('openPantryScanBtn').addEventListener('click', openPantr
 document.getElementById('openPantryCookBtn').addEventListener('click', () => openPantryCook());
 document.getElementById('openRecipeCookBtn').addEventListener('click', () => openPantryCook());
 document.getElementById('recipeCookAllBtn').addEventListener('click', () => openPantryCook());
-document.getElementById('pantryExpCookBtn').addEventListener('click', () => openPantryCook({ expiring: true }));
 document.getElementById('pantryExpToggle').addEventListener('click', () => { pantryOnlyExpiring = !pantryOnlyExpiring; renderPantry(); });
 document.getElementById('pantryBestBeforeClear').addEventListener('click', () => { document.getElementById('pantryBestBeforeInput').value = ''; });
 document.getElementById('pantryScanClose').addEventListener('click', closePantryScan);

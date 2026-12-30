@@ -318,18 +318,18 @@ body.mobile-mode #prevPeriod, body.mobile-mode #nextPeriod { width: 2.5rem; heig
 body.mobile-mode #todayBtn, body.mobile-mode #calendarModeToggle .mode-btn { height: 2.5rem; }
 body.mobile-mode #memberChips, body.mobile-mode #memberChipsTasks { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 3px; margin: -3px; }
 body.mobile-mode #memberChips > button, body.mobile-mode #memberChipsTasks > button { min-height: 2.5rem; padding-left: 0.4rem; flex-shrink: 0; }
-body.mobile-mode div:has(> #pantryLocationFilter) { flex-wrap: wrap; }
 body.mobile-mode #appShell > header ~ * select.min-w-0.flex-1 { flex-basis: 40%; }
 body.mobile-mode div:has(> .pantry-group-btn) { flex: 1 0 100%; }
 body.mobile-mode .pantry-group-btn { flex: 1; }
 
 /* ---------- Tasks page (since 2.3.0): groups, rows with Edit and Delete, filter, button at the bottom right ---------- */
-#taskSection { position: relative; }
+:is(#taskSection, #pantrySection, #recipeSection) { position: relative; }
 #taskSection #taskKindTabsMain { margin-left: 0; }
 .task-scroll { padding-bottom: 6.5rem; }
 body.mobile-mode #memberChipsTasks { margin-top: 8px; }
 .task-filter-btn { margin-left: auto; min-height: 44px; padding: 0 16px; border: 1px solid currentColor; border-radius: 10px; background: #fff; color: var(--c-pine); font-weight: 600; font-size: 0.9375rem; }
 .task-fab { position: absolute; right: 16px; bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); z-index: 5; display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 0 20px; border-radius: 14px; background: var(--c-pine); color: #fff; font-weight: 600; font-size: 1rem; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
+.task-fab.hidden, #recipeListContainer.hidden ~ .task-fab { display: none; }
 .task-fab [aria-hidden] { font-size: 1.5rem; font-weight: 400; line-height: 1; }
 .task-group { margin: 18px 0 8px; font-weight: 600; font-size: 0.9375rem; color: #51646A; }
 .task-group:first-child { margin-top: 0; }
@@ -356,6 +356,42 @@ body.mobile-mode #memberChipsTasks { margin-top: 8px; }
 .task-more summary::-webkit-details-marker { display: none; }
 .task-more summary::after { content: "›"; font-size: 1.25rem; transform: rotate(90deg); }
 .task-more[open] summary::after { transform: rotate(-90deg); }
+/* ---------- Pantry and recipes (since 2.3.0): the same search row, filter, groups and rows as the tasks ---------- */
+:is(#pantrySearchInput, #recipeSearchInput) { min-height: 44px; }
+.page-filters :is(button, select) { min-height: 44px; font-size: 0.875rem; }
+.page-filters .pantry-group-btn { min-height: 40px; padding: 0 8px; }
+.page-top { margin-bottom: 16px; }
+.page-top > :first-child:not(.hidden) { margin-bottom: 8px; }
+.page-filters > :first-child { margin-top: 0; }
+.page-tool { flex-shrink: 0; display: flex; align-items: center; justify-content: center; gap: 6px; min-width: 44px; min-height: 44px; padding: 4px 10px; border: 1px solid #D9E0E1; border-radius: 10px; background: #fff; color: #51646A; font-weight: 600; font-size: 0.875rem; line-height: 1.2; }
+.page-tool svg { flex-shrink: 0; }
+.page-tool.is-wide { flex: 0 1 auto; }
+body.mobile-mode .page-tool.is-wide { flex: 1 1 0; min-width: 0; }
+.recipe-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+.recipe-tools .recipe-source-btn { min-height: 36px; font-size: 0.875rem; }
+.item-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0 8px; padding: 4px 8px 4px 0; }
+@media (max-width: 359px) { .page-tool.is-wide :is(svg, .sym) { display: none; } .page-tool.is-wide { font-size: 0.8125rem; } }
+.pantry-row .is-late::first-letter { text-transform: uppercase; }
+body.mobile-mode #recipeListContainer .-mx-6 { margin-left: -1rem; margin-right: -1rem; }
+.item-row + .item-row { border-top: 1px solid #D9E0E1; }
+.item-main { flex: 1 1 9rem; min-width: 0; min-height: 52px; display: flex; align-items: center; gap: 12px; padding: 6px 0 6px 14px; text-align: left; }
+.pantry-open.item-main { flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; }
+.item-text { min-width: 0; }
+.item-row :is(.task-title, .task-sub) { display: block; }
+.item-pic { flex-shrink: 0; width: 52px; height: 52px; border-radius: 8px; overflow: hidden; }
+.item-pic img { width: 100%; height: 100%; object-fit: cover; }
+.item-qty { display: flex; align-items: center; gap: 2px; color: #51646A; font-size: 0.9375rem; }
+.item-qty > span { min-width: 3.5rem; text-align: center; }
+.pantry-step { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 10px; color: var(--c-pine); font-size: 1.5rem; line-height: 1; }
+.item-row .recipe-fav-btn { position: static; width: 44px; height: 44px; background: none; box-shadow: none; }
+.item-row .recipe-fav-btn svg { width: 22px; height: 22px; }
+html.dark .item-row + .item-row { border-color: rgba(255,255,255,.14); }
+html.dark :is(.page-tool, .item-qty) { color: #A9B8BB; }
+html.dark .page-tool { background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.14); }
+html.dark .pantry-step { color: #7CC8C2; }
+html.dark .item-row .recipe-fav-btn { background: none; }
+html.dark .task-group.is-late { color: #FFB4AB !important; }
+html.dark .item-row .recipe-fav-btn:not(.is-fav) svg { stroke: #A9B8BB; }
 html.dark :is(.task-group, .task-sub, .task-who, .task-is-done .task-title) { color: #A9B8BB; }
 html.dark :is(.task-filter-btn, .task-btns button, .task-more summary) { color: #7CC8C2; }
 html.dark :is(.task-sub, .task-group).is-late, html.dark .task-btns .del-task { color: #FFB4AB; }

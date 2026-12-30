@@ -5,45 +5,57 @@
         <div class="flex items-center justify-between gap-3">
           <h2 data-tk="recipe.title" id="recipeSectionTitle" class="font-head text-lg">Recipes</h2>
           <button data-tk-attr="title:recipe.addMeal" id="addMealOverviewBtn" class="hidden px-3 py-1.5 rounded-lg bg-mustard text-white text-xs font-medium hover:bg-mustard/90 transition whitespace-nowrap shrink-0" title="Add meal">+<span data-tk="recipe.addMeal" class="hidden sm:inline"> Add meal</span></button>
-          <div id="recipeControls" class="hidden items-center gap-2 shrink-0">
-            <button data-tk-attr="title:recipe.whatCanICookTitle;aria-label:recipe.whatCanICook" id="openRecipeCookBtn" type="button" class="w-9 h-9 rounded-lg border border-ink/15 text-ink/60 hover:text-pine hover:border-pine transition grid place-items-center text-base leading-none" aria-label="What can I cook?" title="What can I cook? (matched against the pantry)">🍳</button>
-            <button data-tk-attr="title:recipe.catsTools;aria-label:recipe.catsTools" id="openRecipeSettingsBtn" type="button" class="w-9 h-9 rounded-lg border border-ink/15 text-ink/60 hover:text-pine hover:border-pine transition grid place-items-center" aria-label="Categories &amp; kitchen appliances" title="Categories &amp; kitchen appliances">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7"></path><path d="M4 10V3"></path><path d="M12 21v-9"></path><path d="M12 8V3"></path><path d="M20 21v-5"></path><path d="M20 12V3"></path><path d="M1 14h6"></path><path d="M9 8h6"></path><path d="M17 16h6"></path></svg>
-            </button>
-            <button data-tk-attr="title:rp.importFile;aria-label:rp.importFile" id="rpImportBtn" type="button" class="w-9 h-9 rounded-lg border border-ink/15 text-ink/60 hover:text-pine hover:border-pine transition grid place-items-center text-base" title="Import recipe file" aria-label="Import recipe file">⤓</button>
-            <button data-tk="recipe.addBtn" data-tk-attr="title:recipe.add" id="openRecipeModalBtn" type="button" class="px-3 py-1.5 rounded-lg bg-pine text-white text-xs font-medium hover:bg-pine/90 transition whitespace-nowrap shrink-0" title="Add recipe">+ Recipe</button>
-          </div>
-        </div>
-        <div id="recipeSourceToggle" class="hidden items-center gap-1 bg-ink/5 rounded-full p-1 text-xs w-fit mt-2.5">
-          <button data-tk="recipe.own" type="button" data-source="own" class="recipe-source-btn px-3 py-1 rounded-full transition">Custom</button>
-          <button data-tk="recipe.public" type="button" data-source="public" class="recipe-source-btn px-3 py-1 rounded-full transition">🌍 Public</button>
         </div>
         <div id="recipeFilterBar" class="hidden">
-          <div class="flex items-center gap-2 mt-3">
-            <input data-tk-attr="placeholder:recipe.searchPlaceholder" id="recipeSearchInput" type="search" autocomplete="off" placeholder="Searching …" class="flex-1 min-w-0 rounded-lg border border-ink/15 px-3 py-1.5 text-base" />
-            <button data-tk="recipe.favouritesFilter" id="recipeFavoritesToggle" type="button" class="pantry-chip shrink-0 px-3 py-1.5 rounded-lg border border-ink/15 text-xs text-ink/60 transition whitespace-nowrap" aria-pressed="false">♡ Favourites</button>
-          </div>
-          <div class="flex items-center gap-2 mt-2 mb-2 flex-wrap">
-            <select data-tk-attr="aria-label:recipe.sorting" id="recipeSort" class="min-w-0 flex-1 sm:flex-none rounded-lg border border-ink/15 px-2 py-1.5 text-xs bg-white" aria-label="Sorting">
-              <option data-tk="recipe.sort.recent" value="added">Recently added</option>
-              <option data-tk="recipe.sort.title" value="title">Title (A–Z)</option>
-              <option data-tk="recipe.sort.fastest" value="fastest">Fastest first</option>
-              <option data-tk="recipe.sort.planned" value="planned">Planned this week first</option>
-              <option data-tk="rp.sort.rated" value="rated">Best rated first</option>
-              <option data-tk="rp.sort.longAgo" value="longAgo">Not cooked for a long time</option>
-              <option data-tk="rp.sort.cheap" value="cheapest">Cheapest per serving</option>
-            </select>
-            <select data-tk-attr="aria-label:recipe.category" id="recipeCategoryFilter" class="min-w-0 flex-1 sm:flex-none rounded-lg border border-ink/15 px-2 py-1.5 text-xs bg-white" aria-label="Category"></select>
-            <select data-tk-attr="aria-label:rp.collection" id="rpCollectionFilter" class="hidden min-w-0 flex-1 sm:flex-none rounded-lg border border-ink/15 px-2 py-1.5 text-xs bg-white" aria-label="Collection"></select>
-            <select data-tk-attr="aria-label:rp.diet" id="rpDietFilter" class="min-w-0 flex-1 sm:flex-none rounded-lg border border-ink/15 px-2 py-1.5 text-xs bg-white" aria-label="Diet"></select>
-            <select data-tk-attr="aria-label:recipe.tool" id="recipeToolFilter" class="min-w-0 flex-1 sm:flex-none rounded-lg border border-ink/15 px-2 py-1.5 text-xs bg-white" aria-label="Kitchen appliance"></select>
+          <div class="flex items-center gap-2">
+            <input data-tk-attr="placeholder:recipe.searchPlaceholder" id="recipeSearchInput" type="search" autocomplete="off" placeholder="Searching …" class="flex-1 min-w-0 rounded-lg border border-ink/15 px-3 text-base" />
+            <button data-tk="shop.filter.button" id="recipeFilterBtn" type="button" class="task-filter-btn" aria-expanded="false" aria-controls="recipeFilters">Filter</button>
           </div>
         </div>
-        <span id="recipeCount" class="text-xs text-ink/40"></span>
       </div>
 
       <!-- Recipe list (incl. the week slider) -->
-      <div id="recipeListContainer" class="flex-1 min-h-0 overflow-y-auto">
+      <div id="recipeListContainer" class="task-scroll flex-1 min-h-0 overflow-y-auto">
+        <div class="px-6 py-4">
+          <div class="page-top">
+            <div id="recipeFilters" class="page-filters hidden">
+              <div class="flex items-center gap-2 mt-2 flex-wrap">
+                <button data-tk="recipe.favouritesFilter" id="recipeFavoritesToggle" type="button" class="pantry-chip shrink-0 px-3 py-1.5 rounded-lg border border-ink/15 text-xs text-ink/60 transition whitespace-nowrap" aria-pressed="false">♡ Favourites</button>
+                <select data-tk-attr="aria-label:recipe.sorting" id="recipeSort" class="min-w-0 flex-1 sm:flex-none rounded-lg border border-ink/15 px-2 py-1.5 text-xs bg-white" aria-label="Sorting">
+                  <option data-tk="recipe.sort.recent" value="added">Recently added</option>
+                  <option data-tk="recipe.sort.title" value="title">Title (A–Z)</option>
+                  <option data-tk="recipe.sort.fastest" value="fastest">Fastest first</option>
+                  <option data-tk="recipe.sort.planned" value="planned">Planned this week first</option>
+                  <option data-tk="rp.sort.rated" value="rated">Best rated first</option>
+                  <option data-tk="rp.sort.longAgo" value="longAgo">Not cooked for a long time</option>
+                  <option data-tk="rp.sort.cheap" value="cheapest">Cheapest per serving</option>
+                </select>
+                <select data-tk-attr="aria-label:recipe.category" id="recipeCategoryFilter" class="min-w-0 flex-1 sm:flex-none rounded-lg border border-ink/15 px-2 py-1.5 text-xs bg-white" aria-label="Category"></select>
+                <select data-tk-attr="aria-label:rp.collection" id="rpCollectionFilter" class="hidden min-w-0 flex-1 sm:flex-none rounded-lg border border-ink/15 px-2 py-1.5 text-xs bg-white" aria-label="Collection"></select>
+                <select data-tk-attr="aria-label:rp.diet" id="rpDietFilter" class="min-w-0 flex-1 sm:flex-none rounded-lg border border-ink/15 px-2 py-1.5 text-xs bg-white" aria-label="Diet"></select>
+                <select data-tk-attr="aria-label:recipe.tool" id="recipeToolFilter" class="min-w-0 flex-1 sm:flex-none rounded-lg border border-ink/15 px-2 py-1.5 text-xs bg-white" aria-label="Kitchen appliance"></select>
+              </div>
+            </div>
+            <div class="recipe-tools">
+              <div id="recipeSourceToggle" class="hidden items-center gap-1 bg-ink/5 rounded-full p-1 text-xs w-fit">
+                <button data-tk="recipe.own" type="button" data-source="own" class="recipe-source-btn px-3 py-1 rounded-full transition">Custom</button>
+                <button data-tk="recipe.public" type="button" data-source="public" class="recipe-source-btn px-3 py-1 rounded-full transition">🌍 Public</button>
+              </div>
+              <div id="recipeControls" class="hidden items-center gap-2 shrink-0">
+                <button data-tk-attr="title:recipe.whatCanICookTitle;aria-label:recipe.whatCanICook" id="openRecipeCookBtn" type="button" class="page-tool" aria-label="What can I cook?" title="What can I cook? (matched against the pantry)">🍳</button>
+                <button data-tk-attr="title:recipe.catsTools;aria-label:recipe.catsTools" id="openRecipeSettingsBtn" type="button" class="page-tool" aria-label="Categories &amp; kitchen appliances" title="Categories &amp; kitchen appliances">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7"></path><path d="M4 10V3"></path><path d="M12 21v-9"></path><path d="M12 8V3"></path><path d="M20 21v-5"></path><path d="M20 12V3"></path><path d="M1 14h6"></path><path d="M9 8h6"></path><path d="M17 16h6"></path></svg>
+                </button>
+                <button data-tk-attr="title:rp.importFile;aria-label:rp.importFile" id="rpImportBtn" type="button" class="page-tool" title="Import recipe file" aria-label="Import recipe file">⤓</button>
+              </div>
+            </div>
+            <span id="recipeCount" class="text-xs text-ink/40"></span>
+          </div>
+          <div id="recipeList" class="flex flex-col gap-3"></div>
+          <div data-tk="recipe.empty" id="emptyRecipes" class="text-sm text-ink/40 italic mt-2">No recipes yet – add one.</div>
+          <!-- Recycle bin: deleted recipes for 7 days (js/recipeactions.js, since 1.118.3) -->
+          <button type="button" id="recipeTrashBtn" class="hidden mt-4 px-3 py-1.5 rounded-lg border border-ink/15 text-xs text-ink/50 hover:text-pine hover:border-pine transition"></button>
+        </div>
         <div id="recipeWeekSliderWrap" class="hidden px-6 pt-4">
           <h3 data-tk="recipe.plannedThisWeek" class="text-xs uppercase tracking-wide text-ink/40 mb-2">Planned this week</h3>
           <div id="recipeWeekSlider" class="flex gap-3 overflow-x-auto pb-3 -mx-6" style="scroll-snap-type: x proximity;"></div>
@@ -59,13 +71,9 @@
           <h3 data-tk="recipe.favourites" class="text-xs uppercase tracking-wide text-ink/40 mb-2">Favourites</h3>
           <div id="recipeFavSlider" class="flex gap-3 overflow-x-auto pb-3 -mx-6" style="scroll-snap-type: x proximity;"></div>
         </div>
-        <div class="px-6 py-4">
-          <div id="recipeList" class="flex flex-col gap-3"></div>
-          <div data-tk="recipe.empty" id="emptyRecipes" class="text-sm text-ink/40 italic mt-2">No recipes yet – add one.</div>
-          <!-- Recycle bin: deleted recipes for 7 days (js/recipeactions.js, since 1.118.3) -->
-          <button type="button" id="recipeTrashBtn" class="hidden mt-4 px-3 py-1.5 rounded-lg border border-ink/15 text-xs text-ink/50 hover:text-pine hover:border-pine transition"></button>
-        </div>
       </div>
+
+      <button id="openRecipeModalBtn" type="button" class="task-fab hidden" data-tk-attr="aria-label:recipe.add" aria-label="Add recipe"><span aria-hidden="true">+</span> <span data-tk="search.type.recipe">Recipe</span></button>
 
       <!-- Recipe detail page: its own view instead of expanding in the list -->
       <div id="recipeDetailView" class="hidden flex-1 min-h-0 flex flex-col overflow-y-auto">

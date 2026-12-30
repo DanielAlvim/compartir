@@ -239,6 +239,7 @@ function setView(view) {
   document.getElementById('taskKindTabsMain').classList.toggle('is-off', view !== 'tasks');
   recipeControls.classList.toggle('hidden', view !== 'recipes');
   recipeControls.classList.toggle('flex', view === 'recipes');
+  document.getElementById('openRecipeModalBtn').classList.toggle('hidden', view !== 'recipes');
   document.getElementById('addMealOverviewBtn').classList.add('hidden');
 
   // When entering the overview or events, apply the default view chosen in the settings

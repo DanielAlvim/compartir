@@ -146,12 +146,17 @@ function taskDayLabel(iso) {
 }
 // The button "Filter" shows the people; it stays open while somebody is chosen, so nobody wonders where the other tasks are
 let taskFilterOpen = false;
-function taskFilterButton() {
-  const btn = document.getElementById('taskFilterBtn'), n = activeMemberFilter.size, open = taskFilterOpen || n > 0;
-  btn.classList.toggle('hidden', members.length < 2 && !n);
+// Shared by Tasks, Pantry and Recipes: the button names how many filters are on, its panel stays open while one is
+function filterButton(btnId, panelId, n, wanted) {
+  const btn = document.getElementById(btnId), open = wanted || n > 0;
   btn.textContent = tk('shop.filter.button') + (n ? ` (${n})` : '');
   btn.setAttribute('aria-expanded', String(open));
-  document.getElementById('memberChipsTasks').classList.toggle('hidden', !open);
+  document.getElementById(panelId).classList.toggle('hidden', !open);
+}
+function taskFilterButton() {
+  const n = activeMemberFilter.size;
+  document.getElementById('taskFilterBtn').classList.toggle('hidden', members.length < 2 && !n);
+  filterButton('taskFilterBtn', 'memberChipsTasks', n, taskFilterOpen);
 }
 document.getElementById('taskFilterBtn').addEventListener('click', () => {
   taskFilterOpen = document.getElementById('memberChipsTasks').classList.contains('hidden');

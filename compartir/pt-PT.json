@@ -115,5 +115,21 @@
   "say.type.km": "Quilómetros ou horas",
   "say.type.repair": "Reparação",
   "say.f.items": "Artigos",
-  "say.f.item": "Artigo"
+  "say.f.item": "Artigo",
+  "help.ch.pantry.detail": "Artigos::Nome, categoria, local de armazenamento, stock e unidade, uma nota e as lojas onde compra.\nDigitalizar::Digitalize com a câmara ou introduza o número e depois “Guardar” ou “Consumir”. Os nomes vêm de bases de dados livres consultados pelo seu próprio NAS só com o número do código; um código desconhecido nomeia uma vez.\nStock mínimo::Ao cair abaixo dele, o artigo vai sozinho para as listas de compras escolhidas.\nValidade::Os artigos ficam agrupados em vencidos, hoje e amanhã, próximos 7 dias e depois. Os avisos chegam de manhã; com quanta antecedência ajusta no ícone de controlos.\nO que posso cozinhar?::Compara as receitas com a despensa, mostra o que falta e põe na lista com um toque, ou sugere gastar o que vence logo.\nFiltros e ordenação::Por local ou categoria, só o que vence ou está a acabar; ordem por validade, categoria ou local.",
+  "help.ch.pantry.quick": "Toque em “+ Artigo” ou digitalize um código de barras com a câmara.\nDefina um stock mínimo: abaixo dele o artigo vai para a lista de compras.\nIndique a validade e o Compartir avisa a tempo.\n“O que posso cozinhar?” sugere receitas com a sua despensa.",
+  "pantry.addItemBtn": "+ Artigo",
+  "pantry.cook.missing": "🛒 Artigos em falta",
+  "pantry.item.barcodesHint": "Quando um desses códigos de barras é lido, vai para este artigo.",
+  "pantry.item.buyAtHint": "Várias lojas são possíveis – o artigo aparece então em cada uma dessas listas. Se for marcado numa lista, desaparece das outras. Sem seleção: lista “Planeamento de refeições” – ou a loja principal, se o planeamento de refeições vai direto para lá.",
+  "pantry.item.editTitle": "Editar artigo da despensa",
+  "pantry.item.minStockHint": "Se o stock cair abaixo do mínimo, o artigo vai automaticamente para as listas de compras escolhidas.",
+  "pantry.item.newTitle": "Novo artigo da despensa",
+  "pantry.noneSelected": "Nenhum artigo para esta seleção.",
+  "pantry.scan.chooseExisting": "Escolha um artigo existente.",
+  "pantry.scan.linkExisting": "Adicionar a um artigo existente?",
+  "pantry.scan.newItemOpt": "– Novo artigo –",
+  "pantry.group.soon": "A acabar ou a vencer",
+  "pantry.belowMin": "Abaixo do mínimo",
+  "pantry.itemOne": "Artigo"
 }

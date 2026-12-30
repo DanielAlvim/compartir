@@ -510,9 +510,9 @@ function rpCardBadgesHtml(r) {
 }
 if (typeof document !== 'undefined') {
   const cs = document.getElementById('rpCollectionFilter');
-  if (cs) cs.addEventListener('change', () => { rpFilterCol = cs.value; renderFullRecipeList(); });
+  if (cs) cs.addEventListener('change', () => { rpFilterCol = cs.value; renderRecipesForCurrentView(); });
   const ds = document.getElementById('rpDietFilter');
-  if (ds) ds.addEventListener('change', () => { rpFilterDietVal = ds.value; renderFullRecipeList(); });
+  if (ds) ds.addEventListener('change', () => { rpFilterDietVal = ds.value; renderRecipesForCurrentView(); });
   const ib = document.getElementById('rpImportBtn');
   if (ib) ib.addEventListener('click', rpPickImport);
 }

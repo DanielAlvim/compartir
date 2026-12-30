@@ -18,6 +18,7 @@ function isPlannedThisWeek(recipeId) {
 // Empty = no restriction.
 let recipeFilterCategory = '';
 let recipeFilterTool = '';
+let recipeFilterOpen = false;
 let recipeSearch = '';
 // Fixed filter "Favoriten" (cannot be deleted, not one of the recipe categories)
 let recipeFavoritesFilterActive = false;
@@ -278,6 +279,7 @@ function renderRecipeFilters() {
   const search = document.getElementById('recipeSearchInput');
   if (document.activeElement !== search && search.value !== recipeSearch) search.value = recipeSearch;
   if (typeof rpRenderFilters === 'function') rpRenderFilters();
+  filterButton('recipeFilterBtn', 'recipeFilters', [recipeFilterCategory, recipeFilterTool, recipeFavoritesFilterActive, rpFilterCol, rpFilterDietVal].filter(Boolean).length, recipeFilterOpen);
 }
 
 function renderRecipesForCurrentView() {
@@ -310,6 +312,25 @@ function renderRecipesForCurrentView() {
   renderRecipeTrashButton(); // only in the recipes tab, own list, with something in the recycle bin
 }
 
+// One row of the recipe list, own or public: picture (if there is one), title, one line about it, the heart
+function recipeRow(r, sub, extra, open) {
+  const row = document.createElement('div');
+  row.className = 'item-row';
+  row.innerHTML = `
+    <button type="button" class="item-main">
+      ${r.image ? `<span class="item-pic"><img src="${recipeImageSrc(r.image, true, r.imageFrame)}" loading="lazy" alt="" onerror="this.parentNode.remove()"${recipeImgStyleAttr(r)} /></span>` : ''}
+      <span class="item-text"><span class="task-title">${escapeHtml(r.title)}</span><span class="task-sub">${escapeHtml(sub)}</span>${extra}</span>
+    </button>
+    ${recipeFavButtonHtml(recipeFavKey(r))}`;
+  row.querySelector('.item-main').addEventListener('click', open);
+  wireRecipeFavButtons(row);
+  return row;
+}
+function recipeRowSub(r) {
+  const cat = (r.categories || [])[0];
+  return [cat ? i18nT(cat) : '', totalTime(r) ? formatRecipeDuration(totalTime(r)) : tk('recipe.ingredientsN', { n: r.ingredients.length })].filter(Boolean).join(' · ');
+}
+
 // List of the public recipes of all families. Own shared recipes are marked and open
 // the own recipe; other families' recipes can be viewed and taken over.
 function renderPublicRecipeList() {
@@ -340,52 +361,27 @@ function renderPublicRecipeList() {
       : tk('recipe.pub.none'));
   empty.classList.toggle('hidden', visible.length > 0 && !publicRecipesError);
 
+  const box = document.createElement('div');
+  box.className = 'task-box';
   visible.forEach(r => {
     const p = r.publicEntry;
     const copy = p.own ? null : adoptedCopyOf(p);
-    const card = document.createElement('div');
-    card.setAttribute('role', 'button');
-    card.tabIndex = 0;
-    card.className = 'recipe-card w-full text-left rounded-xl border border-ink/10 bg-white overflow-hidden fade-in px-4 py-3 flex items-start gap-3 cursor-pointer';
-    const timeLabel = totalTime(r) ? `🕐 ${formatRecipeDuration(totalTime(r))}` : null;
-    const sourceBadge = p.own
-      ? '<span class="inline-block mt-1 px-1.5 py-0.5 rounded text-[10px] font-medium bg-pine/10 text-pine">' + escapeHtml(tk('recipe.pub.yours')) + '</span>'
-      : `<span class="inline-block mt-1 text-[11px] text-ink/50">${escapeHtml(tk('lists.ofPerson', { name: publicRecipeOriginLabel(p) }))}</span>`;
-    let action = '';
-    if (!p.own) {
-      action = copy
-        ? '<span class="px-2.5 py-1 rounded-lg text-[11px] text-pine bg-pine/10">' + escapeHtml(tk('recipe.pub.adopted')) + '</span>'
-        : '<button type="button" class="adopt-recipe px-2.5 py-1 rounded-lg border border-ink/15 text-[11px] text-ink/60 hover:text-pine hover:border-pine transition">' + escapeHtml(tk('recipe.pub.adopt')) + '</button>';
+    const from = p.own ? tk('recipe.pub.yours') : tk('lists.ofPerson', { name: publicRecipeOriginLabel(p) });
+    const row = recipeRow(r, recipeRowSub(r) + ' · ' + from, copy ? `<span class="task-sub">${escapeHtml(tk('recipe.pub.adopted'))}</span>` : '', () => {
+      const own = p.own && recipes.find(x => x.id === p.recipeId);
+      if (own) openRecipeDetailPage(own.id); else openRecipeDetailPage(null, p);
+    });
+    if (!p.own && !copy) {
+      const adoptBtn = document.createElement('button');
+      adoptBtn.type = 'button';
+      adoptBtn.className = 'adopt-recipe page-tool';
+      adoptBtn.textContent = tk('recipe.pub.adopt');
+      adoptBtn.addEventListener('click', async () => { await adoptPublicRecipe(p, adoptBtn); renderRecipesForCurrentView(); });
+      row.appendChild(adoptBtn);
     }
-    card.innerHTML = `
-      <div class="recipe-thumb w-20 h-20 rounded-lg overflow-hidden shrink-0 bg-ink/5">${r.image ? `<img src="${recipeImageSrc(r.image, true, r.imageFrame)}" loading="lazy" class="w-full h-full object-cover" alt="" onerror="this.remove()"${recipeImgStyleAttr(r)} />` : '<div class="w-full h-full grid place-items-center text-2xl opacity-30">🍽️</div>'}${recipeFavButtonHtml(recipeFavKey(r))}</div>
-      <div class="flex-1 min-w-0">
-        <div class="font-head text-base font-bold truncate">${escapeHtml(r.title)}</div>
-        <div class="text-xs text-ink/40 mt-0.5">${escapeHtml(timeLabel || tk('recipe.ingredientsN', { n: r.ingredients.length }) + ' · ' + tk('recipe.stepsN', { n: r.steps.length }))}</div>
-        ${sourceBadge}
-        ${action ? `<div class="flex items-center gap-1.5 mt-2 flex-wrap">${action}</div>` : ''}
-      </div>
-    `;
-    const open = () => {
-      if (p.own) {
-        const own = recipes.find(x => x.id === p.recipeId);
-        if (own) { openRecipeDetailPage(own.id); return; }
-      }
-      openRecipeDetailPage(null, p);
-    };
-    card.addEventListener('click', (e) => {
-      if (e.target.closest('.adopt-recipe') || e.target.closest('.recipe-fav-btn')) return;
-      open();
-    });
-    wireRecipeFavButtons(card);
-    card.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.target.closest('.recipe-fav-btn')) open(); });
-    const adoptBtn = card.querySelector('.adopt-recipe');
-    if (adoptBtn) adoptBtn.addEventListener('click', async () => {
-      await adoptPublicRecipe(p, adoptBtn);
-      renderRecipesForCurrentView();
-    });
-    list.appendChild(card);
+    box.appendChild(row);
   });
+  if (visible.length) list.appendChild(box);
 }
 
 function renderFullRecipeList() {
@@ -403,35 +399,14 @@ function renderFullRecipeList() {
   list.innerHTML = '';
   empty.classList.toggle('hidden', visible.length > 0);
 
+  const box = document.createElement('div');
+  box.className = 'task-box';
   visible.forEach(r => {
-    const card = document.createElement('button');
-    card.type = 'button';
-    card.className = 'recipe-card w-full text-left rounded-xl border border-ink/10 bg-white overflow-hidden fade-in px-4 py-3 flex items-start gap-3';
-    const timeLabel = totalTime(r) ? `🕐 ${formatRecipeDuration(totalTime(r))}` : null;
-    const plannedBadge = (isPlannedThisWeek(r.id) ? '<span class="inline-block mt-1 mr-1 px-1.5 py-0.5 rounded text-[10px] font-medium bg-mustard-50 text-mustard border border-mustard/30">' + escapeHtml(tk('recipe.plannedThisWeek')) + '</span>' : '')
-      + (r.public ? '<span class="inline-block mt-1 px-1.5 py-0.5 rounded text-[10px] font-medium bg-pine/10 text-pine">' + escapeHtml(tk('recipe.public')) + '</span>' : '');
-    card.innerHTML = `
-      <div class="recipe-thumb w-20 h-20 rounded-lg overflow-hidden shrink-0 bg-ink/5">${r.image ? `<img src="${recipeImageSrc(r.image, true, r.imageFrame)}" loading="lazy" class="w-full h-full object-cover" alt=""${recipeImgStyleAttr(r)} />` : '<div class="w-full h-full grid place-items-center text-2xl opacity-30">🍽️</div>'}${recipeFavButtonHtml(recipeFavKey(r))}</div>
-      <div class="flex-1 min-w-0">
-        <div class="font-head text-base font-bold truncate">${escapeHtml(r.title)}</div>
-        <div class="text-xs text-ink/40 mt-0.5">${escapeHtml(timeLabel || tk('recipe.ingredientsN', { n: r.ingredients.length }) + ' · ' + tk('recipe.stepsN', { n: r.steps.length }))}</div>
-        ${typeof rpCardBadgesHtml === 'function' ? rpCardBadgesHtml(r) : ''}
-        ${plannedBadge}
-        <div class="flex items-center gap-1.5 mt-2 flex-wrap">
-          <button class="plan-recipe px-2.5 py-1 rounded-lg border border-ink/15 text-[11px] text-ink/60 hover:text-mustard hover:border-mustard transition" data-id="${r.id}" title="${escapeHtml(tk('recipe.planForDay'))}">${escapeHtml(tk('recipe.planShort'))}</button>
-          <button class="edit-recipe px-2.5 py-1 rounded-lg border border-ink/15 text-[11px] text-ink/60 hover:text-pine hover:border-pine transition" data-id="${r.id}" title="${hasUnquantifiedIngredients(r.ingredients) ? escapeHtml(tk('recipe.hasUnquantified')) : ''}">${hasUnquantifiedIngredients(r.ingredients) ? '⚠️ ' : ''}${escapeHtml(tk('common.edit'))}</button>
-        </div>
-      </div>
-    `;
-    card.addEventListener('click', (e) => {
-      if (e.target.closest('.edit-recipe') || e.target.closest('.plan-recipe') || e.target.closest('.recipe-fav-btn')) return;
-      openRecipeDetailPage(r.id);
-    });
-    wireRecipeFavButtons(card);
-    card.querySelector('.plan-recipe').addEventListener('click', () => openMealModal(isoDate(new Date()), 'lunch', r.id));
-    card.querySelector('.edit-recipe').addEventListener('click', () => openRecipeModal(r.id));
-    list.appendChild(card);
+    const warn = hasUnquantifiedIngredients(r.ingredients) ? `<span class="task-sub">⚠️ ${escapeHtml(tk('recipe.hasUnquantified'))}</span>` : '';
+    const more = [isPlannedThisWeek(r.id) ? tk('recipe.plannedThisWeek') : '', r.public ? tk('recipe.public') : ''].filter(Boolean).join(' · ');
+    box.appendChild(recipeRow(r, recipeRowSub(r) + (more ? ' · ' + more : ''), warn + (typeof rpCardBadgesHtml === 'function' ? rpCardBadgesHtml(r) : ''), () => openRecipeDetailPage(r.id)));
   });
+  if (visible.length) list.appendChild(box);
 
   // When searching or filtering only the result list counts - "Diese Woche geplant" and the
   // favourites bar are left out then.
@@ -907,6 +882,12 @@ function renderOverviewMealList() {
   });
 }
 
+document.getElementById('recipeFilterBtn').addEventListener('click', () => {
+  recipeFilterOpen = document.getElementById('recipeFilters').classList.contains('hidden');
+  if (!recipeFilterOpen) { recipeFilterCategory = recipeFilterTool = rpFilterCol = rpFilterDietVal = ''; recipeFavoritesFilterActive = false; }
+  renderRecipesForCurrentView();
+  document.querySelector('#recipeListContainer').scrollTop = 0; // the filters stand at the top of the list
+});
 document.getElementById('recipeSort').addEventListener('change', () => renderRecipesForCurrentView());
 document.getElementById('recipeSearchInput').addEventListener('input', (e) => { recipeSearch = e.target.value; renderRecipesForCurrentView(); });
 document.getElementById('recipeFavoritesToggle').addEventListener('click', () => { recipeFavoritesFilterActive = !recipeFavoritesFilterActive; renderRecipesForCurrentView(); });

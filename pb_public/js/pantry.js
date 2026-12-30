@@ -37,6 +37,7 @@ let pantryFilterCategory = '';
 let pantryOnlyLow = false;
 let pantryOnlyExpiring = false;
 let pantrySearch = '';
+let pantryFilterOpen = false;
 let pantryEditId = null;
 let pantryDraft = null;
 
@@ -241,39 +242,34 @@ function renderPantryFilters() {
   });
   document.getElementById('pantryLowToggle').classList.toggle('active', pantryOnlyLow);
   document.getElementById('pantryExpToggle').classList.toggle('active', pantryOnlyExpiring);
+  filterButton('pantryFilterBtn', 'pantryFilters', [pantryFilterLocation, pantryFilterCategory, pantryOnlyLow, pantryOnlyExpiring].filter(Boolean).length, pantryFilterOpen);
 }
 
 function pantryRowHtml(p) {
   const low = pantryIsLow(p);
   const loc = pantryLocation(p.location);
-  const cat = pantryCategory(p.category);
-  const onList = shoppingItems.some(it => it.pantryId === p.id && !it.done);
-  const inCart = shoppingItems.some(it => it.pantryId === p.id && it.done);
   const min = pantryNum(p.minQty);
+  const days = pantryExpiryDays(p);
+  const alerts = [];
+  if (pantryIsExpiring(p)) alerts.push(pantryExpiryLabel(days));
+  if (low) alerts.push(tk('pantry.belowMin'));
   const meta = [];
-  if (pantryGroupMode !== 'category') meta.push(`${cat.icon || ''} ${i18nT(cat.label)}`);
-  if (pantryGroupMode !== 'location' && loc) meta.push(`${loc.icon || ''} ${i18nT(loc.label)}`);
+  if (pantryGroupMode !== 'category') meta.push(i18nT(pantryCategory(p.category).label));
+  if (pantryGroupMode !== 'location' && loc) meta.push(i18nT(loc.label));
   if (min !== null && min > 0) meta.push(tk('pantry.minShort', { qty: fmtQtyUnit(min, p.unit) }));
-  const expD = pantryExpiryDays(p);
-  if (expD !== null && expD > pantrySettings.mhdDays) meta.push(tk('pantry.bestBeforeShort', { date: pantryShortDate(p.bestBefore) }));
-  const expPill = pantryExpiryPillHtml(p);
+  if (days !== null && !pantryIsExpiring(p)) meta.push(tk('pantry.bestBeforeShort', { date: pantryShortDate(p.bestBefore) }));
+  if (shoppingItems.some(it => it.pantryId === p.id && !it.done)) meta.push(tk('pantry.onList'));
+  if (shoppingItems.some(it => it.pantryId === p.id && it.done)) meta.push(tk('pantry.inCart'));
+  if (p.note) meta.push(p.note);
+  const step = (cls, sign, key) => `<button type="button" class="pantry-step ${cls}" aria-label="${escapeHtml(tk(key) + ': ' + p.name)}">${sign}</button>`;
   return `
-    <div class="pantry-row flex items-stretch rounded-xl border ${low ? 'border-red-200' : 'border-ink/10'} bg-white overflow-hidden" data-id="${escapeHtml(p.id)}">
-      <div class="w-1.5 shrink-0 ${low ? 'pantry-low-bar' : 'bg-transparent'}"></div>
-      <button type="button" class="pantry-open flex-1 min-w-0 text-left px-3 py-2.5">
-        <div class="flex items-center gap-1.5 min-w-0">
-          <span class="font-medium text-sm truncate">${escapeHtml(p.name)}</span>
-          ${expPill}
-          ${onList ? '<span class="shrink-0 text-[10px] px-1.5 py-0.5 rounded-full bg-pine/10 text-pine whitespace-nowrap">' + escapeHtml(tk('pantry.onList')) + '</span>' : ''}
-          ${inCart ? '<span class="shrink-0 text-[10px] px-1.5 py-0.5 rounded-full bg-pine/10 text-pine whitespace-nowrap">' + escapeHtml(tk('pantry.inCart')) + '</span>' : ''}
-        </div>
-        ${meta.length || p.note ? `<div class="text-[11px] text-ink/45 truncate mt-0.5">${escapeHtml([...meta, p.note || ''].filter(Boolean).join(' · '))}</div>` : ''}
+    <div class="item-row pantry-row" data-id="${escapeHtml(p.id)}">
+      <button type="button" class="pantry-open item-main">
+        <span class="task-title">${escapeHtml(p.name)}</span>
+        ${alerts.length ? `<span class="task-sub is-late">${escapeHtml(alerts.join(' · '))}</span>` : ''}
+        ${meta.length ? `<span class="task-sub">${escapeHtml(meta.join(' · '))}</span>` : ''}
       </button>
-      <div class="flex items-center gap-1 pr-2 shrink-0">
-        <button type="button" class="pantry-step pantry-minus w-8 h-8 rounded-full border border-ink/15 text-ink/60 hover:text-pine hover:border-pine grid place-items-center text-lg leading-none" aria-label="${escapeHtml(tk('shop.oneLess'))}">−</button>
-        <span class="min-w-[3.5rem] text-center text-sm font-semibold ${low ? 'text-red-600' : ''}">${escapeHtml(pantryStockText(p))}</span>
-        <button type="button" class="pantry-step pantry-plus w-8 h-8 rounded-full border border-ink/15 text-ink/60 hover:text-pine hover:border-pine grid place-items-center text-lg leading-none" aria-label="${escapeHtml(tk('shop.oneMore'))}">+</button>
-      </div>
+      <div class="item-qty">${step('pantry-minus', '−', 'shop.oneLess')}<span>${escapeHtml(pantryStockText(p))}</span>${step('pantry-plus', '+', 'shop.oneMore')}</div>
     </div>`;
 }
 
@@ -283,23 +279,7 @@ function renderPantry() {
   renderPantryFilters();
   const listEl = document.getElementById('pantryList');
   const emptyEl = document.getElementById('pantryEmpty');
-  const lowInfo = document.getElementById('pantryLowInfo');
   const search = pantryNameKey(pantrySearch);
-  const lowAll = pantryItems.filter(pantryIsLow);
-  lowInfo.classList.toggle('hidden', !lowAll.length);
-  lowInfo.textContent = lowAll.length
-    ? tk('pantry.lowInfo', { n: lowAll.length })
-    : '';
-
-  const expAll = pantryItems.filter(pantryIsExpiring);
-  const expInfo = document.getElementById('pantryExpInfo');
-  const expBad = expAll.filter(p => pantryExpiryDays(p) < 0).length;
-  const expSoon = expAll.length - expBad;
-  expInfo.classList.toggle('hidden', !expAll.length);
-  expInfo.classList.toggle('bad', expBad > 0);
-  document.getElementById('pantryExpInfoText').textContent = expAll.length
-    ? '⏳ ' + [expBad ? tk('pantry.expiredN', { n: expBad }) : '', expSoon ? tk('pantry.expiringN', { n: expSoon }) : ''].filter(Boolean).join(' · ')
-    : '';
 
   const items = pantryItems.filter(p =>
     (!pantryFilterLocation || p.location === pantryFilterLocation) &&
@@ -318,41 +298,45 @@ function renderPantry() {
   }
   emptyEl.classList.add('hidden');
 
+  // What runs out or expires stands first, the rest follows in the chosen order (sorted by date it already does)
+  const soon = pantryGroupMode === 'expiry' ? [] : items.filter(p => pantryIsLow(p) || pantryIsExpiring(p))
+    .sort((a, b) => (pantryExpiryDays(a) ?? 99999) - (pantryExpiryDays(b) ?? 99999));
+  const rest = items.filter(p => !soon.includes(p));
   let groups;
   if (pantryGroupMode === 'expiry') {
     const dOf = p => pantryExpiryDays(p);
     const byDate = (a, b) => (dOf(a) ?? 99999) - (dOf(b) ?? 99999) || (a.name || '').localeCompare(b.name || '', 'de', { sensitivity: 'base' });
     groups = [
-      { title: tk('pantry.group.expired'), icon: '⚠️', test: d => d !== null && d < 0 },
-      { title: tk('pantry.group.todayTomorrow'), icon: '⏳', test: d => d !== null && d >= 0 && d <= 1 },
-      { title: tk('pantry.group.next7'), icon: '🗓️', test: d => d !== null && d >= 2 && d <= 7 },
-      { title: tk('pantry.group.later'), icon: '✅', test: d => d !== null && d > 7 },
-      { title: tk('pantry.group.noBestBefore'), icon: '❔', test: d => d === null },
-    ].map(g => ({ title: g.title, icon: g.icon, items: items.filter(p => g.test(dOf(p))).sort(byDate) })).filter(g => g.items.length);
+      { title: tk('pantry.group.expired'), test: d => d !== null && d < 0 },
+      { title: tk('pantry.group.todayTomorrow'), test: d => d !== null && d >= 0 && d <= 1 },
+      { title: tk('pantry.group.next7'), test: d => d !== null && d >= 2 && d <= 7 },
+      { title: tk('pantry.group.later'), test: d => d !== null && d > 7 },
+      { title: tk('pantry.group.noBestBefore'), test: d => d === null },
+    ].map(g => ({ title: g.title, items: rest.filter(p => g.test(dOf(p))).sort(byDate) })).filter(g => g.items.length);
   } else if (pantryGroupMode === 'alpha') {
     const map = new Map();
-    items.forEach(p => {
+    rest.forEach(p => {
       const letter = (p.name || '#').trim().charAt(0).toUpperCase().replace(/[ÄÖÜ]/, m => ({ 'Ä': 'A', 'Ö': 'O', 'Ü': 'U' })[m]) || '#';
       const key = /[A-Z]/.test(letter) ? letter : '#';
       if (!map.has(key)) map.set(key, []);
       map.get(key).push(p);
     });
-    groups = [...map.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([k, v]) => ({ title: k, icon: '', items: v }));
+    groups = [...map.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([k, v]) => ({ title: k, items: v }));
   } else if (pantryGroupMode === 'location') {
-    groups = [...pantryLocations, { id: '', label: tk('pantry.noPlace'), icon: '❔' }]
-      .map(l => ({ title: i18nT(l.label), icon: l.icon, items: items.filter(p => (l.id ? p.location === l.id : !pantryLocation(p.location))) }))
+    groups = [...pantryLocations, { id: '', label: tk('pantry.noPlace') }]
+      .map(l => ({ title: i18nT(l.label), items: rest.filter(p => (l.id ? p.location === l.id : !pantryLocation(p.location))) }))
       .filter(g => g.items.length);
   } else {
     groups = pantryCategories
-      .map(c => ({ title: i18nT(c.label), icon: c.icon, items: items.filter(p => pantryCategory(p.category).id === c.id) }))
+      .map(c => ({ title: i18nT(c.label), items: rest.filter(p => pantryCategory(p.category).id === c.id) }))
       .filter(g => g.items.length);
   }
 
+  if (soon.length) groups.unshift({ title: tk('pantry.group.soon'), items: soon, late: true });
+
   listEl.innerHTML = groups.map(g => `
-    <div>
-      <h3 class="text-xs uppercase tracking-wide text-ink/40 mb-2 flex items-center gap-1.5">${g.icon ? `<span class="text-sm">${escapeHtml(g.icon)}</span>` : ''}${escapeHtml(g.title)}<span class="text-ink/30 normal-case tracking-normal">· ${g.items.length}</span></h3>
-      <div class="flex flex-col gap-1.5">${g.items.map(pantryRowHtml).join('')}</div>
-    </div>`).join('');
+    <h3 class="task-group${g.late ? ' is-late' : ''}">${escapeHtml(g.title)} · ${g.items.length}</h3>
+    <div class="task-box">${g.items.map(pantryRowHtml).join('')}</div>`).join('');
 
   listEl.querySelectorAll('.pantry-row').forEach(row => {
     const id = row.dataset.id;
@@ -539,6 +523,12 @@ function savePantrySettings() {
 /* ---------- Wiring ---------- */
 document.getElementById('openPantryItemBtn').addEventListener('click', () => openPantryItemModal());
 document.getElementById('openPantrySettingsBtn').addEventListener('click', openPantrySettings);
+document.getElementById('pantryFilterBtn').addEventListener('click', () => {
+  pantryFilterOpen = document.getElementById('pantryFilters').classList.contains('hidden');
+  if (!pantryFilterOpen) { pantryFilterLocation = pantryFilterCategory = ''; pantryOnlyLow = pantryOnlyExpiring = false; }
+  renderPantry();
+  document.querySelector('#pantrySection .task-scroll').scrollTop = 0; // the filters stand at the top of the list
+});
 document.getElementById('pantrySearchInput').addEventListener('input', (e) => { pantrySearch = e.target.value; renderPantry(); });
 document.getElementById('pantryLowToggle').addEventListener('click', () => { pantryOnlyLow = !pantryOnlyLow; renderPantry(); });
 document.getElementById('pantryLocationFilter').addEventListener('change', (e) => { pantryFilterLocation = e.target.value; renderPantry(); });
