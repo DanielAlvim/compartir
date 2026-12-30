@@ -80,5 +80,6 @@
   "qdone.vkPlate": "Matrícula nova",
   "qdone.vkTitle": "Nova chapa de seguro {year}",
   "event.datesHint": "Toque nos dias, também de meses diferentes (até 31). Cada dia fica como um evento independente.",
-  "shop.addr.searchMore": "Procurar outra loja, por exemplo, Pingo Doce Avenida da Liberdade"
+  "shop.addr.searchMore": "Procurar outra loja, por exemplo, Pingo Doce Avenida da Liberdade",
+  "recipe.public": "🌍 Públicas"
 }

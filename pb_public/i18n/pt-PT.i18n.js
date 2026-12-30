@@ -3962,7 +3962,7 @@ window.PINN_I18N && window.PINN_I18N.keys("pt-PT", {
   "recipe.pub.shared": "🌍 Partilhada publicamente – todas as famílias podem ver esta receita.",
   "recipe.pub.shared#wg": "🌍 Partilhada publicamente – todas as casas podem ver esta receita.",
   "recipe.pub.yours": "Partilhado por si",
-  "recipe.public": "🌍 Pública",
+  "recipe.public": "🌍 Públicas",
   "recipe.publicTitle": "Receitas públicas",
   "recipe.searchPlaceholder": "Procurar …",
   "recipe.servings": "Porções",
