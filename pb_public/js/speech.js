@@ -1,5 +1,6 @@
 /* pinn. – Adding by voice: the microphone, the listening screen and the confirmation (js/speech.js, since 2.3.0; look css/speech.css)
-   A button with data-voice="" (header) understands everything, data-voice="<page>" (beside the "+" of a page) adds to that page.
+   One button in the header (#vzBtn), the same on every page. It knows the page that is open: "milk and eggs" on Shopping goes to the
+   shopping list; with the destination said ("new task …") a sentence works from any page.
    - Listening is done by the speech recognition of the browser (Portuguese); it starts only after a tap. pinn. keeps no recording.
    - js/speechparse.js reads the sentence. Nothing is saved or sent before the person taps "Confirm".
    - Saving goes through the normal form of the page (filled and saved in its own code), so its checks, rights, offline queue and events are
@@ -22,7 +23,7 @@ function vzCars() { return typeof fzActiveVehicles === 'function' ? fzActiveVehi
 function vzCan(kind) {
   const v = VZ_KINDS[kind].view;
   if (!isViewAllowed(v) || (typeof mlsHidden === 'function' && mlsHidden(v))) return false;
-  return kind === 'glucose' ? typeof hgOpenForm === 'function' : kind === 'vehicle' ? vzCars().length > 0 : kind === 'maint' ? typeof hsCanEdit === 'function' && hsCanEdit() : true;
+  return kind === 'glucose' ? typeof hgOpenForm === 'function' : kind === 'vehicle' ? vzCars().length > 0 : kind === 'expense' ? !(fundsServer === true && !fundIsReal(activeFund())) : kind === 'maint' ? typeof hsCanEdit === 'function' && hsCanEdit() : true;
 }
 
 /* ---------- Window ---------- */
@@ -47,9 +48,11 @@ function vzClose() { vzStop(); vz = null; const el = document.getElementById('vz
 function vzButtons(main, act, plain) {
   return `<div class="vz-btns"><button type="button" data-vz="close" data-tk="common.cancel">${escapeHtml(tk('common.cancel'))}</button><button type="${plain || 'button'}" class="vz-main" data-vz="${act}" data-focus>${escapeHtml(main)}</button></div>`;
 }
-function vzOpen(page) {
+// The page a sentence without a destination belongs to ('' = none, e.g. Menu and settings)
+function vzPage() { return currentView === 'family' ? (famTab === 'health' ? 'health' : '') : VZ_KIND_OF_PAGE[currentView] ? currentView : ''; }
+function vzOpen() {
   vzClose();
-  vz = { page: page || '', heard: '', items: [] };
+  vz = { page: vzPage(), heard: '', items: [] };
   let known = false; try { known = !!localStorage.getItem(VZ_INFO_KEY); } catch (e) { /* storage blocked: shown every time */ }
   if (!(window.SpeechRecognition || window.webkitSpeechRecognition)) return vzWrite(tk('say.unsupported'));
   if (known) return vzListen();
@@ -97,7 +100,7 @@ function vzDone() {
 }
 function vzWrite(msg, again) {
   vzStop();
-  const ex = (VZ_EXAMPLES[vz.page] || VZ_EXAMPLES['']).map(k => `<button type="button" class="vz-ex" data-vz="example">“${escapeHtml(tk(k))}”</button>`).join('');
+  const ex = [...new Set((VZ_EXAMPLES[vz.page] || []).concat(VZ_EXAMPLES['']))].slice(0, 3).map(k => `<button type="button" class="vz-ex" data-vz="example">“${escapeHtml(tk(k))}”</button>`).join('');
   vzShow(`<h2>${escapeHtml(tk('say.type.title'))}</h2>${msg ? `<p role="alert">${escapeHtml(msg)}</p>` : ''}<form><label class="vz-lab" for="vzType">${escapeHtml(tk('say.type.label'))}</label>
       <input id="vzType" type="text" maxlength="500" autocomplete="off" enterkeyhint="done" value="${escapeHtml(vz.heard)}" data-focus>
       <p class="vz-lab">${escapeHtml(tk('say.examples'))}</p>${ex}${again ? `<button type="button" class="vz-link" data-vz="listen">${escapeHtml(tk('say.again'))}</button>` : ''}
@@ -117,7 +120,7 @@ function vzRead(text) {
   const list = items.filter(i => i.kind !== 'open');
   if (!list.length) return vzWrite(vz.heard ? tk('say.notUnderstood', { text: vz.heard }) : tk('say.err.silence'), true);
   const off = list.find(i => !vzCan(i.kind));
-  if (off) return vzWrite(tk(off.kind === 'vehicle' && isViewAllowed('vehicles') ? 'say.noVehicle' : 'say.notHere', { what: tk(VZ_KINDS[off.kind].label) }), true);
+  if (off) return vzWrite(tk(off.kind === 'vehicle' && isViewAllowed('vehicles') ? 'say.noVehicle' : off.kind === 'expense' && isViewAllowed('finance') ? 'say.noFund' : 'say.notHere', { what: tk(VZ_KINDS[off.kind].label) }), true);
   vz.items = list.map(i => ({ kind: i.kind, fields: vzFields(i) }));
   vzConfirm();
 }
@@ -287,7 +290,7 @@ function vzClick(e) {
     case 'save': vzSave(); break;
   }
 }
-document.addEventListener('click', (e) => { const b = e.target.closest('[data-voice]'); if (b) { e.preventDefault(); vzOpen(b.dataset.voice); } });
+document.getElementById('vzBtn').addEventListener('click', () => vzOpen());
 document.addEventListener('visibilitychange', () => { if (document.hidden && vz && vz.rec) vzClose(); });   // never listens in the background
 
 // Marks this file as loaded – the start check in index.html reports missing app files

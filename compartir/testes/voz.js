@@ -23,19 +23,19 @@ const FAKE = `window.webkitSpeechRecognition=undefined;window.SpeechRecognition=
       const shot = async (name) => { if (process.env.COMPARTIR_FOTOS) { await pause(350); await p.shot(path.join(process.env.COMPARTIR_FOTOS, name + '.png')); } };
       const text = () => p.eval("(document.getElementById('vzModal')||{innerText:''}).innerText"), open = () => p.eval("!!document.getElementById('vzModal')&&!document.getElementById('vzModal').classList.contains('hidden')");
       const tap = async (act, i = 0) => { await p.eval(`document.querySelectorAll('#vzModal [data-vz=${act}]')[${i}].click();0`); await pause(150); };
-      const mic = async (page) => { await p.eval(`[...document.querySelectorAll('[data-voice="${page}"]')].find(b=>b.checkVisibility()).click();0`); await pause(150); };
+      const mic = async (page) => { if (page && await p.eval('vzPage()') !== page) throw new Error('página ' + page); await p.eval("document.getElementById('vzBtn').click();0"); await pause(150); };
       const say = async (page, sentence) => { await mic(page); await p.eval(`__hear(${JSON.stringify(sentence)});0`); await pause(150); };
       const confirm = async (check, what) => { await tap('save'); const done = await p.until(check, 9000); await p.until("document.getElementById('vzModal').classList.contains('hidden')", 5000); ok(done && !(await open()), what, [done, await text(), await p.eval("JSON.stringify(taskRecords).slice(0,300)"), await p.eval("[...document.querySelectorAll('.fixed.inset-0:not(.hidden)')].map(e=>e.id+' '+e.innerText.slice(0,200))")]); };
       const go = async (v) => { await p.eval(`setView('${v}');0`); await pause(400); };
       return { shot, text, open, tap, mic, say, confirm, go };
     };
     const D = d => { const x = new Date(); x.setDate(x.getDate() + d); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); };
-    const seen = p => p.eval("[...document.querySelectorAll('[data-voice]')].filter(b=>b.checkVisibility()).map(b=>[b.dataset.voice,Math.round(b.getBoundingClientRect().width),b.getAttribute('aria-label')])");
+    const seen = p => p.eval("[...document.querySelectorAll('#vzBtn')].filter(b=>b.checkVisibility()).length");
     const parts = [async () => {
     const p = await load(390, 844), t = tools(p);
 
     // ---- first time: explained, nothing is heard before the person agrees
-    ok((await seen(p)).some(x => x[0] === ''), 'o Menu tem o microfone no cabeçalho');
+    ok(await seen(p) === 1, 'o Menu tem o microfone no cabeçalho');
     await t.mic('');
     ok(/Google/.test(await t.text()) && !(await p.eval('window.__log')), 'na primeira vez explica a voz e ainda não ouve'); await t.shot('voz-aviso');
     await t.tap('start');
@@ -80,9 +80,9 @@ const FAKE = `window.webkitSpeechRecognition=undefined;window.SpeechRecognition=
     ok(await p.eval(fits + "&&(b=>b.bottom<=innerHeight&&b.top>=0)(document.querySelector('#vzModal .vz-main').getBoundingClientRect())"), '300x400: Confirmar está sempre visível');
     await t.confirm("pinboard.some(i=>/Pagar a renda/.test(JSON.stringify(i)))&&events.some(e=>/Aula de piano/.test(e.title))", 'guarda as duas');
     await t.say('', 'marca o dentista amanhã às 10 horas e lembra-me de comprar selos'); await t.tap('drop', 0); ok(!/Dentista/i.test((await t.text()).split('”')[1] || '') && !/estas 2/.test(await t.text()), 'Retirar tira só uma', await t.text()); await t.tap('close');
-    await t.say('', 'a relva da coisa'); x = await t.text(); ok(/Não percebi bem/.test(x) && /Exemplos/.test(x) && /Repetir/.test(x) && await p.eval("document.getElementById('vzType').value==='a relva da coisa'"), 'não percebeu: mostra exemplos, repetir e escrever', x); await t.shot('voz-300-nao-percebi');
+    await t.go('overview'); await t.say('', 'a relva da coisa'); x = await t.text(); ok(/Não percebi bem/.test(x) && /Exemplos/.test(x) && /Repetir/.test(x) && await p.eval("document.getElementById('vzType').value==='a relva da coisa'"), 'não percebeu: mostra exemplos, repetir e escrever', x); await t.shot('voz-300-nao-percebi');
     await p.eval("document.getElementById('vzType').value='nova tarefa regar as flores';document.querySelector('#vzModal [data-vz=read]').click();0"); await pause(200); ok(/Regar as flores/.test(await t.text()), 'escrever faz o mesmo que falar'); await t.tap('close');
-    await t.say('', 'abrir as compras'); await pause(300); ok(await p.eval("currentView==='lists'") && !(await t.open()), '“abrir as compras” abre a página');
+    await t.go('overview'); await t.say('', 'abrir as compras'); await pause(300); ok(await p.eval("currentView==='lists'") && !(await t.open()), '“abrir as compras” abre a página');
     await t.say('', 'abre a saúde'); await pause(300); ok(await p.eval("currentView==='family'&&famTab==='health'"), '“abre a saúde” abre a Saúde');
     await t.mic(''); await p.eval("__fail('not-allowed');0"); await pause(100); ok(/bloqueado/.test(await t.text()) && await p.eval("!!document.getElementById('vzType')"), 'microfone recusado: explica e deixa escrever', await t.text()); await t.tap('close');
     await t.mic(''); await p.eval("__fail('network');0"); await pause(100); ok(/internet/.test(await t.text()), 'sem internet: explica'); await t.tap('close');
@@ -90,8 +90,8 @@ const FAKE = `window.webkitSpeechRecognition=undefined;window.SpeechRecognition=
     await t.mic(''); await p.eval("Object.defineProperty(document,'hidden',{value:true,configurable:true});document.dispatchEvent(new Event('visibilitychange'));0"); await pause(100); ok(!(await t.open()) && await p.eval("__log.at(-1)==='abort'"), 'deixa de ouvir quando a aplicação sai do ecrã'); await p.eval("delete document.hidden;0");
     await t.mic(''); await p.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 }); await pause(300); ok(!(await t.open()), 'a tecla Voltar/Escape fecha', await t.text());
     await t.say('', '<img src=x onerror=alert(1)> amanhã às 10 horas'); ok(await p.eval("!document.querySelector('#vzModal img')"), 'o que se ouve nunca é tratado como código'); await t.tap('close');
-    const cut = []; for (const v of ['tasks', 'lists', 'calendar', 'board', 'pantry', 'recipes', 'home', 'vehicles', 'finance', 'wins', 'settings']) { await t.go(v); const r = await p.eval("(e=>[e.scrollHeight>e.clientHeight+3||e.scrollWidth>e.clientWidth+1,[...document.querySelectorAll('section:not(.hidden) [data-voice]')].filter(b=>b.checkVisibility()).map(b=>b.getBoundingClientRect()).every(r=>r.left>=0&&r.right<=innerWidth+1&&r.width>=40&&r.height>=40)])(document.getElementById('pageTitle'))"); if (r[0] || !r[1]) cut.push([v, r]); }
-    ok(!cut.length, '300x400: nenhum título cortado, microfones inteiros e grandes', cut);
+    const cut = []; for (const v of ['tasks', 'lists', 'calendar', 'board', 'pantry', 'recipes', 'home', 'vehicles', 'finance', 'wins', 'settings']) { await t.go(v); const r = await p.eval("(e=>[e.scrollHeight>e.clientHeight+3||e.scrollWidth>e.clientWidth+1,(r=>r.left>=0&&r.right<=innerWidth+1&&r.width>=40&&r.height>=40)(document.getElementById('vzBtn').getBoundingClientRect())&&!document.querySelector('.vz-add')])(document.getElementById('pageTitle'))"); if (r[0] || !r[1]) cut.push([v, r]); }
+    ok(!cut.length, '300x400: nenhum título cortado; em todas as páginas um só microfone, inteiro e grande', cut);
     await t.go('calendar'); ok(await p.eval("(()=>{const r=[...document.querySelectorAll('#calendarTopRow button,#periodLabel')].filter(e=>e.checkVisibility()&&!e.closest('#calendarModeToggle')).map(e=>{const g=document.createRange();g.selectNodeContents(e);const q=e.id==='periodLabel'?g.getBoundingClientRect():e.getBoundingClientRect();return q});return r.every((a,i)=>r.every((b,j)=>i>=j||a.right<=b.left+1||b.right<=a.left+1||a.bottom<=b.top+1||b.bottom<=a.top+1))})()"), '300x400: no Calendário a data já não fica por cima dos botões'); await t.shot('voz-300-calendario');
     ok(!p.errors.length, '300x400: sem erros na página', p.errors);
 
@@ -102,12 +102,15 @@ const FAKE = `window.webkitSpeechRecognition=undefined;window.SpeechRecognition=
     await q.eval("[...document.querySelectorAll('.chat-gate .chat-btn')].find(b=>/Já guardei/.test(b.textContent))?.click();0"); await q.until("chatS.phase==='ready'", 15000);
     await t.say('', 'diz à família que chego às 8'); ok(/Mensagem no Chat/.test(await t.text()) && /Chego às 8/.test(await t.text()), 'mensagem para a família: confirma antes de enviar', await t.text()); await t.shot('voz-chat');
     await t.confirm("[...document.querySelectorAll('#chatMsgs .chat-row')].some(e=>/Chego às 8/.test(e.textContent))", 'só envia depois de confirmar');
-    ok((await seen(q)).some(x => x[0] === 'chat'), 'o Chat tem o botão de ditar'); await t.shot('voz-chat-pagina');
+    await t.shot('voz-chat-pagina');
+    await t.say('chat', 'já estou a caminho'); ok(/Mensagem no Chat/.test(await t.text()), 'no Chat o que se diz é a mensagem', await t.text()); await t.tap('close');
+    await t.say('chat', 'nova tarefa cortar a relva'); ok(/^Tarefa$/m.test(await t.text()), 'no Chat também se pode criar uma tarefa', await t.text()); await t.tap('close');
+    ok(await q.eval("(b=>{b.className='chat-voice';b.dataset.voice='x';b.textContent='voz';document.getElementById('chatMsgs').append(b);b.click();const r=b.checkVisibility()&&document.getElementById('vzModal').classList.contains('hidden');b.remove();return r})(document.createElement('div'))"), 'as mensagens de voz do Chat continuam visíveis e não abrem a janela');
     ok(!q.errors.length, 'chat: sem erros', q.errors);
     t = tools(g); await t.mic(''); ok(/não consegue ouvir/.test(await t.text()) && await g.eval("!!document.getElementById('vzType')"), 'aparelho sem reconhecimento de voz: escreve-se a frase'); await t.shot('voz-escrever');
     await t.tap('example'); await t.tap('read'); ok(/Cortar a relva/.test(await t.text()), 'um exemplo pode ser usado como está', await t.text());
-    await e.eval("window.pinnLangCode=()=>'en';setView('tasks');0"); ok(!(await seen(e)).length, 'noutras línguas o microfone não aparece');
-    await e.eval("window.pinnLangCode=()=>'pt-PT';window.isCurrentUserGuest=()=>true;vzSync();0"); ok(!(await seen(e)).length, 'convidados não têm microfone');
+    await e.eval("window.pinnLangCode=()=>'en';setView('tasks');0"); ok(!(await seen(e)), 'noutras línguas o microfone não aparece');
+    await e.eval("window.pinnLangCode=()=>'pt-PT';window.isCurrentUserGuest=()=>true;vzSync();0"); ok(!(await seen(e)), 'convidados não têm microfone');
     }];
     for (const r of await Promise.allSettled(parts.map(f => f()))) if (r.reason) ok(false, 'o teste parou', String(r.reason.stack));
   } finally { await b.close(); await s.stop(); }

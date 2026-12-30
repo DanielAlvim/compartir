@@ -162,7 +162,7 @@
         "fi": "Lappuja, listoja, kuvia, kyselyjä, kiitoslappuja ja laskureita koko perheelle – muistutuksin, arkistolla ja yleiskatsauksen ruudulla.",
         "hu": "Cetlik, listák, fotók, szavazások, köszönőcetlik és visszaszámlálók az egész családnak – emlékeztetőkkel, archívummal és csempével az áttekintésben."
       },
-      "sha256": "f0a57ef83303c9e1bdf4349c3711da28cdddabdeb9211c91292380afcd67f2c5",
+      "sha256": "c0afb874c9af4b333170ac48a2b8a9f6c4fa0cb2966566c686d2ef8498521286",
       "former": "pinnwand"
     },
     {
@@ -217,7 +217,7 @@
         "fi": "Perheen chat päästä päähän -salauksella: ryhmät, kuvat ja videot, ääniviestit, sijainnit, kyselyt ja ”keskustele chatissa”.",
         "hu": "Végpontok közötti titkosítású családi csevegés: csoportok, fotók és videók, hangüzenetek, helyek, szavazások és „beszéljük meg a csevegésben”."
       },
-      "sha256": "8bbff02097182844e5bcc601bfe0952b0e78128d267877843a3f31cd3d6e9fa7"
+      "sha256": "eadd043767fe0943e97f5a8277d18ca4c19601e844b72899a1b4a51ff1317ca1"
     },
     {
       "id": "health",
@@ -271,7 +271,7 @@
         "fi": "Terveyssivu jokaiselle: juominen, lääkkeet varastoineen, rokotukset, lääkäriajat, tarkastukset ja muuta – pikakuvakkeilla ja push-muistutuksilla. Hätäkortti säilyy aina.",
         "hu": "Egészségoldal mindenkinek: folyadékbevitel, gyógyszerek készlettel, oltások, orvosi időpontok, szűrések és még több – gyorsgombokkal és push-emlékeztetőkkel. A segélykártya mindig megmarad."
       },
-      "sha256": "35718cf85c0f2719b2eb23748363d73639188dc9d33071bad77a2fd3674e3445",
+      "sha256": "119fd45ed9a822795bbe9157d0a3718a4703015470866fa8a591f8b898ffb8a4",
       "former": "gesundheit"
     },
     {
@@ -326,7 +326,7 @@
         "fi": "Asunto tai talo – vuokralla, omistuksessa tai vuokrattuna: viat, kulut ja remontit, mittarilukemat ennusteineen, huoltosuunnitelma, puutarha ja kasvit ja avaimet.",
         "hu": "Lakás vagy ház – bérelt, saját vagy kiadott: hibák, költségek és felújítás, mérőállások előrejelzéssel, karbantartási terv, kert és növények és kulcsok."
       },
-      "sha256": "a70907d26d7e2a7f5f200e79a01b61a6bb42474f2b994820ec6102dfe596cf47",
+      "sha256": "dba0dd74c31a19119199366f9b6a7f71754234321b6f6af8fbd5f3fe44591cd9",
       "former": "zuhause"
     },
     {
@@ -984,7 +984,7 @@
         "fi": "Autot, moottoripyörät, matkailuautot, perävaunut ja polkupyörät: tankkaus ja lataus, korjaamo, renkaat, katsastus ja huolto, kulutase, laskurit ja automaattiset tehtävät.",
         "hu": "Autók, motorok, lakóautók, utánfutók és kerékpárok: tankolás és töltés, szerviz, gumik, műszaki vizsga és karbantartás, költségmérleg, kalkulátorok és automatikus feladatok."
       },
-      "sha256": "32963aad78fdc7ae4bce5ba33b85016103fc1a09a99abbb5a28d164cf72e3e27",
+      "sha256": "3d8cb2b1e872159f2b664fa34a30410a6d8fd2e72d565c8f95da829814ba6059",
       "former": "fahrzeuge"
     },
     {

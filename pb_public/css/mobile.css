@@ -38,7 +38,7 @@ body.mobile-mode #calendarTopRight > * { order: 4; }
 body.mobile-mode #calendarTopRow { flex-wrap: wrap; gap: 0.5rem 0.35rem; margin-bottom: 0.4rem; }
 body.mobile-mode #calendarSection > div:first-child { padding: 0.5rem 0.6rem 0.4rem; }
 body.mobile-mode #calendarTopRight { display: contents; }
-/* First row: back, forward, month, Today, voice, "+"; second row: day/week/month/year and the two view buttons (since 2.3.0) */
+/* First row: back, forward, month, Today, "+"; second row: day/week/month/year and the two view buttons (since 2.3.0) */
 body.mobile-mode #calendarTopRow::before { content: ''; order: 9; flex: 0 0 100%; height: 0; margin-top: -0.5rem; }
 body.mobile-mode #calendarTopRight > #calendarModeToggle { order: 10; flex: 1 1 0; }
 body.mobile-mode #calendarTopRow :is(#dayListToggleBtn, #calLayerSlot) { order: 11; }
@@ -329,8 +329,7 @@ body.mobile-mode .pantry-group-btn { flex: 1; }
 .task-scroll { padding-bottom: 6.5rem; }
 body.mobile-mode #memberChipsTasks { margin-top: 8px; }
 .task-filter-btn { margin-left: auto; min-height: 44px; padding: 0 16px; border: 1px solid currentColor; border-radius: 10px; background: #fff; color: var(--c-pine); font-weight: 600; font-size: 0.9375rem; }
-.task-fabs { position: absolute; right: 16px; bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); z-index: 5; display: flex; gap: 10px; }
-.task-fab { display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 0 20px; border-radius: 14px; background: var(--c-pine); color: #fff; font-weight: 600; font-size: 1rem; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
+.task-fab { position: absolute; right: 16px; bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); z-index: 5; display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 0 20px; border-radius: 14px; background: var(--c-pine); color: #fff; font-weight: 600; font-size: 1rem; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
 .task-fab [aria-hidden] { font-size: 1.5rem; font-weight: 400; line-height: 1; }
 .task-group { margin: 18px 0 8px; font-weight: 600; font-size: 0.9375rem; color: #51646A; }
 .task-group:first-child { margin-top: 0; }

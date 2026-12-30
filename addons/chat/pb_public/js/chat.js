@@ -874,7 +874,6 @@ function chatBuildConv() {
   });
   input.addEventListener('focus', () => setTimeout(() => chatScrollEnd(), 350));
   bar.appendChild(input);
-  const say = chatEl('button', 'vz-add vz-round vz-say'); say.type = 'button'; say.dataset.voice = 'chat'; say.setAttribute('aria-label', tk('say.dictate')); say.title = tk('say.dictate'); bar.appendChild(say); // spoken words become text (js/speech.js)
   const send = chatEl('button', 'chat-send'); send.type = 'button'; send.id = 'chatSendBtn'; send.setAttribute('aria-label', tk('chat.send')); send.appendChild(chatSvg('M22 2L11 13 M22 2l-7 20-4-9-9-4 20-7z', 20));
   send.onmousedown = (e) => e.preventDefault(); // keeps the keyboard open
   send.onclick = () => { chatSend(); };

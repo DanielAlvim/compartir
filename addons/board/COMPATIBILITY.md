@@ -62,4 +62,3 @@ photos waiting for the upload) and `pinn-pinnwand-fotos` (cache, kept), `localSt
 ## Faustregel (Deutsch)
 pinn. darf sich frei weiterentwickeln, solange die Namen und Bauteile aus Abschnitt 1–3 bleiben. Wird eins davon umbenannt oder entfernt,
 im selben Schritt das Add-on „Pinnwand“ (`board`) anpassen (neue Add-on-Version, neuer Release `addon-board-<Version>`).
-- 2.0.1 also (Compartir 2.3.0): a microphone beside the add button (`data-voice`, js/speech.js of the app); in older versions of the app it is not shown.

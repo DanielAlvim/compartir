@@ -2889,7 +2889,7 @@ const HS_PAGE = `
             <button data-tk-attr="aria-label:fin.switchFund" id="fundPillHs" type="button" class="fund-sub hidden" aria-label="Switch fund"></button>
           </div>
           <div class="flex items-center gap-2 shrink-0">
-            <button type="button" class="vz-add" data-voice="home" aria-label="Add by voice" title="Add by voice" data-tk-attr="aria-label:say.add;title:say.add"></button><button data-tk="home.home3" id="hsHeaderBtn" type="button" class="px-3 py-1.5 rounded-lg bg-pine text-white text-xs font-medium hover:bg-pine/90 transition whitespace-nowrap">+ Home</button>
+            <button data-tk="home.home3" id="hsHeaderBtn" type="button" class="px-3 py-1.5 rounded-lg bg-pine text-white text-xs font-medium hover:bg-pine/90 transition whitespace-nowrap">+ Home</button>
           </div>
         </div>
           <div data-tk-attr="aria-label:nav.home" id="hsTabs" class="flex items-center gap-1 bg-ink/5 rounded-full p-1 text-xs mt-3 w-full sm:w-fit overflow-x-auto" role="tablist" aria-label="Home">

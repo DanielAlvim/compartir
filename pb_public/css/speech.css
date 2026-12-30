@@ -1,21 +1,14 @@
-/* pinn. – Adding by voice (css/speech.css, since 2.3.0; script js/speech.js): microphone buttons, listening screen, confirmation.
+/* pinn. – Adding by voice (css/speech.css, since 2.3.0; script js/speech.js): microphone button, listening screen, confirmation.
    Works from 300 x 400 px. */
-:root { --vz-mic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='3' width='6' height='11' rx='3'/%3E%3Cpath d='M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M8.5 21h7'/%3E%3C/svg%3E");
-  --vz-dict: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='3' width='5' height='9' rx='2.5'/%3E%3Cpath d='M2.5 10a5 5 0 0 0 10 0M7.5 15v3M15 7h7M16 11.5h6M14.5 16h7.5M5 21h17'/%3E%3C/svg%3E"); }
-[data-voice] { display: none; }
-.vz-on [data-voice] { display: grid; place-items: center; flex-shrink: 0; }
-[data-voice]::before, .vz-ico { content: ''; display: block; width: 24px; height: 24px; background: currentColor; -webkit-mask: var(--vz-mic) center / contain no-repeat; mask: var(--vz-mic) center / contain no-repeat; }
+:root { --vz-mic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='3' width='6' height='11' rx='3'/%3E%3Cpath d='M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M8.5 21h7'/%3E%3C/svg%3E"); }
+#vzBtn { display: none; }
+.vz-on #vzBtn { display: grid; place-items: center; flex-shrink: 0; }
+#vzBtn::before, .vz-ico { content: ''; display: block; width: 24px; height: 24px; background: currentColor; -webkit-mask: var(--vz-mic) center / contain no-repeat; mask: var(--vz-mic) center / contain no-repeat; }
 .vz-btns + .vz-link { margin: -8px 0 8px; }
-[data-voice].hidden { display: none !important; }
 .vz-top { width: 44px; height: 44px; margin-left: 4px; border-radius: 10px; color: var(--c-pine); background: color-mix(in srgb, var(--c-pine) 12%, transparent); }
 .on-menu .vz-top { margin-left: 0; }
-.vz-add { width: 44px; height: 44px; border: 1.5px solid var(--c-pine); border-radius: 10px; color: var(--c-pine); background: var(--menu-card); }
-.vz-add.vz-in { border: 0; border-radius: 0; background: none; height: auto; }
-.vz-add.vz-round { border-radius: 50%; }
-.vz-add.vz-fab { width: 56px; height: 56px; border-radius: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.18); }
-.vz-add.vz-say::before { -webkit-mask-image: var(--vz-dict); mask-image: var(--vz-dict); }
-:is(.vz-top, .vz-add):focus-visible, #vzModal :is(button, input, select):focus-visible { outline: 3px solid var(--c-pine); outline-offset: 2px; }
-html.dark :is(.vz-top, .vz-add) { color: #7CCBC6; border-color: #7CCBC6; }
+.vz-top:focus-visible, #vzModal :is(button, input, select):focus-visible { outline: 3px solid var(--c-pine); outline-offset: 2px; }
+html.dark .vz-top { color: #7CCBC6; }
 
 /* ---------- Windows ---------- */
 #vzModal { z-index: 340; color: #1d2526; }
@@ -83,4 +76,4 @@ html.dark :is(.vz-said button, .vz-kind, .vz-row > button) { color: #7CCBC6; }
   .vz-done { min-height: 48px; margin-top: 6px; } .vz-link { min-height: 44px; margin-top: 0; }
   .vz-row { min-height: 44px; font-size: 16px; } .vz-row > .vz-lab { flex-basis: 68px; }
 }
-@media (max-width: 349.98px) { .vz-top { width: 42px; height: 42px; margin-left: 3px; } .vz-add { width: 40px; } .vz-round { height: 40px; } }
+@media (max-width: 349.98px) { .vz-top { width: 42px; height: 42px; margin-left: 3px; } }

@@ -60,6 +60,12 @@ const T = [   // sentence, page of the microphone ('' = top), what must come out
   ['já estou a caminho e lembra-me de comprar pão', 'chat', { kind: 'chat', text: 'Já estou a caminho e lembra-me de comprar pão' }],
   ['Abrir as compras', '', { kind: 'open', view: 'lists' }], ['abre o calendário', '', { kind: 'open', view: 'calendar' }], ['abrir saúde', 'tasks', { kind: 'open', view: 'health' }],
   ['leite', 'tasks', { kind: 'task', title: 'Leite' }], ['nova tarefa varrer', 'calendar', { kind: 'task', title: 'Varrer' }], ['adicionar leite às compras', 'tasks', { kind: 'shopping', text: 'Leite' }],
+  // one microphone for every page: without a destination the page counts, with one it does not
+  ['nova tarefa cortar a relva', 'chat', { kind: 'task', title: 'Cortar a relva' }], ['lembra-me de pagar a luz amanhã', 'chat', { kind: 'reminder', text: 'Pagar a luz' }], ['tarefa feita', 'chat', { kind: 'chat', text: 'Tarefa feita' }],
+  ['a receita ficou ótima', 'chat', { kind: 'chat', text: 'A receita ficou ótima' }], ['gastei 20 euros', 'chat', { kind: 'chat' }], ['abrir as compras', 'chat', { kind: 'open', view: 'lists' }], ['adicionar leite às compras', 'chat', { kind: 'shopping', text: 'Leite' }],
+  ['dentista na sexta às 15 horas', 'lists', { kind: 'event', title: 'Dentista', time: '15:00' }], ['marca o dentista na sexta às 15 horas', 'tasks', { kind: 'event', title: 'Dentista' }], ['preciso de cortar a relva', 'lists', { kind: 'task', title: 'Cortar a relva' }],
+  ['preciso de comprar arroz', 'lists', { kind: 'shopping', text: 'Arroz' }], ['cortar a relva amanhã', 'health', { kind: 'task', title: 'Cortar a relva', date: '2026-12-31' }], ['leite', 'health'], ['gastei 12 euros no café', 'lists', { kind: 'expense', amount: 12 }],
+  ['tenho de pagar a renda', 'finance', { kind: 'task', title: 'Pagar a renda' }], ['lembra-me de regar as plantas', 'tasks', { kind: 'reminder', text: 'Regar as plantas' }], ['mudar o óleo 80 euros', 'vehicles', { kind: 'vehicle', amount: 80 }],
   ['a relva da coisa', ''], ['', ''], ['hum', ''], ['adicionar', ''], ['nova tarefa', ''], ['abrir o frigorífico', '', { kind: 'task', title: 'Abrir o frigorífico' }],
 ];
 let bad = 0;

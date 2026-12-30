@@ -163,7 +163,6 @@ function vzOne(text, o, page) {
 
   const go = /^(?:abre|abrir|mostra|mostrar|vai para|ir para|quero ver|ver) (?:(?:o|a|os|as) )?(?:(?:pagina|separador|menu) d[eoa]s? )?(.+)$/.exec(f);
   if (go) { const v = Object.keys(VZ_PAGES).find(k => new RegExp('^(?:' + VZ_PAGES[k] + ')$').test(go[1].trim())); if (v) return { kind: 'open', view: v }; }
-  if (page === 'chat') return vzFill('chat', S(), o);
 
   /* 1. the kind is named */
   if ((r = from('reminder', VZ_REMIND + '(?: d[eao]s?| que| para)?\\b'))) return r;
@@ -172,6 +171,7 @@ function vzOne(text, o, page) {
   const lead = `(?:(?:quero|queria|podes|preciso de) )?(?:${VZ_VERB} )?(?:(?:uma?|o|a|os|as|mais) )?(?:nov[oa]s? )?(?:uma? )?`;
   for (const k of Object.keys(VZ_NOUNS)) {
     const m = new RegExp(`^(${lead})(?:${VZ_NOUNS[k]})\\b`).exec(f);
+    if (m && page === 'chat' && !/\bnov[oa]s? |^(?:adicion|acrescent|cri|regist|marc|marq|agend)/.test(m[1])) continue;   // in the chat "tarefa feita" is a message
     if (!m || (['shopping', 'pantry'].includes(k) && !m[1] && !/^(?:compras|lista|despensa)\b/.test(f))) continue;
     let person = '';
     const s = S(); s.cut(0, m[0].length);
@@ -189,6 +189,7 @@ function vzOne(text, o, page) {
       if ((r = vzFill(k, s, o))) return r;
     }
   }
+  if (page === 'chat') return vzFill('chat', S(), o);
   if (/\b(?:glicemia|glicose)\b/.test(f)) { const s = S(); if ((r = vzFill('glucose', s, o))) return r; }
   if (/^(?:gastei|gastamos|paguei|pagamos|recebi|recebemos)\b/.test(f)) { const s = S(), m = s.take('^(?:gastei|gastamos|paguei|pagamos|recebi|recebemos)\\b'); s.income = /^receb/.test(m[0]); if ((r = vzFill('expense', s, o)) && r.amount) return r; }
   if (/^(?:abasteci|atestei|abastecer|atestar|(?:meti|pus|metemos) .*(?:litros|gasolina|gasoleo|combustivel))\b/.test(f) || /\b(?:quilometragem|conta-?quilometros|horas de uso)\b/.test(f)) {
@@ -200,9 +201,13 @@ function vzOne(text, o, page) {
 
   /* 2. the page */
   const must = '(?:eu )?(?:preciso|precisamos|tenho|temos|e preciso|falta|ha que|devo|vou|quero)(?: d?e| que)? ';
-  if (page) {
+  const things = ['lists', 'pantry', 'recipes', 'finance', 'vehicles', 'health'].includes(page);   // pages of things, not of something to do
+  const elsewhere = (things && (!!vzWhen(S(), o.now).time && ['lists', 'pantry', 'recipes'].includes(page) || (new RegExp('^' + must + '\\S+[aeio]r\\b').test(f) && !new RegExp('^' + must + 'comprar\\b').test(f))))
+    || (/^(?:marca|marcar|marque|agenda|agendar) /.test(f) && page !== 'calendar' && !!vzWhen(S(), o.now).time);
+  if (page && !elsewhere) {
     const k = VZ_KIND_OF_PAGE[page];
-    if (k) return from(k, k === 'task' ? `(?:${lead}(?!\\S*(?:ar|er|ir) )|${must})?` : k === 'shopping' ? '(?:(?:' + VZ_VERB + '|comprar?|faltam?|(?:preciso|precisamos|temos) de(?: comprar)?) )?' : '(?:' + VZ_VERB + ' )?');
+    r = k && from(k, k === 'task' ? `(?:${lead}(?!\\S*(?:ar|er|ir) )|${must})?` : k === 'shopping' ? '(?:(?:' + VZ_VERB + '|comprar?|faltam?|(?:preciso|precisamos|temos) de(?: comprar)?) )?' : '(?:' + VZ_VERB + ' )?');
+    if (r) return r;
   }
 
   /* 3. the verb */

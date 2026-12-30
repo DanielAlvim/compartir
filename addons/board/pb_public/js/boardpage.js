@@ -11,7 +11,7 @@
           <h2 data-tk="nav.board" class="font-head text-lg">Reminders</h2>
           <div class="flex items-center gap-2 shrink-0">
             <button data-tk="board.arrange" data-tk-attr="title:board.moveNotesLongPress" id="pinboardArrangeBtn" type="button" class="px-3 py-1.5 rounded-lg border border-ink/15 text-xs font-medium hover:bg-ink/5 transition whitespace-nowrap" title="Move notes – or long-press a note">↕︎ Arrange</button>
-            <button type="button" class="vz-add" data-voice="board" aria-label="Add by voice" title="Add by voice" data-tk-attr="aria-label:say.add;title:say.add"></button><button data-tk="board.note" id="openPinboardEditorBtn" type="button" class="px-3 py-1.5 rounded-lg bg-pine text-white text-xs font-medium hover:bg-pine/90 transition whitespace-nowrap">+ Note</button>
+            <button data-tk="board.note" id="openPinboardEditorBtn" type="button" class="px-3 py-1.5 rounded-lg bg-pine text-white text-xs font-medium hover:bg-pine/90 transition whitespace-nowrap">+ Note</button>
           </div>
         </div>
         <div id="pinboardChips" class="pw-chips mt-3"></div>

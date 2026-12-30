@@ -45,7 +45,7 @@
 <script src="js/storagemove.js?v=2.2.0-05544000"></script>
 <script src="js/idlemode.js?v=2.2.0-75fc5f42"></script>
 <script src="js/textcore.js?v=2.2.0-1e5b1d8f"></script>
-<script src="js/languages.js?v=2.2.0-1237d8a3"></script>
+<script src="js/languages.js?v=2.2.0-fa1091c3"></script>
 <script src="js/region.js?v=2.2.0-3a654c46"></script>
 <script src="vendor/pocketbase/pocketbase.umd.js"></script>
 <!-- If the file sits somewhere else on the NAS or has another name: try further places -->
@@ -144,7 +144,7 @@
 </script>
 <link rel="stylesheet" href="vendor/fonts.css">
 <link rel="stylesheet" href="css/base.css?v=2.2.0-c6a4f145">
-<link rel="stylesheet" href="css/mobile.css?v=2.2.0-66c12493">
+<link rel="stylesheet" href="css/mobile.css?v=2.2.0-10ce3fe0">
 <link rel="stylesheet" href="css/settings.css?v=2.2.0-b22a2c67">
 <link rel="stylesheet" href="css/sidebar.css?v=2.2.0-a94e6799">
 <link rel="stylesheet" href="css/finance.css?v=2.2.0-f3cac63a">
@@ -168,7 +168,7 @@
 <link rel="stylesheet" href="css/banner.css?v=2.2.0-ad52ffd9">
 <link rel="stylesheet" href="css/tabarrows.css?v=2.2.0-e0d00fc9">
 <link rel="stylesheet" href="css/menu.css?v=2.2.0-21b4a037">
-<link rel="stylesheet" href="css/speech.css?v=2.2.0-e0d2d57c">
+<link rel="stylesheet" href="css/speech.css?v=2.2.0-c3c8f6b1">
 <link rel="stylesheet" href="css/streaks.css?v=2.2.0-0eb7df54">
 <link rel="stylesheet" href="css/settingsmenu.css?v=2.2.0-d42c9ab7">
 <link rel="stylesheet" href="css/calendarlanes.css?v=2.2.0-527c87a9">
@@ -417,7 +417,7 @@
     <button id="homeDoorBtn" type="button" class="home-door" aria-label="Menu" data-tk-attr="aria-label:nav.overview">
       <span class="hd" aria-hidden="true"><i class="hd-leaf"><svg viewBox="0 0 20 29"><path class="hd-panel" d="M3 3.5h12v9.5H3zM3 16h12v9.5H3z"/><path class="hd-edge" d="M3 13V3.5h12M3 25.5V16h12"/><circle class="hd-knob" cx="17.4" cy="15" r="1.3"/></svg></i></span><span class="hd-t" data-tk="nav.overview">Menu</span>
     </button>
-    <button type="button" class="vz-top" data-voice="" aria-label="Add by voice" title="Add by voice" data-tk-attr="aria-label:say.add;title:say.add"></button>
+    <button id="vzBtn" type="button" class="vz-top" aria-label="Add by voice" title="Add by voice" data-tk-attr="aria-label:say.add;title:say.add"></button>
     <h1 id="pageTitle" class="page-title font-head"></h1>
     <span data-tk="app.offline" id="offlineBadge" class="hidden self-center ml-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-mustard/15 text-mustard border border-mustard/40" title="No connection to the server. Changes are saved locally and submitted automatically." data-tk-attr="title:app.offlineHint">offline</span>
     <div id="clock" class="app-clock"></div>
@@ -481,7 +481,6 @@
             </div>
             <button id="dayListToggleBtn" type="button" data-cln-mode="timeline" class="cln-modebtn w-9 h-9 rounded-full border border-ink/15 transition grid place-items-center text-sm" title="View: Calendar – tap to switch" aria-label="View: Calendar – tap to switch">🗓</button>
             <span id="calLayerSlot" class="contents"></span>
-            <button type="button" class="vz-add vz-round" data-voice="calendar" aria-label="Add by voice" title="Add by voice" data-tk-attr="aria-label:say.add;title:say.add"></button>
             <button id="openAddEventModalBtn" class="relative w-9 h-9 rounded-full bg-pine text-white hover:bg-pine/90 transition grid place-items-center text-lg leading-none" data-tk-attr="title:cal.addEvent;aria-label:cal.addEvent" title="Add event" aria-label="Add event">+<span id="calAddBadge" data-addon-only="polls" class="cal-add-badge hidden"></span></button>
           </div>
         </div>
@@ -511,7 +510,6 @@
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7"></path><path d="M4 10V3"></path><path d="M12 21v-9"></path><path d="M12 8V3"></path><path d="M20 21v-5"></path><path d="M20 12V3"></path><path d="M1 14h6"></path><path d="M9 8h6"></path><path d="M17 16h6"></path></svg>
             </button>
             <button data-tk-attr="title:rp.importFile;aria-label:rp.importFile" id="rpImportBtn" type="button" class="w-9 h-9 rounded-lg border border-ink/15 text-ink/60 hover:text-pine hover:border-pine transition grid place-items-center text-base" title="Import recipe file" aria-label="Import recipe file">⤓</button>
-            <button type="button" class="vz-add" data-voice="recipes" aria-label="Add by voice" title="Add by voice" data-tk-attr="aria-label:say.add;title:say.add"></button>
             <button data-tk="recipe.addBtn" data-tk-attr="title:recipe.add" id="openRecipeModalBtn" type="button" class="px-3 py-1.5 rounded-lg bg-pine text-white text-xs font-medium hover:bg-pine/90 transition whitespace-nowrap shrink-0" title="Add recipe">+ Recipe</button>
           </div>
         </div>
@@ -638,8 +636,7 @@
         <div id="taskList"></div>
         <p data-tk="tasks.empty" id="emptyTasks" class="text-sm text-ink/60 mt-2">No tasks yet – add one.</p>
       </div>
-      <div class="task-fabs"><button type="button" class="vz-add vz-fab" data-voice="tasks" aria-label="Add by voice" title="Add by voice" data-tk-attr="aria-label:say.add;title:say.add"></button>
-      <button id="openTaskModalBtn" type="button" class="task-fab" data-tk-attr="aria-label:tasks.add" aria-label="Add task"><span aria-hidden="true">+</span> <span data-tk="search.type.task">Task</span></button></div>
+      <button id="openTaskModalBtn" type="button" class="task-fab" data-tk-attr="aria-label:tasks.add" aria-label="Add task"><span aria-hidden="true">+</span> <span data-tk="search.type.task">Task</span></button>
     </section>
 
     <!-- Overview tile (phone): next appointments and tasks that are due -->
@@ -744,7 +741,6 @@
             <div class="flex items-center justify-end flex-wrap gap-2">
               <button data-kbpick="0" data-tk-attr="aria-label:kb.readReceipt;title:kb.readReceipt" type="button" class="w-8 h-8 rounded-lg border border-ink/15 text-base leading-none grid place-items-center hover:border-pine hover:bg-pine/10 transition shrink-0" aria-label="Read e-receipt" title="Read e-receipt">🧾</button>
               <button data-tk="shop.planShopping" id="openShoppingPlanBtn" type="button" class="px-3 py-1.5 rounded-lg border border-pine text-pine text-xs font-medium hover:bg-pine/10 transition whitespace-nowrap shrink-0">🗓️ Plan shopping</button>
-              <button type="button" class="vz-add" data-voice="lists" aria-label="Add by voice" title="Add by voice" data-tk-attr="aria-label:say.add;title:say.add"></button>
               <button data-tk="lists.newListBtn" id="openNewShoppingListBtn" type="button" class="px-3 py-1.5 rounded-lg bg-pine text-white text-xs font-medium hover:bg-pine/90 transition whitespace-nowrap shrink-0">+ New list</button>
             </div>
           </div>
@@ -800,7 +796,6 @@
           <div id="shoppingSuggestions" class="hidden flex-col-reverse gap-1 mb-2 max-w-md mx-auto"></div>
           <div id="shoppingAddField" class="flex items-stretch max-w-md mx-auto rounded-xl border border-ink/15 bg-white shadow-lg overflow-hidden">
             <input data-tk-attr="placeholder:shop.inputPlaceholder" id="shoppingAddInput" type="text" enterkeyhint="done" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="sentences" placeholder="Put something on the list …" class="flex-1 min-w-0 bg-transparent border-0 rounded-none px-4 py-2.5 text-base" />
-            <button type="button" class="vz-add vz-in" data-voice="lists" aria-label="Add by voice" title="Add by voice" data-tk-attr="aria-label:say.add;title:say.add"></button>
             <button data-tk-attr="aria-label:common.add" id="shoppingAddBtn" type="button" class="shrink-0 w-12 bg-pine text-white text-2xl leading-none grid place-items-center hover:bg-pine/90 transition select-none" aria-label="Add">+</button>
           </div>
         </div>
@@ -861,7 +856,6 @@
             <button data-tk-attr="title:pantry.placesCategories;aria-label:pantry.placesCategories" id="openPantrySettingsBtn" type="button" class="w-9 h-9 rounded-lg border border-ink/15 text-ink/60 hover:text-pine hover:border-pine transition grid place-items-center" aria-label="Storage locations &amp; categories" title="Storage locations &amp; categories">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7"></path><path d="M4 10V3"></path><path d="M12 21v-9"></path><path d="M12 8V3"></path><path d="M20 21v-5"></path><path d="M20 12V3"></path><path d="M1 14h6"></path><path d="M9 8h6"></path><path d="M17 16h6"></path></svg>
             </button>
-            <button type="button" class="vz-add" data-voice="pantry" aria-label="Add by voice" title="Add by voice" data-tk-attr="aria-label:say.add;title:say.add"></button>
             <button data-tk="pantry.addItemBtn" id="openPantryItemBtn" type="button" class="px-3 py-1.5 rounded-lg bg-pine text-white text-xs font-medium hover:bg-pine/90 transition whitespace-nowrap">+ Item</button>
           </div>
         </div>
@@ -903,7 +897,6 @@
             <button id="openFinanceSettingsBtn" type="button" class="w-9 h-9 rounded-lg border border-ink/15 text-ink/60 hover:text-pine hover:border-pine transition grid place-items-center" aria-label="Budget &amp; categories" title="Budget &amp; categories" data-tk-attr="aria-label:fin.settings.title;title:fin.settings.title">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7"></path><path d="M4 10V3"></path><path d="M12 21v-9"></path><path d="M12 8V3"></path><path d="M20 21v-5"></path><path d="M20 12V3"></path><path d="M1 14h6"></path><path d="M9 8h6"></path><path d="M17 16h6"></path></svg>
             </button>
-            <button type="button" class="vz-add" data-voice="finance" id="finVoiceBtn" aria-label="Add by voice" title="Add by voice" data-tk-attr="aria-label:say.add;title:say.add"></button>
             <button data-tk="fin.add.entry" id="openExpenseModalBtn" type="button" class="px-3 py-1.5 rounded-lg bg-pine text-white text-xs font-medium hover:bg-pine/90 transition whitespace-nowrap">+ Transaction</button>
           </div>
         </div>
@@ -5042,7 +5035,7 @@ const APP_VERSION = '2.2.0';
 <script src="js/autodark.js?v=2.2.0-f49de889"></script>
 <script src="js/winterlook.js?v=2.2.0-f64d94b7"></script>
 <script src="js/calendaraccount.js?v=2.2.0-883a1057"></script>
-<script src="js/finance.js?v=2.2.0-74465334"></script>
+<script src="js/finance.js?v=2.2.0-f7e8f37c"></script>
 <script src="js/bankimport.js?v=2.2.0-114b4a95"></script>
 <script src="js/funds.js?v=2.2.0-4bb67bf2"></script>
 <script src="js/pantry.js?v=2.2.0-bde0c280"></script>
@@ -5059,8 +5052,8 @@ const APP_VERSION = '2.2.0';
 <script src="js/shortcuts.js?v=2.2.0-852adb0c"></script>
 <script src="js/quickwindows.js?v=2.2.0-4f7dc0eb"></script>
 <script src="js/menu.js?v=2.2.0-5881ef2e"></script>
-<script src="js/speechparse.js?v=2.2.0-ee4628f0"></script>
-<script src="js/speech.js?v=2.2.0-8c81402c"></script>
+<script src="js/speechparse.js?v=2.2.0-d3bb8d02"></script>
+<script src="js/speech.js?v=2.2.0-d24b66a3"></script>
 <script src="js/streaks.js?v=2.2.0-860a2349"></script>
 <script src="js/returnkey.js?v=2.2.0-3ec39968"></script>
 <script src="js/settingsmenu.js?v=2.2.0-26800146"></script>
