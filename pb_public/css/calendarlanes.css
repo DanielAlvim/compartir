@@ -244,7 +244,7 @@ html.dark body.mobile-mode.cal-host #calHostBar { border-top-color: rgba(255, 25
    An appointment that overlaps another one lies on top of it, indented; it is opaque so the one below does not shine
    through. .cal-pushed: its text moved one line down (calStackTexts) - the strip above is cut away, a thin line in its own
    colour marks the new top edge. */
-.cal-stack { background: linear-gradient(var(--cal-tint), var(--cal-tint)), var(--c-paper, #FFF4D2) !important; box-shadow: -2px 0 0 var(--c-paper, #FFF4D2); }
-.cal-stack.cal-pushed { background: linear-gradient(var(--cal-line), var(--cal-line)) 0 var(--cal-push, 0) / 100% 1px no-repeat, linear-gradient(var(--cal-tint), var(--cal-tint)), var(--c-paper, #FFF4D2) !important; }
+.cal-stack { background: linear-gradient(var(--cal-tint), var(--cal-tint)), var(--c-paper, #FFFBFB) !important; box-shadow: -2px 0 0 var(--c-paper, #FFFBFB); }
+.cal-stack.cal-pushed { background: linear-gradient(var(--cal-line), var(--cal-line)) 0 var(--cal-push, 0) / 100% 1px no-repeat, linear-gradient(var(--cal-tint), var(--cal-tint)), var(--c-paper, #FFFBFB) !important; }
 html.dark .cal-stack { background: linear-gradient(var(--cal-tint), var(--cal-tint)), #242320 !important; box-shadow: -2px 0 0 #242320; }
 html.dark .cal-stack.cal-pushed { background: linear-gradient(var(--cal-line), var(--cal-line)) 0 var(--cal-push, 0) / 100% 1px no-repeat, linear-gradient(var(--cal-tint), var(--cal-tint)), #242320 !important; }

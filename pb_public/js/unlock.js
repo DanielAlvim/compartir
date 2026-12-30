@@ -296,7 +296,7 @@ function bioBuildOverlay() {
   el.style.cssText = 'position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;' +
     'padding:24px;text-align:center;' +
     'padding-top:calc(24px + env(safe-area-inset-top, 0px));padding-bottom:calc(20px + env(safe-area-inset-bottom, 0px));' +
-    'background:' + (dark ? '#141416' : 'var(--c-paper, #FFF4D2)') + ';color:' + (dark ? '#f2f2f2' : '#1f2328') + ';';
+    'background:' + (dark ? '#141416' : 'var(--c-paper, #FFFBFB)') + ';color:' + (dark ? '#f2f2f2' : '#1f2328') + ';';
   var btnBase = 'width:100%;max-width:360px;border-radius:16px;font-size:16px;font-weight:600;cursor:pointer;';
   var line = dark ? 'rgba(255,255,255,.25)' : 'rgba(0,0,0,.15)';
   el.innerHTML =

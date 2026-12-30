@@ -46,8 +46,7 @@ function activeCategories() {
 }
 
 function applyTheme() {
-  // families that never chose a colour have the former white of Compartir stored: they get the new background as well
-  document.documentElement.style.setProperty('--c-paper', /^#FFFBFB$/i.test(themeColors.paper) ? '#FFF4D2' : themeColors.paper);
+  document.documentElement.style.setProperty('--c-paper', themeColors.paper);
   document.documentElement.style.setProperty('--c-pine', themeColors.pine);
   document.documentElement.style.setProperty('--c-mustard', themeColors.mustard);
 }
