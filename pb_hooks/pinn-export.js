@@ -21,7 +21,7 @@
 //   - Everyone else: no export.
 //
 // Never in the export: passwords (not even as a checksum), sign-in keys, dashboard PINs,
-// credentials for iCloud/Google/Home Assistant, signed-in devices, push subscriptions, error log.
+// credentials for iCloud/Google/Home Assistant, signed-in devices, push subscriptions, error log, blood glucose.
 
 // English message for the app, translated there (since 2.0.0, pinn-messages.js)
 function srvMsg(key, vals) { return require(`${__hooks}/pinn-messages.js`).msg(key, vals); }
@@ -34,6 +34,8 @@ const FORMAT_VERSION = 3;
 
 // Collections that are never exported
 const EXCLUSION = {
+    glucose_readings: "private",            // blood glucose: only for the person and whom they share it with (add-on "health")
+    glucose_shares: "private",
     apple_credentials: "credentials",        // iCloud credentials (encrypted with this server's key)
     google_credentials: "credentials",       // Google sign-ins
     google_client: "credentials",         // OAuth data of the server

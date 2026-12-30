@@ -17,6 +17,8 @@ be adapted in the same step (new add-on version, `node .github/scripts/check-add
 | `pb_public/i18n/health.<code>.js` | texts in all 20 languages (keys `gh.*`, `qdone.rx*`, `shortcut.app.drink` / `hands` / `meds`) |
 | `pb_hooks/health.pb.js` | own set-up of the collection (`onBootstrap`), routes `GET`/`POST /api/pinn/health` (the former address `/api/pinn/gesundheit` still works and answers in the former form), schedule `pinnHealth` (push reminders every 5 minutes) |
 | `pb_hooks/pinn-health.js` | collection `health` (until 2.0.0 `gesundheit`), who may see what, saving with conflict check, reminders (`runCron`, `dueReminders`) |
+| `pb_public/js/glucose.js` | blood glucose since 2.1.0: card on the health page, form, history with chart, sharing (globals `hg*`, `HG_*`, `ghGlucose*`, attributes `data-hg*`, classes `hg-*`) |
+| `pb_hooks/pinn-glucose.js` | collections `glucose_readings` and `glucose_shares`, routes `GET /api/pinn/glucose`, `POST /api/pinn/glucose/save`, `/delete`, `/share`. Only the person and whom they share with; pinn. must keep both out of the family export (`EXCLUSION` in `pinn-export.js`) and ask `health.pageTitle` for the title (`js/menu.js`) – both since Compartir 2.3 |
 | `VERSION` | version |
 
 Reserved names: add-on id `health` (former `gesundheit`), collection `health`, routes `/api/pinn/health` and `/api/pinn/gesundheit`, schedule

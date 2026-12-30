@@ -12,6 +12,12 @@
 //   { mitglied, daten } and answers in the former form ({ personen: [{ mitglied, kind, daten, updated }], ich }).
 // Guests get nothing. Switched off (Settings → Add-ons): GET answers { people: [], off: true }, POST is refused, no reminders.
 //
+// Blood glucose (pinn-glucose.js, Compartir 2.3): everybody only reaches the own readings and what others share with them:
+//   GET  /api/pinn/glucose          -> { readings, people, from }
+//   POST /api/pinn/glucose/save     { id, new, value, measured, note } -> { reading }
+//   POST /api/pinn/glucose/delete   { id }
+//   POST /api/pinn/glucose/share    { profile, on }
+//
 // Schedule (since 1.149.1): every 5 minutes - push reminders (medication, drinking, hand washing …) to the profile
 // of the person themself, as set in their health data. The logic lives in pinn-health.js#runCron. The texts of the
 // messages (push.health.*) stay in pinn. (pinn-pushtext.js).
@@ -20,6 +26,7 @@ onBootstrap((e) => {
     e.next();
     try { require(`${__hooks}/pinn-schema.js`).ensureCurrent(); } catch (err) { console.log("[Health] App schema check failed: " + err.message); }
     try { require(`${__hooks}/pinn-health.js`).ensureSchema(); } catch (err) { console.log("[Health] Set-up failed: " + err.message); }
+    try { require(`${__hooks}/pinn-glucose.js`).ensureSchema(); } catch (err) { console.log("[Glucose] Set-up failed: " + err.message); }
 });
 
 cronAdd("pinnHealth", "*/5 * * * *", () => {
@@ -60,3 +67,26 @@ cronAdd("pinnHealth", "*/5 * * * *", () => {
         return e.json(err.status || 400, { error: err.message, code: err.code || "error" });
     }
 }, $apis.requireAuth("profiles")));
+
+routerAdd("GET", "/api/pinn/glucose", (e) => {
+    e.response.header().set("Cache-Control", "no-store");
+    const users = require(`${__hooks}/pinn-users.js`), familyId = users.familyOf(e);
+    if (!familyId || users.isGuest(e) || !require(`${__hooks}/pinn-addons.js`).isOn("health")) return e.json(403, { error: "Not allowed.", code: "not_allowed" });
+    return e.json(200, require(`${__hooks}/pinn-glucose.js`).list(familyId, e.auth.id));
+}, $apis.requireAuth("profiles"));
+
+routerAdd("POST", "/api/pinn/glucose/{action}", (e) => {
+    e.response.header().set("Cache-Control", "no-store");
+    const users = require(`${__hooks}/pinn-users.js`), familyId = users.familyOf(e);
+    if (!familyId || users.isGuest(e) || !require(`${__hooks}/pinn-addons.js`).isOn("health")) return e.json(403, { error: "Not allowed.", code: "not_allowed" });
+    const G = require(`${__hooks}/pinn-glucose.js`), body = e.requestInfo().body || {};
+    try {
+        const action = String(e.request.pathValue("action") || "");
+        if (action === "save") return e.json(200, { reading: G.save(familyId, e.auth.id, body) });
+        if (action === "delete") { G.remove(familyId, e.auth.id, body.id); return e.json(200, { ok: true }); }
+        if (action === "share") { G.share(familyId, e.auth.id, body); return e.json(200, { ok: true }); }
+        return e.json(404, { error: "Unknown action.", code: "unknown" });
+    } catch (err) {
+        return e.json(400, { error: err.message, code: err.code || "error" });
+    }
+}, $apis.requireAuth("profiles"));

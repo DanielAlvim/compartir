@@ -359,6 +359,7 @@ function ghPaneHtml() {
     </button>`;
   }).join('');
   return `
+    ${ghGlucoseCardHtml()}
     ${ghListHeroHtml(members.filter(m => !famIsPet(m)))}
     <div class="fam-card">
       <div class="fz-h">${tk('family.emergency2')}</div>
@@ -373,6 +374,7 @@ function ghPaneHtml() {
 /* ---------- Health page of one person ---------- */
 function ghOpenPerson(memberId) {
   if (!memberById(memberId)) return;
+  ghGlucoseReset();
   ghPersonId = memberId;
   famDetailId = null;
   if (currentView !== 'family') setView('family');
@@ -2115,8 +2117,10 @@ function ghStreakSources() {
     exportLabels: { health: () => tk('gh.title'), gesundheit: () => tk('gh.title') },
     provides: {
       // tab "Health" of the family page (without the add-on pinn. shows the emergency numbers and passes there)
-      'family.pane.health': () => ((ghPersonId && memberById(ghPersonId)) ? ghPersonHtml(memberById(ghPersonId)) : ghPaneHtml()),
-      'health.reset': () => { ghPersonId = null; ghReturn = null; },
+      'family.pane.health': () => ghGlucosePageHtml() || ((ghPersonId && memberById(ghPersonId)) ? ghPersonHtml(memberById(ghPersonId)) : ghPaneHtml()),
+      'health.reset': () => { ghPersonId = null; ghReturn = null; ghGlucoseReset(); },
+      'family.shown.health': () => ghGlucoseShown(),
+      'health.pageTitle': () => ghGlucoseTitle(),
       'health.openMeds': (memberId, back) => ghOpenMeds(memberId, back),
       // the way back to another add-on only holds while the family page stays open
       'view.changed': (view) => { if (view !== 'family') ghReturn = null; },
