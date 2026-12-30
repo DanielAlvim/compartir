@@ -80,6 +80,7 @@
 .sos-call.police { background: #1F4FA3; }
 .sos-call.rescue { background: #D63B32; }
 .sos-call.fire { background: #C2571A; }
+.sos-sms { display: flex; gap: 8px; align-items: center; justify-content: center; min-height: 52px; padding: 8px 12px; border-radius: 14px; background: var(--c-pine); color: #fff; font-size: 1rem; font-weight: 600; text-align: center; text-decoration: none; }
 .sos-foot { display: flex; gap: 8px; padding: 0 16px 16px; }
 .sos-foot button { flex: 1 1 0; padding: 11px 8px; border-radius: 12px; font-size: 0.875rem; font-weight: 600; }
 .sos-btn-ok { background: rgba(47,125,79,0.12); color: #256B42; border: 1px solid rgba(47,125,79,0.35); }

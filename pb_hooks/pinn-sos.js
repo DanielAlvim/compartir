@@ -336,10 +336,14 @@ function raise(e, body) {
     const lat = Number(b.lat), lon = Number(b.lon);
     if (isFinite(lat) && isFinite(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180 && !(lat === 0 && lon === 0)) {
         const acc = Number(b.accuracy);
-        const bp = { lat: lat, lon: lon, accuracy: isFinite(acc) && acc > 0 ? Math.round(acc) : null, time: now };
-        const phoneBetter = pos && now - Number(pos.time || 0) < 2 * 60 * 1000 && bp.accuracy && pos.accuracy && bp.accuracy > 100 && bp.accuracy > pos.accuracy * 3;
+        // the last known place of the phone may be older: its own time is kept (at most a day), so nobody takes it for the current one
+        const at = Number(b.time);
+        const bp = { lat: lat, lon: lon, accuracy: isFinite(acc) && acc > 0 ? Math.round(acc) : null, time: at > now - KEEP_MS && at < now ? Math.round(at) : now };
+        const phoneBetter = pos && Number(pos.time || 0) > bp.time + 60000 || pos && now - Number(pos.time || 0) < 2 * 60 * 1000 && bp.accuracy && pos.accuracy && bp.accuracy > 100 && bp.accuracy > pos.accuracy * 3;
         if (!phoneBetter) pos = bp;
     }
+    // a location that arrives later belongs to its alarm only: after the all-clear it must not raise a new one
+    if (b.only && !load(familyId).alarms.some(x => x.id === String(b.only) && active(x))) return { ok: true, id: "" };
     const id = trigger(familyId, { memberId: me, device: device, name: name, pos: pos, source: "pinn" });
     if (!id) throw new Error(srvMsg("srv.sosFailed", { nr: nr }));
     return { ok: true, id: id };

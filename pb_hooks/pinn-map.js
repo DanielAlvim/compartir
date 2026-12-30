@@ -52,13 +52,13 @@ function ensureDir() {
 function search(q, lat, lon) {
     let url;
     if (q) {
-        url = "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&accept-language=de&q=" + encodeURIComponent(String(q).slice(0, 160));
+        url = "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&accept-language=pt-PT&q=" + encodeURIComponent(String(q).slice(0, 160));
     } else if (isFinite(lat) && isFinite(lon)) {
-        url = "https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&accept-language=de&lat=" + Number(lat) + "&lon=" + Number(lon);
+        url = "https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&accept-language=pt-PT&lat=" + Number(lat) + "&lon=" + Number(lon);
     } else return { results: [] };
     const key = "pinnMapSearch:" + url;
     try { const c = $app.store().get(key); if (c && Date.now() - c.ts < 6 * 3600 * 1000) return c.data; } catch (e) { /* continue */ }
-    const res = $http.send({ url: url, method: "GET", headers: { "User-Agent": UA, "Accept-Language": "de-DE,de;q=0.9" }, timeout: 15 });
+    const res = $http.send({ url: url, method: "GET", headers: { "User-Agent": UA, "Accept-Language": "pt-PT,pt;q=0.9" }, timeout: 15 });
     if (res.statusCode !== 200) throw new Error(srvMsg("srv.addressSearchStatus", { status: res.statusCode }));
     const j = parseJson(res);
     const arr = Array.isArray(j) ? j : (j && j.lat ? [j] : []);
@@ -100,8 +100,8 @@ function shortAddress(lat, lon) {
     let name = "";
     try {
         const res = $http.send({
-            url: "https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&addressdetails=1&accept-language=de&lat=" + Number(lat) + "&lon=" + Number(lon),
-            method: "GET", headers: { "User-Agent": UA, "Accept-Language": "de-DE,de;q=0.9" }, timeout: 5,
+            url: "https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&addressdetails=1&accept-language=pt-PT&lat=" + Number(lat) + "&lon=" + Number(lon),
+            method: "GET", headers: { "User-Agent": UA, "Accept-Language": "pt-PT,pt;q=0.9" }, timeout: 5,
         });
         if (res.statusCode === 200) {
             const j = parseJson(res) || {};
