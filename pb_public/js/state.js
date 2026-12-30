@@ -44,7 +44,6 @@ const ALL_MENU_TABS = [
   { id: 'tasks', icon: '✅', key: 'nav.tasks', get label() { return tk(this.key); } },
   { id: 'family', get icon() { return PINN_I18N.famIcon(); }, key: 'nav.family', get label() { return tk(this.key); } },
   { id: 'finance', icon: '💶', key: 'nav.finance', get label() { return tk(this.key); } },
-  { id: 'documents', icon: '🗂️', key: 'nav.documents', get label() { return tk(this.key); } },
   // 'haus' (Home) is the add-on "home" since 1.179.0 – js/extensions.js adds the menus of add-ons here
 ];
 // Finances: predefined categories (can be changed/extended in the finance settings). IDs English since 2.0.0 (stage F2b);
@@ -182,7 +181,7 @@ function defaultFamilyData() {
     pinboard: [],            // pin board: notes (see the „Pinnwand“ section and pb_hooks/pinn-pinnwand.js)
     familyLists: [],         // lists: packing lists, gifts, wish lists, checklists, ideas (see the „Listen“ section)
     listTemplates: [],       // lists: own templates
-    documentCategories: [],  // documents: own categories (empty = default)
+    documentCategories: [],  // former page Documents (removed): only passed on, so stored data is kept
     emergencyPasses: {},     // family: emergency pass per member ID
     schoolProfiles: [],      // family → school & daycare: per child the institution, timetable, drop-off & pick-up
     schoolHomework: [],      // family → school & daycare: homework
@@ -280,7 +279,7 @@ let pantryLocations = [];  // { id, label, icon }
 let pantrySettings = { mhdDays: 3 }; // pantry: reminder x days before the best-before date
 let familyLists = [];      // lists other than shopping: { id, type, name, icon, date, memberId, forName, privateTo, items: [...] }
 let listTemplates = [];    // own list templates { id, type, icon, name, sections }
-let documentCategories = []; // documents: { id, label, icon, fields: '' | 'purchase' | 'expiry' }
+let documentCategories = []; // former page Documents (removed): only passed on, so stored data is kept
 let tasks = [];
 let lastName = '';
 let householdType = 'family'; // type of household: 'family' or 'shared_flat' (until 2.0.0 'familie' / 'wg') – controls the labels (js/languages.js)

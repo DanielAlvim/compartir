@@ -42,10 +42,10 @@
      - Short timers (< 1 s, e.g. the SOS countdown) stay unchanged.
      ========================================================== -->
 <link rel="stylesheet" href="css/powersave.css?v=2.2.0-9f8b319e">
-<script src="js/storagemove.js?v=2.2.0-2e279a83"></script>
+<script src="js/storagemove.js?v=2.2.0-05544000"></script>
 <script src="js/idlemode.js?v=2.2.0-75fc5f42"></script>
 <script src="js/textcore.js?v=2.2.0-1e5b1d8f"></script>
-<script src="js/languages.js?v=2.2.0-5902af53"></script>
+<script src="js/languages.js?v=2.2.0-f38acf95"></script>
 <script src="js/region.js?v=2.2.0-3a654c46"></script>
 <script src="vendor/pocketbase/pocketbase.umd.js"></script>
 <!-- If the file sits somewhere else on the NAS or has another name: try further places -->
@@ -59,10 +59,10 @@
   // Start check: if a self-hosted file is missing, a clear notice appears instead of an
   // empty page with buttons that do nothing.
   // Parts of the app under pb_public/js/ – every file registers itself in window.PINN_PARTS at its end
-  var PINN_APP_PARTS = ['storagemove', 'idlemode', 'textcore', 'languages', 'region', 'weathericons', 'symbols', 'symbols2', 'symbols3', 'scenes', 'banner', 'bannerpicker', 'symbolpicker', 'basics', 'popups', 'timewheel', 'connection', 'user', 'alerts', 'apikeys', 'vocab', 'servermessages', 'serveraccess', 'keyboard', 'tabarrows', 'loginscreen', 'dashboard', 'dashboardbackground', 'profilepicker', 'pinentry', 'dashboardsession', 'dashboardaccount', 'familyadmin', 'setupstart', 'export', 'mainadmin', 'login', 'account', 'profiles', 'state', 'uistate', 'recipeimages', 'merge', 'persist', 'design', 'langsettings', 'standardnames', 'overview', 'familytile', 'birthdayparty', 'weathertile', 'birthdays', 'overviewsettings', 'familysync', 'areas', 'calendarsources', 'icsparser', 'timelayout', 'eventdetails', 'calendarfile', 'weather', 'residence', 'holidays', 'wastecalendar', 'members', 'profilepicture', 'member', 'kidsdata', 'calendarview', 'calendarlanes', 'mealplan', 'recipeparser', 'recipedialog', 'recipeframe', 'recipeamounts', 'shopping', 'shoppinglists', 'receipts', 'recipeplus', 'cookmode', 'shoppinginput', 'recipes', 'recipeactions', 'offline', 'taskextras', 'appbadge', 'trips', 'taskdata', 'household', 'rotation', 'tasks', 'smarthome', 'events', 'views', 'versioncheck', 'backups', 'devices', 'unlock', 'menulock', 'errorlog', 'versionlog', 'settings', 'autodark', 'winterlook', 'calendaraccount', 'finance', 'bankimport', 'funds', 'pantry', 'pantry2', 'savings', 'contracts', 'formwindow', 'documents', 'pdfreader', 'resume', 'appstart', 'lists', 'family', 'timezone', 'shortcuts', 'quickwindows', 'menubar', 'streaks', 'returnkey', 'settingsmenu', 'notices', 'help', 'extensions', 'extensionapi', 'extensioncard', 'oldnames', 'outlook'];
+  var PINN_APP_PARTS = ['storagemove', 'idlemode', 'textcore', 'languages', 'region', 'weathericons', 'symbols', 'symbols2', 'symbols3', 'scenes', 'banner', 'bannerpicker', 'symbolpicker', 'basics', 'popups', 'timewheel', 'connection', 'user', 'alerts', 'apikeys', 'vocab', 'servermessages', 'serveraccess', 'keyboard', 'tabarrows', 'loginscreen', 'dashboard', 'dashboardbackground', 'profilepicker', 'pinentry', 'dashboardsession', 'dashboardaccount', 'familyadmin', 'setupstart', 'export', 'mainadmin', 'login', 'account', 'profiles', 'state', 'uistate', 'recipeimages', 'merge', 'persist', 'design', 'langsettings', 'standardnames', 'overview', 'familytile', 'birthdayparty', 'weathertile', 'birthdays', 'overviewsettings', 'familysync', 'areas', 'calendarsources', 'icsparser', 'timelayout', 'eventdetails', 'calendarfile', 'weather', 'residence', 'holidays', 'wastecalendar', 'members', 'profilepicture', 'member', 'kidsdata', 'calendarview', 'calendarlanes', 'mealplan', 'recipeparser', 'recipedialog', 'recipeframe', 'recipeamounts', 'shopping', 'shoppinglists', 'receipts', 'recipeplus', 'cookmode', 'shoppinginput', 'recipes', 'recipeactions', 'offline', 'taskextras', 'appbadge', 'trips', 'taskdata', 'household', 'rotation', 'tasks', 'smarthome', 'events', 'views', 'versioncheck', 'backups', 'devices', 'unlock', 'menulock', 'errorlog', 'versionlog', 'settings', 'autodark', 'winterlook', 'calendaraccount', 'finance', 'bankimport', 'funds', 'pantry', 'pantry2', 'savings', 'contracts', 'formwindow', 'pdfreader', 'resume', 'appstart', 'lists', 'family', 'timezone', 'shortcuts', 'quickwindows', 'menubar', 'streaks', 'returnkey', 'settingsmenu', 'notices', 'help', 'extensions', 'extensionapi', 'extensioncard', 'oldnames', 'outlook'];
   // Styles of the app under pb_public/css/ (since 1.96) – every file is a <link> at the place of the former
   // <style> block: almost all in the head of index.html, terminal and glocke (since 1.98) at the end of the page
-  var PINN_APP_STYLES = ['supplement', 'powersave', 'base', 'mobile', 'settings', 'sidebar', 'finance', 'lists', 'cooking', 'contracts', 'vehicles', 'emergency', 'notices', 'family', 'shortcuts', 'documents', 'savings', 'celebrations', 'dashboard', 'overview', 'residence', 'familytile', 'weather', 'weathericons', 'symbolcolors', 'banner', 'tabarrows', 'menubar', 'streaks', 'settingsmenu', 'calendarlanes', 'timewheel', 'darkcolors', 'winterlook', 'terminal', 'help', 'bell'];
+  var PINN_APP_STYLES = ['supplement', 'powersave', 'base', 'mobile', 'settings', 'sidebar', 'finance', 'lists', 'cooking', 'contracts', 'vehicles', 'emergency', 'notices', 'family', 'shortcuts', 'savings', 'celebrations', 'dashboard', 'overview', 'residence', 'familytile', 'weather', 'weathericons', 'symbolcolors', 'banner', 'tabarrows', 'menubar', 'streaks', 'settingsmenu', 'calendarlanes', 'timewheel', 'darkcolors', 'winterlook', 'terminal', 'help', 'bell'];
   window.addEventListener('DOMContentLoaded', function () {
     var missing = [];
     if (!window.PocketBase) missing.push('<b>vendor/pocketbase/pocketbase.umd.js</b> – the PocketBase client (nothing works without it)');
@@ -143,20 +143,19 @@
   });
 </script>
 <link rel="stylesheet" href="vendor/fonts.css">
-<link rel="stylesheet" href="css/base.css?v=2.2.0-4e1db2a0">
-<link rel="stylesheet" href="css/mobile.css?v=2.2.0-d775a5d4">
+<link rel="stylesheet" href="css/base.css?v=2.2.0-044d6e7d">
+<link rel="stylesheet" href="css/mobile.css?v=2.2.0-c7cb6290">
 <link rel="stylesheet" href="css/settings.css?v=2.2.0-56aa01e7">
 <link rel="stylesheet" href="css/sidebar.css?v=2.2.0-1e6e9ce0">
 <link rel="stylesheet" href="css/finance.css?v=2.2.0-27fa24ec">
 <link rel="stylesheet" href="css/lists.css?v=2.2.0-476eb5dc">
 <link rel="stylesheet" href="css/cooking.css?v=2.2.0-9355cd95">
-<link rel="stylesheet" href="css/contracts.css?v=2.2.0-1a17fda9">
+<link rel="stylesheet" href="css/contracts.css?v=2.2.0-4b12c799">
 <link rel="stylesheet" href="css/vehicles.css?v=2.2.0-5f6f95ee">
 <link rel="stylesheet" href="css/emergency.css?v=2.2.0-027b6608">
 <link rel="stylesheet" href="css/notices.css?v=2.2.0-aafab819">
 <link rel="stylesheet" href="css/family.css?v=2.2.0-35e1c0ef">
 <link rel="stylesheet" href="css/shortcuts.css?v=2.2.0-36dd1fa0">
-<link rel="stylesheet" href="css/documents.css?v=2.2.0-cdd5e7b5">
 <link rel="stylesheet" href="css/savings.css?v=2.2.0-ccc8b2df">
 <link rel="stylesheet" href="css/celebrations.css?v=2.2.0-c2ed2023">
 <link rel="stylesheet" href="css/dashboard.css?v=2.2.0-849b5058">
@@ -420,7 +419,6 @@
       <button data-view="lists" class="nav-item text-left px-6 py-3.5 text-sm border-l-4 border-transparent hover:bg-white/10 transition"><span class="nav-label" data-tk="nav.lists">Lists</span></button>
       <div class="nav-divider mx-6 my-3 border-t border-white/25" aria-hidden="true"></div>
       <button data-view="finance" class="nav-item text-left px-6 py-3.5 text-sm border-l-4 border-transparent hover:bg-white/10 transition"><span class="nav-label" data-tk="nav.finance">Finance</span></button>
-      <button data-view="documents" class="nav-item text-left px-6 py-3.5 text-sm border-l-4 border-transparent hover:bg-white/10 transition"><span class="nav-label" data-tk="nav.documents">Documents</span></button>
       <div class="nav-divider mx-6 my-3 border-t border-white/25" aria-hidden="true"></div>
       <!-- Place of "Home" (add-on "home" since 1.179.0): add-ons whose menu entry goes "before": "home" (Vehicles) or the Home entry
            itself come in right above this mark; the divider above is hidden while nothing stands below it (navUpdateDividers) -->
@@ -1002,40 +1000,6 @@
       </div>
     </section>
 
-    <section id="documentsSection" class="hidden min-h-0 flex-col bg-white/40">
-      <div class="px-4 sm:px-6 pt-4 pb-3 border-b border-ink/10 shrink-0">
-        <div class="flex items-center justify-between gap-3">
-          <h2 data-tk="nav.documents" class="font-head text-lg">Documents</h2>
-          <div class="flex items-center gap-2 shrink-0">
-            <button data-tk-attr="aria-label:cat.categories;title:cat.categories" id="openDocCategoriesBtn" type="button" class="w-9 h-9 rounded-lg border border-ink/15 text-ink/60 hover:text-pine hover:border-pine transition grid place-items-center" aria-label="Categories" title="Categories">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7"></path><path d="M4 10V3"></path><path d="M12 21v-9"></path><path d="M12 8V3"></path><path d="M20 21v-5"></path><path d="M20 12V3"></path><path d="M1 14h6"></path><path d="M9 8h6"></path><path d="M17 16h6"></path></svg>
-            </button>
-            <button data-tk="doc.document" id="openDocAddBtn" type="button" class="px-3 py-1.5 rounded-lg bg-pine text-white text-xs font-medium hover:bg-pine/90 transition whitespace-nowrap">+ Document</button>
-          </div>
-        </div>
-        <div class="flex items-center gap-2 mt-3">
-          <input data-tk-attr="placeholder:pantry.searchPlaceholder" id="docSearchInput" type="search" autocomplete="off" placeholder="Searching …" class="flex-1 min-w-0 rounded-lg border border-ink/15 px-3 py-1.5 text-base" />
-          <button data-tk="doc.deadline2" id="docDueToggle" type="button" class="doc-due-toggle shrink-0 px-3 py-1.5 rounded-lg border border-ink/15 text-xs text-ink/60 transition whitespace-nowrap">⏰ With deadline</button>
-        </div>
-        <div class="flex items-center gap-2 mt-2 flex-wrap">
-          <div data-tk-attr="aria-label:pantry.sorting" class="inline-flex rounded-lg border border-ink/15 p-0.5 shrink-0" role="group" aria-label="Sorting">
-            <button data-tk="account.manage.category" type="button" data-dgroup="category" class="doc-group-btn px-3 py-1 rounded-md text-xs text-ink/60 transition">Category</button>
-            <button data-tk="doc.newest" type="button" data-dgroup="date" class="doc-group-btn px-3 py-1 rounded-md text-xs text-ink/60 transition">Newest</button>
-            <button type="button" data-dgroup="alpha" class="doc-group-btn px-3 py-1 rounded-md text-xs text-ink/60 transition">A–Z</button>
-          </div>
-          <div class="flex items-center gap-2 w-full sm:w-fit">
-            <select id="docCategoryFilter" aria-label="Category" data-tk-attr="aria-label:account.manage.category" class="min-w-0 flex-1 sm:flex-none rounded-lg border border-ink/15 px-2 py-1.5 text-xs bg-white"></select>
-            <select id="docMemberFilter" aria-label="Member" data-tk-attr="aria-label:common.member" class="min-w-0 flex-1 sm:flex-none rounded-lg border border-ink/15 px-2 py-1.5 text-xs bg-white"></select>
-          </div>
-        </div>
-      </div>
-      <div class="flex-1 min-h-0 overflow-y-auto px-4 sm:px-6 py-4">
-        <div id="docStatusInfo" class="hidden max-w-3xl mx-auto mb-3"></div>
-        <div id="docDueBox" class="max-w-3xl mx-auto"></div>
-        <div id="docList" class="max-w-3xl mx-auto flex flex-col gap-4"></div>
-        <div id="docEmpty" class="hidden max-w-3xl mx-auto"></div>
-      </div>
-    </section>
 
 
     <section id="familySection" class="hidden min-h-0 flex-col bg-white/40">
@@ -1290,7 +1254,7 @@
       <h3 data-tk="account.manage.title" class="font-head text-lg mb-1">Manage profile</h3>
       <p id="profileManageName" class="text-sm text-ink/50 mb-4"></p>
 
-      <p data-tk="account.manage.guestInfo" id="profileManageGuestInfo" class="hidden text-xs text-ink/50 mb-4">Guest account – without password and without family member. It only opens via the family dashboard and has no access to finance, documents and settings.</p>
+      <p data-tk="account.manage.guestInfo" id="profileManageGuestInfo" class="hidden text-xs text-ink/50 mb-4">Guest account – without password and without family member. It only opens via the family dashboard and has no access to finance and settings.</p>
       <div id="profileManageMemberFields">
         <label data-tk="account.manage.category" class="block text-xs uppercase tracking-wide text-ink/40 mb-1" for="profileManageRole">Category</label>
         <select id="profileManageRole" class="w-full rounded-lg border border-ink/15 px-3 py-2 text-sm bg-white mb-4">
@@ -1318,7 +1282,7 @@
   <div id="guestModal" class="hidden fixed inset-0 bg-ink/30 backdrop-blur-sm z-[200] grid place-items-center p-6">
     <div class="bg-white rounded-2xl p-6 w-full max-w-sm max-h-[90vh] overflow-y-auto fade-in">
       <h3 data-tk="account.guest.title" class="font-head text-lg mb-1">Create guest account</h3>
-      <p data-tk="account.guest.hint" class="text-xs text-ink/50 mb-4">A guest appears as their own picture on the family dashboard and opens without password and without PIN. Finance, documents and settings are locked for guests.</p>
+      <p data-tk="account.guest.hint" class="text-xs text-ink/50 mb-4">A guest appears as their own picture on the family dashboard and opens without password and without PIN. Finance and settings are locked for guests.</p>
       <label data-tk="common.name" class="block text-xs uppercase tracking-wide text-ink/40 mb-1" for="guestNameInput">Name</label>
       <input id="guestNameInput" type="text" autocomplete="off" maxlength="60" class="w-full rounded-lg border border-ink/15 px-3 py-2 text-sm mb-3" data-tk-attr="placeholder:account.guest.namePlaceholder" placeholder="e.g. guest or Grandma" />
       <p id="guestModalStatus" class="text-xs text-red-500 mb-2"></p>
@@ -1360,7 +1324,7 @@
         <button data-tk="common.logOut" type="button" id="logoutBtn" class="px-3 py-2 rounded-lg border border-ink/15 text-sm text-red-500 hover:border-red-500 transition">Log out</button>
         <button data-tk="account.delete.title" type="button" id="openDeleteAccountBtn" class="px-3 py-2 rounded-lg text-sm text-ink/60 hover:text-red-500 transition">Delete my account</button>
       </div>
-      <p data-set-part="account" data-tk="account.guestHint" id="accountGuestHint" class="hidden text-xs text-ink/40 px-4 pb-4 -mt-1">You are using a guest account. It has no password and only opens via the family dashboard – finance, documents and settings are not available to guests.</p>
+      <p data-set-part="account" data-tk="account.guestHint" id="accountGuestHint" class="hidden text-xs text-ink/40 px-4 pb-4 -mt-1">You are using a guest account. It has no password and only opens via the family dashboard – finance and settings are not available to guests.</p>
       <!-- Signed-in devices (own profile) – pb_hooks/sessions.pb.js -->
       <details class="set-nest acc-nest" id="devicesSection">
         <summary class="set-nest-sum">
@@ -1921,7 +1885,7 @@
         </div>
         <div data-set-part="members" id="settingsMemberList" class="flex flex-col gap-2 mb-3"></div>
         <button data-set-part="members" data-tk="settings.members.addMember" id="settingsAddMember" class="px-3 py-2 rounded-lg border border-dashed border-ink/30 text-sm text-ink/60 hover:text-pine hover:border-pine transition">+ Add member</button>
-        <p data-set-part="members" data-tk="settings.members.childLockHint" id="childLockHint" class="text-[11px] text-ink/40 mt-2">👤 Adult: no restrictions. 🔒 Child: child lock – the profile cannot add, edit or delete anything (checking off works), only views everything in the settings, only sees their own tasks (incl. “All”) and has no access to finance, documents and vehicles; at the dashboard with a PIN like everyone else. ⭐ Kids' page only: the child only sees their kids' page and opens it at the dashboard with a tap – no password, no PIN. Admins cannot be restricted.</p>
+        <p data-set-part="members" data-tk="settings.members.childLockHint" id="childLockHint" class="text-[11px] text-ink/40 mt-2">👤 Adult: no restrictions. 🔒 Child: child lock – the profile cannot add, edit or delete anything (checking off works), only views everything in the settings, only sees their own tasks (incl. “All”) and has no access to finance and vehicles; at the dashboard with a PIN like everyone else. ⭐ Kids' page only: the child only sees their kids' page and opens it at the dashboard with a tap – no password, no PIN. Admins cannot be restricted.</p>
       </div>
     </details>
     <details class="settings-accordion set-card" id="homeSettingsAccordion">
@@ -2222,7 +2186,7 @@
           <div class="flex items-center justify-end gap-1.5 mb-3">
             <button data-tk="account.profiles.addMember" type="button" id="openAddProfileBtn" class="px-3 py-1.5 rounded-lg bg-pine text-white text-xs hover:bg-pine/90 transition">+ Add member</button>
           </div>
-          <p data-tk="account.profiles.hint" class="text-xs text-ink/40 mb-2">Each family member has their own profile. You create new people as a member – the profile is created along with it. Guest accounts have no password, only open via the family dashboard and don't see finance, documents and settings.</p>
+          <p data-tk="account.profiles.hint" class="text-xs text-ink/40 mb-2">Each family member has their own profile. You create new people as a member – the profile is created along with it. Guest accounts have no password, only open via the family dashboard and don't see finance and settings.</p>
           <div id="profileList" class="flex flex-col gap-1.5"></div>
           </div>
         </details>
@@ -2447,7 +2411,7 @@
               </summary>
               <div class="set-body">
               <p data-tk="account.guestMenus.title" class="set-sub-title">Menus for guests</p>
-              <p data-tk="account.guestMenus.hint" class="text-xs text-ink/40 mb-2">Ticked areas are visible to guest accounts. Finance, documents and settings are always locked for guests. Note: The overview shows calendar, meals and tasks together on one page – if the calendar is deselected, it is missing there too.</p>
+              <p data-tk="account.guestMenus.hint" class="text-xs text-ink/40 mb-2">Ticked areas are visible to guest accounts. Finance and settings are always locked for guests. Note: The overview shows calendar, meals and tasks together on one page – if the calendar is deselected, it is missing there too.</p>
               <div id="guestMenuList" class="flex flex-wrap gap-2"></div>
               <p id="guestMenuStatus" class="text-xs text-ink/50 mt-2"></p>
               <div class="set-sub">
@@ -2993,184 +2957,6 @@
   </div>
 </div>
 
-<!-- Documents: file picker and camera (invisible) -->
-<input id="docFileInput" type="file" multiple accept="application/pdf,image/*" class="fixed" style="opacity:0;width:1px;height:1px;left:-100px;top:0;pointer-events:none" tabindex="-1" aria-hidden="true" />
-<input id="docCameraInput" type="file" accept="image/*" capture="environment" class="fixed" style="opacity:0;width:1px;height:1px;left:-100px;top:0;pointer-events:none" tabindex="-1" aria-hidden="true" />
-
-<!-- Documents: view a document -->
-<div id="docDetailModal" class="hidden fixed inset-0 bg-ink/30 backdrop-blur-sm z-[310] grid place-items-center p-4 sm:p-6">
-  <div class="relative bg-white rounded-2xl shadow-xl max-w-lg w-full p-5 max-h-[90vh] overflow-y-auto fade-in">
-    <button data-tk-attr="aria-label:common.close" id="closeDocDetailBtn" type="button" class="absolute top-3 right-3 w-7 h-7 rounded-full text-ink/40 hover:text-ink hover:bg-ink/5 transition grid place-items-center text-lg leading-none select-none" aria-label="Close">×</button>
-    <div id="docDetailBody"></div>
-  </div>
-</div>
-
-<!-- Documents: add / edit a document -->
-<div id="docEditModal" class="hidden fixed inset-0 bg-ink/30 backdrop-blur-sm z-[320] grid place-items-center p-4 sm:p-6">
-  <div class="relative bg-white rounded-2xl shadow-xl max-w-lg w-full p-5 max-h-[90vh] overflow-y-auto fade-in">
-    <button data-tk-attr="aria-label:common.close" id="closeDocEditBtn" type="button" class="absolute top-3 right-3 w-7 h-7 rounded-full text-ink/40 hover:text-ink hover:bg-ink/5 transition grid place-items-center text-lg leading-none select-none" aria-label="Close">×</button>
-    <h3 data-tk="doc.newDocument2" id="docEditTitle" class="font-head text-lg mb-3 pr-6">New document</h3>
-
-    <span data-tk="doc.pagesFiles" class="block text-xs uppercase tracking-wide text-ink/40 mb-1.5">Pages &amp; files</span>
-    <div id="docEditFiles" class="doc-file-grid mb-2"></div>
-    <div class="grid grid-cols-2 gap-2 mb-1">
-      <button data-tk="doc.takePhoto" id="docAddCameraBtn" type="button" class="px-3 py-2 rounded-lg border border-ink/15 text-sm text-ink/70 hover:text-pine hover:border-pine transition">📷 Take photo</button>
-      <button data-tk="doc.imagePdf" id="docAddFileBtn" type="button" class="px-3 py-2 rounded-lg border border-ink/15 text-sm text-ink/70 hover:text-pine hover:border-pine transition">📎 Image or PDF</button>
-    </div>
-    <p data-tk="doc.severalPagesPossibleUp" class="text-[11px] text-ink/40 mb-3">Several pages possible (up to 20 files, each max. 25 MB). Photos are reduced, PDFs remain unchanged. Details are read automatically from invoices as PDF.</p>
-    <p id="docPdfInfo" class="hidden vt-info mb-3"></p>
-
-    <label data-tk="common.title" class="block text-xs uppercase tracking-wide text-ink/40 mb-1" for="docTitleInput">Title</label>
-    <input data-tk-attr="placeholder:doc.eGWashingMachine" id="docTitleInput" type="text" autocomplete="off" maxlength="200" placeholder="e.g. washing machine invoice, dermatologist's findings" class="w-full rounded-lg border border-ink/15 px-3 py-2 text-base mb-3" />
-
-    <span data-tk="account.manage.category" class="block text-xs uppercase tracking-wide text-ink/40 mb-1.5">Category</span>
-    <div id="docCategoryPicker" class="flex flex-wrap gap-1.5 mb-3"></div>
-
-    <div class="grid grid-cols-2 gap-3 mb-3">
-      <div class="min-w-0">
-        <label data-tk="doc.belongs" class="block text-xs uppercase tracking-wide text-ink/40 mb-1" for="docMemberSelect">Belongs to</label>
-        <select id="docMemberSelect" class="w-full rounded-lg border border-ink/15 px-2.5 py-2 text-sm bg-white"></select>
-      </div>
-      <div class="min-w-0">
-        <label data-tk="fin.csv.date" class="block text-xs uppercase tracking-wide text-ink/40 mb-1" for="docDateInput">Date</label>
-        <input id="docDateInput" type="date" class="w-full rounded-lg border border-ink/15 px-2.5 py-2 text-sm" />
-      </div>
-    </div>
-    <!-- Visibility: family / only me / chosen people (field "sichtbar", see pinn-documents.js) -->
-    <div id="docFundWrap" class="hidden mb-3">
-      <label data-tk="contract.fund" class="block text-xs uppercase tracking-wide text-ink/40 mb-1" for="docFundSelect">🔒 Fund</label>
-      <select id="docFundSelect" class="w-full rounded-lg border border-ink/15 px-2.5 py-2 text-sm bg-white"></select>
-      <p id="docFundInfo" class="text-[11px] text-ink/45 mt-1"></p>
-    </div>
-    <div id="docVisWrap" class="hidden mb-3">
-      <span data-tk="doc.visible" class="block text-xs uppercase tracking-wide text-ink/40 mb-1.5">🔒 Visible to</span>
-      <div class="inline-flex rounded-lg border border-ink/15 p-0.5 w-full">
-        <button data-tk="doc.wholeFamily4" type="button" data-docvis="family" class="doc-vis-btn flex-1 px-2 py-1.5 rounded-md text-xs text-ink/60 transition">Whole family</button>
-        <button data-tk="fund.onlyMe" type="button" data-docvis="me" class="doc-vis-btn flex-1 px-2 py-1.5 rounded-md text-xs text-ink/60 transition">Only me</button>
-        <button data-tk="doc.selected" type="button" data-docvis="selection" class="doc-vis-btn flex-1 px-2 py-1.5 rounded-md text-xs text-ink/60 transition">Selected</button>
-      </div>
-      <div id="docVisPeople" class="hidden rounded-xl border border-ink/10 px-3 py-1 mt-2"></div>
-      <p id="docVisInfo" class="text-[11px] text-ink/45 mt-1"></p>
-    </div>
-    <div id="docVehicleWrap" class="hidden mb-3">
-      <span data-tk="contract.vehicle" class="block text-xs uppercase tracking-wide text-ink/40 mb-1.5">🚗 Vehicle</span>
-      <div id="docVehiclePicker" class="flex flex-wrap gap-1.5"></div>
-      <p id="docVehicleInfo" class="text-[11px] text-ink/40 mt-1"></p>
-    </div>
-    <label data-tk="pdf.field.issuer" id="docIssuerLabel" class="block text-xs uppercase tracking-wide text-ink/40 mb-1" for="docIssuerInput">Issuer</label>
-    <input data-tk-attr="placeholder:doc.optionalEGPractice2" id="docIssuerInput" type="text" autocomplete="off" maxlength="200" placeholder="optional, e.g. practice, dealer, authority" class="w-full rounded-lg border border-ink/15 px-3 py-2 text-base mb-3" />
-
-    <details id="docBuyBlock" class="vt-more rounded-xl border border-ink/10 px-3 py-2 mb-2">
-      <summary data-tk="doc.purchaseWarranty" class="text-sm cursor-pointer select-none">🧾 Purchase &amp; warranty</summary>
-      <div class="pt-3">
-        <div class="grid grid-cols-2 gap-3 mb-3">
-          <div class="min-w-0">
-            <label data-tk="pdf.field.purchaseDate" class="block text-xs uppercase tracking-wide text-ink/40 mb-1" for="docBuyDateInput">Purchase date</label>
-            <input id="docBuyDateInput" type="date" class="w-full rounded-lg border border-ink/15 px-2.5 py-2 text-sm" />
-          </div>
-          <div class="min-w-0">
-            <label data-tk="lists.item.price" class="block text-xs uppercase tracking-wide text-ink/40 mb-1" for="docPriceInput">Price</label>
-            <div class="fin-amount-field flex items-center rounded-lg border border-ink/15 px-2.5 py-2">
-              <input data-tk-attr="placeholder:doc.optional" id="docPriceInput" type="text" inputmode="decimal" autocomplete="off" placeholder="optional" class="w-full min-w-0 bg-transparent border-0 p-0 text-base text-right" />
-              <span class="cur-sym text-sm text-ink/40 ml-1">€</span>
-            </div>
-          </div>
-        </div>
-        <div class="grid grid-cols-2 gap-3 mb-3">
-          <div class="min-w-0">
-            <label data-tk="pdf.field.warranty" class="block text-xs uppercase tracking-wide text-ink/40 mb-1" for="docWarrantyLawInput">Warranty</label>
-            <input id="docWarrantyLawInput" type="date" class="w-full rounded-lg border border-ink/15 px-2.5 py-2 text-sm" />
-          </div>
-          <div class="min-w-0">
-            <label data-tk="doc.manufacturersWarranty" class="block text-xs uppercase tracking-wide text-ink/40 mb-1" for="docGuaranteeSelect">Manufacturer's warranty</label>
-            <select id="docGuaranteeSelect" class="w-full rounded-lg border border-ink/15 px-2.5 py-2 text-sm bg-white">
-              <option data-tk="depot.none2" value="">None</option>
-              <option data-tk="rotation.year" value="1">1 year</option>
-              <option data-tk="doc.2Years" value="2">2 years</option>
-              <option data-tk="doc.3Years" value="3">3 years</option>
-              <option data-tk="doc.5Years" value="5">5 years</option>
-              <option data-tk="doc.10Years" value="10">10 years</option>
-              <option data-tk="doc.customDate" value="x">custom date</option>
-            </select>
-          </div>
-        </div>
-        <div id="docGuaranteeDateWrap" class="hidden mb-3">
-          <label data-tk="doc.warrantyUntil" class="block text-xs uppercase tracking-wide text-ink/40 mb-1" for="docGuaranteeDateInput">Warranty until</label>
-          <input id="docGuaranteeDateInput" type="date" class="w-full rounded-lg border border-ink/15 px-2.5 py-2 text-sm" />
-        </div>
-        <p id="docBuyInfo" class="vt-info mb-1"></p>
-      </div>
-    </details>
-
-    <details id="docExpiryBlock" class="vt-more rounded-xl border border-ink/10 px-3 py-2 mb-3">
-      <summary data-tk="doc.validUntilExpiryDate" class="text-sm cursor-pointer select-none">⏳ Valid until / expiry date</summary>
-      <div class="pt-3">
-        <input data-tk-attr="aria-label:pdf.field.validUntil" id="docExpiryInput" type="date" class="w-full rounded-lg border border-ink/15 px-2.5 py-2 text-sm mb-1" aria-label="Valid until" />
-        <p data-tk="doc.eGIdCard" class="text-[11px] text-ink/40 mb-1">e.g. ID card, passport, driving licence, MOT, vaccination, prescription or certificate.</p>
-      </div>
-    </details>
-
-    <div id="docRemindWrap" class="mb-3">
-      <label data-tk="doc.reminderPush" class="block text-xs uppercase tracking-wide text-ink/40 mb-1" for="docRemindSelect">Reminder by push</label>
-      <select id="docRemindSelect" class="w-full rounded-lg border border-ink/15 px-2.5 py-2 text-sm bg-white">
-        <option data-tk="doc.dontRemind" value="0">don't remind</option>
-        <option data-tk="pantry.settings.before7" value="7">7 days before</option>
-        <option data-tk="pantry.settings.before14" value="14">14 days before</option>
-        <option data-tk="contract.30DaysBefore" value="30">30 days before</option>
-        <option data-tk="contract.60DaysBefore" value="60">60 days before</option>
-        <option data-tk="contract.90DaysBefore" value="90">90 days before</option>
-      </select>
-      <p id="docRemindInfo" class="text-[11px] text-ink/40 mt-1"></p>
-    </div>
-
-    <label data-tk="fin.csv.note" class="block text-xs uppercase tracking-wide text-ink/40 mb-1" for="docNoteInput">Note</label>
-    <textarea data-tk-attr="placeholder:doc.optionalEGSerial" id="docNoteInput" rows="2" maxlength="4000" placeholder="optional, e.g. serial number, diagnosis, file number" class="w-full rounded-lg border border-ink/15 px-3 py-2 text-base mb-3"></textarea>
-
-    <p id="docEditError" class="hidden text-xs text-red-500 mb-3"></p>
-    <div class="flex items-center gap-2 mt-1">
-      <button data-tk="doc.delete" id="deleteDocBtn" type="button" class="hidden px-3 py-2 rounded-lg border border-red-300 text-sm text-red-500 hover:bg-red-50 transition">Delete</button>
-      <div class="flex-1"></div>
-      <button data-tk="common.cancel" id="cancelDocEditBtn" type="button" class="px-3 py-2 rounded-lg border border-ink/15 text-sm text-ink/60 hover:bg-ink/5 transition">Cancel</button>
-      <button data-tk="common.save" id="saveDocBtn" type="button" class="px-4 py-2 rounded-lg bg-pine text-white text-sm font-medium hover:bg-pine/90 transition">Save</button>
-    </div>
-  </div>
-</div>
-
-<!-- Documents: categories -->
-<div id="docCategoryModal" class="hidden fixed inset-0 bg-ink/30 backdrop-blur-sm z-[300] grid place-items-center p-4 sm:p-6">
-  <div class="relative bg-white rounded-2xl shadow-xl max-w-md w-full p-5 max-h-[90vh] overflow-y-auto fade-in">
-    <button data-tk-attr="aria-label:common.close" id="closeDocCategoryBtn" type="button" class="absolute top-3 right-3 w-7 h-7 rounded-full text-ink/40 hover:text-ink hover:bg-ink/5 transition grid place-items-center text-lg leading-none select-none" aria-label="Close">×</button>
-    <h3 data-tk="doc.documentCategories" class="font-head text-lg mb-1 pr-6">Document categories</h3>
-    <p data-tk="doc.iconNameWhichAdditional" class="text-xs text-ink/50 mb-3">Icon, name and which additional fields are expanded straight away when creating: 🧾 purchase &amp; warranty or ⏳ expiry date.</p>
-    <div id="docCategoryEditor" class="flex flex-col gap-2 mb-3"></div>
-    <button data-tk="cat.addCategory" id="addDocCategoryBtn" type="button" class="w-full px-3 py-2 rounded-lg border border-dashed border-ink/25 text-sm text-ink/60 hover:text-pine hover:border-pine transition mb-4">+ Category</button>
-    <div class="flex items-center justify-end gap-2">
-      <button data-tk="common.cancel" id="cancelDocCategoryBtn" type="button" class="px-3 py-2 rounded-lg border border-ink/15 text-sm text-ink/60 hover:bg-ink/5 transition">Cancel</button>
-      <button data-tk="common.save" id="saveDocCategoryBtn" type="button" class="px-4 py-2 rounded-lg bg-pine text-white text-sm font-medium hover:bg-pine/90 transition">Save</button>
-    </div>
-  </div>
-</div>
-
-<!-- Documents: view pages (full screen) -->
-<div data-tk-attr="aria-label:doc.viewDocument" id="docViewer" class="hidden fixed inset-0 z-[400] doc-viewer" role="dialog" aria-modal="true" aria-label="View document">
-  <div class="doc-viewer-top">
-    <span id="docViewerTitle" class="doc-viewer-title"></span>
-    <button data-tk="doc.original" id="docViewerOpenBtn" type="button" class="doc-viewer-btn">Original ↗</button>
-    <button data-tk-attr="aria-label:common.close" id="docViewerCloseBtn" type="button" class="doc-viewer-btn x" aria-label="Close">✕</button>
-  </div>
-  <div id="docViewerStage" class="doc-viewer-stage">
-    <img id="docViewerImg" alt="" />
-    <button data-tk-attr="aria-label:doc.previousPage" id="docViewerPrev" type="button" class="doc-viewer-nav prev" aria-label="Previous page">‹</button>
-    <button data-tk-attr="aria-label:doc.nextPage" id="docViewerNext" type="button" class="doc-viewer-nav next" aria-label="Next page">›</button>
-  </div>
-  <div id="docViewerCount" class="doc-viewer-bottom"></div>
-</div>
-
-<!-- File viewer: PDF or image in full screen (instead of a new window, which has no way back in the home screen app) -->
-<div data-tk-attr="aria-label:doc.viewFile" id="fileViewer" class="hidden fixed inset-0 file-viewer" role="dialog" aria-modal="true" aria-label="View file">
-  <div id="fileViewerStage" class="file-viewer-stage"></div>
-  <button data-tk-attr="aria-label:common.close" id="fileViewerCloseBtn" type="button" class="viewer-close-btn" aria-label="Close">✕</button>
-</div>
 
 <!-- Shared popups of pinn. (js/formwindow.js, since 1.174.0; until 1.173 part of Vehicles): #fzModal and #fzModal2 on top of it - the content comes from the script -->
 <div id="fzModal" data-i18n-ctx="fz" class="hidden fixed inset-0 bg-ink/30 backdrop-blur-sm z-[300] grid place-items-center p-4 sm:p-6">
@@ -3520,6 +3306,12 @@
       <button data-tk="common.save" id="saveContractCategoryBtn" type="button" class="px-4 py-2 rounded-lg bg-pine text-white text-sm font-medium hover:bg-pine/90 transition">Save</button>
     </div>
   </div>
+</div>
+
+<!-- File viewer: PDF or image in full screen (instead of a new window, which has no way back in the home screen app) -->
+<div data-tk-attr="aria-label:doc.viewFile" id="fileViewer" class="hidden fixed inset-0 file-viewer" role="dialog" aria-modal="true" aria-label="View file">
+  <div id="fileViewerStage" class="file-viewer-stage"></div>
+  <button data-tk-attr="aria-label:common.close" id="fileViewerCloseBtn" type="button" class="viewer-close-btn" aria-label="Close">✕</button>
 </div>
 
 <!-- Finances: amount of a recurring booking (e.g. savings plan) changed - from when does the new amount apply? -->
@@ -5237,16 +5029,16 @@ const APP_VERSION = '2.2.0';
 <script src="js/popups.js?v=2.2.0-de7baaf8"></script>
 <script src="js/timewheel.js?v=2.2.0-551eb680"></script>
 <script src="js/connection.js?v=2.2.0-4a901827"></script>
-<script src="js/user.js?v=2.2.0-c06b7627"></script>
+<script src="js/user.js?v=2.2.0-17e72ba1"></script>
 <script src="js/alerts.js?v=2.2.0-bc169649"></script>
 <script src="js/apikeys.js?v=2.2.0-05674b3f"></script>
 <script src="js/vocab.js?v=2.2.0-817cd543"></script>
-<script src="js/servermessages.js?v=2.2.0-06c18186"></script>
+<script src="js/servermessages.js?v=2.2.0-16605ec5"></script>
 <script src="js/serveraccess.js?v=2.2.0-f0f0efe2"></script>
 <script src="js/keyboard.js?v=2.2.0-bd3c77b5"></script>
 <script src="js/tabarrows.js?v=2.2.0-817041f6"></script>
 <script src="js/loginscreen.js?v=2.2.0-504dac47"></script>
-<script src="js/dashboard.js?v=2.2.0-0a375cc3"></script>
+<script src="js/dashboard.js?v=2.2.0-9a4bd050"></script>
 <script src="js/dashboardbackground.js?v=2.2.0-1420d5f9"></script>
 <script src="js/profilepicker.js?v=2.2.0-164c346b"></script>
 <script src="js/pinentry.js?v=2.2.0-db615b69"></script>
@@ -5259,21 +5051,21 @@ const APP_VERSION = '2.2.0';
 <script src="js/login.js?v=2.2.0-82ea22f6"></script>
 <script src="js/account.js?v=2.2.0-f5570494"></script>
 <script src="js/profiles.js?v=2.2.0-7a3db580"></script>
-<script src="js/state.js?v=2.2.0-96b7bbc2"></script>
+<script src="js/state.js?v=2.2.0-531ccce0"></script>
 <script src="js/uistate.js?v=2.2.0-a2203e85"></script>
 <script src="js/recipeimages.js?v=2.2.0-bf3bf629"></script>
 <script src="js/merge.js?v=2.2.0-3923ffe7"></script>
 <script src="js/persist.js?v=2.2.0-5e5e8d29"></script>
 <script src="js/design.js?v=2.2.0-64da4fc9"></script>
 <script src="js/langsettings.js?v=2.2.0-2452686f"></script>
-<script src="js/standardnames.js?v=2.2.0-4e05ba62"></script>
+<script src="js/standardnames.js?v=2.2.0-cd160820"></script>
 <script src="js/overview.js?v=2.2.0-7c92704b"></script>
 <script src="js/familytile.js?v=2.2.0-3ed69f02"></script>
 <script src="js/birthdayparty.js?v=2.2.0-8208c588"></script>
 <script src="js/weathertile.js?v=2.2.0-70729284"></script>
 <script src="js/birthdays.js?v=2.2.0-ff66a93e"></script>
 <script src="js/overviewsettings.js?v=2.2.0-3a0f2260"></script>
-<script src="js/familysync.js?v=2.2.0-17ae456f"></script>
+<script src="js/familysync.js?v=2.2.0-f60bb4f7"></script>
 <script src="js/areas.js?v=2.2.0-713053a5"></script>
 <script src="js/calendarsources.js?v=2.2.0-e18968d2"></script>
 <script src="js/icsparser.js?v=2.2.0-bcce83c9"></script>
@@ -5313,12 +5105,12 @@ const APP_VERSION = '2.2.0';
 <script src="js/tasks.js?v=2.2.0-85144077"></script>
 <script src="js/smarthome.js?v=2.2.0-5048c28a"></script>
 <script src="js/events.js?v=2.2.0-f2a6850d"></script>
-<script src="js/views.js?v=2.2.0-f0930437"></script>
+<script src="js/views.js?v=2.2.0-47fb2a0d"></script>
 <script src="js/versioncheck.js?v=2.2.0-36c1eac0"></script>
-<script src="js/backups.js?v=2.2.0-055a91f4"></script>
+<script src="js/backups.js?v=2.2.0-d7f6ac9e"></script>
 <script src="js/devices.js?v=2.2.0-c0de7d68"></script>
 <script src="js/unlock.js?v=2.2.0-f811b59f"></script>
-<script src="js/menulock.js?v=2.2.0-be413516"></script>
+<script src="js/menulock.js?v=2.2.0-f9eadeb0"></script>
 <script src="js/errorlog.js?v=2.2.0-3be905dc"></script>
 <script src="js/versionlog.js?v=2.2.0-34210fc4"></script>
 <script src="js/settings.js?v=2.2.0-e1e388be"></script>
@@ -5331,13 +5123,12 @@ const APP_VERSION = '2.2.0';
 <script src="js/pantry.js?v=2.2.0-bde0c280"></script>
 <script src="js/pantry2.js?v=2.2.0-ccd43bf3"></script>
 <script src="js/savings.js?v=2.2.0-bba2f9dc"></script>
-<script src="js/contracts.js?v=2.2.0-71faa0f4"></script>
+<script src="js/contracts.js?v=2.2.0-fd77fa48"></script>
 <script src="js/formwindow.js?v=2.2.0-a3057202"></script>
-<script src="js/documents.js?v=2.2.0-83a3857d"></script>
-<script src="js/pdfreader.js?v=2.2.0-0ab8ba2c"></script>
-<script src="js/resume.js?v=2.2.0-0ab3e268"></script>
-<script src="js/appstart.js?v=2.2.0-2add3e40"></script>
-<script src="js/lists.js?v=2.2.0-b2176f31"></script>
+<script src="js/pdfreader.js?v=2.2.0-51bffcbe"></script>
+<script src="js/resume.js?v=2.2.0-a96d6641"></script>
+<script src="js/appstart.js?v=2.2.0-1d0746f2"></script>
+<script src="js/lists.js?v=2.2.0-b0b0140e"></script>
 <script src="js/family.js?v=2.2.0-cbc37338"></script>
 <script src="js/timezone.js?v=2.2.0-9c47078f"></script>
 <script src="js/shortcuts.js?v=2.2.0-852adb0c"></script>
@@ -5346,12 +5137,12 @@ const APP_VERSION = '2.2.0';
 <script src="js/streaks.js?v=2.2.0-860a2349"></script>
 <script src="js/returnkey.js?v=2.2.0-6939e8b1"></script>
 <script src="js/settingsmenu.js?v=2.2.0-a2e61874"></script>
-<script src="js/notices.js?v=2.2.0-0de0465c"></script>
-<script src="js/help.js?v=2.2.0-3d7cab77"></script>
-<script src="js/extensions.js?v=2.2.0-d047c4ae"></script>
+<script src="js/notices.js?v=2.2.0-de34e9fd"></script>
+<script src="js/help.js?v=2.2.0-1adeb65a"></script>
+<script src="js/extensions.js?v=2.2.0-acac8890"></script>
 <script src="js/extensionapi.js?v=2.2.0-034e732c"></script>
 <script src="js/extensioncard.js?v=2.2.0-f829ec6e"></script>
-<script src="js/oldnames.js?v=2.2.0-bf0a0272"></script>
+<script src="js/oldnames.js?v=2.2.0-811493de"></script>
 <script src="js/outlook.js?v=2.2.0-dfe1a657"></script>
 
 <!-- ==========================================================

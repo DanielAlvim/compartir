@@ -3,7 +3,7 @@
 **English** · [Deutsch](#deutsch)
 
 The family chat with end-to-end encryption: a family chat, private chats and own groups, photos and videos, voice messages, locations,
-PDF files, polls (also on the board), replies, read ticks, muting, pinned chats – and "Discuss in chat" for tasks, events, documents,
+PDF files, polls (also on the board), replies, read ticks, muting, pinned chats – and "Discuss in chat" for tasks, events,
 contracts, vehicles and savings goals. An admin can switch a family to a mode without end-to-end encryption (push with a preview).
 
 - **Needs** pinn. 2.0.3 or newer (version 2.0.0; version 1.0.x needed pinn. 1.172.0). pinn. 2.0.3 updates an installed 1.x on its own and
@@ -22,7 +22,7 @@ What the add-on needs from pinn.: [COMPATIBILITY.md](COMPATIBILITY.md).
 
 Der Familien-Chat mit Ende-zu-Ende-Verschlüsselung: Familienchat, Einzelchats und eigene Gruppen, Fotos und Videos, Sprachnachrichten,
 Standorte, PDF-Dateien, Umfragen (auch auf der Pinnwand), Antworten, Lesehaken, Stummschalten, angeheftete Chats – und „Im Chat besprechen“
-für Aufgaben, Termine, Dokumente, Verträge, Fahrzeuge und Sparziele. Ein Admin kann eine Familie auf einen Modus ohne Ende-zu-Ende-
+für Aufgaben, Termine, Verträge, Fahrzeuge und Sparziele. Ein Admin kann eine Familie auf einen Modus ohne Ende-zu-Ende-
 Verschlüsselung stellen (Push mit Vorschau).
 
 - **Braucht** pinn. 2.0.3 oder neuer (Version 2.0.0; Version 1.0.x brauchte pinn. 1.172.0). pinn. 2.0.3 aktualisiert ein installiertes 1.x

@@ -214,7 +214,6 @@ window.PINN_I18N && window.PINN_I18N.addKeys("hu", {
   "pet.usSince": "Nálunk ettől:",
   "pet.vaccination": "Oltás",
   "pet.vaccinationRecord": "Oltási igazolás",
-  "pet.vaccinationRecordInvoices": "Oltási igazolás, számlák",
   "pet.vaccinationsDewormingFleaTick": "Oltások, féregtelenítés, bolha- és kullancsvédelem – a Compartir időben push-emlékeztetőt küld.",
   "pet.vetAddress": "Állatorvos címe",
   "pet.vetDocuments": "🏥 Állatorvos és dokumentumok",

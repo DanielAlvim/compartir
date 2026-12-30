@@ -11,12 +11,11 @@
      appointments & maintenance, contracts, costs and log (refuelling, charging, workshop, tires, HU …)
    - Notices & deadlines (HU, inspection, tire change, tread depth/age, insurance plate, own deadlines) with
      automatic tasks (fzStart) and the assignment of contracts
-   - Link between vehicles and documents (both directions), takeover of older vehicle documents from Finance
-   - Popups for vehicle, entry, deadline, sale, contracts and documents, and the wiring of the buttons
+   - Popups for vehicle, entry, deadline, sale and contracts, and the wiring of the buttons
    - The animated street scene in the header of the detail view (fzSceneHtml)
    - The page itself (FZ_PAGE, created while this file loads) and the registration with pinn. at the end of the file.
    What stays in pinn.: the data (finance.vehicles, finance.vehicleLog in the finance data of the family – also while the add-on
-   is off), the shared popups and form helpers (js/formwindow.js: fzOpenModal, fzIn, fzSel, fzCard, fzTaskId …), Documents,
+   is off), the shared popups and form helpers (js/formwindow.js: fzOpenModal, fzIn, fzSel, fzCard, fzTaskId …),
    Contracts and Finance. pinn. asks this add-on through the providers "vehicles.*" (see COMPATIBILITY.md). */
 
 /* ==========================================================
@@ -33,7 +32,7 @@
                   storage, sets: { summer|winter|allseason: { dot, tread } } },
          taxRecId (recurring booking for the vehicle tax), vk (insurance plate), vkDoneYear,
          plateStyle ('' = automatic from the region, 'neutral' or a country code – js/plates.js),
-         deadlines: [{ id, label, date }], docLinks: [document IDs from Documents],
+         deadlines: [{ id, label, date }],
          autoTasks: { on, days, to: [member IDs], made: { <key>: { id, at } } },
          archived: { date, price } | null, created, updated }
    - Log (finance.vehicleLog): refuelling, charging, maintenance, repair, tires, HU, care, parking & tolls,
@@ -42,11 +41,8 @@
      Booked entries are at the same time an ordinary expense (collection "expenses", same ID,
      category "Auto & Mobilität", link "vehicle:<ID>") - so they count in the budget. Receipts are
      stored like those of expenses under "expense:<ID>" in finance_documents.
-   - Vehicle documents (registration certificate, HU report, workshop invoice, purchase contract …) have been stored
-     since 0.76 under Documents (collection "documents") - with a suitable category and prefilled details.
-     The link is kept on the vehicle (docLinks) and maintained in both directions: upload or link it at the
-     vehicle, or assign it in Documents in the popup under "Fahrzeug".
-     Older vehicle documents from finance_documents ("vehicle:<ID>") are taken over automatically.
+   - Files kept with a vehicle itself ("vehicle:<ID>" in finance_documents) are shown, new ones are not added. Vehicles from
+     before the page Documents was removed may still hold docLinks; the field is kept as stored.
    - Contracts (insurance, leasing, financing, breakdown cover …) get the field vehicle.
    - Notices (HU, inspection, tire change "von O bis O" = from October to Easter, tread depth/age of the tires,
      insurance plate, own deadlines) create a task automatically. The task ID is
@@ -110,19 +106,6 @@ const FZ_GROUPS = [
   { id: 'other', get label() { return tk('vehicle.group.other'); }, icon: '🧩', color: '#9A9A9A' },
   { id: 'depreciation', get label() { return tk('vehicle.group.depreciation'); }, icon: '📉', color: '#B5543C' },
 ];
-// cat = category under Documents; plate/hu = only for vehicles with a license plate or HU respectively
-const FZ_DOC_TYPES = [
-  { id: 'registration', get label() { return tk('vehicle.docType.registration'); }, icon: '🪪', cat: 'vehicles', plate: true },
-  { id: 'inspection', get label() { return tk('vehicle.docType.inspection'); }, icon: '🔍', cat: 'vehicles', hu: true },
-  { id: 'workshop', get label() { return tk('vehicle.docType.workshop'); }, icon: '🔧', cat: 'vehicles' },
-  { id: 'invoice', get label() { return tk('vehicle.docType.invoice'); }, icon: '🧾', cat: 'purchases' },
-  { id: 'contract', get label() { return tk('vehicle.docType.contract'); }, icon: '📄', cat: 'purchases' },
-  { id: 'warranty', get label() { return tk('vehicle.docType.warranty'); }, icon: '🏅', cat: 'purchases' },
-  { id: 'insurance', get label() { return tk('vehicle.docType.insurance'); }, icon: '🛡️', cat: 'insurance' },
-  { id: 'tax', get label() { return tk('vehicle.docType.tax'); }, icon: '🏛️', cat: 'taxes', plate: true },
-  { id: 'other', get label() { return tk('vehicle.docType.other'); }, icon: '📎', cat: 'vehicles' },
-];
-const FZ_DOC_LINK_MAX = 300;
 const FZ_COLORS = ['#2F4B41', '#3D5A80', '#1E4AA8', '#B5543C', '#C0392B', '#D9822B', '#D4A017', '#5E8C31', '#2A9D8F', '#8E6BBF', '#546E7A', '#1F1F1F'];
 const FZ_FIN_CATEGORY = 'transport';
 const FZ_REMIND_DAYS = [7, 14, 30, 60];
@@ -813,11 +796,6 @@ function fzTaskAction(task) {
 function fzStart() {
   if (isCurrentUserGuest()) return;
   fzScheduleAutoTasks(4000);
-  // Move older vehicle documents (Finance) to Documents
-  setTimeout(() => {
-    if (!fzVehicles().length || isCurrentUserGuest()) return;
-    Promise.all([loadFinDocs(), loadDocuments()]).then(() => fzMigrateLegacyDocs()).catch(() => { /* offline */ });
-  }, 8000);
   setInterval(() => {
     if (document.visibilityState === 'visible' && Date.now() - fzLastAutoRun > 25 * 60 * 1000) fzRunAutoTasks();
   }, 5 * 60 * 1000);
@@ -843,10 +821,6 @@ function fzExpenseTitle(l, v) {
   if (l.type === 'refuel') return (tk('vehicle.fuelling') + ' ') + fzName(v);
   if (l.type === 'charge') return (tk('vehicle.charging') + ' ') + fzName(v);
   return (l.desc || t.label) + ' · ' + fzName(v);
-}
-function fzDocTypeLabel(id) {
-  const t = FZ_DOC_TYPES.find(x => x.id === id) || (typeof finDocType === 'function' ? finDocType(id) : null);
-  return t || FZ_DOC_TYPES[FZ_DOC_TYPES.length - 1];
 }
 function fzLinkLabel(id) {
   const v = fzVehicle(id);
@@ -881,7 +855,7 @@ function fzOpenVehicle(id) {
   const sc = document.getElementById('fzScroll');
   if (sc) sc.scrollTop = 0;
   ensureFinDocToken().then(refreshDocLinks);
-  Promise.all([loadFinDocs(), loadDocuments()]).then(() => fzMigrateLegacyDocs()).catch(() => { /* offline */ });
+  loadFinDocs();
 }
 function fzBackToList() {
   fzDetailId = null;
@@ -1181,53 +1155,15 @@ function renderVehicleDetail(pane, v) {
     ${logRows ? `<div class="flex flex-col">${logRows}</div>` : `<p class="text-xs text-ink/45">${logs.length ? tk('home.noEntriesFilter') : tk('vehicle.fuellingChargingWorkshopTyres')}</p>`}
     ${flt.length > fzLogLimit ? `<button type="button" class="w-full mt-2 text-xs text-ink/55 hover:text-pine py-1.5" data-fzact="log-more">${tk('vehicle.showMore', { fzLogLimit: flt.length - fzLogLimit })}</button>` : ''}`);
 
-  // Documents: stored under Documents and linked with the vehicle (in both directions)
+  // Files of the vehicle (Finance, reference "vehicle:<ID>") and receipts of its log entries
   const reference = 'vehicle:' + v.id;
-  const legacy = finDocsFor(reference);
+  const files = finDocsFor(reference);
   const logIds = new Set(logs.map(l => 'expense:' + l.id));
   const receipts = finDocs.filter(x => logIds.has(x.reference));
-  const docKey = x => (vtIsIso(x.date) ? x.date : String(x.created || '').slice(0, 10)) || '';
-  const linked = (Array.isArray(v.docLinks) ? v.docLinks : []).map(id => docById(id)).filter(Boolean)
-    .sort((a, b) => docKey(b).localeCompare(docKey(a)) || String(a.title || '').localeCompare(String(b.title || ''), 'de'));
-  const linkedRows = linked.map(x => {
-    const cat = docCategory(x.category);
-    const dl = docDeadline(x, today);
-    const meta = [i18nT(cat.label), vtIsIso(x.date) ? vtFmt(x.date) : '', x.issuer].filter(Boolean).join(' · ');
-    const chips = [];
-    if (dl) chips.push(`<span class="vt-chip ${dl.tone}">${escapeHtml(dl.label)}</span>`);
-    if (x.amount > 0) chips.push(`<span class="text-[11px] text-ink/45">${escapeHtml(fmtEur(x.amount))}</span>`);
-    if (x.pending) chips.push(`<span class="vt-chip muted">${navigator.onLine ? tk('home.transferring') : tk('home.willSubmitted')}</span>`);
-    return `
-      <button type="button" class="fin-doc-row flex items-center gap-2.5 rounded-xl border border-ink/10 px-2.5 py-2 text-left w-full" data-fzact="doc-open" data-id="${escapeHtml(x.id)}">
-        <span class="text-xl leading-none shrink-0">${escapeHtml(cat.icon || '🗂️')}</span>
-        <span class="min-w-0 flex-1">
-          <span class="block text-sm font-medium truncate">${escapeHtml(x.title || tk('search.type.doc'))}</span>
-          <span class="block text-[11px] text-ink/45 truncate">${escapeHtml(meta)}</span>
-          ${chips.length ? `<span class="flex items-center gap-1.5 mt-1 flex-wrap">${chips.join('')}</span>` : ''}
-        </span>
-        <span class="shrink-0 text-ink/30 text-sm">›</span>
-      </button>`;
-  }).join('');
-  const legacyHtml = legacy.length ? `
-    <div class="mt-2">
-      <p class="text-[11px] text-ink/45 mb-1.5">${navigator.onLine ? tk('vehicle.olderVehicleDocumentsBeing') : tk('vehicle.olderVehicleDocumentsWill')}</p>
-      <div class="flex flex-col gap-1.5">${finDocRowsHtml(legacy, reference)}</div>
-    </div>` : '';
-  const docTypes = fzDocTypesFor(v);
-  const docsCard = fzCard(`
-    <div class="flex items-center justify-between gap-2 mb-2">
-      <div class="fz-h" style="margin:0">${tk('contract.documents')} <span class="text-ink/40 font-normal normal-case">${(linked.length + legacy.length) || ''}</span></div>
-      ${linked.length ? `<button type="button" class="text-xs text-ink/55 hover:text-pine whitespace-nowrap" data-fzact="doc-all" data-v="${escapeHtml(v.id)}">${tk('vehicle.documents')}</button>` : ''}
-    </div>
-    ${archived ? '' : `<div class="flex items-center gap-2 mb-2">
-      <select id="fzDocTypeSelect" class="flex-1 min-w-0 rounded-lg border border-ink/15 px-2 py-1.5 text-xs bg-white" aria-label="${escapeHtml(tk('contract.typeDocument'))}">${docTypes.map(t => `<option value="${t.id}">${escapeHtml(t.icon + ' ' + t.label)}</option>`).join('')}</select>
-      <button type="button" class="shrink-0 px-3 py-1.5 rounded-lg bg-pine text-white text-xs font-medium hover:bg-pine/90 transition whitespace-nowrap" data-fzact="doc-add" data-v="${escapeHtml(v.id)}">${tk('contract.upload')}</button>
-    </div>`}
-    <div class="flex flex-col gap-1.5">${linkedRows || (legacy.length ? '' : ('<p class="text-xs text-ink/40 italic">' + tk('vehicle.registrationCertificateMotReport') + '</p>'))}</div>
-    ${legacyHtml}
-    ${finDocStatusHint()}
-    ${archived ? '' : `<button type="button" class="mt-2 text-xs text-ink/55 hover:text-pine" data-fzact="doc-link" data-v="${escapeHtml(v.id)}">${tk('home.linkExistingFromDocuments')}</button>`}
-    ${receipts.length ? `<details class="vt-more mt-3 rounded-xl border border-ink/10 px-3 py-2"><summary class="text-sm cursor-pointer select-none">${tk('vehicle.receiptsFromHistory', { n: receipts.length })}</summary><div class="flex flex-col gap-1.5 pt-2">${finDocRowsHtml(receipts, '')}</div></details>` : ''}`);
+  const docsCard = files.length || receipts.length ? fzCard(`
+    <div class="fz-h">${tk('contract.documents')} <span class="text-ink/40 font-normal normal-case">${files.length || ''}</span></div>
+    <div class="flex flex-col gap-1.5">${finDocRowsHtml(files, reference)}</div>
+    ${receipts.length ? `<details class="vt-more mt-3 rounded-xl border border-ink/10 px-3 py-2"><summary class="text-sm cursor-pointer select-none">${tk('vehicle.receiptsFromHistory', { n: receipts.length })}</summary><div class="flex flex-col gap-1.5 pt-2">${finDocRowsHtml(receipts, '')}</div></details>` : ''}`) : '';
 
   // Vehicle data
   const drows = [];
@@ -1855,7 +1791,6 @@ function fzSaveVehicle() {
     vin: fzVal('fzvVin').toUpperCase().slice(0, 40), hsn: fzVal('fzvHsn').slice(0, 4), tsn: fzVal('fzvTsn').toUpperCase().slice(0, 10),
     note: (document.getElementById('fzvNote').value || '').trim().slice(0, 2000),
     deadlines: (existing && Array.isArray(existing.deadlines)) ? existing.deadlines : [],
-    docLinks: (existing && Array.isArray(existing.docLinks)) ? existing.docLinks : [],
     archived: (existing && existing.archived) || null,
     created: (existing && existing.created) || today,
     updated: today,
@@ -1898,7 +1833,6 @@ async function fzDeleteVehicle(id) {
   const nLogs = fzLogsFor(id).length;
   let msg = `${tk('vehicle.permanentlyDelete', { fzName: fzName(v) })}`;
   if (nLogs) msg += ' ' + tk('vehicle.entriesDeleted', { n: nLogs });
-  if (Array.isArray(v.docLinks) && v.docLinks.length) msg += ` ${tk('vehicle.linkedDocumentsKeptUnder')}`;
   msg += '\n\n' + tk('vehicle.tipSoldKeeps');
   if (!confirm(msg)) return;
   if (v.taxRecId && finance.recurring.some(r => r.id === v.taxRecId)) finEndRecurring(v.taxRecId);
@@ -2213,7 +2147,7 @@ function fzDeleteLog(id) {
   finDeleteDocsFor('expense:' + id);
 }
 
-/* ---------- Small popups: deadline, sale, assign contracts, link documents ---------- */
+/* ---------- Small popups: deadline, sale, assign contracts ---------- */
 function fzOpenDeadline(vid, did) {
   const v = fzVehicle(vid);
   if (!v) return;
@@ -2341,300 +2275,6 @@ function fzNewContract(vid) {
   const k = fzKind(v.kind);
   openContractModal({ preset: { name: (k.bike ? (tk('vehicle.bikeInsurance') + ' ') : k.id === 'escooter' ? (tk('family.insurance') + ' ') : (tk('vehicle.carInsurance') + ' ')) + fzName(v), category: 'insurance', vehicle: vid, finCat: 'insurance' } });
 }
-function fzOpenDocLink(vid) {
-  const v = fzVehicle(vid);
-  if (!v || typeof docAll !== 'function') return;
-  if (typeof loadDocuments === 'function') loadDocuments();
-  const render = () => {
-    const cur = fzVehicle(vid);
-    const links = new Set(Array.isArray(cur.docLinks) ? cur.docLinks : []);
-    const all = docAll().slice().sort((a, b) => (a.category === 'vehicles' ? 0 : 1) - (b.category === 'vehicles' ? 0 : 1) || String(a.title || '').localeCompare(String(b.title || ''), 'de'));
-    return all.map(x => `<button type="button" class="fz-pick-row${links.has(x.id) ? ' active' : ''}" data-d="${escapeHtml(x.id)}">
-      <span class="text-xl shrink-0">${escapeHtml(docCategory(x.category).icon || '📄')}</span>
-      <span class="flex-1 min-w-0"><span class="block text-sm font-medium truncate">${escapeHtml(x.title || tk('search.type.doc'))}</span><span class="block text-[11px] text-ink/45 truncate">${escapeHtml(i18nT(docCategory(x.category).label) + (x.date ? ' · ' + vtFmt(x.date) : ''))}</span></span>
-      <span class="shrink-0 text-lg">${links.has(x.id) ? '✓' : ''}</span>
-    </button>`).join('');
-  };
-  fzOpenModal2(`
-    <h3 class="font-serif text-lg mb-1 pr-6">${tk('home.linkFromDocuments')}</h3>
-    <p class="text-xs text-ink/50 mb-3">${tk('vehicle.documentsStayUnderDocuments')}</p>
-    <div id="fzDocPick" class="flex flex-col gap-1.5">${render() || ('<p class="text-sm text-ink/45">' + tk('home.noDocumentsYet') + '</p>')}</div>
-    <div class="flex items-center gap-2 mt-4"><div class="flex-1"></div><button type="button" id="fzdlDone" class="px-4 py-2 rounded-lg bg-pine text-white text-sm font-medium hover:bg-pine/90">${tk('common.done')}</button></div>`, body => {
-    body.querySelector('#fzDocPick').addEventListener('click', (e) => {
-      const b = e.target.closest('[data-d]');
-      if (!b) return;
-      const did = b.dataset.d;
-      finance.vehicles = fzVehicles().map(x => {
-        if (x.id !== vid) return x;
-        const list = Array.isArray(x.docLinks) ? x.docLinks : [];
-        return { ...x, docLinks: list.includes(did) ? list.filter(y => y !== did) : [...list, did].slice(-FZ_DOC_LINK_MAX), updated: finTodayIso() };
-      });
-      const on = (fzVehicle(vid).docLinks || []).includes(did);
-      b.classList.toggle('active', on);
-      b.lastElementChild.textContent = on ? '✓' : '';
-      persistState();
-    });
-    document.getElementById('fzdlDone').addEventListener('click', () => { fzCloseModal2(); fzAfterChange(); });
-  });
-}
-
-/* ---------- Documents ↔ vehicle ---------- */
-// The link is kept on the vehicle (docLinks) - changeable offline and the same on all devices.
-// Documents reads it via fzVehiclesForDoc() and writes it via fzSetDocVehicles().
-function fzDocTypesFor(v) {
-  const k = fzKind(v && v.kind);
-  return FZ_DOC_TYPES.filter(t => (!t.plate || k.plate) && (!t.hu || k.hu));
-}
-function fzVehiclesForDoc(docId) {
-  if (!docId || !finance) return [];
-  return fzVehicles().filter(v => Array.isArray(v.docLinks) && v.docLinks.includes(docId));
-}
-// Assign a document to exactly these vehicles -> true if something has changed
-function fzSetDocVehicles(docId, ids) {
-  if (!docId || !finance) return false;
-  const want = new Set((ids || []).filter(id => fzVehicle(id)));
-  let changed = false;
-  finance.vehicles = fzVehicles().map(v => {
-    const list = Array.isArray(v.docLinks) ? v.docLinks : [];
-    const has = list.includes(docId);
-    if (want.has(v.id) === has) return v;
-    changed = true;
-    return { ...v, docLinks: has ? list.filter(x => x !== docId) : [...list, docId].slice(-FZ_DOC_LINK_MAX), updated: finTodayIso() };
-  });
-  return changed;
-}
-// Find the license plate or VIN of a vehicle in a text (e.g. from a PDF)
-function fzMatchVehicleInText(text) {
-  const flat = String(text || '').toUpperCase().replace(/[\s\-–.:]/g, '');
-  if (!flat) return null;
-  for (const v of fzVehicles()) {
-    const vin = String(v.vin || '').toUpperCase().replace(/\s/g, '');
-    if (vin.length >= 8 && flat.includes(vin)) return v;
-  }
-  for (const v of fzVehicles()) {
-    const plate = fzPlateText(v.plate).replace(/[\s\-–]/g, '');
-    if (plate.length >= 4 && flat.includes(plate)) return v;
-  }
-  return null;
-}
-// License plate, VIN, HSN/TSN … as lines for the note (so that the search finds them too)
-function fzDocFacts(v, all = true) {
-  const k = fzKind(v.kind);
-  const out = [];
-  if (v.plate) out.push((tk('vehicle.licencePlate2') + ' ') + fzPlateText(v.plate));
-  const mm = [v.make, v.model].filter(Boolean).join(' ').trim();
-  if (all && mm && mm !== fzName(v)) out.push((tk('vehicle.vehicle2') + ' ') + mm);
-  if (v.vin) out.push((k.bike ? (tk('vehicle.frameNumber2') + ' ') : tk('vehicle.vin') + ': ') + v.vin);
-  if (all && (v.hsn || v.tsn)) out.push('HSN/TSN: ' + [v.hsn, v.tsn].filter(Boolean).join(' / '));
-  if (all && fzIsYm(v.firstReg)) out.push((k.bike ? (tk('vehicle.yearManufacture') + ' ') : (tk('vehicle.firstRegistration2') + ' ')) + v.firstReg.slice(5, 7) + '/' + v.firstReg.slice(0, 4));
-  return out;
-}
-// Prefill for a document uploaded at the vehicle: category, title, person,
-// issuer, purchase & statutory warranty, deadlines, reminder and vehicle data as a note.
-// opts.date = date of the document (when taking over old documents)
-function fzDocPreset(v, docType, opts = {}) {
-  const t = FZ_DOC_TYPES.find(x => x.id === docType) || FZ_DOC_TYPES[FZ_DOC_TYPES.length - 1];
-  const k = fzKind(v.kind);
-  const today = finTodayIso();
-  const date = vtIsIso(opts.date) ? opts.date : today;
-  const name = fzShortName(v);
-  const odo = fzCurrentOdo(v);
-  const odoLine = odo > 0 ? (tk('vehicle.odometer') + ' ') + fzKmText(odo) : '';
-  const cats = docCategories();
-  const catId = cats.some(c => c.id === t.cat) ? t.cat : (cats.some(c => c.id === 'vehicles') ? 'vehicles' : 'other');
-  const insurer = vtContracts().find(c => c.vehicle === v.id && c.category === 'insurance' && vtStatus(c, today).state !== 'ended') || null;
-  const p = {
-    docType: t.id, vehicles: [v.id], catId, title: '', member: v.holder && memberById(v.holder) ? v.holder : '',
-    date: date, issuer: '', purchase_date: '', amount: 0, statutory_warranty_until: '', warranty_until: '', valid_until: '',
-    remind: 0, note: '', buy: false, lawFixed: false,
-  };
-  const lines = [];
-  switch (t.id) {
-    case 'registration':
-      p.title = (tk('vehicle.registrationCertificate') + ' ') + name;
-      p.issuer = tk('vehicle.registrationOffice');
-      lines.push(...fzDocFacts(v, true));
-      break;
-    case 'inspection': {
-      p.title = (tk('contract.docType.inspection') + ' ') + name + ' ' + date.slice(0, 4);
-      // Next HU: if it already lies in the future, keep it - otherwise recalculate from today
-      const due = v.hu && fzIsYm(v.hu.due) ? v.hu.due : '';
-      const months = (v.hu && Number(v.hu.months)) || k.hu || 24;
-      let next = due && fzMonthEnd(due) > vtAddMonths(date, 6, false) ? due : vtAddMonths(date, months, false).slice(0, 7);
-      if (!opts.date) p.valid_until = fzMonthEnd(next);
-      p.remind = opts.date ? 0 : 30;
-      lines.push(...fzDocFacts(v, false), odoLine);
-      break;
-    }
-    case 'workshop':
-      p.title = (tk('contract.docType.workshop') + ' ') + name;
-      p.buy = true;
-      p.purchase_date = date;
-      p.statutory_warranty_until = vtAddMonths(date, 24, false);
-      lines.push(...fzDocFacts(v, false), odoLine);
-      break;
-    case 'invoice':
-      p.title = (tk('contract.docType.invoice') + ' ') + name;
-      p.buy = true;
-      p.purchase_date = date;
-      p.statutory_warranty_until = vtAddMonths(date, 24, false);
-      p.remind = opts.date ? 0 : 30;
-      lines.push(tk('vehicle.forName', { name }));
-      break;
-    case 'contract': {
-      p.title = (tk('vehicle.purchaseContract') + ' ') + name;
-      p.buy = true;
-      p.lawFixed = true;
-      if (vtIsIso(v.purchaseDate)) { p.purchase_date = v.purchaseDate; p.date = opts.date ? date : v.purchaseDate; }
-      if (Number(v.purchasePrice) > 0) p.amount = Math.round(Number(v.purchasePrice) * 100) / 100;
-      // New car (bought up to 6 months after first registration): 2 years of statutory warranty, otherwise usually 1 year
-      const isNewCar = !fzIsYm(v.firstReg) || !vtIsIso(v.purchaseDate) || vtAddMonths(v.firstReg + '-01', 6, false) >= v.purchaseDate;
-      if (p.purchase_date) p.statutory_warranty_until = vtAddMonths(p.purchase_date, isNewCar ? 24 : 12, false);
-      p.remind = p.statutory_warranty_until && p.statutory_warranty_until > today && !opts.date ? 30 : 0;
-      lines.push(...fzDocFacts(v, true));
-      if (v.odoStart !== '' && v.odoStart != null && Number(v.odoStart) >= 0) lines.push((tk('vehicle.odometerPurchase2') + ' ') + fzKmText(v.odoStart));
-      break;
-    }
-    case 'warranty':
-      p.title = (tk('contract.docType.warranty') + ' ') + name;
-      p.buy = true;
-      p.lawFixed = true;
-      if (vtIsIso(v.purchaseDate)) p.purchase_date = v.purchaseDate;
-      p.remind = opts.date ? 0 : 30;
-      lines.push(...fzDocFacts(v, false));
-      break;
-    case 'insurance':
-      p.title = (k.vk ? (tk('vehicle.insurancePlate') + ' ') : (tk('vehicle.insuranceCertificate') + ' ')) + name;
-      if (insurer) p.issuer = String(insurer.provider || '').slice(0, 200);
-      if (k.vk && !opts.date) {
-        // The insurance plate is always valid from March to the end of February
-        const y = Number(date.slice(0, 4)) + (Number(date.slice(5, 7)) >= 3 ? 1 : 0);
-        p.valid_until = vtMonthEnd(y + '-02-01');
-        p.remind = 30;
-      }
-      lines.push(...fzDocFacts(v, false));
-      if (insurer && insurer.contractNo) lines.push((tk('vehicle.contractNumber') + ' ') + insurer.contractNo);
-      break;
-    case 'tax':
-      p.title = (tk('vehicle.vehicleTaxNotice') + ' ') + name;
-      p.issuer = tk('vehicle.customsOffice');
-      lines.push(...fzDocFacts(v, false));
-      break;
-    default:
-      p.title = (tk('search.type.doc') + ' ') + name;
-      lines.push(...fzDocFacts(v, false));
-  }
-  p.note = lines.filter(Boolean).join('\n').slice(0, 4000);
-  p.title = p.title.slice(0, 200);
-  return p;
-}
-// Hand details from a saved vehicle document back to the vehicle
-// (next HU from the HU report, purchase date/price from the purchase contract - only gaps or newer values)
-function fzApplyDocToVehicle(vid, docType, fields) {
-  const v = fzVehicle(vid);
-  if (!v || !fields) return [];
-  const patch = {};
-  const notes = [];
-  if (docType === 'inspection' && fzKind(v.kind).hu && vtIsIso(fields.valid_until)) {
-    const ym = fields.valid_until.slice(0, 7);
-    const cur = v.hu && fzIsYm(v.hu.due) ? v.hu.due : '';
-    if (!cur || ym > cur) {
-      if (cur) fzCompleteTask(v, 'hu:' + cur);
-      patch.hu = { ...(v.hu || {}), due: ym, months: (v.hu && v.hu.months) || fzKind(v.kind).hu || 24 };
-      notes.push(tk('vehicle.nextHu', { sticker: fzSticker(ym) }));
-    }
-  }
-  if (docType === 'contract') {
-    if (!vtIsIso(v.purchaseDate) && vtIsIso(fields.purchase_date)) { patch.purchaseDate = fields.purchase_date; notes.push(tk('pdf.field.purchaseDate')); }
-    if (!(Number(v.purchasePrice) > 0) && Number(fields.amount) > 0) { patch.purchasePrice = Math.round(Number(fields.amount) * 100) / 100; notes.push(tk('home.purchasePrice')); }
-  }
-  if (!notes.length) return [];
-  finance.vehicles = fzVehicles().map(x => x.id === vid ? { ...x, ...patch, updated: finTodayIso() } : x);
-  return notes;
-}
-// "+ Hochladen" at the vehicle: prefill the document popup with all details and open the file picker right away
-function fzUploadDoc(vid, docType) {
-  const v = fzVehicle(vid);
-  if (!v || isCurrentUserGuest()) return;
-  if (fzIsArchived(v)) { finShowToast(tk('vehicle.vehicleArchived')); return; }
-  loadDocuments();
-  openDocEditModal(null, { preset: fzDocPreset(v, docType || 'other') });
-  docPickFiles(false); // still within the same tap, otherwise iOS blocks the file picker
-}
-// Move older vehicle documents (Finance, reference "vehicle:<ID>") to Documents.
-// The new ID is calculated from the old one - so two devices never create two documents.
-// The old document is only deleted once the new one including its file is safely on the NAS.
-let fzDocMigrating = false;
-let fzDocMigratedAt = 0;
-async function fzMigrateLegacyDocs() {
-  if (fzDocMigrating || isCurrentUserGuest() || !navigator.onLine || !finFamilyKey() || !finance) return;
-  if (!finDocsLoaded || !docsLoaded || docsError) return;
-  if (Date.now() - fzDocMigratedAt < 90 * 1000) return;
-  const legacy = finDocs.filter(fd => /^vehicle:/.test(fd.reference) && fzVehicle(fd.reference.slice(8)) && (docIsImageName(fd.file) || docIsPdfName(fd.file)));
-  if (!legacy.length) return;
-  fzDocMigrating = true;
-  fzDocMigratedAt = Date.now();
-  const done = [];
-  try {
-    await docOutboxLoad();
-    await ensureFinDocToken(true);
-    let linkChanged = false;
-    for (const fd of legacy) {
-      const vid = fd.reference.slice(8);
-      const v = fzVehicle(vid);
-      if (!v) continue;
-      const docId = fzTaskId('fzdoc|' + finFamilyKey() + '|' + fd.id);
-      if (!docById(docId)) {
-        let blob = null;
-        try {
-          const res = await fetch(finDocUrl(fd));
-          if (res.ok) blob = await res.blob();
-        } catch (e) { blob = null; }
-        if (!blob || !blob.size || blob.size > DOC_MAX_BYTES) continue;
-        const docType = FZ_DOC_TYPES.some(t => t.id === fd.type) ? fd.type : 'other';
-        const p = fzDocPreset(v, docType, { date: vtIsIso(fd.date) ? fd.date : String(fd.created || '').slice(0, 10) });
-        const fields = {
-          title: String(fd.name || '').trim().slice(0, 200) || p.title,
-          category: p.catId, member: p.member, date: p.date, issuer: p.issuer,
-          amount: p.amount || 0, purchase_date: p.purchase_date, statutory_warranty_until: p.statutory_warranty_until,
-          warranty_until: '', valid_until: p.valid_until, remind: 0, note: p.note,
-        };
-        const name = finSafeFileName(docFileLabel(fd.file) || ('document' + (docIsPdfName(fd.file) ? '.pdf' : '.jpg')));
-        await docEnqueueSave(docId, true, fields, [{ id: 'f' + newRecordId(), blob, name, size: blob.size || 0, type: blob.type || '' }], [], []);
-      }
-      const ids = fzVehiclesForDoc(docId).map(x => x.id);
-      if (!ids.includes(vid) && fzSetDocVehicles(docId, [...ids, vid])) linkChanged = true;
-      done.push({ fd, docId });
-    }
-    if (linkChanged) fzAfterChange();
-    await docFlush();
-    let moved = 0;
-    for (const { fd, docId } of done) {
-      const d = docServer.find(x => x.id === docId);
-      if (!d || !(d.files || []).length || docOutboxOp(docId)) continue;
-      try { await finDeleteDoc(fd.id); moved++; } catch (e) { /* next time */ }
-    }
-    if (moved) {
-      finDocsChanged();
-      finShowToast(moved === 1 ? tk('vehicle.n1VehicleDocumentMoved') : tk('vehicle.docsMoved', { n: moved }));
-    }
-  } catch (err) {
-    console.warn('Vehicles: moving the documents failed', err);
-  } finally {
-    fzDocMigrating = false;
-  }
-}
-// "In Documents ›": Documents page with exactly the documents of this vehicle
-function fzShowDocsOf(vid) {
-  const v = fzVehicle(vid);
-  if (!v) return;
-  docFilterCategory = '';
-  docFilterMember = '';
-  docOnlyDue = false;
-  docSearch = fzName(v);
-  setView('documents');
-}
-
 /* ---------- Notice "Erledigt" (done) ----------
    Since 1.167.0 tyre change, HU and service open a short popup with only what that occasion needs (fzOpenQuickDone);
    "More details …" leads to the full entry. Also used when the task of the occasion is ticked off (fzTaskAction). */
@@ -2803,14 +2443,6 @@ function fzHandleAct(act, ds) {
     case 'contract-new': fzNewContract(ds.v); break;
     case 'archive': fzOpenArchive(ds.v); break;
     case 'unarchive': fzUnarchive(ds.v); break;
-    case 'doc-add': {
-      const sel = document.getElementById('fzDocTypeSelect');
-      fzUploadDoc(ds.v, (sel && sel.value) || 'other');
-      break;
-    }
-    case 'doc-link': fzOpenDocLink(ds.v); break;
-    case 'doc-open': openDocDetail(ds.id); break;
-    case 'doc-all': fzShowDocsOf(ds.v); break;
     case 'copy': vtCopyText(ds.text, tk('common.copied')); break;
     case 'to-balance': fzBalVehicle = ds.v; fzBalPeriod = 'year'; fzBalYear = new Date().getFullYear(); fzTab = 'balance'; renderVehicles(); document.getElementById('fzScroll').scrollTop = 0; break;
     case 'bal-period': fzBalPeriod = ds.p; renderVehicles(); break;
@@ -2916,7 +2548,7 @@ function fzEnsurePage() {
         ensureFinDocToken().then(refreshDocLinks);
       },
     },
-    // automatic tasks (inspection, service, tyres …) and the takeover of older vehicle documents
+    // automatic tasks (inspection, service, tyres …)
     ready: () => { if (!isCurrentUserGuest()) fzStart(); },
     // the family data changed (another device, a fund was switched)
     sync: () => { if (fzOnPage()) renderVehicles(); },
@@ -2942,7 +2574,7 @@ function fzEnsurePage() {
     },
     help: { icon: '🚗', title: () => tk('nav.vehicles'), quick: () => tk('help.ch.vehicles.quick'), detail: () => tk('help.ch.vehicles.detail') },
     provides: {
-      // read access for Documents, Contracts, Finance, the bell and the PDF reader of pinn.
+      // read access for Contracts, Finance, the bell and the PDF reader of pinn.
       'vehicles.list': () => fzVehicles(),
       'vehicles.active': () => fzActiveVehicles(),
       'vehicles.get': (id) => fzVehicle(id),
@@ -2954,16 +2586,12 @@ function fzEnsurePage() {
       'vehicles.isArchived': (v) => fzIsArchived(v),
       'vehicles.linkLabel': (id) => fzLinkLabel(id),
       'vehicles.logById': (id) => fzLogById(id),
-      'vehicles.forDoc': (docId) => fzVehiclesForDoc(docId),
-      'vehicles.matchInText': (text) => fzMatchVehicleInText(text),
       // actions
       'vehicles.open': (id) => { if (fzVehicle(id)) fzOpenVehicle(id); else setView('vehicles'); },
       'vehicles.openLog': (opts) => fzOpenLogModal(opts || {}),
-      'vehicles.setDocVehicles': (docId, ids) => fzSetDocVehicles(docId, ids),
-      'vehicles.applyDoc': (vid, docType, fields) => fzApplyDocToVehicle(vid, docType, fields),
       'vehicles.afterChange': () => fzAfterChange(),
       'vehicles.render': () => { if (fzOnPage()) renderVehicles(); },
-      // documents or receipts changed (js/documents.js, js/contracts.js): the open vehicle and an open entry show them
+      // receipts changed (js/contracts.js): the open vehicle and an open entry show them
       'vehicles.docsChanged': () => {
         if (fzOnPage() && fzTab === 'list' && fzDetailId) renderVehicles();
         if (fzModalState && fzModalState.mode === 'log') fzRenderLogDocs();

@@ -7,7 +7,7 @@
         key – if both exist, the English one wins,
      2. turns the stored objects into their English form (only when they still have the former form, so a second
         run changes nothing; an older app window that wrote the former form again is caught on the next start).
-   IndexedDB and Cache Storage are moved where they are used (js/documents.js, js/birthdays.js,
+   IndexedDB and Cache Storage are moved where they are used (js/birthdays.js,
    js/dashboardbackground.js, js/offline.js), because they only work asynchronously.
    window.PINN_STORAGE_MOVE lists the names (for tests and the migration table of add-on developers).
    New code: only English names and properties. Never add a key here that is still in use. */

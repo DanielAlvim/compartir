@@ -30,7 +30,7 @@ IndexedDB of the keys, link `?chat=<room>`, shortcut id `chat`, globals `CHAT_*`
 
 ### 1. Add-on interface (pinn. 2.0.3)
 - `pinnAddon.register({ id, view: { label, show, hide }, ready, shortcuts, link, provides })`
-  - `provides`: `share.can`, `share.open(ref, onDone)` – the "Discuss in chat" buttons of pinn. (tasks, events, documents, contracts,
+  - `provides`: `share.can`, `share.open(ref, onDone)` – the "Discuss in chat" buttons of pinn. (tasks, events, contracts,
     expenses, vehicles, savings goals, notes of the board) call `paShare`; `chat.open(room)`
   - `shortcuts[0].legacyId = "chat"`, `group: "everyday"`, `sheet()`
 - Manifest: `client.view` (`section: chatSection`, `after: board,overview`, no guests, child lock allowed), `client.links: ["chat"]`,
@@ -39,13 +39,13 @@ IndexedDB of the keys, link `?chat=<room>`, shortcut id `chat`, globals `CHAT_*`
 - Core elements with `data-addon-only="chat"`: the chat option under Settings → Notifications.
 
 ### 2. Globals (classic scripts, one global scope)
-`apiFetch`, `areasPull`, `areasSettle`, `currentUser`, `currentView`, `deriveTasks`, `docById`, `docCategories`, `docEnqueueSave`, `docFlush`,
+`apiFetch`, `areasPull`, `areasSettle`, `currentUser`, `currentView`, `deriveTasks`,
 `escapeHtml`, `famCreateMap`, `famLocationAllowed`, `finOpenExpenseRef`, `finOpenGoalRef`, `finSafeFileName`, `finShowToast`, `finTodayIso`,
-`firstAllowedView`, `i18nT`, `isAndroidDevice`, `isAppleMobile`, `isCurrentUserGuest`, `isViewAllowed`, `jumpToDayView`, `loadDocuments`,
+`firstAllowedView`, `i18nT`, `isAndroidDevice`, `isAppleMobile`, `isCurrentUserGuest`, `isViewAllowed`, `jumpToDayView`,
 `memberById`, `members`, `newRecordId`, `openDocDetail`, `pb`, `persistState`, `pinboard`, `rooms`, `setView`, `vtOpenContract`, `tk`.
 Checked with `typeof` (other add-ons): `famShowPoint` (add-on "Location"), `fzVehicle`, `fzVehicles` ("Vehicles"), `hsHomes` ("Home"),
 `pwCreatePoll`, `pwVote`, `pwOpenNote` ("Board", only when `chatBoardOn()`). The map itself (`famCreateMap`, tiles `/api/pinn/map/tile/…`) stays in pinn.
-Views of pinn. the chat opens for references: `tasks`, `board`, `finance`, `calendar`, `documents`, `vehicles`, `home`, `family`.
+Views of pinn. the chat opens for references: `tasks`, `board`, `finance`, `calendar`, `vehicles`, `home`, `family`.
 
 ### 3. Server
 - `pinn-addons.js` `isOn("chat")`, `adoptFormerData("chat")`; `pinn-dashboard.js` asks `unreadCountsForFamily` through `serverModule("chat")`.
@@ -66,3 +66,4 @@ im selben Schritt das Chat-Add-on anpassen (neue Add-on-Version, neuer Release `
 - 2.0.0 (pinn. 2.0.3): collections and fields in English (`chat_keys` …, `profile`, `family`, `room`, `sender` …), English routes, keys and
   error texts, file names `chatmedia.js`, `chatvoice.js`, `chatgroups.js`; the language of a push message comes from the profile. pinn. 2.0.3
   installs it by itself, also with automatic updates off.
+- 2.0.2 (Compartir 2.3.0, which no longer has the page Documents): filing chat files in Documents and sharing documents are gone.

@@ -214,7 +214,6 @@ window.PINN_I18N && window.PINN_I18N.addKeys("nb", {
   "pet.usSince": "Hos oss siden",
   "pet.vaccination": "Vaksine",
   "pet.vaccinationRecord": "Vaksinasjonsbevis",
-  "pet.vaccinationRecordInvoices": "Vaksinasjonsbevis, fakturaer",
   "pet.vaccinationsDewormingFleaTick": "Vaksiner, ormekur, loppe- og flåttbeskyttelse – Compartir sender en push-påminnelse i god tid.",
   "pet.vetAddress": "Veterinærens adresse",
   "pet.vetDocuments": "🏥 Veterinær og dokumenter",

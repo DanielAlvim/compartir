@@ -214,7 +214,6 @@ window.PINN_I18N && window.PINN_I18N.addKeys("pt-PT", {
   "pet.usSince": "Connosco desde",
   "pet.vaccination": "Vacina",
   "pet.vaccinationRecord": "Boletim de vacinas",
-  "pet.vaccinationRecordInvoices": "Boletim de vacinas, notas",
   "pet.vaccinationsDewormingFleaTick": "Vacinas, desparasitação, proteção contra pulgas e carraças – o Compartir envia um lembrete push a tempo.",
   "pet.vetAddress": "Endereço do veterinário",
   "pet.vetDocuments": "🏥 Veterinário e documentos",

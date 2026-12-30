@@ -214,7 +214,6 @@ window.PINN_I18N && window.PINN_I18N.addKeys("es", {
   "pet.usSince": "Con nosotros desde",
   "pet.vaccination": "Vacuna",
   "pet.vaccinationRecord": "Certificado de vacunación",
-  "pet.vaccinationRecordInvoices": "Cartilla de vacunas, facturas",
   "pet.vaccinationsDewormingFleaTick": "Vacunas, desparasitación, antipulgas y garrapatas: Compartir avisa a tiempo con una notificación.",
   "pet.vetAddress": "Dirección del veterinario",
   "pet.vetDocuments": "🏥 Veterinario y documentos",

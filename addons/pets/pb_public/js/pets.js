@@ -420,7 +420,6 @@ function ptProfileHtml(p) {
   const tools = [];
   tools.push(`<button type="button" class="pt-tool" data-pt="sitter" data-id="${famAttr(p.id)}"><span>🧑‍🍼</span><b>${tk('pet.petSitter')}</b><small>${tk('pet.shareProfile')}</small></button>`);
   if (!p.gone) tools.push(`<button type="button" class="pt-tool" data-pt="poster" data-id="${famAttr(p.id)}"><span>🔎</span><b>${tk('pet.missing')}</b><small>${tk('pet.printPoster')}</small></button>`);
-  if (isViewAllowed('documents')) tools.push(`<button type="button" class="pt-tool" data-pt="docs"><span>📄</span><b>${tk('nav.documents')}</b><small>${tk('pet.vaccinationRecordInvoices')}</small></button>`);
   if (isViewAllowed('lists') && !p.gone) tools.push(`<button type="button" class="pt-tool" data-pt="packlist" data-id="${famAttr(p.id)}"><span>🧳</span><b>${tk('lists.type.packOne')}</b><small>${tk('pet.holidayPet')}</small></button>`);
   out.push(`<div class="pt-tools">${tools.join('')}</div>`);
   // Diary
@@ -1329,7 +1328,6 @@ function ptPaneClick(e) {
     }
     case 'sitter': ptOpenSitter(id); break;
     case 'poster': ptOpenPoster(id); break;
-    case 'docs': docFilterCategory = 'pets'; setView('documents'); break;
     case 'pantry': setView('pantry'); break;
     case 'foodshop': ptFoodToShopping(id); break;
     case 'packlist': ptMakePackList(id); break;

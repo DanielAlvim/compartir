@@ -86,7 +86,7 @@ addons/<id>/
   the catalogue); the add-ons of this repository got English IDs in pinn. 2.0 this way (`abstimmung` → `polls` …).
 - `client.js` / `client.css`: loaded in this order after the app has started; `client.i18n`: text files loaded **before** the scripts.
 - `client.view` (only if it has a page): `section` = id of the page container pinn. creates for you; since 1.188.0 `calendar: true` = the page is the calendar of pinn. (every view of it) and `view.show(bar)` draws into the bar above it instead of an own page (example `shifts`); `after` / `before` = position in the menu
-  (an id of a page of pinn., e.g. `overview`, `calendar`, `recipes`, `lists`, `tasks`, `finance`, `documents`, `family`; the former German IDs
+  (an id of a page of pinn., e.g. `overview`, `calendar`, `recipes`, `lists`, `tasks`, `finance`, `family`; the former German IDs
   are still understood; `before` also finds the menu entry of another add-on and `"home"` = the end of the menu, where Home stood before it
   became an add-on);
   `guests` / `kids` = may guest accounts / child profiles open it.

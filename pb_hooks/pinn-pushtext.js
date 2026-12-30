@@ -642,15 +642,6 @@ const DE_GROUPS = [
         [/^Noch (\d+) Tage( – [\s\S]*)?$/, "push.board.daysLeft", { n: "<1>", rest: "<2>" }],
         [/^Neuer Countdown von (.+)$/, "push.board.countdownFrom", { name: "<1>" }],
     ] },
-    // --- Documents: expiry, manufacturer's warranty, statutory warranty ---
-    { tag: /^document-/, rules: [
-        [/^Läuft ab: (.+)$/, "push.doc.expires", { title: "<1>" }],
-        [/^Garantie endet: (.+)$/, "push.doc.warrantyEnds", { title: "<1>" }],
-        [/^Gewährleistung endet: (.+)$/, "push.doc.statWarrantyEnds", { title: "<1>" }],
-        [/^Gültig bis (\S+) \((.+?)\) – rechtzeitig verlängern oder erneuern\.$/, "push.doc.validUntil", { date: "{1}", when: "{2}" }],
-        [/^Die Herstellergarantie endet am (\S+) \((.+?)\)\. Mängel am besten vorher melden\.$/, "push.doc.mfrWarranty", { date: "{1}", when: "{2}" }],
-        [/^Die gesetzliche Gewährleistung endet am (\S+) \((.+?)\)\. Mängel vorher beim Händler reklamieren\.$/, "push.doc.statWarranty", { date: "{1}", when: "{2}" }],
-    ] },
     // --- Contracts: notice period, end of contract, own reminder ---
     { tag: /^contract-/, rules: [
         [/^Letzte Chance: (.+) kündigen$/, "push.contract.lastChance", { name: "<1>" }],

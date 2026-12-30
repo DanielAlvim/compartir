@@ -167,8 +167,8 @@
     },
     {
       "id": "chat",
-      "version": "2.0.1",
-      "tag": "addon-chat-2.0.1",
+      "version": "2.0.2",
+      "tag": "addon-chat-2.0.2",
       "minCore": "2.0.3",
       "icon": "💬",
       "name": {
@@ -217,7 +217,7 @@
         "fi": "Perheen chat päästä päähän -salauksella: ryhmät, kuvat ja videot, ääniviestit, sijainnit, kyselyt ja ”keskustele chatissa”.",
         "hu": "Végpontok közötti titkosítású családi csevegés: csoportok, fotók és videók, hangüzenetek, helyek, szavazások és „beszéljük meg a csevegésben”."
       },
-      "sha256": "135bb84d6872801cebe86349e446a1c90ecfe4063bdf7ee0780de0ba7d18a7c0"
+      "sha256": "b835ef4f4df742c2df369e7edcf81ff05925257490c6f8b5019d904f0d9e6197"
     },
     {
       "id": "health",
@@ -276,8 +276,8 @@
     },
     {
       "id": "home",
-      "version": "2.0.0",
-      "tag": "addon-home-2.0.0",
+      "version": "2.0.1",
+      "tag": "addon-home-2.0.1",
       "minCore": "2.0.4",
       "icon": "🏡",
       "name": {
@@ -304,29 +304,29 @@
         "hu": "Otthon"
       },
       "text": {
-        "de": "Wohnung oder Haus – zur Miete, im Eigentum oder vermietet: Mängel, Kosten & Renovierung, Zählerstände mit Prognose, Wartungsplan, Garten & Pflanzen, Schlüssel und Dokumente.",
-        "en": "Flat or house – rented, owned or let: defects, costs & renovation, meter readings with forecast, maintenance plan, garden & plants, keys and documents.",
-        "fr": "Appartement ou maison – en location, en propriété ou loué : défauts, coûts et rénovation, relevés de compteurs avec prévision, plan d’entretien, jardin et plantes, clés et documents.",
-        "es": "Piso o casa – de alquiler, en propiedad o alquilada: desperfectos, costes y reformas, lecturas de contadores con previsión, plan de mantenimiento, jardín y plantas, llaves y documentos.",
-        "it": "Appartamento o casa – in affitto, di proprietà o affittata: difetti, costi e ristrutturazione, letture dei contatori con previsione, piano di manutenzione, giardino e piante, chiavi e documenti.",
-        "pt": "Apartamento ou casa – arrendada, própria ou arrendada a outros: defeitos, custos e obras, leituras de contadores com previsão, plano de manutenção, jardim e plantas, chaves e documentos.",
-        "pt-PT": "Apartamento ou casa – arrendada, própria ou arrendada a outros: defeitos, custos e obras, leituras de contadores com previsão, plano de manutenção, jardim e plantas, chaves e documentos.",
-        "zh": "公寓或住宅——租住、自有或出租：缺陷、费用与装修、带预测的表计读数、维护计划、花园与植物、钥匙和文件。",
-        "ja": "マンションや一戸建て――賃貸・持ち家・貸し出し中：不具合、費用とリフォーム、予測付きのメーター検針、メンテナンス計画、庭と植物、鍵、書類。",
-        "ko": "아파트나 주택 – 임차, 자가 또는 임대: 하자, 비용과 리모델링, 예측이 포함된 계량기 검침, 관리 계획, 정원과 식물, 열쇠와 문서.",
-        "ru": "Квартира или дом – в аренде, в собственности или сдаётся: недостатки, расходы и ремонт, показания счётчиков с прогнозом, план обслуживания, сад и растения, ключи и документы.",
-        "nl": "Appartement of huis – huur, koop of verhuurd: gebreken, kosten & verbouwing, meterstanden met prognose, onderhoudsplan, tuin & planten, sleutels en documenten.",
-        "tr": "Daire veya ev – kira, mülk ya da kiraya verilmiş: kusurlar, masraflar ve tadilat, tahminli sayaç okumaları, bakım planı, bahçe ve bitkiler, anahtarlar ve belgeler.",
-        "pl": "Mieszkanie lub dom – wynajmowane, własne lub wynajęte innym: usterki, koszty i remonty, odczyty liczników z prognozą, plan konserwacji, ogród i rośliny, klucze i dokumenty.",
-        "uk": "Квартира чи будинок – в оренді, у власності або здається: недоліки, витрати й ремонт, показники лічильників із прогнозом, план обслуговування, сад і рослини, ключі та документи.",
-        "cs": "Byt nebo dům – v nájmu, ve vlastnictví nebo pronajatý: závady, náklady a rekonstrukce, stavy měřidel s prognózou, plán údržby, zahrada a rostliny, klíče a dokumenty.",
-        "sv": "Lägenhet eller hus – hyrt, ägt eller uthyrt: brister, kostnader och renovering, mätarställningar med prognos, underhållsplan, trädgård och växter, nycklar och dokument.",
-        "da": "Lejlighed eller hus – lejet, ejet eller udlejet: mangler, udgifter og renovering, måleraflæsninger med prognose, vedligeholdelsesplan, have og planter, nøgler og dokumenter.",
-        "nb": "Leilighet eller hus – leid, eid eller utleid: mangler, kostnader og oppussing, måleravlesninger med prognose, vedlikeholdsplan, hage og planter, nøkler og dokumenter.",
-        "fi": "Asunto tai talo – vuokralla, omistuksessa tai vuokrattuna: viat, kulut ja remontit, mittarilukemat ennusteineen, huoltosuunnitelma, puutarha ja kasvit, avaimet ja asiakirjat.",
-        "hu": "Lakás vagy ház – bérelt, saját vagy kiadott: hibák, költségek és felújítás, mérőállások előrejelzéssel, karbantartási terv, kert és növények, kulcsok és dokumentumok."
+        "de": "Wohnung oder Haus – zur Miete, im Eigentum oder vermietet: Mängel, Kosten & Renovierung, Zählerstände mit Prognose, Wartungsplan, Garten & Pflanzen und Schlüssel.",
+        "en": "Flat or house – rented, owned or let: defects, costs & renovation, meter readings with forecast, maintenance plan, garden & plants and keys.",
+        "fr": "Appartement ou maison – en location, en propriété ou loué : défauts, coûts et rénovation, relevés de compteurs avec prévision, plan d’entretien, jardin et plantes et clés.",
+        "es": "Piso o casa – de alquiler, en propiedad o alquilada: desperfectos, costes y reformas, lecturas de contadores con previsión, plan de mantenimiento, jardín y plantas y llaves.",
+        "it": "Appartamento o casa – in affitto, di proprietà o affittata: difetti, costi e ristrutturazione, letture dei contatori con previsione, piano di manutenzione, giardino e piante e chiavi.",
+        "pt": "Apartamento ou casa – arrendada, própria ou arrendada a outros: defeitos, custos e obras, leituras de contadores com previsão, plano de manutenção, jardim e plantas e chaves.",
+        "pt-PT": "Apartamento ou casa – arrendada, própria ou arrendada a outros: defeitos, custos e obras, leituras de contadores com previsão, plano de manutenção, jardim e plantas e chaves.",
+        "zh": "公寓或住宅——租住、自有或出租：缺陷、费用与装修、带预测的表计读数、维护计划、花园与植物和钥匙。",
+        "ja": "マンションや一戸建て――賃貸・持ち家・貸し出し中：不具合、費用とリフォーム、予測付きのメーター検針、メンテナンス計画、庭と植物、鍵。",
+        "ko": "아파트나 주택 – 임차, 자가 또는 임대: 하자, 비용과 리모델링, 예측이 포함된 계량기 검침, 관리 계획, 정원과 식물, 열쇠.",
+        "ru": "Квартира или дом – в аренде, в собственности или сдаётся: недостатки, расходы и ремонт, показания счётчиков с прогнозом, план обслуживания, сад и растения и ключи.",
+        "nl": "Appartement of huis – huur, koop of verhuurd: gebreken, kosten & verbouwing, meterstanden met prognose, onderhoudsplan, tuin & planten en sleutels.",
+        "tr": "Daire veya ev – kira, mülk ya da kiraya verilmiş: kusurlar, masraflar ve tadilat, tahminli sayaç okumaları, bakım planı, bahçe ve bitkiler ve anahtarlar.",
+        "pl": "Mieszkanie lub dom – wynajmowane, własne lub wynajęte innym: usterki, koszty i remonty, odczyty liczników z prognozą, plan konserwacji, ogród i rośliny i klucze.",
+        "uk": "Квартира чи будинок – в оренді, у власності або здається: недоліки, витрати й ремонт, показники лічильників із прогнозом, план обслуговування, сад і рослини та ключі.",
+        "cs": "Byt nebo dům – v nájmu, ve vlastnictví nebo pronajatý: závady, náklady a rekonstrukce, stavy měřidel s prognózou, plán údržby, zahrada a rostliny a klíče.",
+        "sv": "Lägenhet eller hus – hyrt, ägt eller uthyrt: brister, kostnader och renovering, mätarställningar med prognos, underhållsplan, trädgård och växter och nycklar.",
+        "da": "Lejlighed eller hus – lejet, ejet eller udlejet: mangler, udgifter og renovering, måleraflæsninger med prognose, vedligeholdelsesplan, have og planter og nøgler.",
+        "nb": "Leilighet eller hus – leid, eid eller utleid: mangler, kostnader og oppussing, måleravlesninger med prognose, vedlikeholdsplan, hage og planter og nøkler.",
+        "fi": "Asunto tai talo – vuokralla, omistuksessa tai vuokrattuna: viat, kulut ja remontit, mittarilukemat ennusteineen, huoltosuunnitelma, puutarha ja kasvit ja avaimet.",
+        "hu": "Lakás vagy ház – bérelt, saját vagy kiadott: hibák, költségek és felújítás, mérőállások előrejelzéssel, karbantartási terv, kert és növények és kulcsok."
       },
-      "sha256": "77fb723ca3ddceb6f9958cdb9889b52d00b32e0b9a6b420e2180c2616fb011b7",
+      "sha256": "4bb55e064b6ac3808f2e10191f1e408aea9d49cdb5dfb66381757fa0da724d14",
       "former": "zuhause"
     },
     {
@@ -495,8 +495,8 @@
     },
     {
       "id": "library",
-      "version": "1.0.1",
-      "tag": "addon-library-1.0.1",
+      "version": "1.0.2",
+      "tag": "addon-library-1.0.2",
       "minCore": "2.2.0",
       "icon": "📚",
       "name": {
@@ -545,7 +545,7 @@
         "fi": "Prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest.",
         "hu": "Prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest."
       },
-      "sha256": "b409148f1632da00765931fdcf18c20bf0b9436a9261700ff10fd644ac0f3dbd"
+      "sha256": "0af402dceda1770416ab11fcf558e5ad398152750203d272bf2c2ab4b6f2b99e"
     },
     {
       "id": "location",
@@ -604,8 +604,8 @@
     },
     {
       "id": "pets",
-      "version": "2.0.0",
-      "tag": "addon-pets-2.0.0",
+      "version": "2.0.1",
+      "tag": "addon-pets-2.0.1",
       "minCore": "2.0.4",
       "icon": "🐾",
       "name": {
@@ -654,7 +654,7 @@
         "fi": "Lemmikkiprofiilit ruokinnalla, ulkoilulla, rokotuksilla ja hoidolla, päiväkirjalla, vuorolistalla, painolla, ruoka-automaatilla, hoitajan lapulla ja kadonnut-julisteella – push-muistutuksin.",
         "hu": "Kisállatprofilok etetéssel, sétával, oltásokkal és gondozással, naplóval, beosztással, testsúllyal, etetőautomatával, gondozói cetlivel és eltűnési plakáttal – push-emlékeztetőkkel."
       },
-      "sha256": "c3dec40cfd7001cab8254c9fdf8c6ba42ae5bd00eb8628b78abc9c90fb736c5b",
+      "sha256": "12a208dde27dfe401a73703de50e1c64fdc9e46fa80b408cdc2f65f5e7f736de",
       "former": "haustiere"
     },
     {
@@ -934,8 +934,8 @@
     },
     {
       "id": "vehicles",
-      "version": "2.0.0",
-      "tag": "addon-vehicles-2.0.0",
+      "version": "2.0.1",
+      "tag": "addon-vehicles-2.0.1",
       "minCore": "2.0.4",
       "icon": "🚗",
       "name": {
@@ -984,7 +984,7 @@
         "fi": "Autot, moottoripyörät, matkailuautot, perävaunut ja polkupyörät: tankkaus ja lataus, korjaamo, renkaat, katsastus ja huolto, kulutase, laskurit ja automaattiset tehtävät.",
         "hu": "Autók, motorok, lakóautók, utánfutók és kerékpárok: tankolás és töltés, szerviz, gumik, műszaki vizsga és karbantartás, költségmérleg, kalkulátorok és automatikus feladatok."
       },
-      "sha256": "419bf982cbe1d612afff1916590fe927db92047fa8cab2b2f3a9204405e59586",
+      "sha256": "a68dcb78a08b44ec1c366a47d27832f3d3919cb078ca3d5c6a9b23d81e3e0e44",
       "former": "fahrzeuge"
     },
     {

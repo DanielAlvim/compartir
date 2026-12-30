@@ -117,7 +117,7 @@ const ADDONS = {
       'help.quick': ['Choose a tab: prompts, videos or trainings\nTap the green button to add something\n“Only for me” hides an entry from the family', 'Escolha um separador: prompts, vídeos ou formações\nToque no botão verde para adicionar\n«Só para mim» esconde uma entrada da família'],
       'help.detail': ['Videos::Paste the link from “Share”. Private videos and videos blocked by the author can only be opened in their own app. TikTok sometimes shows only “Watch now”, which opens the video there.\nTrainings::“In progress” shows the progress, “of interest” is the list for later.', 'Vídeos::Cole o link de «Partilhar». Vídeos privados ou bloqueados pelo autor só abrem na própria app. O TikTok por vezes mostra apenas «Ver agora», que abre o vídeo lá.\nFormações::«Em desenvolvimento» mostra o progresso, «de interesse» é a lista para mais tarde.'],
     },
-    man: { icon: '📚', client: { js: ['js/library.js'], css: ['css/library.css'], i18n: ['library'], view: { id: 'library', section: 'librarySection', icon: '📚', after: 'documents', guests: false, kids: false } }, data: { collections: ['library_items'], areas: [], localStorage: [] }, permissions: ['network'] },
+    man: { icon: '📚', client: { js: ['js/library.js'], css: ['css/library.css'], i18n: ['library'], view: { id: 'library', section: 'librarySection', icon: '📚', after: 'finance', guests: false, kids: false } }, data: { collections: ['library_items'], areas: [], localStorage: [] }, permissions: ['network'] },
   },
   alarm: {
     name: ['Alarm', 'Alarme'],

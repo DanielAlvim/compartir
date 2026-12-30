@@ -82,3 +82,29 @@ html.dark .fin-goal-bar { background: rgba(255,255,255,0.10); }
 .fin-etf-chip.active { background: var(--c-pine); color: #fff; border-color: var(--c-pine) !important; }
 .fin-etf-row { -webkit-tap-highlight-color: transparent; }
 .fin-etf-spin { display: inline-block; animation: finSpin 1s linear infinite; }
+
+/* Close X: dark, translucent disc with a light border - visible on photos, white PDF pages and dark backgrounds */
+.viewer-close-btn, #pinboardLightboxClose {
+  width: 42px; height: 42px; min-width: 42px; padding: 0; border-radius: 9999px;
+  background: rgba(28,28,26,.55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,.28); box-shadow: 0 2px 10px rgba(0,0,0,.28);
+  color: #fff; font-size: 20px; line-height: 1; display: grid; place-items: center;
+  -webkit-tap-highlight-color: transparent; transition: background .15s, transform .1s;
+}
+.viewer-close-btn:hover, #pinboardLightboxClose:hover { background: rgba(28,28,26,.75); }
+.viewer-close-btn:active, #pinboardLightboxClose:active { transform: scale(.94); }
+.viewer-close-btn { position: absolute; z-index: 5; top: calc(env(safe-area-inset-top, 0px) + 12px); right: calc(env(safe-area-inset-right, 0px) + 12px); }
+/* File viewer: PDFs and pictures full screen instead of in a new window */
+.file-viewer { z-index: 900; background: rgba(12,12,12,.96); }
+.file-viewer.hidden { display: none; }
+.file-viewer-stage { position: absolute; inset: 0; overflow: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  padding: calc(env(safe-area-inset-top, 0px) + 66px) 8px calc(env(safe-area-inset-bottom, 0px) + 16px); }
+.file-viewer-stage.img-mode { justify-content: center; padding-top: calc(env(safe-area-inset-top, 0px) + 16px); }
+.file-viewer-stage canvas { max-width: 100%; height: auto; background: #fff; border-radius: 3px; box-shadow: 0 6px 24px rgba(0,0,0,.4); flex-shrink: 0; }
+.file-viewer-stage img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 4px; }
+.file-viewer-stage iframe { width: 100%; flex: 1; min-height: 80vh; border: 0; background: #fff; border-radius: 3px; }
+.file-viewer-msg { margin: auto; color: rgba(255,255,255,.7); font-size: 13px; text-align: center; padding: 0 24px; }
+@keyframes finSpin { to { transform: rotate(360deg); } }
+.fin-icon-pick.active { border-color: var(--c-pine) !important; background: rgba(47,75,65,0.10); }
+@media (prefers-reduced-motion: reduce) { .fin-piggy, .fin-goal-reached { animation: none !important; } }

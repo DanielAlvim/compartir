@@ -77,16 +77,16 @@ const LANGS = ["de", "en", "fr", "es", "it", "pt", "pt-PT", "zh", "ja", "ko", "r
 const CARVED = [
     { id: "board", former: "pinnwand", since: "1.172.0", files: ["pb_public/js/pinnwand.js", "pb_public/css/pinnwand.css", "pb_hooks/pinnwand.pb.js", "pb_hooks/pinn-pinnwand.js"],
         collections: ["board_images", "pinnwand_bilder"] },
-    { id: "chat", since: "1.172.0", minVersion: "2.0.0", files: ["pb_public/js/chat.js", "pb_public/js/chatmedien.js", "pb_public/js/chatstimme.js", "pb_public/js/chatextras.js",
+    { id: "chat", since: "1.172.0", minVersion: "2.0.2", files: ["pb_public/js/chat.js", "pb_public/js/chatmedien.js", "pb_public/js/chatstimme.js", "pb_public/js/chatextras.js",
         "pb_public/js/chatgruppen.js", "pb_public/css/chat.css", "pb_hooks/chat.pb.js", "pb_hooks/pinn-chat.js"], collections: [] },
     { id: "review", former: "rueckblick", since: "1.172.0", files: [], collections: [] },
     { id: "voice", former: "sprache", since: "1.172.0", files: ["pb_public/js/sprachsteuerung.js", "pb_hooks/sprache.pb.js", "pb_hooks/pinn-sprache.js"],
         collections: ["voice_access", "sprache_zugaenge"] },
     // since 1.173.0: School & daycare (was part of js/familie.js) and Pets (js/familie.js + two hooks)
     { id: "school", former: "schule", since: "1.173.0", minVersion: "2.0.0", files: [], collections: [] },
-    { id: "pets", former: "haustiere", since: "1.173.0", minVersion: "2.0.0", files: ["pb_hooks/haustiere.pb.js", "pb_hooks/pinn-haustiere.js"], collections: [] },
+    { id: "pets", former: "haustiere", since: "1.173.0", minVersion: "2.0.1", files: ["pb_hooks/haustiere.pb.js", "pb_hooks/pinn-haustiere.js"], collections: [] },
     // since 1.174.0: Vehicles (js/fahrzeuge.js and js/kennzeichen.js; the data stays in the finance data of pinn.)
-    { id: "vehicles", former: "fahrzeuge", since: "1.174.0", minVersion: "2.0.0", files: ["pb_public/js/fahrzeuge.js", "pb_public/js/kennzeichen.js"], collections: [] },
+    { id: "vehicles", former: "fahrzeuge", since: "1.174.0", minVersion: "2.0.1", files: ["pb_public/js/fahrzeuge.js", "pb_public/js/kennzeichen.js"], collections: [] },
     // since 1.175.0: Location (js/familie.js, js/hinweise.js, js/wobistdu.js and four hooks; the SOS, the map tiles and the address
     // search stay in the core: pinn-sos.js, pinn-map.js)
     { id: "location", former: "ortung", since: "1.175.0", minVersion: "2.0.0", files: ["pb_public/js/wobistdu.js", "pb_hooks/ortung.pb.js", "pb_hooks/pinn-ortung.js",
@@ -105,7 +105,7 @@ const CARVED = [
         "pb_hooks/pinn-gesundheit.js"], collections: ["health", "gesundheit"] },
     // since 1.179.0: Home (the page "Home" with homes, defects, costs, meters, maintenance and garden; the data stays in the finance and
     // family data of pinn., home address, weather and the smart home connection stay in the core)
-    { id: "home", former: "zuhause", since: "1.179.0", minVersion: "2.0.0", files: ["pb_public/js/zuhause.js"], collections: [] },
+    { id: "home", former: "zuhause", since: "1.179.0", minVersion: "2.0.1", files: ["pb_public/js/zuhause.js"], collections: [] },
     // since 1.180.0: Security (groups of Home Assistant devices: overview tile, bar of the family dashboard, Settings → Admin → Security,
     // evening check, collection "security" – until 2.0.2 "sicherheit"; the smart home connection and the push texts stay in pinn.)
     { id: "security", former: "sicherheit", since: "1.180.0", files: ["pb_public/js/sicherheit.js", "pb_public/css/sicherheit.css", "pb_hooks/sicherheit.pb.js",
@@ -180,7 +180,7 @@ const LEGACY = {
             fi: "Pienyritysten kirjanpito, laskut, varasto ja myynti (yksityinen, ei luettelossa).",
             hu: "Kisvállalkozások könyvelése, számlái, raktára és eladásai (privát, nincs a katalógusban).",
         },
-        client: { css: ["css/business.css"], js: ["js/business.js"], view: { id: "business", section: "businessSection", icon: "🏢", after: "documents", guests: false, kids: false }, links: [] },
+        client: { css: ["css/business.css"], js: ["js/business.js"], view: { id: "business", section: "businessSection", icon: "🏢", after: "finance", guests: false, kids: false }, links: [] },
         files: [],   // the whole list is in the manifest of the new version; the old installer kept its own list
         filePrefix: ["pb_hooks/business", "pb_hooks/pinn-business", "pb_public/js/business", "pb_public/css/business", "pb_public/i18n/business"],
         data: { collections: [], prefix: ["biz_"], localStorage: ["pinn.business."] },

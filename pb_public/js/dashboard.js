@@ -18,7 +18,7 @@
      child lock rules.
    - Everyone else opens their profile with one tap – or after entering their PIN, if they set
      one under Account (4 or 6 digits, like on the iPhone).
-   - Guest accounts (role "guest") open without a PIN; finances, documents and settings are locked for them.
+   - Guest accounts (role "guest") open without a PIN; finances and settings are locked for them.
    - An opened profile only counts while the app is open; after the set time without
      interaction it automatically goes back to the profile selection.
    - A dashboard device gets no personal push notifications.
@@ -28,11 +28,11 @@ const SS_DASH_ACTIVE = 'pinn.dashSession';  // profile was opened via the dashbo
 const SS_DASH_FOREIGN = 'pinn.dashForeign'; // password login of a profile from ANOTHER family on this dashboard device (normal session)
 const SS_DASH_KID = 'pinn.dashKid';         // kid profile: member whose kids' page is open
 const DASH_DEFAULT_TIMEOUT = 5;             // minutes without interaction until the profile selection
-const GUEST_BLOCKED_VIEWS = ['finance', 'documents', 'home', 'settings']; // always locked for guests (settings: only "Logged in as", see settingsFullAccess)
+const GUEST_BLOCKED_VIEWS = ['finance', 'home', 'settings']; // always locked for guests (settings: only "Logged in as", see settingsFullAccess)
 // menus an admin can additionally hide for guests (without the always locked ones)
 const GUEST_SELECTABLE_VIEWS = ['overview', 'calendar', 'tasks', 'recipes', 'pantry', 'lists', 'family'];
 // child lock (per family member): these menus are locked, deleting is not possible
-const CHILD_BLOCKED_VIEWS = ['finance', 'documents', 'home'];
+const CHILD_BLOCKED_VIEWS = ['finance', 'home'];
 // Most recently built overview: was the calendar hidden in it for the guest? (null = not built yet)
 let lastOverviewCalendarHidden = null;
 
@@ -122,7 +122,7 @@ function isViewAllowed(view) {
 const CHILD_LOCK_DELETE_BASE = [
   '[id^="delete"]', '[id$="DeleteBtn"]', '#fzdDelete', '#fzlDelete', '#fzvDelete',
   '.del-meal', '.del-planned-meal', '.del-task', '.del-settings-member', '.rule-delete', '.kid-edit-del',
-  '.ma-del-family', '.ma-del-user', '.pw-opt-del', '.pw-msg-del', '.ls-tpl-del', '.doc-tile-del',
+  '.ma-del-family', '.ma-del-user', '.pw-opt-del', '.pw-msg-del', '.ls-tpl-del',
   '[data-action="delete"]', '[data-pw-act="delete"]', '[data-doc-del]', '[data-deltpl]',
 ];
 // Buttons that are only recognisable by their (translated) aria-label: "Delete", "Remove", "Delete …", "… löschen"
@@ -190,15 +190,15 @@ const CHILD_LOCK_EDIT_SELECTOR = [
   '[data-famact="newuid"]', '[data-famact="placehere"]', '[data-famact="placedev"]', '[data-famact="placesearch"]',
   '[data-famadd]', '[data-famrm]',
   // saving in all edit dialogs (they can at most still be viewed)
-  '#saveAddEvent', '#saveAppleCalendar', '#saveAppleCredsBtn', '#saveContractBtn', '#saveContractCategoryBtn', '#saveDocBtn',
-  '#saveDocCategoryBtn', '#saveExpenseBtn', '#saveFinAllowanceBtn', '#saveFinDepotBtn', '#saveFinGoalBtn', '#saveFinImportBtn',
+  '#saveAddEvent', '#saveAppleCalendar', '#saveAppleCredsBtn', '#saveContractBtn', '#saveContractCategoryBtn',
+  '#saveExpenseBtn', '#saveFinAllowanceBtn', '#saveFinDepotBtn', '#saveFinGoalBtn', '#saveFinImportBtn',
   '#saveFinPocketBtn', '#saveFinScopeBtn', '#saveFinanceSettingsBtn', '#saveGuestModal', '#saveMeal', '#saveMember',
   '#savePantryItemBtn', '#savePantrySettingsBtn', '#savePinboardNoteBtn', '#saveRecipeBtn', '#saveRoom', '#saveRoomSchedule',
   '#saveShoppingListBtn', '#saveShoppingMainShopBtn', '#saveSmartDevice', '#saveTask', '#saveTrashBin', '#settingsSaveLastName',
   '#ccSaveBtn', '#checkoutSaveBtn', '#dashBgSaveBtn', '#finSaveAllBtn', '#finSaveDepositBtn', '#finSaveRateBtn',
   '#finSaveUnassigned', '#finSaveWithdrawBtn', '#fzaSave', '#fzdSave', '#fzlSave', '#fzvSave', '#fundEditSaveBtn',
   '#fundSettleSaveBtn', '#lsItemSaveBtn', '#lsListSaveBtn', '#pinnCalGClientSave', '#pinnCalSaveBtn', '#planDoneSaveBtn',
-  '#addRoomScheduleCategoryBtn', '#addSmartActionBtn', '#addSmartDeviceBtn', '#addContractCategoryBtn', '#addDocCategoryBtn',
+  '#addRoomScheduleCategoryBtn', '#addSmartActionBtn', '#addSmartDeviceBtn', '#addContractCategoryBtn',
 ];
 // simple selectors (without :has) to intercept clicks and input
 const CHILD_LOCK_EDIT_CLICK_SELECTOR = CHILD_LOCK_EDIT_SELECTOR.filter(sel => !sel.includes(':has(')).join(', ');

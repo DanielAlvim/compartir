@@ -79,7 +79,6 @@ async function bootApp() {
   vtOpenFromUrl(); // from a push reminder: open the contract directly
   if (!guest) fundOpenFromUrl(); // from a push message: open the cash box
   if (typeof paAppReady === 'function') paAppReady(); // add-ons (js/extensions.js): start, e.g. board and chat (since 1.172.0)
-  docOpenFromUrl(); // from a push reminder: open the document directly
   sysOpenFromUrl(); // from the update push message: Settings → System with the update popup
   errLogOpenFromUrl(); // from a security warning: error log, area security
   famOpenFromUrl(); // from a location message: open Family (with the add-on "Location": the person on the map)
@@ -95,7 +94,7 @@ async function bootApp() {
   await loadTaskRecords(); // also submits tasks/events created offline
   ntStart(); // Bell: open expenses of planned shopping trips, news; supply shop addresses later
   if (!guest) loadExpenses(); // load Finances in the background (and submit anything booked offline)
-  if (!guest) docStart(); // Documents: submit anything filed offline
+  try { localStorage.removeItem('pinn.documents'); } catch (e) { /* ignore */ } // copy left on the device by the former page Documents
   setInterval(() => syncAppleCalendarFile(false), 60 * 1000); // check for changes every 60 s
   setInterval(() => { if (document.visibilityState === 'visible') loadTaskRecords(); }, 60 * 1000); // tasks from other devices
   setInterval(pullRemoteChanges, 60 * 1000); // fetch changes from other devices

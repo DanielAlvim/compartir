@@ -5,7 +5,7 @@
 const fs = require('fs'), path = require('path');
 const { start } = require('./servidor'), { open } = require('./navegador');
 const [, , PB, AXE, OUT] = process.argv, ONLY = process.env.COMPARTIR_SO || '';   // COMPARTIR_SO=velocidade | minuto | paginas
-const VIEWS = ['overview', 'calendar', 'tasks', 'lists', 'recipes', 'pantry', 'household', 'finance', 'documents', 'family', 'settings', 'board', 'chat', 'wins', 'alarm', 'library', 'home', 'vehicles'];
+const VIEWS = ['overview', 'calendar', 'tasks', 'lists', 'recipes', 'pantry', 'household', 'finance', 'family', 'settings', 'board', 'chat', 'wins', 'alarm', 'library', 'home', 'vehicles'];
 const PROFILES = {
   'letra200': { width: 412, height: 915, font: 200 },
   'ecra-pequeno': { width: 320, height: 640 },
@@ -52,7 +52,7 @@ const pause = ms => new Promise(r => setTimeout(r, ms));
           return { shown: currentView, wide, small: small.slice(0, 6).map(e => (e.id || e.className || e.tagName) + ' ' + Math.round(e.getBoundingClientRect().width) + 'x' + Math.round(e.getBoundingClientRect().height)), smallN: small.length,
             axe: r.violations.map(x => ({ id: x.id, impact: x.impact, n: x.nodes.length, ex: x.nodes.slice(0, 4).map(n => n.html.slice(0, 170) + ' | ' + (n.any[0] ? n.any[0].message.slice(0, 190) : '')) })) }; })()`);
         r.views[v] = res;
-        if (OUT && ['overview', 'tasks', 'settings', 'documents'].includes(v)) await p.shot(path.join(OUT, name + '-' + v + '.png'));
+        if (OUT && ['overview', 'tasks', 'settings', 'finance'].includes(v)) await p.shot(path.join(OUT, name + '-' + v + '.png'));
       }
       r.errors = [...new Set(p.errors)].slice(0, 10);
       r.bad = [...new Set(p.requests.filter(q => q.status >= 400).map(q => q.status + ' ' + q.url.replace(s.base, '').split('?')[0]))].slice(0, 12);

@@ -30,7 +30,6 @@ const FILES = [
     ["pinn_packinglist.json", "pinn_packliste.json"],
     ["pinn_pantry_reminded.json", "pinn_vorrat_erinnert.json"],
     ["pinn_contracts_reminded.json", "pinn_vertraege_erinnert.json"],
-    ["pinn_documents_reminded.json", "pinn_dokumente_erinnert.json"],
     ["pinn_family_birthday.json", "pinn_familie_geburtstag.json"],
     ["pinn_key.txt", "pinn_schluessel.txt", { keep: true, mode: 384 }],
 ];

@@ -214,7 +214,6 @@ window.PINN_I18N && window.PINN_I18N.addKeys("tr", {
   "pet.usSince": "Bizimle olduğu tarihten beri",
   "pet.vaccination": "Aşı",
   "pet.vaccinationRecord": "Aşı karnesi",
-  "pet.vaccinationRecordInvoices": "Aşı karnesi, faturalar",
   "pet.vaccinationsDewormingFleaTick": "Aşılar, parazit tedavisi, pire ve kene koruması – Compartir zamanında anlık bildirimle hatırlatır.",
   "pet.vetAddress": "Veteriner adresi",
   "pet.vetDocuments": "🏥 Veteriner ve belgeler",

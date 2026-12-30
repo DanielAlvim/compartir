@@ -53,7 +53,6 @@ function rerenderAfterRemoteChange() {
     if (currentView === 'pantry') renderPantry();
     if (currentView === 'household') renderHousehold();
     if (currentView === 'finance') renderFinance();
-    if (currentView === 'documents') renderDocuments();
     if (currentView === 'family') renderFamily();
     if (typeof paSync === 'function') paSync(); // add-ons (e.g. the board) redraw what they show (since 1.172.0)
     refreshOverviewTiles();

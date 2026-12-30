@@ -213,7 +213,6 @@ window.PINN_I18N && window.PINN_I18N.addKeys("de", {
   "pet.usSince": "Bei uns seit",
   "pet.vaccination": "Impfung",
   "pet.vaccinationRecord": "Impfnachweis",
-  "pet.vaccinationRecordInvoices": "Impfpass, Rechnungen",
   "pet.vaccinationsDewormingFleaTick": "Impfungen, Wurmkur, Floh- und Zeckenschutz – Compartir erinnert rechtzeitig per Push.",
   "pet.vetAddress": "Adresse Tierarzt",
   "pet.vetDocuments": "🏥 Tierarzt & Ausweise",

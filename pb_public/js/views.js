@@ -144,7 +144,6 @@ function setView(view) {
   const shoppingSection = document.getElementById('shoppingSection');
   const financeSection = document.getElementById('financeSection');
   const pantrySection = document.getElementById('pantrySection');
-  const documentsSection = document.getElementById('documentsSection');
   const familySection = document.getElementById('familySection');
   const recipeControls = document.getElementById('recipeControls');
   const calendarModeToggle = document.getElementById('calendarModeToggle');
@@ -207,8 +206,6 @@ function setView(view) {
   financeSection.classList.remove('flex');
   pantrySection.classList.add('hidden');
   pantrySection.classList.remove('flex');
-  documentsSection.classList.add('hidden');
-  documentsSection.classList.remove('flex');
   familySection.classList.add('hidden');
   familySection.classList.remove('flex');
   if (view !== 'family') famStopPolling();
@@ -326,19 +323,6 @@ function setView(view) {
     if (isNavigatingToNewView) { finOffset = 0; finCategoryFilter = null; }
     renderFinance();
     loadExpenses();
-  } else if (view === 'documents') {
-    mainGrid.classList.remove('lg:grid-cols-[1.1fr_0.8fr_0.8fr]', 'grid-cols-[1.1fr_0.8fr_0.8fr]', 'grid-cols-[1.3fr_1fr]', 'grid-cols-[1.3fr_minmax(0,1fr)]');
-    mainGrid.classList.add('grid-cols-1');
-    taskSection.classList.add('hidden');
-    calendarSection.classList.add('hidden');
-    recipeSection.classList.add('hidden');
-    documentsSection.classList.remove('hidden');
-    documentsSection.classList.add('flex');
-    calendarModeToggle.classList.add('hidden');
-    calendarModeToggle.classList.remove('flex');
-    renderDocuments();
-    loadDocuments();
-    docFlush();
   } else if (view === 'family') {
     mainGrid.classList.remove('lg:grid-cols-[1.1fr_0.8fr_0.8fr]', 'grid-cols-[1.1fr_0.8fr_0.8fr]', 'grid-cols-[1.3fr_1fr]', 'grid-cols-[1.3fr_minmax(0,1fr)]');
     mainGrid.classList.add('grid-cols-1');

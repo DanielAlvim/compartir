@@ -22,7 +22,6 @@ const HLP_CHAPTERS = [
   { id: 'tasks', view: 'tasks', icon: '✅', title: 'nav.tasks', quick: 'help.ch.tasks.quick', detail: 'help.ch.tasks.detail' },
   { id: 'family', view: 'family', icon: 'fam', title: 'nav.family', quick: 'help.ch.family.quick', detail: 'help.ch.family.detail' },
   { id: 'finance', view: 'finance', icon: '💶', title: 'nav.finance', quick: 'help.ch.finance.quick', detail: 'help.ch.finance.detail' },
-  { id: 'documents', view: 'documents', icon: '🗂️', title: 'nav.documents', quick: 'help.ch.documents.quick', detail: 'help.ch.documents.detail' },
   { id: 'search', view: null, icon: '🔍', title: 'help.ch.search.title', quick: 'help.ch.search.quick', detail: 'help.ch.search.detail' },
   // since 1.186.0: what add-ons are and where to switch them on
   { id: 'addons', view: null, icon: '🧩', title: 'help.ch.addons.title', quick: 'help.ch.addons.quick', detail: 'help.ch.addons.detail' },

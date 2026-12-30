@@ -26,11 +26,6 @@
   def('closeKasseSettle', () => closeFundSettle, v => { closeFundSettle = v; });
   def('closeShoppingStammModal', () => closeShoppingMainModal, v => { closeShoppingMainModal = v; });
   def('deleteKasseFromEdit', () => deleteFundFromEdit, v => { deleteFundFromEdit = v; });
-  def('docKasseInfo', () => docFundInfo, v => { docFundInfo = v; });
-  def('docKasseInit', () => docFundInit, v => { docFundInit = v; });
-  def('docKasseName', () => docFundName, v => { docFundName = v; });
-  def('docKasseStart', () => docFundStart, v => { docFundStart = v; });
-  def('docKasseValue', () => docFundValue, v => { docFundValue = v; });
   def('ERRLOG_BEREICHE', () => ERRLOG_AREAS);
   def('errLogBereich', () => errLogArea, v => { errLogArea = v; });
   def('famOrtungAllowed', () => famLocationAllowed, v => { famLocationAllowed = v; });

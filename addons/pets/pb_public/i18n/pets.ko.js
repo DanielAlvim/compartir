@@ -214,7 +214,6 @@ window.PINN_I18N && window.PINN_I18N.addKeys("ko", {
   "pet.usSince": "함께한 날",
   "pet.vaccination": "예방접종",
   "pet.vaccinationRecord": "예방접종 기록",
-  "pet.vaccinationRecordInvoices": "예방접종 기록, 청구서",
   "pet.vaccinationsDewormingFleaTick": "예방접종, 구충, 벼룩·진드기 예방. Compartir이 미리 푸시로 알려줘요.",
   "pet.vetAddress": "수의사 주소",
   "pet.vetDocuments": "🏥 수의사 및 문서",

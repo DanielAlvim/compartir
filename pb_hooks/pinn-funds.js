@@ -940,8 +940,8 @@ function saveSettings(user, body) {
     return toClient(meta, user, id ? undefined : {});
 }
 
-// Delete a fund (including its bookings and receipts) - only whoever may manage it. Documents (menu
-// "Documents") of the fund are not deleted, but afterwards are only visible to the person
+// Delete a fund (including its bookings and receipts) - only whoever may manage it. Documents (stored by
+// the former page Documents) of the fund are not deleted, but afterwards are only visible to the person
 // who deleted the fund (so that nothing private suddenly becomes visible to everyone).
 function remove(user, id) {
     let rec = null;

@@ -63,7 +63,6 @@ const ROUTES = {
     "/api/pinn/dashboard/pin-check": "/api/pinn/dashboard/pin-pruefen",
     "/api/pinn/dashboard/pin-remove": "/api/pinn/dashboard/pin-entfernen",
     "/api/pinn/dashboard/profiles": "/api/pinn/dashboard/profile",
-    "/api/pinn/documents/check": "/api/pinn/dokumente/pruefen",
     "/api/pinn/errorlog": "/api/pinn/protokoll",
     "/api/pinn/errorlog/clear": "/api/pinn/protokoll/leeren",
     "/api/pinn/errorlog/short": "/api/pinn/protokoll/kurz",

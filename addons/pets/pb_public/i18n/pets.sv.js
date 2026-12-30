@@ -214,7 +214,6 @@ window.PINN_I18N && window.PINN_I18N.addKeys("sv", {
   "pet.usSince": "Hos oss sedan",
   "pet.vaccination": "Vaccination",
   "pet.vaccinationRecord": "Vaccinationsbevis",
-  "pet.vaccinationRecordInvoices": "Vaccinationsbevis, fakturor",
   "pet.vaccinationsDewormingFleaTick": "Vaccinationer, avmaskning, loppskydd och fästingskydd – Compartir skickar en push-påminnelse i god tid.",
   "pet.vetAddress": "Veterinärens adress",
   "pet.vetDocuments": "🏥 Veterinär och dokument",

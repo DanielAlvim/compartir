@@ -21,7 +21,7 @@ const RESUME_SCROLL_DELAY_MS = 700;            // after scrollRecipeDetailToTop(
 // English since 2.0.0 (stage F2b; js/vocab.js keeps the former name of a start link as well). health (until 2.0.2 gesundheit), pet,
 // loan, poll (until 2.0.2 leihe, abstimmung) are parameters of add-ons; the parameters of all add-ons count as well
 // (paLinkParams below).
-const RESUME_URL_TARGETS = ['page', 'sos', 'wayHome', 'notices', 'list', 'fund', 'contract', 'document',
+const RESUME_URL_TARGETS = ['page', 'sos', 'wayHome', 'notices', 'list', 'fund', 'contract',
   'family', 'system', 'stars', 'google', 'packingList', 'whereAreYou', 'health', 'gesundheit', 'birthday', 'pet', 'trip',
   'weather', 'outlook', 'expense', 'vehicle', 'member', 'task', 'event', 'recipe', 'meals', 'pantry', 'lists',
   'shopping', 'account', 'loan', 'poll', 'leihe', 'abstimmung'];

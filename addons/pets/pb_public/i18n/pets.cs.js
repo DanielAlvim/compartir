@@ -214,7 +214,6 @@ window.PINN_I18N && window.PINN_I18N.addKeys("cs", {
   "pet.usSince": "U nás od",
   "pet.vaccination": "Očkování",
   "pet.vaccinationRecord": "Očkovací průkaz",
-  "pet.vaccinationRecordInvoices": "Očkovací průkaz, faktury",
   "pet.vaccinationsDewormingFleaTick": "Očkování, odčervení, ochrana proti blechám a klíšťatům – Compartir včas pošle push připomenutí.",
   "pet.vetAddress": "Adresa veterináře",
   "pet.vetDocuments": "🏥 Veterinář a dokumenty",

@@ -214,7 +214,6 @@ window.PINN_I18N && window.PINN_I18N.addKeys("ru", {
   "pet.usSince": "С нами с",
   "pet.vaccination": "Прививка",
   "pet.vaccinationRecord": "Прививочный сертификат",
-  "pet.vaccinationRecordInvoices": "Прививочный сертификат, счета",
   "pet.vaccinationsDewormingFleaTick": "Прививки, глистогонка, защита от блох и клещей – Compartir вовремя пришлёт push-напоминание.",
   "pet.vetAddress": "Адрес ветеринара",
   "pet.vetDocuments": "🏥 Ветеринар и документы",

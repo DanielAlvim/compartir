@@ -9,7 +9,6 @@
 //   - when creating and ticking off tasks (tasks.pb.js) and creating events
 //     (create_calendar_event.pb.js)
 //   - for new bookings (pinn-finance.js) and new contracts/vehicles (pinn-funds.js)
-//   - for new documents (hook below - documents are created directly via the collection API)
 //
 // Route (signed in only, each family only sees its own notices):
 //   GET /api/pinn/notices   notices of the last 3 days - without those one triggered oneself,
@@ -25,13 +24,3 @@
         return e.json(200, require(`${__hooks}/pinn-routes.js`).answer(e, { notices: [], error: err.message }));
     }
 }, $apis.requireAuth("profiles")));
-
-// New document: notice for everyone who may see it (only AFTER it was saved successfully)
-onRecordCreateRequest((e) => {
-    e.next();
-    try {
-        if (e.auth) require(`${__hooks}/pinn-notices.js`).documentCreated(e.record, e.auth);
-    } catch (err) {
-        console.log("[Hinweise] Dokument: " + err.message);
-    }
-}, "documents");

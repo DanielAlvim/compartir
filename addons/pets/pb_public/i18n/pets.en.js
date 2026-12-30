@@ -214,7 +214,6 @@ window.PINN_I18N && window.PINN_I18N.addKeys("en", {
   "pet.usSince": "With us since",
   "pet.vaccination": "Vaccination",
   "pet.vaccinationRecord": "Vaccination record",
-  "pet.vaccinationRecordInvoices": "Vaccination record, invoices",
   "pet.vaccinationsDewormingFleaTick": "Vaccinations, deworming, flea and tick protection – Compartir sends a push reminder in good time.",
   "pet.vetAddress": "Vet address",
   "pet.vetDocuments": "🏥 Vet & documents",

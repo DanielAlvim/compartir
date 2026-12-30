@@ -1737,13 +1737,12 @@ const GS_MENU_KEYWORDS = {
   tasks: 'todo erledigen',
   household: 'putzen räume müll mülltonnen',
   finance: 'ausgaben budget sparen depot etf verträge taschengeld geld',
-  documents: 'unterlagen belege rechnungen',
   fahrzeuge: 'auto fahrrad tanken tüv hu',
   family: 'notfall notfallpass ortung standort karte live gps tracker hund katze haustiere tiere tierarzt impfung gassi füttern unterwegs heimweg zuhause blutgruppe allergien medikamente',
 };
 // Maximum number of hits per kind, so that one kind does not fill the list on its own
-const GS_TYPE_CAP = { menu: 4, settings: 4, account: 3, event: 6, task: 5, recipe: 6, precipe: 3, list: 4, item: 5, pantry: 5, pin: 4, doc: 5, contract: 4, recurring: 3, expense: 5, vehicle: 3, room: 3, member: 3, birthday: 3 };
-const GS_TYPE_BIAS = { menu: 0, account: 1, settings: 2, member: 3, event: 4, task: 5, recipe: 6, list: 7, item: 8, pantry: 9, pin: 10, doc: 11, contract: 12, vehicle: 13, room: 14, birthday: 15, recurring: 16, expense: 17, precipe: 18 };
+const GS_TYPE_CAP = { menu: 4, settings: 4, account: 3, event: 6, task: 5, recipe: 6, precipe: 3, list: 4, item: 5, pantry: 5, pin: 4, contract: 4, recurring: 3, expense: 5, vehicle: 3, room: 3, member: 3, birthday: 3 };
+const GS_TYPE_BIAS = { menu: 0, account: 1, settings: 2, member: 3, event: 4, task: 5, recipe: 6, list: 7, item: 8, pantry: 9, pin: 10, contract: 12, vehicle: 13, room: 14, birthday: 15, recurring: 16, expense: 17, precipe: 18 };
 const GS_MAX_RESULTS = 30;
 
 function gsNorm(str) {
@@ -1989,18 +1988,6 @@ function gsCollect(q) {
     });
   });
 
-  // Documents
-  if (allowed('documents') && !guest) safe(() => {
-    docAll().forEach(d => {
-      if (!d) return;
-      const cat = docCategory(d.category);
-      add('doc', {
-        icon: cat.icon || '🗂️', typeLabel: tk('search.type.doc'), sub: [i18nT(cat.label), d.issuer, vtFmt(d.date)].filter(Boolean).join(' · '),
-        run: () => { setView('documents'); openDocDetail(d.id); },
-      }, d.title || tk('search.type.doc'), [d.issuer, d.note, i18nT(cat.label), ...(d.files || [])].join(' '));
-    });
-  });
-
   // Finances: contracts, recurring transactions, transactions
   if (allowed('finance') && !guest && finance) safe(() => {
     const today = finTodayIso();
@@ -2066,7 +2053,7 @@ function gsCollect(q) {
   if (typeof mlsHidden === 'function') {
     const lockOf = {
       event: 'calendar', task: 'tasks', recipe: 'recipes', precipe: 'recipes', list: 'lists', item: 'lists', pantry: 'pantry',
-      doc: 'documents', contract: ['finance', 'finance:contracts'], recurring: ['finance', 'finance:expenses'],
+      contract: ['finance', 'finance:contracts'], recurring: ['finance', 'finance:expenses'],
       expense: ['finance', 'finance:expenses'], vehicle: 'vehicles', member: 'family', birthday: 'family',
     };
     for (let i = out.length - 1; i >= 0; i--) if (lockOf[out[i].type] && mlsHidden(lockOf[out[i].type])) out.splice(i, 1);
@@ -2208,7 +2195,6 @@ function openGlobalSearch() {
   if (!isCurrentUserGuest()) {
     const reRender = () => { if (gsOpen && input.value.trim()) gsRender(); };
     try { if (!expensesLoaded) Promise.resolve(loadExpenses()).then(reRender).catch(() => {}); } catch (e) { /* ignore */ }
-    try { Promise.resolve(loadDocuments()).then(reRender).catch(() => {}); } catch (e) { /* ignore */ }
   }
 }
 function closeGlobalSearch() {

@@ -29,7 +29,7 @@
         <button data-tk="common.logOut" type="button" id="logoutBtn" class="px-3 py-2 rounded-lg border border-ink/15 text-sm text-red-500 hover:border-red-500 transition">Log out</button>
         <button data-tk="account.delete.title" type="button" id="openDeleteAccountBtn" class="px-3 py-2 rounded-lg text-sm text-ink/60 hover:text-red-500 transition">Delete my account</button>
       </div>
-      <p data-set-part="account" data-tk="account.guestHint" id="accountGuestHint" class="hidden text-xs text-ink/40 px-4 pb-4 -mt-1">You are using a guest account. It has no password and only opens via the family dashboard – finance, documents and settings are not available to guests.</p>
+      <p data-set-part="account" data-tk="account.guestHint" id="accountGuestHint" class="hidden text-xs text-ink/40 px-4 pb-4 -mt-1">You are using a guest account. It has no password and only opens via the family dashboard – finance and settings are not available to guests.</p>
       <!-- Signed-in devices (own profile) – pb_hooks/sessions.pb.js -->
       <details class="set-nest acc-nest" id="devicesSection">
         <summary class="set-nest-sum">
@@ -590,7 +590,7 @@
         </div>
         <div data-set-part="members" id="settingsMemberList" class="flex flex-col gap-2 mb-3"></div>
         <button data-set-part="members" data-tk="settings.members.addMember" id="settingsAddMember" class="px-3 py-2 rounded-lg border border-dashed border-ink/30 text-sm text-ink/60 hover:text-pine hover:border-pine transition">+ Add member</button>
-        <p data-set-part="members" data-tk="settings.members.childLockHint" id="childLockHint" class="text-[11px] text-ink/40 mt-2">👤 Adult: no restrictions. 🔒 Child: child lock – the profile cannot add, edit or delete anything (checking off works), only views everything in the settings, only sees their own tasks (incl. “All”) and has no access to finance, documents and vehicles; at the dashboard with a PIN like everyone else. ⭐ Kids' page only: the child only sees their kids' page and opens it at the dashboard with a tap – no password, no PIN. Admins cannot be restricted.</p>
+        <p data-set-part="members" data-tk="settings.members.childLockHint" id="childLockHint" class="text-[11px] text-ink/40 mt-2">👤 Adult: no restrictions. 🔒 Child: child lock – the profile cannot add, edit or delete anything (checking off works), only views everything in the settings, only sees their own tasks (incl. “All”) and has no access to finance and vehicles; at the dashboard with a PIN like everyone else. ⭐ Kids' page only: the child only sees their kids' page and opens it at the dashboard with a tap – no password, no PIN. Admins cannot be restricted.</p>
       </div>
     </details>
     <details class="settings-accordion set-card" id="homeSettingsAccordion">
@@ -891,7 +891,7 @@
           <div class="flex items-center justify-end gap-1.5 mb-3">
             <button data-tk="account.profiles.addMember" type="button" id="openAddProfileBtn" class="px-3 py-1.5 rounded-lg bg-pine text-white text-xs hover:bg-pine/90 transition">+ Add member</button>
           </div>
-          <p data-tk="account.profiles.hint" class="text-xs text-ink/40 mb-2">Each family member has their own profile. You create new people as a member – the profile is created along with it. Guest accounts have no password, only open via the family dashboard and don't see finance, documents and settings.</p>
+          <p data-tk="account.profiles.hint" class="text-xs text-ink/40 mb-2">Each family member has their own profile. You create new people as a member – the profile is created along with it. Guest accounts have no password, only open via the family dashboard and don't see finance and settings.</p>
           <div id="profileList" class="flex flex-col gap-1.5"></div>
           </div>
         </details>
@@ -1116,7 +1116,7 @@
               </summary>
               <div class="set-body">
               <p data-tk="account.guestMenus.title" class="set-sub-title">Menus for guests</p>
-              <p data-tk="account.guestMenus.hint" class="text-xs text-ink/40 mb-2">Ticked areas are visible to guest accounts. Finance, documents and settings are always locked for guests. Note: The overview shows calendar, meals and tasks together on one page – if the calendar is deselected, it is missing there too.</p>
+              <p data-tk="account.guestMenus.hint" class="text-xs text-ink/40 mb-2">Ticked areas are visible to guest accounts. Finance and settings are always locked for guests. Note: The overview shows calendar, meals and tasks together on one page – if the calendar is deselected, it is missing there too.</p>
               <div id="guestMenuList" class="flex flex-wrap gap-2"></div>
               <p id="guestMenuStatus" class="text-xs text-ink/50 mt-2"></p>
               <div class="set-sub">

@@ -1,6 +1,6 @@
 {
   "id": "library",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "minCore": "2.2.0",
   "icon": "📚",
   "name": {
@@ -63,7 +63,7 @@
       "id": "library",
       "section": "librarySection",
       "icon": "📚",
-      "after": "documents",
+      "after": "finance",
       "guests": false,
       "kids": false
     }

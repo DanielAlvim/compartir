@@ -7,7 +7,7 @@
 
    Contents (moved unchanged from index.html in 1.47.0, only the comments were translated):
    - Reading PDFs (pdf…) – lines of a PDF with font size, dates and amounts, invoice/receipt
-     detection; pre-fills documents (docAutofillFromPdf) and expenses (expenseAutofillFromPdf)
+     detection; pre-fills expenses (expenseAutofillFromPdf)
    - Recipes from PDF (recipeFromPdfLines, importRecipeFromPdf) and with AI (Google Gemini, recipeAi…)
    - Recipes from photos with text recognition (Tesseract.js, recipeOcr…, importRecipeFromPhotos)
    index.html only calls these functions later (when the user acts or from bootApp), never while it
@@ -19,9 +19,6 @@
    Uses the same pdf.js reader as the depot import (self-hosted under
    pb_public/vendor/pdfjs/, only loaded with the first PDF). Everything runs on the device -
    the PDF does not leave it.
-   - Documents: when a PDF is added to a document, empty fields are pre-filled:
-     title, category, date, issuer/shop, purchase date, price, manufacturer warranty,
-     "valid until" and the invoice number as a note.
    - Finances: a PDF receipt on a new expense fills in amount, description, date and shop.
    - Recipes: "Read PDF" in the recipe popup recognises title, ingredients, preparation, servings
      and times.
@@ -140,21 +137,6 @@ const PDF_DOC_TYPES = [
   ['zeugnis', 'Zeugnis'], ['lieferschein', 'Lieferschein'], ['gutschrift', 'Gutschrift'], ['mahnung', 'Mahnung'], ['quittung', 'Quittung'],
   ['rechnung', 'Rechnung'], ['invoice', 'Rechnung'], ['angebot', 'Angebot'], ['police', 'Police'], ['vertrag', 'Vertrag'],
 ];
-// Category detection for the default document categories: [category, pattern, weight]
-const PDF_CATEGORY_HINTS = [
-  ['health', /\b(arzt|ärztin|praxis|patient|diagnose|befund|klinik|klinikum|krankenhaus|therapie|labor|impf|zahnarzt|kieferorthop|physiotherap|apotheke|goä|krankenkasse|arbeitsunfähig)/g, 2],
-  ['purchases', /\b(rechnung|kassenbon|kassenbeleg|quittung|artikel|bestellung|lieferschein|garantie|gewährleistung|mwst|ust\.|zzgl|inkl\.|versandkosten|warenkorb|seriennummer)/g, 1],
-  ['insurance', /\b(versicherung|versicherungsschein|police|versicherungsnehmer|beitragsrechnung|schadensmeldung|schadennummer)/g, 2],
-  ['taxes', /\b(finanzamt|steuerbescheid|einkommensteuer|steuer-?id|steuernummer|bürgeramt|landratsamt|behörde|bescheid)/g, 2],
-  ['housing', /\b(miete|mietvertrag|vermieter|nebenkosten|betriebskosten|stadtwerke|heizkosten|abschlag|zählerstand|strom|erdgas|grundsteuer|wohnung)/g, 1.5],
-  ['work', /\b(gehaltsabrechnung|entgeltabrechnung|lohnabrechnung|arbeitgeber|arbeitsvertrag|bruttobezüge|nettobezüge|lohnsteuer)/g, 2],
-  ['bank', /\b(kontoauszug|depotauszug|kreditvertrag|darlehen|kontostand|sparkasse|volksbank|kreditkartenabrechnung)/g, 1.5],
-  ['school', /\b(zeugnis|schule|schuljahr|klassenlehrer|kita|kindergarten|elternbrief|halbjahr|versetzung)/g, 2],
-  ['vehicles', /\b(kfz|fahrzeug|kennzeichen|hauptuntersuchung|tüv|dekra|zulassung|inspektion|werkstatt|fahrgestell)/g, 1.5],
-  ['pets', /\b(tierarzt|tierärztin|tierklinik|hund|katze|impfpass für|heimtier|chipnummer)/g, 2],
-  ['ids', /\b(personalausweis|reisepass|geburtsurkunde|heiratsurkunde|urkunde|führerschein|aufenthalt)/g, 2],
-  ['manuals', /\b(bedienungsanleitung|gebrauchsanweisung|betriebsanleitung|montageanleitung|sicherheitshinweise)/g, 2.5],
-];
 function pdfFindIssuer(lines) {
   const head = lines.slice(0, 40).map(l => l.text);
   const all = lines.map(l => l.text).join('\n').toLowerCase();
@@ -233,8 +215,7 @@ function pdfFindProduct(lines) {
 function pdfParseInvoice(lines) {
   const texts = lines.map(l => l.text);
   const all = texts.join('\n');
-  const lower = all.toLowerCase();
-  const r = { issuer: '', date: '', total: 0, invoiceNo: '', type: '', category: '', guaranteeYears: 0, guaranteeDate: '', validUntil: '', product: '' };
+  const r = { issuer: '', date: '', total: 0, invoiceNo: '', type: '', product: '' };
   // Type of document (earliest mention in the header)
   let typeAt = Infinity;
   const head = texts.slice(0, 30).join('\n').toLowerCase();
@@ -242,110 +223,13 @@ function pdfParseInvoice(lines) {
     const m = new RegExp('(^|[^a-zäöüß])' + pat, 'i').exec(head);
     if (m && m.index < typeAt) { typeAt = m.index; r.type = name; }
   });
-  // Category
-  let bestScore = 0;
-  PDF_CATEGORY_HINTS.forEach(([cat, re, w]) => {
-    const n = (lower.match(re) || []).length;
-    const score = Math.min(n, 6) * w;
-    if (score > bestScore) { bestScore = score; r.category = cat; }
-  });
-  if (bestScore < 2) r.category = '';
   r.issuer = pdfFindIssuer(lines);
   r.date = pdfFindDate(lines);
   r.total = pdfFindTotal(lines);
   const no = /(?:rechnungs?[- ]?(?:nr|nummer)|beleg[- ]?(?:nr|nummer)|invoice\s*(?:no|number)|bestell[- ]?(?:nr|nummer)|auftrags[- ]?(?:nr|nummer))\.?\s*:?\s*#?\s*([A-Z0-9][A-Z0-9\-\/.]{2,30})/i.exec(all);
   if (no && /\d/.test(no[1])) r.invoiceNo = no[1].replace(/[.\-/]+$/, '');
-  const g = /(\d{1,2})\s*(?:jahre?|j\.)\s*(?:hersteller-?)?garantie/i.exec(all) || /garantie(?:zeit|dauer)?\s*:?\s*(\d{1,2})\s*jahr/i.exec(all);
-  if (g) { const y = Number(g[1]); if (y >= 1 && y <= 10) r.guaranteeYears = y; }
-  const gd = /garantie\s*bis\s*:?\s*([0-9.\-]+\s*\w*\s*\d{0,4})/i.exec(all);
-  if (gd) r.guaranteeDate = pdfDatesIn(gd[1])[0] || '';
-  const vu = /(gültig\s*bis|ablaufdatum|läuft ab am|gültigkeit bis|nächste (?:hu|hauptuntersuchung))\s*:?\s*([^\n]{0,30})/i.exec(all);
-  if (vu) r.validUntil = pdfDatesIn(vu[2])[0] || '';
   r.product = pdfFindProduct(lines);
   return r;
-}
-
-/* ---------- Documents: pre-fill the popup ---------- */
-async function docAutofillFromPdf(file) {
-  const info = document.getElementById('docPdfInfo');
-  const show = (text, warn) => { info.textContent = text; info.classList.toggle('warn', !!warn); info.classList.remove('hidden'); };
-  show(tk('pdf.reading'));
-  let lines = [];
-  try { lines = await pinnPdfLines(file, 4); }
-  catch (err) { if (docDraft) show(pinnPdfErrorText(err), true); return; }
-  if (!docDraft) return;
-  if (lines.filter(l => /[a-zäöü]{3}/i.test(l.text)).length < 3) { show(tk('pdf.noText'), true); return; }
-  const r = pdfParseInvoice(lines);
-  const filled = [];
-  const set = (id, val) => { const el = document.getElementById(id); if (el && !el.value.trim() && val) { el.value = val; return true; } return false; };
-  // Category only for new documents and only as long as none has been chosen manually
-  // Recognise the vehicle by licence plate or VIN
-  const fzHit = (!isCurrentUserGuest() && finance) ? paCall('vehicles.matchInText', lines.map(l => l.text).join('\n')) : null; // add-on "vehicles"
-  if (fzHit && !docDraft.vehTouched && !docDraft.vehicles.includes(fzHit.id)) {
-    docDraft.vehicles = [fzHit.id];
-    if (docDraft.isNew && !docDraft.catTouched && !r.category) r.category = 'vehicles';
-    filled.push(tk('pdf.field.vehicle', { name: docVehName(fzHit) }));
-  }
-  if (docDraft.isNew && !docDraft.catTouched && r.category && docCategories().some(c => c.id === r.category) && docDraft.catId !== r.category) {
-    docDraft.catId = r.category;
-    renderDocCategoryPicker();
-    filled.push(tk('pdf.field.category'));
-  }
-  docSuggestVehicle();
-  renderDocVehiclePicker();
-  const cat = docCategory(docDraft.catId);
-  const buy = cat.fields === 'purchase' || docDraft.buyFields;
-  if (buy) document.getElementById('docBuyBlock').open = true;
-  if (cat.fields === 'expiry' && !docDraft.buyFields) document.getElementById('docExpiryBlock').open = true;
-  // Title
-  const titleEl = document.getElementById('docTitleInput');
-  if (docDraft.vehicleDocType) {
-    // Uploaded on a vehicle: keep the vehicle title, append shop/garage or item
-    const add = (['invoice', 'rechnung'].includes(docDraft.vehicleDocType) && r.product) ? r.product : r.issuer;
-    if (add && docDraft.fzTitle && titleEl.value === docDraft.fzTitle) { titleEl.value = (docDraft.fzTitle + ' · ' + add).slice(0, 200); filled.push(tk('pdf.field.title')); }
-  } else {
-    let title = '';
-    if (cat.fields === 'purchase' && r.product) title = r.product;
-    else if (r.type && r.issuer) title = `${r.type} ${r.issuer}`;
-    else title = r.type || r.issuer || '';
-    if (title && (!titleEl.value.trim() || titleEl.value === docDraft.autoTitle)) { titleEl.value = title.slice(0, 200); docDraft.autoTitle = ''; filled.push(tk('pdf.field.title')); }
-  }
-  if (r.date && !docDraft.dateTouched) {
-    document.getElementById('docDateInput').value = r.date;
-    filled.push(tk('pdf.field.date'));
-  }
-  if (set('docIssuerInput', r.issuer)) filled.push(DOC_ISSUER_HINTS[cat.id] ? DOC_ISSUER_HINTS[cat.id][0] : tk('pdf.field.issuer'));
-  if (buy) {
-    const buyEl = document.getElementById('docBuyDateInput');
-    if (r.date && (!buyEl.value || (docDraft.autoBuy && buyEl.value === docDraft.autoBuy)) && buyEl.value !== r.date) {
-      buyEl.value = r.date;
-      docDraft.autoBuy = '';
-      onDocBuyDateChanged();
-      filled.push(tk('pdf.field.purchaseDate'), tk('pdf.field.warranty'));
-    }
-    if (r.total > 0 && set('docPriceInput', euroInputValue(r.total))) filled.push(tk('pdf.field.price', { amount: fmtEur(r.total) }));
-    const gSel = document.getElementById('docGuaranteeSelect');
-    if (!gSel.value) {
-      if (r.guaranteeDate) { gSel.value = 'x'; document.getElementById('docGuaranteeDateInput').value = r.guaranteeDate; filled.push(tk('pdf.field.guarantee')); }
-      else if (r.guaranteeYears && [1, 2, 3, 5, 10].includes(r.guaranteeYears)) { gSel.value = String(r.guaranteeYears); filled.push(tk('pdf.field.guarantee')); }
-    }
-  }
-  const expEl = document.getElementById('docExpiryInput');
-  if (r.validUntil && (!expEl.value || (docDraft.autoExpiry && expEl.value === docDraft.autoExpiry)) && expEl.value !== r.validUntil) {
-    expEl.value = r.validUntil;
-    docDraft.autoExpiry = '';
-    document.getElementById('docExpiryBlock').open = true;
-    filled.push(tk('pdf.field.validUntil'));
-  }
-  if (r.invoiceNo) {
-    const noLine = /(bestell|auftrag)/i.test(r.type) ? tk('pdf.orderNo', { no: r.invoiceNo }) : tk('pdf.invoiceNo', { no: r.invoiceNo });
-    const noteEl = document.getElementById('docNoteInput');
-    if (!noteEl.value.trim()) { noteEl.value = noLine; filled.push(tk('pdf.field.invoiceNo')); }
-    else if (docDraft.vehicleDocType && !noteEl.value.includes(r.invoiceNo)) { noteEl.value = (noLine + '\n' + noteEl.value).slice(0, 4000); filled.push(tk('pdf.field.invoiceNo')); }
-  }
-  updateDocEditUi();
-  if (filled.length) show(tk('pdf.takenFromPdf', { fields: filled.join(', ') }));
-  else show(tk('pdf.nothingInPdf'), true);
 }
 
 /* ---------- Finances: pre-fill a new expense from a PDF receipt ---------- */

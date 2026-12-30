@@ -10,13 +10,12 @@
 const PINN_USERS = 'profiles';
 
 /* Since 2.0.0 the collections and fields of the database have English names, and the core uses them (stage E1).
-   Records that the app reads straight from the database (profiles, documents, contract documents, recipe images)
+   Records that the app reads straight from the database (profiles, contract documents, recipe images)
    still offer their former field names for add-ons not adapted to 2.0: as aliases on the record (not enumerable, so
    they are never saved or sent; currentUser(), familyProfiles), or as a copy with the former names (dbFormer) and back
    (dbNew) for add-ons that kept their own objects. The core itself never reads a former name. */
 const DB_FORMER_FIELDS = {
   profiles: { familie: 'family', rolle: 'role', mitglied: 'member', push_einstellungen: 'push_settings', systemrechte: 'system_rights', design_einstellungen: 'design_settings' },
-  documents: { dateien: 'files', titel: 'title', kategorie: 'category', mitglied: 'member', datum: 'date', aussteller: 'issuer', betrag: 'amount', kaufdatum: 'purchase_date', gewaehrleistung_bis: 'statutory_warranty_until', garantie_bis: 'warranty_until', gueltig_bis: 'valid_until', erinnern: 'remind', notiz: 'note', groesse: 'size', erstellt_von: 'created_by', sichtbar: 'visible', kasse: 'fund', familie: 'family' },
   finance_documents: { datei: 'file', bezug: 'reference', typ: 'type', datum: 'date', groesse: 'size', erstellt_von: 'created_by', familie: 'family', kasse: 'fund' },
   recipe_images: { bild: 'image', familie: 'family' },
 };

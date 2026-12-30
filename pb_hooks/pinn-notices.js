@@ -1,6 +1,6 @@
 // pb_hooks/pinn-notices.js
 // Not a *.pb.js file -> it is NOT loaded automatically as a hook, only pulled in via require()
-// (set-up, retrieval and documents hook in notices.pb.js; calls from save_family_data.pb.js,
+// (set-up and retrieval in notices.pb.js; calls from save_family_data.pb.js,
 // tasks.pb.js, create_calendar_event.pb.js, pinn-push.js, pinn-finance.js and pinn-funds.js).
 //
 // Everything that appears under the 🔔 bell in the app (except ways home, open shopping amounts
@@ -23,7 +23,6 @@
 //                   ONLY to the members of the respective fund; who still owes whom something is calculated
 //                   by the app when displaying, from the fund's bookings
 //      - Contracts & vehicles: newly created (only members of the fund)
-//      - Documents: newly filed (only whoever may see the document)
 //
 // Stored in the collection "notices" (access only via /api/pinn/notices, collection API locked):
 //   kind, target, type, who (profile ID), member (member ID), name (user name as a fallback),
@@ -653,34 +652,6 @@ function fundDataSaved(meta, oldData, newData, user) {
 }
 
 // ---------------------------------------------------------------------------------------------
-// Document newly filed (from notices.pb.js, after creating it via the collection API)
-// Recipients: profiles of the family (no guests), restricted to "visible" and the fund
-// ---------------------------------------------------------------------------------------------
-function documentCreated(rec, auth) {
-    if (!rec || !auth) return;
-    const familyId = getStr(rec, "family");
-    if (!familyId || getStr(auth, "family") !== familyId) return;
-    const who = authInfo(auth);
-    let users = [];
-    try { users = $app.findRecordsByFilter("profiles", "family = {:f}", "", 0, 0, { f: familyId }); } catch (e) { users = []; }
-    let ids = users.filter(u => getStr(u, "role") !== "guest" && getStr(u, "role") !== "main_admin").map(u => u.id);
-    const vis = getStr(rec, "visible").split(",").map(x => x.trim()).filter(Boolean);
-    if (vis.length) ids = ids.filter(id => vis.indexOf(id) >= 0);
-    const fundId = getStr(rec, "fund");
-    if (fundId) {
-        const info = fundInfo(familyId, fundId);
-        const allowed = info ? info.userIds : [];
-        ids = ids.filter(id => allowed.indexOf(id) >= 0);
-    }
-    ids = ids.filter(id => id !== who.id);
-    if (!ids.length) return;
-    const title = cleanText(getStr(rec, "title"), 120) || "Dokument";
-    record(familyId, who, "document", "documents", "", "Dokumente", [{
-        id: rec.id, t: title, z: cleanText(getStr(rec, "category"), 40), k: "document:" + rec.id,
-    }], { recipients: ids });
-}
-
-// ---------------------------------------------------------------------------------------------
 // Retrieval for the app: notices of the last 3 days, without the own ones - only what is meant for this profile;
 // family notices about things for which the profile already has a push message in the
 // bell are dropped (key k)
@@ -747,7 +718,7 @@ function listFor(familyId, userId, opts) {
 
 module.exports = {
     ensureSchema, afterSave, taskCreated, taskDone, eventCreated, termKey, listFor,
-    pushMirror, updateNotice, updateNoticeClear, expenseCreated, fundDataSaved, documentCreated, COL,
+    pushMirror, updateNotice, updateNoticeClear, expenseCreated, fundDataSaved, COL,
 };
 
 // Former German export names, kept so that add-ons written before 1.193.0 keep working (see MIGRATION-2.0.md).

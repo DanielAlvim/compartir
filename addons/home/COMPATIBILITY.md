@@ -11,7 +11,7 @@ pinn. If a pinn. change touches one of the points below, the add-on must be adap
 | File | Purpose |
 |---|---|
 | `addon.json` | manifest: version, `minCore`, names and texts in 20 languages, script, style, texts, the page `home`, files with SHA-256 |
-| `pb_public/js/home.js` | the page (`HS_PAGE`, `hsEnsurePage`, `renderHouse`) with overview, defects, costs & renovation, meters & forecast, maintenance plan, garden & plants, keys, contracts and documents of a home; the popups; the scene in the header; "read meters" and "maintenance done" (`hsTaskAction`); the card on the household page (`renderHouseholdMaintenance`); the shortcut "Plants" with its quick window; the search; the registration with pinn. |
+| `pb_public/js/home.js` | the page (`HS_PAGE`, `hsEnsurePage`, `renderHouse`) with overview, defects, costs & renovation, meters & forecast, maintenance plan, garden & plants, keys and contracts of a home; the popups; the scene in the header; "read meters" and "maintenance done" (`hsTaskAction`); the card on the household page (`renderHouseholdMaintenance`); the shortcut "Plants" with its quick window; the search; the registration with pinn. |
 | `pb_public/css/home.css` | styles of the page: tabs, the parts of the house and city scene, purchase costs, building blocks, plants, smart home button |
 | `pb_public/i18n/home.<code>.js` | texts in all 20 languages (keys `home.*` that only the add-on uses, `help.ch.home.*`, `shortcut.app.plants`, `shortcut.sheet.home*`) |
 | `VERSION` | version |
@@ -26,14 +26,12 @@ globals `HS_*` and `hs*` (except `hsDec` and `hsDecInput`, which belong to pinn.
 ### 1. Add-on interface (pinn. 1.179.0, interface version 6)
 - `pinnAddon.register({ id, view, ready, sync, taskAction, search, shortcuts, help, provides })`.
 - `view`: own page `home` in the container `houseSection` (manifest `client.view`: `before: "home"` = the mark `<span data-nav-slot="home">` at the
-  end of the side menu, `after: "documents"`, no guests, no kids). `view.show()` builds the page once (`hsEnsurePage`, wires the fund switch
+  end of the side menu, `after: "finance"`, no guests, no kids). `view.show()` builds the page once (`hsEnsurePage`, wires the fund switch
   `#fundPillHs` with `openFundsModal`), takes the tab of "continue where you left off" (`resumeTake('home')`), draws it and loads bookings and
   documents (`loadExpenses`, `loadDocuments`).
 - `ready()` / `sync()` – redraw the page or the card on the household page.
 - Providers pinn. asks (`paCall`):
-  - `house.render()` – Documents, Contracts, the funds and the menu lock of pinn. changed something while the page is shown.
-  - `house.afterChange()` → `true` – a document was linked or deleted: save and redraw (without the add-on pinn. only saves).
-  - `house.linkDoc(ref, docId)` → changed? – a document uploaded from Home (`docDraft.hsRef`, "home:" / "log:" / "defect:" / "project:" + ID).
+  - `house.render()` – Contracts, the funds and the menu lock of pinn. changed something while the page is shown.
   - `house.weatherChanged()` – the home weather was loaded (`js/weather.js`): garden tips and the overview.
   - `house.smartStrip()` / `house.smartPlants(status)` – smart home devices were removed / new soil moisture (`js/smarthome.js`).
   - `house.householdCard()` – the household page (`renderHousehold`) draws the next maintenance into `#hhMaintCard`; the element carries
@@ -54,7 +52,6 @@ globals `HS_*` and `hs*` (except `hsDec` and `hsDecInput`, which belong to pinn.
   (`finQueueSave`). The contracts of the fixed costs are made by `vtAutoLink` (`js/contracts.js`, name `vtHomeName`).
 - Family data: `houseMaintenance` (area `home`); the server creates the maintenance tasks (`pb_hooks/pinn-tasks.js`, only while
   `isOn("home")`), the completed ones are noted in `last` (`hsMaintSyncFromTasks`).
-- Documents: deleted documents leave the homes through `docUnlinkHome` (`js/documents.js`).
 
 - Stored values (vocabulary of pinn., `pinn-vocab.js`, kinds `home…`), rewritten from the German values of 1.x by schema step 14 of pinn.: use `rent`, `owned`,
   `let`; type `flat`, `house`, `terraced`, `apartment_building`, `room`, `garage`; keys of the fixed costs `rent`, `utilities`, `heat`, `parking`, `loan`,
@@ -63,7 +60,7 @@ globals `HS_*` and `hs*` (except `hsDec` and `hsDecInput`, which belong to pinn.
   `pinn-smarthome.js`); kinds of invoices, defects, projects, meters, readings, plants and maintenance templates.
 
 ### 3. Globals (classic scripts, one global scope)
-`apiFetch`, `attemptCloseModal`, `bwBand`, `bwKey`, `childLockActive`, `currentMember`, `currentUser`, `currentView`, `curSym`, `docAll`, `docById`, `docCategories`, `docCategory`, `docDeadline`, `docPickFiles`, `escapeHtml`, `euroInputValue`, `expenses`, `FIN_INCOME_CATEGORY`, `finance`, `finEndRecurring`, `finIntervalInfo`, `finQueueDelete`, `finQueueSave`, `finRecDates`, `finRecInterval`, `finRecIsRunning`, `finRecMonthly`, `finRecStart`, `finRecurringAmountFor`, `finShowToast`, `finTodayIso`, `finUpsertRecurring`, `flushOutbox`, `fmtEur`, `fmtEur0`, `fzBarsHtml`, `fzCard`, `fzChecked`, `fzCloseModal`, `fzCloseModal2`, `fzIn`, `fzMemberOptions`, `fzMonthName`, `fzOpenModal`, `fzOpenModal2`, `fzSceneIsNight`, `fzSel`, `fzShowErr`, `fzTile`, `fzVal`, `gsNorm`, `houseMaintenance`, `hsDec`, `hsDecInput`, `i18nT`, `isCurrentUserGuest`, `isoDate`, `isViewAllowed`, `kzSheetClose`, `loadDocuments`, `loadExpenses`, `loadSmartStatus`, `memberById`, `memberLabel`, `memberLabelRaw`, `members`, `mlsHidden`, `mlsLockedPaneHtml`, `mlsSubLocked`, `newRecordId`, `openContractDetail`, `openContractModal`, `openDocDetail`, `openDocEditModal`, `openEditTaskModal`, `openFundsModal`, `pad2`, `parseEuro`, `persistState`, `queueTaskDelete`, `queueTaskDone`, `rebuildTaskRecords`, `recipeAiImagePart`, `recipeAiLoadStatus`, `recipeAiLocale`, `recipeAiStatus`, `renderFinance`, `renderFinRecurringEditor`, `renderFundPills`, `renderTasks`, `resumeTake`, `rooms`, `runSmartShortcut`, `scFig`, `setView`, `showSmartBar`, `smartActionById`, `smartAllActions`, `smartCanRun`, `smartDevices`, `smartSystem`, `sympInput`, `sysLocale`, `taskRecords`, `taskRemindApplyOpen`, `taskRemindHtml`, `taskRemindValue`, `taskRemindWire`, `tkPair`, `tNum`, `triggerHouseholdResync`, `vtAddDays`, `vtAddMonths`, `vtAutoLink`, `vtCatColor`, `vtCategory`, `vtContract`, `vtContracts`, `vtCost`, `vtDiffDays`, `vtDim`, `vtFmt`, `vtIntervalLabel`, `vtIsIso`, `vtIso`, `vtStatus`, `vtStatusView`, `weatherDaily`.
+`apiFetch`, `attemptCloseModal`, `bwBand`, `bwKey`, `childLockActive`, `currentMember`, `currentUser`, `currentView`, `curSym`, `escapeHtml`, `euroInputValue`, `expenses`, `FIN_INCOME_CATEGORY`, `finance`, `finEndRecurring`, `finIntervalInfo`, `finQueueDelete`, `finQueueSave`, `finRecDates`, `finRecInterval`, `finRecIsRunning`, `finRecMonthly`, `finRecStart`, `finRecurringAmountFor`, `finShowToast`, `finTodayIso`, `finUpsertRecurring`, `flushOutbox`, `fmtEur`, `fmtEur0`, `fzBarsHtml`, `fzCard`, `fzChecked`, `fzCloseModal`, `fzCloseModal2`, `fzIn`, `fzMemberOptions`, `fzMonthName`, `fzOpenModal`, `fzOpenModal2`, `fzSceneIsNight`, `fzSel`, `fzShowErr`, `fzTile`, `fzVal`, `gsNorm`, `houseMaintenance`, `hsDec`, `hsDecInput`, `i18nT`, `isCurrentUserGuest`, `isoDate`, `isViewAllowed`, `kzSheetClose`, `loadExpenses`, `loadSmartStatus`, `memberById`, `memberLabel`, `memberLabelRaw`, `members`, `mlsHidden`, `mlsLockedPaneHtml`, `mlsSubLocked`, `newRecordId`, `openContractDetail`, `openContractModal`, `openDocDetail`, `openDocEditModal`, `openEditTaskModal`, `openFundsModal`, `pad2`, `parseEuro`, `persistState`, `queueTaskDelete`, `queueTaskDone`, `rebuildTaskRecords`, `recipeAiImagePart`, `recipeAiLoadStatus`, `recipeAiLocale`, `recipeAiStatus`, `renderFinance`, `renderFinRecurringEditor`, `renderFundPills`, `renderTasks`, `resumeTake`, `rooms`, `runSmartShortcut`, `scFig`, `setView`, `showSmartBar`, `smartActionById`, `smartAllActions`, `smartCanRun`, `smartDevices`, `smartSystem`, `sympInput`, `sysLocale`, `taskRecords`, `taskRemindApplyOpen`, `taskRemindHtml`, `taskRemindValue`, `taskRemindWire`, `tkPair`, `tNum`, `triggerHouseholdResync`, `vtAddDays`, `vtAddMonths`, `vtAutoLink`, `vtCatColor`, `vtCategory`, `vtContract`, `vtContracts`, `vtCost`, `vtDiffDays`, `vtDim`, `vtFmt`, `vtIntervalLabel`, `vtIsIso`, `vtIso`, `vtStatus`, `vtStatusView`, `weatherDaily`.
 
 ### 4. Styles of pinn.
 The shared form and card styles (`fz-*`, `vt-*` in `css/vehicles.css` and `css/contracts.css`), the shared parts of the animated scenes
@@ -82,3 +79,4 @@ im selben Schritt das Add-on „Zuhause“ anpassen (neue Add-on-Version, neuer 
 ## History
 - 2.0.0 (pinn. 2.0.4): new ID `home` (was `zuhause`), English files, page, tabs, values, links and text keys. Works again on pinn. 2.0:
   the page redraws after changes in Documents, Contracts and the funds, contracts for levies, categories of energy, insurance and loan costs; the costs of a year count every booking of a contract.
+- 2.0.1 (Compartir 2.3.0, which no longer has the page Documents): links to the page Documents, uploads and their buttons are gone.

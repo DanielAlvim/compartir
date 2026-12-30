@@ -214,7 +214,6 @@ window.PINN_I18N && window.PINN_I18N.addKeys("nl", {
   "pet.usSince": "Bij ons sinds",
   "pet.vaccination": "Vaccinatie",
   "pet.vaccinationRecord": "Vaccinatieboekje",
-  "pet.vaccinationRecordInvoices": "Vaccinatieboekje, facturen",
   "pet.vaccinationsDewormingFleaTick": "Vaccinaties, ontwormen, vlooien- en tekenbescherming – Compartir stuurt op tijd een pushherinnering.",
   "pet.vetAddress": "Adres dierenarts",
   "pet.vetDocuments": "🏥 Dierenarts & documenten",

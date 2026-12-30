@@ -160,7 +160,7 @@ function ntK(key, vals) {
 // Fallback names the server inserts when a title is missing – translate exactly these words only
 var NT_WORDS = {
   Jemand: 'lists.someone', Foto: 'bell.word.photo', Zettel: 'bell.word.note', Liste: 'bell.word.list', Umfrage: 'bell.word.poll',
-  Countdown: 'bell.word.countdown', Dokument: 'bell.word.document', Vertrag: 'bell.word.contract', Fahrzeug: 'bell.word.vehicle',
+  Countdown: 'bell.word.countdown', Vertrag: 'bell.word.contract', Fahrzeug: 'bell.word.vehicle',
   Buchung: 'bell.word.transaction', Einkaufsliste: 'bell.word.shoppingList', Kasse: 'bell.word.fund', Einkauf: 'bell.word.shopping',
 };
 function ntW(s) {
@@ -295,7 +295,7 @@ function ntActNormalize(raw) {
   };
 }
 // May this profile see the notice? (guests, child lock, private lists)
-// The server only sends finances, contracts and documents to those allowed anyway (members of the cash box).
+// The server only sends finances and contracts to those allowed anyway (members of the cash box).
 // Locked menus/areas (js/menulock.js, since 1.168.0): their activities are not shown in the bell
 const NT_LOCK_KEYS = {
   'shopping': 'lists', 'shopping-list': 'lists', 'shopping-done': 'lists', 'shopping-removed': 'lists', 'shopping-list-renamed': 'lists', 'shopping-list-removed': 'lists',
@@ -303,7 +303,7 @@ const NT_LOCK_KEYS = {
   'meal': 'recipes', 'recipe': 'recipes', 'task': 'tasks', 'task-done': 'tasks', 'event': 'calendar', 'pantry': 'pantry',
   'emergency-pass': ['family', 'family:gesundheit'],
   'expense': ['finance', 'finance:expenses'], 'settlement': ['finance', 'finance:expenses'], 'contract': ['finance', 'finance:contracts'],
-  'vehicle': 'vehicles', 'vehicle-log': 'vehicles', 'document': 'documents',
+  'vehicle': 'vehicles', 'vehicle-log': 'vehicles',
 };
 function ntActAllowed(a) {
   if (NT_LOCK_KEYS[a.kind] && typeof mlsHidden === 'function' && mlsHidden(NT_LOCK_KEYS[a.kind])) return false;
@@ -332,7 +332,6 @@ function ntActAllowed(a) {
       return !isCurrentUserGuest() && isViewAllowed('finance');
     case 'vehicle': case 'vehicle-log':
       return !isCurrentUserGuest() && (isViewAllowed('vehicles') || isViewAllowed('finance'));
-    case 'document': return !isCurrentUserGuest() && isViewAllowed('documents');
     // types that add-ons record (e.g. "pinnwand" of the add-on board, since 1.172.0) - hidden while the add-on is off
     default: return typeof paBellAllowed === 'function' && paBellAllowed(a);
   }
@@ -630,14 +629,6 @@ function ntActText(a) {
       return { ico: '📝', main: n === 1 ? ntK('bell.act.contract', { name: nm, title: q(first.t) }) : ntK('bell.act.contractN', { name: nm, n }), sub: [n === 1 ? escapeHtml(first.z || '') : listNames(), escapeHtml(ntFundName(a))].filter(Boolean).join(' · ') };
     case 'vehicle':
       return { ico: '🚗', main: n === 1 ? ntK('bell.act.vehicle', { name: nm, title: q(first.t) }) : ntK('bell.act.vehicleN', { name: nm, n }), sub: n === 1 ? escapeHtml(first.z || '') : listNames() };
-    case 'document': {
-      const cat = first.z && typeof docCategory === 'function' ? docCategory(first.z) : null;
-      return {
-        ico: (cat && cat.icon) || '📄',
-        main: n === 1 ? ntK('bell.act.document', { name: nm, title: q(first.t) }) : ntK('bell.act.documentN', { name: nm, n }),
-        sub: n === 1 ? escapeHtml(cat && i18nT(cat.label) ? i18nT(cat.label) : '') : listNames(),
-      };
-    }
     default: {
       // types of add-ons (js/extensions.js, since 1.172.0)
       const own = typeof paBellText === 'function' ? paBellText(a, { nm, n, first, listNames, q, k: ntK }) : null;
@@ -697,7 +688,6 @@ function ntActLink(a) {
       return one && first.f ? q('vehicle', first.f) + '&fund=' + encodeURIComponent(a.target) : q('fund', a.target);
     case 'contract': return (one ? q('contract', first.id) + '&' : '/?') + 'fund=' + encodeURIComponent(a.target);
     case 'vehicle': return q('vehicle', one ? first.id : '1') + '&fund=' + encodeURIComponent(a.target);
-    case 'document': return q('document', one ? first.id : '1');
     default: return (typeof paBellLink === 'function' && paBellLink(a, q)) || '/';
   }
 }
@@ -786,7 +776,6 @@ function ntOpenLink(url) {
     }
     if (g('system')) { ntUseQuery('system', g('system')); sysOpenFromUrl(); return true; }
     if (g('log')) { ntUseQuery('log', g('log')); errLogOpenFromUrl(); return true; }
-    if (g('document')) { ntUseQuery('document', g('document')); docOpenFromUrl(); return true; }
     if (g('family')) { ntUseQuery('family', g('family')); famOpenFromUrl(); return true; }
     if (g('member')) {
       if (isViewAllowed('family')) famOpenPass(g('member'));

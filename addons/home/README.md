@@ -5,7 +5,7 @@
 Everything about the flat or the house – rented, owned or let: an overview with the most important dates ("At a glance"), defects (with a
 letter to the landlord), costs & renovation (invoices, projects, budget, booked in Finance), meters with readings by hand or from a photo and a
 forecast of the next bill, a maintenance plan (smoke alarms, heating, gutters …) that creates its tasks by itself, garden & plants (watering
-with the home weather, fertilising, garden year, soil moisture from the smart home), keys, assigned contracts and documents, and an animated
+with the home weather, fertilising, garden year, soil moisture from the smart home), keys, assigned contracts, and an animated
 scene in the header. The shortcut "Plants" opens the garden or – with a long press – any tab of the page.
 
 - **Needs** pinn. 2.0.4 or newer (version 2.0.0; until version 1.0.0 the add-on was called `zuhause` and needed pinn. 1.179.0). pinn. replaces
@@ -19,7 +19,7 @@ scene in the header. The shortcut "Plants" opens the garden or – with a long p
   switching on again.
 - **Stays in pinn.:** the data itself (homes, invoices, defects, meters, plants … in the finance data of the fund, the maintenance plan in the
   family data), the contracts of the fixed costs (rent, loan, insurance …) under Finance → Contracts, home address, weather and school holidays
-  (Settings → Home), the smart home connection and the documents.
+  (Settings → Home) and the smart home connection.
 - **Data:** no collection of its own. "Delete data" therefore removes nothing – delete homes on the page itself if you really want them gone.
 
 What the add-on needs from pinn.: [COMPATIBILITY.md](COMPATIBILITY.md).
@@ -32,7 +32,7 @@ Alles rund um Wohnung oder Haus – zur Miete, im Eigentum oder vermietet: eine 
 Mängelanzeige an den Vermieter), Kosten & Renovierung (Rechnungen, Projekte, Budget, gebucht in Finanzen), Zähler mit Zählerständen von Hand
 oder per Foto und einer Prognose der nächsten Abrechnung, ein Wartungsplan (Rauchmelder, Heizung, Dachrinne …), der seine Aufgaben selbst
 anlegt, Garten & Pflanzen (Gießen mit dem Wetter am Wohnort, Düngen, Gartenjahr, Bodenfeuchte aus dem Smart Home), Schlüssel, zugeordnete
-Verträge und Dokumente sowie eine bewegte Szene im Kopf der Seite. Der Kurzbefehl „Pflanzen“ öffnet den Garten oder – lange gedrückt – jeden
+Verträge sowie eine bewegte Szene im Kopf der Seite. Der Kurzbefehl „Pflanzen“ öffnet den Garten oder – lange gedrückt – jeden
 Reiter der Seite.
 
 - **Braucht** pinn. 2.0.4 oder neuer (Version 2.0.0; bis Version 1.0.0 hieß das Add-on `zuhause` und brauchte pinn. 1.179.0). pinn. ersetzt
@@ -47,7 +47,7 @@ Reiter der Seite.
   Die Daten bleiben gespeichert und sind nach dem Einschalten wieder da.
 - **Bleibt in pinn.:** die Daten selbst (Wohnungen, Rechnungen, Mängel, Zähler, Pflanzen … in den Finanzdaten der Kasse, der Wartungsplan in den
   Familiendaten), die Verträge der Fixkosten (Miete, Kredit, Versicherung …) unter Finanzen → Verträge, Wohnort, Wetter und Ferien
-  (Einstellungen → Zuhause), die Smart-Home-Anbindung und die Dokumente.
+  (Einstellungen → Zuhause) und die Smart-Home-Anbindung.
 - **Daten:** keine eigene Sammlung. „Daten löschen“ entfernt darum nichts – Wohnungen bei Bedarf auf der Seite selbst löschen.
 
 Was das Add-on von pinn. braucht: [COMPATIBILITY.md](COMPATIBILITY.md).

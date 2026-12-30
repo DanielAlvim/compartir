@@ -214,7 +214,6 @@ window.PINN_I18N && window.PINN_I18N.addKeys("fi", {
   "pet.usSince": "Meillä alkaen",
   "pet.vaccination": "Rokotus",
   "pet.vaccinationRecord": "Rokotustodistus",
-  "pet.vaccinationRecordInvoices": "Rokotustodistus, laskut",
   "pet.vaccinationsDewormingFleaTick": "Rokotukset, madotus, kirppu- ja punkkisuoja – Compartir lähettää push-muistutuksen ajoissa.",
   "pet.vetAddress": "Eläinlääkärin osoite",
   "pet.vetDocuments": "🏥 Eläinlääkäri ja asiakirjat",

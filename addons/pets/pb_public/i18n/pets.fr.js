@@ -214,7 +214,6 @@ window.PINN_I18N && window.PINN_I18N.addKeys("fr", {
   "pet.usSince": "Chez nous depuis",
   "pet.vaccination": "Vaccin",
   "pet.vaccinationRecord": "Certificat de vaccination",
-  "pet.vaccinationRecordInvoices": "Carnet de vaccination, factures",
   "pet.vaccinationsDewormingFleaTick": "Vaccins, vermifuge, antipuces et antitiques – Compartir envoie un rappel à temps.",
   "pet.vetAddress": "Adresse du vétérinaire",
   "pet.vetDocuments": "🏥 Vétérinaire & papiers",

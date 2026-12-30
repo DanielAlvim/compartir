@@ -458,7 +458,6 @@ function chatMOpen(mm, m) {
     if (mm.k === 'pdf') act('↗ ' + tk('chat.pdf.open'), () => { const w = window.open(entry.url, '_blank'); if (!w) chatMSave(entry.blob, mm); });
     act('⇪ ' + tk('chat.media.share'), () => chatMShare(entry.blob, mm));
     act('⤓ ' + tk('chat.media.save'), () => chatMSave(entry.blob, mm));
-    act('📥 ' + tk('chat.media.toPinn'), () => chatMPinnSheet(entry.blob, mm, m));
   }).catch(err => {
     status.textContent = err && err.gone ? tk('chat.media.gone') : tk('chat.media.loadFailed');
   });
@@ -475,71 +474,6 @@ function chatMSave(blob, mm) {
   a.href = chatMBlobSrc(URL.createObjectURL(blob)); a.download = chatMName(mm);
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 10000);
-}
-
-/* ---------------------------------------------------------------- file in pinn. (document, home, defect, vehicle) */
-async function chatMCreateDoc(blob, mm, title, catId) {
-  if (typeof loadDocuments === 'function') { try { loadDocuments(); } catch (e) { /* ignore */ } }
-  const id = newRecordId();
-  const name = finSafeFileName(chatMName(mm));
-  const file = { id: 'f' + newRecordId(), blob, name, size: blob.size || 0, type: blob.type || mm.mt || '' };
-  const fields = { titel: String(title || '').slice(0, 200), kategorie: catId, member: '', datum: finTodayIso(), aussteller: '', betrag: 0, kaufdatum: '', gewaehrleistung_bis: '', garantie_bis: '', gueltig_bis: '', erinnern: 0, notiz: '', sichtbar: '', kasse: '' };
-  await docEnqueueSave(id, true, fields, [file], [], []);
-  try { docFlush(); } catch (e) { /* the outbox sends it later */ }
-  return id;
-}
-function chatMPinnTargets() {
-  const t = [];
-  if (typeof docEnqueueSave !== 'function' || isCurrentUserGuest() || !isViewAllowed('documents')) return t;
-  t.push({ id: 'doc', label: tk('chat.media.pinn.document'), objs: [] });
-  try { if (typeof hsHomes === 'function' && hsCanEdit() && isViewAllowed('home') && hsHomes().length) {
-    t.push({ id: 'home', label: tk('chat.media.pinn.home'), objs: hsHomes().map(h => ({ id: h.id, label: hsName(h) })) });
-    const dl = hsDefects().filter(d => d.status !== 'fixed');
-    if (dl.length) t.push({ id: 'defect', label: tk('chat.media.pinn.defect'), objs: dl.map(d => ({ id: d.id, label: (d.title || tk('home.defect2')) })) });
-  } } catch (e) { /* module not ready */ }
-  try { if (typeof fzVehicles === 'function' && isViewAllowed('vehicles') && fzVehicles().length) t.push({ id: 'vehicle', label: tk('chat.media.pinn.vehicle'), objs: fzVehicles().map(v => ({ id: v.id, label: fzName(v) })) }); } catch (e) { /* module not ready */ }
-  return t;
-}
-function chatMPinnSheet(blob, mm, m) {
-  const card = chatSheetShell(tk('chat.media.pinn.title'));
-  card.classList.add('chat-sheet-top');
-  const targets = chatMPinnTargets();
-  if (mm.k === 'vid' || mm.k === 'aud' || !/^(image\/|application\/pdf)/.test(mm.mt || '')) { card.appendChild(chatEl('p', 'chat-sheet-text', tk('chat.media.pinn.videoNo'))); }
-  else if (!targets.length) { card.appendChild(chatEl('p', 'chat-sheet-text', tk('chat.media.pinn.nothing'))); }
-  else {
-    const mk = (labelKey, el) => { const w = chatEl('label', 'chat-field'); w.appendChild(chatEl('span', 'chat-field-lbl', tk(labelKey))); w.appendChild(el); card.appendChild(w); return w; };
-    const type = chatEl('select', 'chat-select'); targets.forEach(t => { const o = document.createElement('option'); o.value = t.id; o.textContent = t.label; type.appendChild(o); });
-    mk('chat.media.pinn.where', type);
-    const obj = chatEl('select', 'chat-select'); const objW = mk('chat.media.pinn.which', obj);
-    const cat = chatEl('select', 'chat-select'); (typeof docCategories === 'function' ? docCategories() : []).forEach(c => { const o = document.createElement('option'); o.value = c.id; o.textContent = (c.icon || '') + ' ' + i18nT(c.label); cat.appendChild(o); });
-    const catW = mk('chat.media.pinn.category', cat);
-    const title = chatEl('input', 'chat-compose-cap'); title.type = 'text'; title.maxLength = 200; title.setAttribute('aria-label', tk('chat.media.pinn.name'));
-    title.value = (m && chatS.plain.get(m.id) && chatS.plain.get(m.id).msg && chatS.plain.get(m.id).msg.x) ? String(chatS.plain.get(m.id).msg.x).slice(0, 80) : (mm.k === 'pdf' && mm.n ? String(mm.n).replace(/\.pdf$/i, '') : tk('chat.media.photo') + ' ' + chatDayLabel(Date.now()));
-    mk('chat.media.pinn.name', title);
-    const preset = (id, hint) => { const c = (typeof docCategories === 'function' ? docCategories() : []).find(x => x.id === hint); if (c) cat.value = c.id; };
-    const sync = () => {
-      const t = targets.find(x => x.id === type.value);
-      obj.replaceChildren(); (t.objs || []).forEach(o => { const op = document.createElement('option'); op.value = o.id; op.textContent = o.label; obj.appendChild(op); });
-      objW.classList.toggle('hidden', !(t.objs || []).length); catW.classList.toggle('hidden', t.id !== 'doc');
-      preset(cat, t.id === 'vehicle' ? 'vehicles' : (t.id === 'doc' ? '' : 'housing'));
-    };
-    type.onchange = sync; sync();
-    const err = chatEl('div', 'chat-compose-err'); card.appendChild(err);
-    const save = chatEl('button', 'chat-btn', tk('chat.media.pinn.save')); save.type = 'button';
-    save.onclick = async () => {
-      save.disabled = true;
-      try {
-        const docCat = cat.value || (docCategories()[0] || {}).id;
-        const docId = await chatMCreateDoc(blob, mm, title.value.trim() || tk('chat.media.photo'), docCat);
-        if (type.value === 'home') { hsLinkDoc('home:' + obj.value, docId); try { persistState(); hsAfterChange(); } catch (e) { /* ignore */ } }
-        else if (type.value === 'defect') { hsLinkDoc('defect:' + obj.value, docId); try { persistState(); hsAfterChange(); } catch (e) { /* ignore */ } }
-        else if (type.value === 'vehicle') { if (fzSetDocVehicles(docId, [obj.value])) { try { fzAfterChange(); persistState(); } catch (e) { /* ignore */ } } }
-        chatCloseSheet(); chatMToast(tk('chat.media.pinn.done'));
-      } catch (e) { err.textContent = tk('chat.error.send'); save.disabled = false; }
-    };
-    card.appendChild(save);
-  }
-  const close = chatEl('button', 'chat-sheet-act muted', tk('chat.close')); close.type = 'button'; close.onclick = chatCloseSheet; card.appendChild(close);
 }
 
 /* ---------------------------------------------------------------- automatic deletion (info sheet) */

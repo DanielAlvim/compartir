@@ -235,8 +235,8 @@ function paMountNav(v, id) {
   const btn = document.createElement('button');
   btn.type = 'button';
   // copy the classes of the neighbour without its "active" state - whole class names only, so "hover:bg-white/10" stays
-  // (the mark of a menu that left the core is no menu entry: then the classes of "Documents")
-  const proto = ref.classList.contains('nav-item') ? ref : (document.querySelector('#sidebarScroll > .nav-item[data-view="documents"]') || document.querySelector('.nav-item[data-view]') || ref);
+  // (the mark of a menu that left the core is no menu entry: then the classes of "Finance")
+  const proto = ref.classList.contains('nav-item') ? ref : (document.querySelector('#sidebarScroll > .nav-item[data-view="finance"]') || document.querySelector('.nav-item[data-view]') || ref);
   btn.className = proto.className.split(/\s+/).filter(c => c && c !== 'is-on' && c !== 'bg-white/10' && c !== 'border-mustard' && c !== 'border-transparent').concat('border-transparent').join(' ');
   if (!/\bhover:bg-white\/10\b/.test(btn.className)) btn.className += ' hover:bg-white/10 transition';
   btn.dataset.view = v.id;
@@ -494,7 +494,7 @@ function paCall(name, ...args) {
     return undefined;
   }
 }
-// "Discuss in the chat" buttons of the core (tasks, events, documents, contracts …): only with an add-on that can share
+// "Discuss in the chat" buttons of the core (tasks, events, contracts …): only with an add-on that can share
 function paCanShare() { return paHas('share.open') && paCall('share.can') !== false; }
 function paShare(ref, onDone) { return paCall('share.open', ref, onDone); }
 

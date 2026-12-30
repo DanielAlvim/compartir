@@ -1,6 +1,6 @@
 {
   "id": "pets",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "minCore": "2.0.4",
   "former": {
     "id": "haustiere"
@@ -89,91 +89,91 @@
     },
     {
       "path": "pb_public/i18n/pets.cs.js",
-      "sha256": "9386037c849d0f68712956720272f8a906baef52d6e7da43807961e1bb2b3465"
+      "sha256": "1953d810f4db7010637f1233cbbf2e6752a9546baea48922895303b5ea78f7a5"
     },
     {
       "path": "pb_public/i18n/pets.da.js",
-      "sha256": "91bd1f42897f4fe3f12a123a25f5c4763e68cf9eb90ecc1e054ab2b904274ff6"
+      "sha256": "a0033170de7bce4d6bc4a7f225472f7913847c477088bb451b0afabe3fef1f9e"
     },
     {
       "path": "pb_public/i18n/pets.de.js",
-      "sha256": "71a90eb31fcb77005a3c0a3ee580b42b9a0ec80cf2e80882027f773c0006cba9"
+      "sha256": "70236beb199073a916da1244010bf4c0a333d668728bacdb0efefa2f63d2cd34"
     },
     {
       "path": "pb_public/i18n/pets.en.js",
-      "sha256": "3a5f581934bba54323ca37153b48c8e9201fcfc9e7fd0c876e2a0d30bd792fb3"
+      "sha256": "3141c0a684fdd19bf6951ded29ecd60fc86ee64fc3dc9230b7015e4e9ceca9a3"
     },
     {
       "path": "pb_public/i18n/pets.es.js",
-      "sha256": "bad55966b03ce5ccd8d61a494ef34059bf560502533dc6e154f31920f47cf3d3"
+      "sha256": "35af08592181edbb1675847678d7d200ca1a2120d54a161affa49592ca481948"
     },
     {
       "path": "pb_public/i18n/pets.fi.js",
-      "sha256": "471f55ac9fddc5cd512850d42c3b25122ce0d5bc43359915691742cd90ca8d23"
+      "sha256": "d18b185bf82eef1a93e9fa672339f415941733a9efe853362fe6609ea1a8f6e2"
     },
     {
       "path": "pb_public/i18n/pets.fr.js",
-      "sha256": "ad396665915c2dfaaa0326faa0d40ad076c143c3076f938e8b89e78238dbc110"
+      "sha256": "cabb6f7f1eee310d9bd3cd4d145f3868d719d6be22bd248efbf892a9016e7d85"
     },
     {
       "path": "pb_public/i18n/pets.hu.js",
-      "sha256": "e589c5ad463b1ee4e0560fcaf2df6cfdb0ec6f2d102f2201fbfef7e1ece4f000"
+      "sha256": "2d6c3a22d2e21ea6d9897ab147e7eea6bfa90240daa61d1ff6e17a068b974782"
     },
     {
       "path": "pb_public/i18n/pets.it.js",
-      "sha256": "bbe7e78dcd0bbbfd983ceeca299745209b984ccc77f1ed4ad3044731e8367ee6"
+      "sha256": "42e0c7277c75c113428ff66e2984ede4b26179bde66def8d7cbedb056dc2eac6"
     },
     {
       "path": "pb_public/i18n/pets.ja.js",
-      "sha256": "1b36824a0e51d0dfb0bb6ce613cf6d4795b6e0d568e600f8633575dbae07e14e"
+      "sha256": "dfe7d92f8a0cc028524fc61741f0f883fffc3440a00d38c728c009f14b37ddd8"
     },
     {
       "path": "pb_public/i18n/pets.ko.js",
-      "sha256": "ce6f377f11e573b4b96d36d72b6305964fd37d68840d684140a7f409d3221575"
+      "sha256": "bb95d88762cd20cb119a78b6de37fdbcc3bf650d1075bcd25b6b3726e26bdcc9"
     },
     {
       "path": "pb_public/i18n/pets.nb.js",
-      "sha256": "67e02b14ee8aa5895e60c65d6abf1caaf36a3efebeecf9d5c7833cb3b80d764b"
+      "sha256": "79b559c3aa082d5e4adc28d07f7321ab0c2bd3e2ac5c22e70a632249aae937e2"
     },
     {
       "path": "pb_public/i18n/pets.nl.js",
-      "sha256": "a53468685e08a2a800cf774dee3842a49bf05bcfb3ac7197f9ac85c0e2b2df6d"
+      "sha256": "2b1e3e06fd99474ff5d4c299e27dc0749d62d67cd0b4928bba867fc0852355f0"
     },
     {
       "path": "pb_public/i18n/pets.pl.js",
-      "sha256": "967edd5ece350a343a76e2d5b355f0775884fb81bc168b74503ac443741cae2a"
+      "sha256": "795a2ab77ae42709ab56789ddbf3f05b94287e3e263b490a2a2480c070150e10"
     },
     {
       "path": "pb_public/i18n/pets.pt-PT.js",
-      "sha256": "17dc45bdc1ad4c199d5de436afad6d703dc9fbf7ea96d53d56bf7a74bbb594c8"
+      "sha256": "aee2a483b4ab856d383ca51e2cb5ac942149afeb0a006e29cd3169df8ddaf146"
     },
     {
       "path": "pb_public/i18n/pets.pt.js",
-      "sha256": "cdfc3a28f60f0ec8d40d5b7d5c65692ec203e0ecf950edccbb7308d94eee8914"
+      "sha256": "29d8258c38c2ffcb6440f298647699fc8937fa862e61b9ab906b94b0e3032f77"
     },
     {
       "path": "pb_public/i18n/pets.ru.js",
-      "sha256": "cc31b059e7f9d18ac53f338e689638ef6ad54987c3096f5bf8288ef02c8eb852"
+      "sha256": "3da1eeb46966432904a0bd2c77a7e53722bdab872019f889be627ca4f755a702"
     },
     {
       "path": "pb_public/i18n/pets.sv.js",
-      "sha256": "be42f3176b9d127c055bdde7ca4a50b98955c8ec9e45da5cd3f5cb13a91091e4"
+      "sha256": "1b545b197ba82a43c50f118845272ccb1ebf9138acf27f6eaaaba8d85f6dc1ad"
     },
     {
       "path": "pb_public/i18n/pets.tr.js",
-      "sha256": "6d4fc842a6ad4f8c119ef92f0dc33b1f396e13e10d9bc724faa0b625abe1a068"
+      "sha256": "35bb6be91ac906e2c63c458262bd7796c7b473c9d8627050534e0f5696349b49"
     },
     {
       "path": "pb_public/i18n/pets.uk.js",
-      "sha256": "8cbed8a1d8152719ba47ebf0b255e46a9bcf37fb64d66016c616a4ad32729770"
+      "sha256": "d1a4314ccde2c211dc3dba58baffe93951a16093a59637d1698cbc7f91caae83"
     },
     {
       "path": "pb_public/i18n/pets.zh.js",
-      "sha256": "6658408934f43b717849b0597814b61ac32d5988a74a7ed5a34954e24ed9c3bf"
+      "sha256": "ae6a37be1f632c41f11da5a2240c175ab39e7e69adc56703fc284d9ee83c9bc0"
     },
     {
       "path": "pb_public/js/pets.js",
-      "sha256": "067a0fe0eebc2140cded4affbd9c01594da838e5755ff5633d89fb29a190faa1"
+      "sha256": "53a615fac86eca1885c0606599ddbd01b033b9fc5999881ff2a15e70a3886d1a"
     }
   ]
 }

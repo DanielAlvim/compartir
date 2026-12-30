@@ -214,7 +214,6 @@ window.PINN_I18N && window.PINN_I18N.addKeys("zh", {
   "pet.usSince": "来到我们家",
   "pet.vaccination": "疫苗接种",
   "pet.vaccinationRecord": "疫苗本",
-  "pet.vaccinationRecordInvoices": "疫苗本、发票",
   "pet.vaccinationsDewormingFleaTick": "疫苗接种、驱虫、跳蚤与蜱虫防护——Compartir 会及时发送推送提醒。",
   "pet.vetAddress": "兽医地址",
   "pet.vetDocuments": "🏥 兽医与文档",

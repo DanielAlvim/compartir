@@ -214,7 +214,6 @@ window.PINN_I18N && window.PINN_I18N.addKeys("uk", {
   "pet.usSince": "У нас з",
   "pet.vaccination": "Щеплення",
   "pet.vaccinationRecord": "Щеплювальна картка",
-  "pet.vaccinationRecordInvoices": "Щеплювальна картка, рахунки",
   "pet.vaccinationsDewormingFleaTick": "Щеплення, дегельмінтизація, захист від бліх і кліщів – Compartir вчасно надсилає push-нагадування.",
   "pet.vetAddress": "Адреса ветеринара",
   "pet.vetDocuments": "🏥 Ветеринар і документи",

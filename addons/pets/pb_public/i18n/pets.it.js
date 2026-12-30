@@ -214,7 +214,6 @@ window.PINN_I18N && window.PINN_I18N.addKeys("it", {
   "pet.usSince": "Con noi da",
   "pet.vaccination": "Vaccinazione",
   "pet.vaccinationRecord": "Certificato di vaccinazione",
-  "pet.vaccinationRecordInvoices": "Libretto vaccinale, fatture",
   "pet.vaccinationsDewormingFleaTick": "Vaccinazioni, sverminazione e protezione da pulci e zecche: Compartir invia un promemoria push in anticipo.",
   "pet.vetAddress": "Indirizzo del veterinario",
   "pet.vetDocuments": "🏥 Veterinario e documenti",

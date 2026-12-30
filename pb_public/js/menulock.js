@@ -3,7 +3,7 @@
    lkBioVerify, lkAskPin, lkVerifyForChange, lkPersonalDevice, bioMethodName, bioUserId); the load order is listed in
    src/frame.html and in pinn-setup.sh.
    What it does:
-   - Settings → "Unlock & lock" → "Lock menus": the person picks which menus are locked (Board, Chat, Finance, Documents …).
+   - Settings → "Unlock & lock" → "Lock menus": the person picks which menus are locked (Board, Chat, Finance …).
      Since 1.164.0 they open with the same methods as everything else: Face ID / Touch ID / fingerprint of the device and
      the PIN of the profile (the PIN of the family dashboard) – both set up once in the same card (js/unlock.js).
    - When a locked menu is opened (setView in js/views.js calls mlsCheck) a full-screen lock appears over it. After
@@ -29,7 +29,7 @@ var MLS_KEY = 'pinn.menuLock';
 var MLS_VIEWS = [
   ['overview', 'nav.overview'], ['calendar', 'nav.calendar'],
   ['tasks', 'nav.tasks'], ['family', 'nav.family'], ['recipes', 'nav.recipes'], ['pantry', 'nav.pantry'],
-  ['lists', 'nav.lists'], ['finance', 'nav.finance'], ['documents', 'nav.documents'],
+  ['lists', 'nav.lists'], ['finance', 'nav.finance'],
   // 'home' (Home) comes from the add-on "home" since 1.179.0 (until 2.0.2 the view "haus"; its areas through lockSubs)
 ];
 var MLS_AWAY_KEY = 'pinn.menuLock.away';

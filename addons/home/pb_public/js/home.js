@@ -4,14 +4,14 @@
    Contents:
    - the page Home (hs…) – homes for rent, owned and let, with the tabs overview, defects, costs & renovation, meters &
      forecast, maintenance plan and garden & plants
-   - Fixed costs, loan, invoices, defect notice to the landlord, meter readings (by hand or from a photo), assigned contracts and
-     documents, animated scene in the header
+   - Fixed costs, loan, invoices, defect notice to the landlord, meter readings (by hand or from a photo), assigned contracts,
+     animated scene in the header
    - Popups for home, invoice, defect, project, meter, reading and maintenance (in the shared popups of pinn., js/formwindow.js)
    - The page itself (HS_PAGE, put into the container of pinn. when it is shown first), the shortcut "Plants" with its quick window,
      the search and the registration with pinn. at the end of the file.
    What stays in pinn.: the data (finance.homes, homeLog, homeDefects, homeProjects, homeMeters, homeReadings, homePlants … in the
    finance data, houseMaintenance in the family data – also while the add-on is off), the contracts of the fixed costs (js/contracts.js),
-   the clean-up of deleted documents (js/documents.js docUnlinkHome), the night check of the scenes (js/banner.js fzSceneIsNight),
+   the night check of the scenes (js/banner.js fzSceneIsNight),
    the decimal helpers hsDec/hsDecInput (js/formwindow.js), home address and weather (js/residence.js, js/weather.js), the smart home
    connection (js/smarthome.js) and the maintenance tasks of the server (pb_hooks/pinn-tasks.js – only while the add-on is on).
    Values until add-on 2.0.0 in German (mode 'miete', type 'wohnung' …): pinn. rewrites them (js/vocab.js, kinds home…).
@@ -28,23 +28,22 @@
        landlord: { name, phone, email, address }  (rent: landlord, ownership: property management),
        rent: { deposit, depositPaid, depositWhere, depositBack, depositBackAmount, notice, kind, lastIncrease },
        own: { price, date, landTax, notary, broker, loan: { bank, amount, rate, repay, monthly, start, fixedUntil } },
-       fix: { <key from HS_FIX>: { amount, recId } }, fixStart, docLinks: [document IDs], note, created, updated }
+       fix: { <key from HS_FIX>: { amount, recId } }, fixStart, note, created, updated }
      Fixed costs (rent, utilities, house fee, loan installment, property tax …) are ordinary recurring
      bookings (finance.recurring, field home = ID, link 'home:<ID>'). Contracts (electricity, gas, internet,
      insurance) get the field home.
    - finance.homeLog: invoices & costs { id, home, type, date, desc, amount (− = credit), labor, booked,
-       paidBy, project, room, warranty, note, docLinks, created } – booked entries are also an
+       paidBy, project, room, warranty, note, created } – booked entries are also an
        expense (same ID, category "household", link 'home:<ID>').
    - finance.homeDefects: defects { id, home, title, room, date, severity, status: 'open'|'reported'|'fixed',
-       reported, deadline, fixed, moveIn (present at move-in), note, docLinks, created }
+       reported, deadline, fixed, moveIn (present at move-in), note, created }
    - finance.homeProjects: renovation plan { id, home, title, area, status, year, budget,
        funding, prio, note, created } – actual costs = invoices with project = ID.
+     Entries from before the page Documents was removed may still hold docLinks; the field is kept as stored.
    - finance.homeMeters / finance.homeReadings: meters { id, home, type, name, number, price, base, factor,
        advance, billStart ('MM-TT'), active } and readings { id, meter, date, value, reset, source: 'manual'|'ai', note }.
      Forecast: consumption between the readings, weighted over the year (heating in winter, PV in
      summer), extrapolated to the billing period and compared with the advance payment.
-   - Documents live on the page Documents and are linked via docLinks to the home, to invoices, defects or
-     projects (uploading at the house pre-fills the document popup).
    - The maintenance plan (smoke detectors, bleeding the heating, filters, gutter …) is stored in the family data
      (houseMaintenance, for all members) – the server creates the tasks as household tasks
      (pb_hooks/pinn-tasks.js): they stay open until they are done, the next due date counts from
@@ -123,23 +122,6 @@ const HS_METER_TYPES = [
   { id: 'heating_electricity', get label() { return tk('home.meter.heatingElectricity'); }, icon: '🌡️', unit: 'kWh', price: 0.28, base: 10, season: 'heat', color: '#8E6BBF' },
   { id: 'pv', get label() { return tk('home.meter.pv'); }, icon: '☀️', unit: 'kWh', price: 0.08, base: 0, season: 'sun', color: '#D4A017', income: true },
 ];
-// Document types at the house: cat = category on the page Documents
-const HS_DOC_TYPES = [
-  { id: 'tenancy', get label() { return tk('home.docType.tenancy'); }, icon: '📄', cat: 'housing', mode: 'rent' },
-  { id: 'purchase', get label() { return tk('home.docType.purchase'); }, icon: '📄', cat: 'housing', mode: 'owned' },
-  { id: 'handover', get label() { return tk('home.docType.handover'); }, icon: '📝', cat: 'housing' },
-  { id: 'service_charges', get label() { return tk('home.docType.serviceCharges'); }, icon: '🧾', cat: 'housing' },
-  { id: 'energy', get label() { return tk('home.docType.energy'); }, icon: '⚡', cat: 'housing' },
-  { id: 'land_register', get label() { return tk('home.docType.landRegister'); }, icon: '📜', cat: 'housing', mode: 'owned' },
-  { id: 'loan', get label() { return tk('home.docType.loan'); }, icon: '🏦', cat: 'bank', mode: 'owned' },
-  { id: 'property_tax', get label() { return tk('home.docType.propertyTax'); }, icon: '🏛️', cat: 'taxes', mode: 'owned' },
-  { id: 'insurance', get label() { return tk('home.docType.insurance'); }, icon: '🛡️', cat: 'insurance' },
-  { id: 'energy_certificate', get label() { return tk('home.docType.energyCertificate'); }, icon: '🌡️', cat: 'housing' },
-  { id: 'floor_plan', get label() { return tk('home.docType.floorPlan'); }, icon: '📐', cat: 'housing' },
-  { id: 'invoice', get label() { return tk('home.docType.invoice'); }, icon: '🧾', cat: 'purchases' },
-  { id: 'photo', get label() { return tk('home.docType.photo'); }, icon: '📷', cat: 'housing' },
-  { id: 'other', get label() { return tk('home.docType.other'); }, icon: '📎', cat: 'housing' },
-];
 // Maintenance plan: templates (months = interval, month = suggested month of the first due date)
 const HS_MAINT_TEMPLATES = [
   { tpl: 'smoke_alarm', icon: '🚨', get title() { return tk('home.maint.smokeAlarm'); }, months: 12, month: 0 },
@@ -211,7 +193,6 @@ const HS_GARDEN_MONTHS = {
   11: { s: [], p: ['home.gc.fruitTrees', 'home.gc.roses'], e: ['home.gc.kale', 'home.gc.brusselsSprouts', 'home.gc.lambsLettuce'] },
   12: { s: ['home.gc.cressIndoors'], p: [], e: ['home.gc.kale', 'home.gc.lambsLettuce', 'home.gc.leeks'] },
 };
-const HS_DOC_LINK_MAX = 300;
 
 let hsTab = 'overview';      // 'overview' | 'defects' | 'costs' | 'meters' | 'maintenance' | 'garden'
 let hsHomeId = '';
@@ -241,7 +222,6 @@ function hsOwn(h) { return hsMode(h) !== 'rent'; }
 function hsLet(h) { return hsMode(h) === 'let'; }
 function hsFixMatch(def, mode) { return def.mode === mode || (def.mode === 'owned' && mode === 'let'); }
 function hsHeroIcon(h) { const m = hsMode(h); if (m === 'owned') return HS_TYPE_ICONS[h && h.type] || '🏡'; return HS_MODES[m].icon; }
-function hsDocTypesFor(h) { const m = hsMode(h); return HS_DOC_TYPES.filter(t => !t.mode || t.mode === m || m === 'let'); }
 function hsName(h) { return (h && String(h.name || '').trim()) || (hsOwn(h) ? tk('home.ourHome') : tk('home.ourFlat')); }
 function hsColor(h) { return /^#[0-9a-fA-F]{6}$/.test((h && h.color) || '') ? h.color : '#2F4B41'; }
 function hsLogs(hid) { return hsArr('homeLog').filter(l => !hid || l.home === hid); }
@@ -677,7 +657,7 @@ function hsOpenMaintDone(id, taskId) {
         const log = {
           id: newRecordId(), home, type, date, desc: String(m.title || '').slice(0, 120),
           amount: amount > 0 ? Math.round(amount * 100) / 100 : '', labor: '', booked: amount > 0, paidBy: fzVal('hsqPaidBy'),
-          project: '', room: '', warranty: '', note, docLinks: [], created: new Date().toISOString(),
+          project: '', room: '', warranty: '', note, created: new Date().toISOString(),
         };
         hsUpsert('homeLog', log);
         if (log.booked) {
@@ -1611,22 +1591,6 @@ function hsOverviewHtml(h) {
     ${cRows ? `<div class="flex flex-col">${cRows}</div>` : ('<p class="text-xs text-ink/45">' + tk('home.assignElectricityGasInternet') + '</p>')}
     ${fixRows ? `<div class="mt-2">${fixRows}</div>` : ''}`);
 
-  // Documents
-  const docKey = x => (vtIsIso(x.date) ? x.date : String(x.created || '').slice(0, 10)) || '';
-  const linked = (Array.isArray(h.docLinks) ? h.docLinks : []).map(id => docById(id)).filter(Boolean)
-    .sort((a, b) => docKey(b).localeCompare(docKey(a)));
-  const docTypes = hsDocTypesFor(h);
-  const documentsCard = hsCard(`
-    <div class="flex items-center justify-between gap-2 mb-2">
-      <div class="fz-h" style="margin:0">${tk('contract.documents')} <span class="text-ink/40 font-normal normal-case">${linked.length || ''}</span></div>
-    </div>
-    ${hsCanEdit() ? `<div class="flex items-center gap-2 mb-2">
-      <select id="hsDocTypeSelect" class="flex-1 min-w-0 rounded-lg border border-ink/15 px-2 py-1.5 text-xs bg-white" aria-label="${escapeHtml(tk('contract.typeDocument'))}">${docTypes.map(t => `<option value="${t.id}">${hsEsc(t.icon + ' ' + t.label)}</option>`).join('')}</select>
-      <button type="button" class="shrink-0 px-3 py-1.5 rounded-lg bg-pine text-white text-xs font-medium hover:bg-pine/90 transition whitespace-nowrap" data-hsact="doc-add">${tk('contract.upload')}</button>
-    </div>` : ''}
-    <div class="flex flex-col gap-1.5">${linked.map(hsDocRowHtml).join('') || ('<p class="text-xs text-ink/40 italic">' + tk('home.tenancyAgreementPurchaseContract') + '</p>')}</div>
-    ${hsCanEdit() ? ('<button type="button" class="mt-2 text-xs text-ink/55 hover:text-pine" data-hsact="doc-link">' + tk('home.linkExistingFromDocuments') + '</button>') : ''}`);
-
   // Data
   const drows = [];
   drows.push(hsRow(tk('smart.haAddress'), hsEsc(h.address || '')));
@@ -1644,30 +1608,8 @@ function hsOverviewHtml(h) {
       <button type="button" class="fz-mini-btn" data-hsact="home-new" data-mode="${hsLet(h) ? 'let' : hsOwn(h) ? 'rent' : 'owned'}">${tk('home.anotherHome')}</button>
     </div>` : ''}`);
 
-  return hero + dueHtml + tilesHtml + (hsLet(h) ? hsTenantCardHtml(h) : '') + agreementCard + contractsCard + hsKeysCardHtml(h) + documentsCard + dataCard + hsModulesCardHtml(h);
+  return hero + dueHtml + tilesHtml + (hsLet(h) ? hsTenantCardHtml(h) : '') + agreementCard + contractsCard + hsKeysCardHtml(h) + dataCard + hsModulesCardHtml(h);
 }
-function hsDocRowHtml(x) {
-  const today = finTodayIso();
-  const cat = docCategory(x.category);
-  const dl = docDeadline(x, today);
-  const meta = [i18nT(cat.label), vtIsIso(x.date) ? vtFmt(x.date) : '', x.issuer].filter(Boolean).join(' · ');
-  const chips = [];
-  if (dl) chips.push(`<span class="vt-chip ${dl.tone}">${hsEsc(dl.label)}</span>`);
-  if (x.amount > 0) chips.push(`<span class="text-[11px] text-ink/45">${hsEsc(fmtEur(x.amount))}</span>`);
-  if (x.pending) chips.push(`<span class="vt-chip muted">${navigator.onLine ? tk('home.transferring') : tk('home.willSubmitted')}</span>`);
-  return `
-    <button type="button" class="fin-doc-row flex items-center gap-2.5 rounded-xl border border-ink/10 px-2.5 py-2 text-left w-full" data-hsact="doc-open" data-id="${hsEsc(x.id)}">
-      <span class="text-xl leading-none shrink-0">${hsEsc(cat.icon || '🗂️')}</span>
-      <span class="min-w-0 flex-1">
-        <span class="block text-sm font-medium truncate">${hsEsc(x.title || tk('search.type.doc'))}</span>
-        <span class="block text-[11px] text-ink/45 truncate">${hsEsc(meta)}</span>
-        ${chips.length ? `<span class="flex items-center gap-1.5 mt-1 flex-wrap">${chips.join('')}</span>` : ''}
-      </span>
-      <span class="shrink-0 text-ink/30 text-sm">›</span>
-    </button>`;
-}
-function hsDocsOf(obj) { return (obj && Array.isArray(obj.docLinks) ? obj.docLinks : []).map(id => docById(id)).filter(Boolean); }
-
 /* ---------- Defects ---------- */
 function hsDefectsHtml(h) {
   const list = hsDefects(h.id).slice().sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
@@ -1677,13 +1619,12 @@ function hsDefectsHtml(h) {
   const sevIcon = { minor: '🟢', medium: '🟡', major: '🔴' };
   const row = d => {
     const st = (HS_DEFECT_STATUS.find(s => s[0] === d.status) || HS_DEFECT_STATUS[0])[1];
-    const nDocs = hsDocsOf(d).length;
     const overdue = d.status === 'reported' && vtIsIso(d.deadline) && d.deadline < finTodayIso();
     return `
       <button type="button" class="fz-log-row" data-hsact="defect-edit" data-id="${hsEsc(d.id)}">
         <span class="fz-log-ic">${sevIcon[d.severity] || '🟡'}</span>
         <span class="flex-1 min-w-0">
-          <span class="block text-sm font-medium truncate">${hsEsc(d.title || tk('home.defect2'))}${nDocs ? ' <span class="text-xs text-ink/45">📷 ' + nDocs + '</span>' : ''}</span>
+          <span class="block text-sm font-medium truncate">${hsEsc(d.title || tk('home.defect2'))}</span>
           <span class="block text-xs text-ink/45 truncate">${hsEsc([d.room, vtIsIso(d.date) ? vtFmt(d.date) : '', d.moveIn ? tk('home.presentWhenMoving') : ''].filter(Boolean).join(' · '))}</span>
         </span>
         <span class="shrink-0 flex flex-col items-end gap-1">
@@ -1795,7 +1736,6 @@ function hsCostsHtml(h) {
   });
   const logRows = flt.slice(0, hsLogLimit).map(l => {
     const t = hsLogType(l.type);
-    const nDocs = hsDocsOf(l).length;
     const proj = l.project ? hsProjectById(l.project) : null;
     const warranty = vtIsIso(l.warranty) && l.warranty >= finTodayIso() ? tk('home.warrantyUntil', { date: vtFmt(l.warranty) }) : '';
     const a = Number(l.amount) || 0;
@@ -1803,7 +1743,7 @@ function hsCostsHtml(h) {
       <button type="button" class="fz-log-row" data-hsact="log-edit" data-id="${hsEsc(l.id)}">
         <span class="fz-log-ic">${hsEsc(t.icon)}</span>
         <span class="flex-1 min-w-0">
-          <span class="block text-sm font-medium truncate">${hsEsc(hsLogTitle(l))}${nDocs ? ' <span class="text-xs text-ink/45">📎</span>' : ''}</span>
+          <span class="block text-sm font-medium truncate">${hsEsc(hsLogTitle(l))}</span>
           <span class="block text-xs text-ink/45 truncate">${hsEsc([vtFmt(l.date), l.room, proj ? proj.title : '', warranty].filter(Boolean).join(' · '))}</span>
         </span>
         <span class="shrink-0 text-right">
@@ -2185,7 +2125,6 @@ function hsSaveHome() {
     },
     fixStart,
     note: (document.getElementById('hsNote').value || '').trim().slice(0, 2000),
-    docLinks: (existing && Array.isArray(existing.docLinks)) ? existing.docLinks : [],
     created: (existing && existing.created) || today, updated: today,
   };
   // Take the loan installment from the loan if no installment of its own is entered as a fixed cost
@@ -2288,12 +2227,6 @@ function hsOpenLogModal(id, typePreset) {
       <label class="fz-check"><input type="checkbox" id="hslBooked"${d.booked !== false ? ' checked' : ''} /> <span>${tk('home.bookExpenseFinance')}</span></label>
     </div>
     ${fzIn('hslNote', tk('fin.csv.note'), d.note || '', { ph: 'optional', max: 500 })}
-    <div class="flex items-center justify-between gap-2 mt-1">
-      <span class="fz-lbl" style="margin:0">${tk('contract.docType.receipt')}</span>
-      <button type="button" id="hslDocAdd" class="fz-mini-btn">${tk('home.fileInvoice')}</button>
-    </div>
-    <div class="flex flex-col gap-1.5 mt-1.5">${l ? hsDocsOf(l).map(hsDocRowHtml).join('') : ''}</div>
-    <p class="text-[11px] text-ink/45 mt-1">${tk('home.savesEntryOpensDocuments')}</p>
     ${hsFooter('hsLog', !!l)}`;
   hsOpenModal(html, body => {
     const ui = () => {
@@ -2311,8 +2244,6 @@ function hsOpenLogModal(id, typePreset) {
     body.querySelectorAll('#hslSettleWrap [data-sign]').forEach(b => b.addEventListener('click', () => body.querySelectorAll('#hslSettleWrap [data-sign]').forEach(x => x.classList.toggle('active', x === b))));
     document.getElementById('hslWarranty').addEventListener('input', () => { hsModalState.warrantyTouched = true; });
     document.getElementById('hslDate').addEventListener('change', ui);
-    document.getElementById('hslDocAdd').addEventListener('click', () => { const saved = hsSaveLog(true); if (saved) hsUploadDoc('log:' + saved.id, 'invoice', saved); });
-    body.querySelectorAll('[data-hsact="doc-open"]').forEach(b => b.addEventListener('click', () => { hsCloseModal(); openDocDetail(b.dataset.id); }));
     ui();
     hsWireFooter('hsLog', () => hsSaveLog(false), () => hsDeleteLog(l.id));
   });
@@ -2343,7 +2274,6 @@ function hsSaveLog(keepQuiet) {
     project: fzVal('hslProject'), room: fzVal('hslRoom').slice(0, 60),
     warranty: t.warranty && vtIsIso(fzVal('hslWarranty')) ? fzVal('hslWarranty') : '',
     note: fzVal('hslNote').slice(0, 500),
-    docLinks: (existing && Array.isArray(existing.docLinks)) ? existing.docLinks : [],
     created: (existing && existing.created) || new Date().toISOString(),
   };
   hsUpsert('homeLog', log);
@@ -2372,7 +2302,7 @@ function hsSaveLog(keepQuiet) {
 function hsDeleteLog(id) {
   const l = hsLogById(id);
   if (!l) return;
-  if (!confirm(tk('lists.item.confirmDelete', { name: hsLogTitle(l) }) + (l.booked ? (' ' + tk('home.expenseFinanceWillDeleted')) : '') + ' ' + tk('home.linkedDocsStay'))) return;
+  if (!confirm(tk('lists.item.confirmDelete', { name: hsLogTitle(l) }) + (l.booked ? (' ' + tk('home.expenseFinanceWillDeleted')) : ''))) return;
   hsSet('homeLog', hsArr('homeLog').filter(x => x.id !== id));
   if (l.booked) finQueueDelete(id);
   hsCloseModal();
@@ -2408,11 +2338,6 @@ function hsOpenDefectModal(id) {
     <div id="hsdFixedWrap">${fzIn('hsdFixed', tk('home.fixed'), d.fixed || '', { type: 'date' })}</div>
     <label class="fz-check"><input type="checkbox" id="hsdMoveIn"${d.moveIn ? ' checked' : ''} /> <span>${tk('home.alreadyPresentWhenMoving')} <span class="text-ink/45">${tk('home.notCausedUs')}</span></span></label>
     <div class="fz-field"><label class="fz-lbl" for="hsdNote">${tk('fin.csv.description')}</label><textarea id="hsdNote" rows="3" maxlength="2000" class="fz-in" placeholder="${escapeHtml(tk('home.whereExactlySinceWhen'))}">${hsEsc(d.note || '')}</textarea></div>
-    <div class="flex items-center justify-between gap-2">
-      <span class="fz-lbl" style="margin:0">${tk('home.photosDocuments')}</span>
-      <button type="button" id="hsdDocAdd" class="fz-mini-btn">${tk('home.addPhoto')}</button>
-    </div>
-    <div class="flex flex-col gap-1.5 mt-1.5">${x ? hsDocsOf(x).map(hsDocRowHtml).join('') : ''}</div>
     ${hsFooter('hsDefect', !!x)}`;
   hsOpenModal(html, body => {
     document.getElementById('hsdRoom').setAttribute('list', 'hsdRooms');
@@ -2425,8 +2350,6 @@ function hsOpenDefectModal(id) {
       if (s === 'fixed' && !fzVal('hsdFixed')) document.getElementById('hsdFixed').value = today;
     };
     document.getElementById('hsdStatus').addEventListener('change', ui);
-    document.getElementById('hsdDocAdd').addEventListener('click', () => { const saved = hsSaveDefect(true); if (saved) hsUploadDoc('defect:' + saved.id, 'photo', saved); });
-    body.querySelectorAll('[data-hsact="doc-open"]').forEach(b => b.addEventListener('click', () => { hsCloseModal(); openDocDetail(b.dataset.id); }));
     ui();
     hsWireFooter('hsDefect', () => hsSaveDefect(false), () => hsDeleteDefect(x.id));
   });
@@ -2446,7 +2369,6 @@ function hsSaveDefect(keepQuiet) {
     reported: status === 'open' ? '' : iso('hsdReported'), deadline: status === 'open' ? '' : iso('hsdDeadline'),
     fixed: status === 'fixed' ? (iso('hsdFixed') || finTodayIso()) : '',
     moveIn: fzChecked('hsdMoveIn'), note: (document.getElementById('hsdNote').value || '').trim().slice(0, 2000),
-    docLinks: (existing && Array.isArray(existing.docLinks)) ? existing.docLinks : [],
     created: (existing && existing.created) || new Date().toISOString(),
   };
   hsUpsert('homeDefects', d);
@@ -2937,107 +2859,6 @@ function hsNewContract() {
   openContractModal({ preset: { name: (tk('home.electricity') + ' ') + hsName(h), category: 'energy', home: h.id, finCat: 'household' } });
 }
 
-/* ---------- Documents ---------- */
-// ref = 'home:<ID>' | 'log:<ID>' | 'defect:<ID>' – the link is stored on the entry (docLinks)
-function hsRefTarget(ref) {
-  const m = /^(home|log|defect|project):(.+)$/.exec(String(ref || ''));
-  if (!m) return null;
-  return { key: { home: 'homes', log: 'homeLog', defect: 'homeDefects', project: 'homeProjects' }[m[1]], id: m[2] };
-}
-function hsLinkDoc(ref, docId) {
-  const t = hsRefTarget(ref);
-  if (!t || !docId || !finance) return false;
-  let changed = false;
-  hsSet(t.key, hsArr(t.key).map(x => {
-    if (x.id !== t.id) return x;
-    const list = Array.isArray(x.docLinks) ? x.docLinks : [];
-    if (list.includes(docId)) return x;
-    changed = true;
-    return { ...x, docLinks: [...list, docId].slice(-HS_DOC_LINK_MAX) };
-  }));
-  // Receipts of invoices and photos of defects also appear at the home
-  if (t.key !== 'homes') {
-    const obj = hsArr(t.key).find(x => x.id === t.id);
-    if (obj && obj.home && hsLinkDoc('home:' + obj.home, docId)) changed = true;
-  }
-  return changed;
-}
-function hsHomeForDoc(docId) { return hsHomes().find(h => Array.isArray(h.docLinks) && h.docLinks.includes(docId)) || null; }
-// Pre-filling for the document popup
-function hsDocPreset(ref, docType, obj) {
-  const h = hsCurrent();
-  const t = HS_DOC_TYPES.find(x => x.id === docType) || HS_DOC_TYPES[HS_DOC_TYPES.length - 1];
-  const cats = docCategories();
-  const catId = cats.some(c => c.id === t.cat) ? t.cat : (cats.some(c => c.id === 'housing') ? 'housing' : 'other');
-  const today = finTodayIso();
-  const p = { docType: '', vehicles: [], catId, title: t.label + ' · ' + hsName(h), member: '', date: today, issuer: '', purchase_date: '', amount: 0, statutory_warranty_until: '', warranty_until: '', valid_until: '', remind: 0, note: h && h.address ? (tk('home.address') + ' ') + h.address : '', buy: false, lawFixed: false, hsRef: ref };
-  if (docType === 'tenancy' && h) { p.issuer = (h.landlord && h.landlord.name) || ''; if (vtIsIso(h.moveIn)) p.date = h.moveIn; }
-  if (docType === 'purchase' && h && h.own) { if (vtIsIso(h.own.date)) p.date = h.own.date; if (Number(h.own.price) > 0) p.amount = Number(h.own.price); }
-  if (obj && /^log:/.test(ref)) {
-    const lt = hsLogType(obj.type);
-    p.title = (hsLogTitle(obj) + ' · ' + hsName(h)).slice(0, 200);
-    p.date = obj.date || today;
-    if (lt.warranty || ['furniture', 'appliance', 'material'].includes(lt.id)) {
-      p.catId = cats.some(c => c.id === 'purchases') ? 'purchases' : catId;
-      p.buy = true; p.purchase_date = obj.date; p.lawFixed = !!obj.warranty;
-      if (Number(obj.amount) > 0) p.amount = Number(obj.amount);
-      p.statutory_warranty_until = obj.warranty || (lt.warranty ? vtAddMonths(obj.date, lt.warranty, false) : '');
-      p.remind = p.statutory_warranty_until && p.statutory_warranty_until > today ? 30 : 0;
-    } else if (lt.id === 'tax') { p.catId = cats.some(c => c.id === 'taxes') ? 'taxes' : catId; }
-    else if (lt.id === 'insurance') { p.catId = cats.some(c => c.id === 'insurance') ? 'insurance' : catId; }
-    p.note = [obj.room ? (tk('home.room') + ' ') + obj.room : '', p.note].filter(Boolean).join('\n');
-  }
-  if (obj && /^defect:/.test(ref)) {
-    p.title = ((tk('home.defect4') + ' ') + (obj.title || '') + ' · ' + vtFmt(obj.date)).slice(0, 200);
-    p.date = today;
-    p.note = [obj.room ? (tk('home.room') + ' ') + obj.room : '', obj.note || '', p.note].filter(Boolean).join('\n').slice(0, 4000);
-  }
-  return p;
-}
-function hsUploadDoc(ref, docType, obj) {
-  if (!hsCanEdit()) return;
-  const h = hsCurrent();
-  hsCloseModal();
-  loadDocuments();
-  openDocEditModal(null, { preset: hsDocPreset(ref, docType, obj) });
-  const ttl = document.getElementById('docEditTitle');
-  if (ttl && h) ttl.textContent = (tk('home.newDocument') + ' ') + hsName(h);
-  docPickFiles(false); // still within the same tap, otherwise iOS blocks the file picker
-}
-function hsOpenDocLink() {
-  const h = hsCurrent();
-  if (!h || typeof docAll !== 'function') return;
-  loadDocuments();
-  const render = () => {
-    const cur = hsHomeById(h.id);
-    const links = new Set(Array.isArray(cur.docLinks) ? cur.docLinks : []);
-    const all = docAll().slice().sort((a, b) => (a.category === 'housing' ? 0 : 1) - (b.category === 'housing' ? 0 : 1) || String(a.title || '').localeCompare(String(b.title || ''), 'de'));
-    return all.map(x => `<button type="button" class="fz-pick-row${links.has(x.id) ? ' active' : ''}" data-d="${hsEsc(x.id)}">
-      <span class="text-xl shrink-0">${hsEsc(docCategory(x.category).icon || '📄')}</span>
-      <span class="flex-1 min-w-0"><span class="block text-sm font-medium truncate">${hsEsc(x.title || tk('search.type.doc'))}</span><span class="block text-[11px] text-ink/45 truncate">${hsEsc(i18nT(docCategory(x.category).label) + (x.date ? ' · ' + vtFmt(x.date) : ''))}</span></span>
-      <span class="shrink-0 text-lg">${links.has(x.id) ? '✓' : ''}</span>
-    </button>`).join('');
-  };
-  fzOpenModal2(`
-    <h3 class="font-serif text-lg mb-1 pr-6">${tk('home.linkFromDocuments')}</h3>
-    <p class="text-xs text-ink/50 mb-3">${tk('home.documentsStayDocumentsAlso')}</p>
-    <div id="hsDocPick" class="flex flex-col gap-1.5">${render() || ('<p class="text-sm text-ink/45">' + tk('home.noDocumentsYet') + '</p>')}</div>
-    <div class="flex items-center gap-2 mt-4"><div class="flex-1"></div><button type="button" id="hsdlDone" class="px-4 py-2 rounded-lg bg-pine text-white text-sm font-medium hover:bg-pine/90">${tk('common.done')}</button></div>`, body => {
-    body.querySelector('#hsDocPick').addEventListener('click', (e) => {
-      const b = e.target.closest('[data-d]');
-      if (!b) return;
-      const did = b.dataset.d;
-      const has = (hsHomeById(h.id).docLinks || []).includes(did);
-      if (has) hsSet('homes', hsHomes().map(x => x.id === h.id ? { ...x, docLinks: (x.docLinks || []).filter(y => y !== did) } : x));
-      else hsLinkDoc('home:' + h.id, did);
-      b.classList.toggle('active', !has);
-      b.lastElementChild.textContent = !has ? '✓' : '';
-      persistState();
-    });
-    document.getElementById('hsdlDone').addEventListener('click', () => { fzCloseModal2(); hsAfterChange(); });
-  });
-}
-
 /* ---------- Operation ---------- */
 function hsOpen(tab) {
   if (!isViewAllowed('home')) return;
@@ -3101,9 +2922,6 @@ document.addEventListener('click', (e) => {
     case 'contract': openContractDetail(id); break;
     case 'contract-assign': hsOpenContractAssign(); break;
     case 'contract-new': hsNewContract(); break;
-    case 'doc-add': { const h = hsCurrent(); const sel = document.getElementById('hsDocTypeSelect'); if (h) hsUploadDoc('home:' + h.id, sel ? sel.value : 'other', h); break; }
-    case 'doc-link': hsOpenDocLink(); break;
-    case 'doc-open': openDocDetail(id); break;
     default: return;
   }
 });
@@ -3219,7 +3037,6 @@ function hsSearch(words) {
         if (r && typeof r.tab === 'string') hsTab = PINN_VOCAB.value('homeModule', r.tab); // stored German until 2.0.4
         renderHouse();
         loadExpenses();
-        loadDocuments();
       },
     },
     // the household page of pinn. shows the next maintenance (#hhMaintCard) - it may have been drawn before this add-on was there
@@ -3234,12 +3051,8 @@ function hsSearch(words) {
     shortcuts: HS_SHORTCUTS,
     help: { icon: '🏡', title: () => tk('nav.home'), quick: () => tk('help.ch.home.quick'), detail: () => tk('help.ch.home.detail') },
     provides: {
-      // redraw the page (Documents, Contracts, funds, the menu lock of pinn. call it while the page is shown)
+      // redraw the page (Contracts, funds, the menu lock of pinn. call it while the page is shown)
       'house.render': () => { if (currentView === 'home') renderHouse(); },
-      // after pinn. changed the data of a home (a document was linked or deleted): save and redraw
-      'house.afterChange': () => { hsAfterChange(); return true; },
-      // a document uploaded from Home: link it with the home, invoice, defect or project (ref "home:<id>", "log:<id>" …)
-      'house.linkDoc': (ref, docId) => hsLinkDoc(ref, docId),
       // the weather of the home was loaded (js/weather.js): garden tips and the overview use it
       'house.weatherChanged': () => { if (currentView === 'home' && (hsTab === 'garden' || hsTab === 'overview')) renderHouse(); },
       // smart home (js/smarthome.js): devices were removed / new soil moisture values

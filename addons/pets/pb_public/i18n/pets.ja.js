@@ -214,7 +214,6 @@ window.PINN_I18N && window.PINN_I18N.addKeys("ja", {
   "pet.usSince": "うちに来た日",
   "pet.vaccination": "予防接種",
   "pet.vaccinationRecord": "予防接種記録",
-  "pet.vaccinationRecordInvoices": "予防接種記録、請求書",
   "pet.vaccinationsDewormingFleaTick": "予防接種、駆虫、ノミ・マダニ予防。Compartirが早めにプッシュ通知でリマインドします。",
   "pet.vetAddress": "獣医の住所",
   "pet.vetDocuments": "🏥 獣医と書類",

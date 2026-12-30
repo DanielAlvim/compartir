@@ -214,7 +214,6 @@ window.PINN_I18N && window.PINN_I18N.addKeys("pl", {
   "pet.usSince": "U nas od",
   "pet.vaccination": "Szczepienie",
   "pet.vaccinationRecord": "Książeczka szczepień",
-  "pet.vaccinationRecordInvoices": "Książeczka szczepień, faktury",
   "pet.vaccinationsDewormingFleaTick": "Szczepienia, odrobaczanie, ochrona przed pchłami i kleszczami – Compartir wysyła przypomnienie push w porę.",
   "pet.vetAddress": "Adres weterynarza",
   "pet.vetDocuments": "🏥 Weterynarz i dokumenty",

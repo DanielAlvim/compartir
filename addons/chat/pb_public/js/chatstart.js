@@ -6,7 +6,7 @@
    - ready       menu badge and its timer once the app has started; a chat asked for by a push link before that is opened then
    - link        ?chat=<room> from a push message or the bell
    - shortcuts   the shortcut "Chat" (same id as before, so the saved choice of every profile is kept)
-   - provides    "share.can" / "share.open" for the "discuss in chat" buttons of pinn. (tasks, events, documents …), "chat.open"
+   - provides    "share.can" / "share.open" for the "discuss in chat" buttons of pinn. (tasks, events, contracts …), "chat.open"
    window.pinnChat stays as it was for other add-ons. */
 
 let chatPendingRoom = '';

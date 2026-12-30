@@ -254,7 +254,6 @@
     "srv.guestsNoBanner": "Guests cannot change banners.",
     "srv.guestsNoCalendars": "Guests cannot create calendars.",
     "srv.guestsNoContacts": "Guest accounts have no access to the contacts.",
-    "srv.guestsNoDocuments": "Guest accounts have no access to the documents.",
     "srv.haBadJson": "The extra data is not valid JSON.",
     "srv.haBadRequest": "Home Assistant: {error}.",
     "srv.haBadService": "Invalid service: {service}",

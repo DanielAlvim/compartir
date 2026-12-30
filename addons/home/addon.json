@@ -1,6 +1,6 @@
 {
   "id": "home",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "minCore": "2.0.4",
   "former": {
     "id": "zuhause"
@@ -30,27 +30,27 @@
     "hu": "Otthon"
   },
   "text": {
-    "de": "Wohnung oder Haus – zur Miete, im Eigentum oder vermietet: Mängel, Kosten & Renovierung, Zählerstände mit Prognose, Wartungsplan, Garten & Pflanzen, Schlüssel und Dokumente.",
-    "en": "Flat or house – rented, owned or let: defects, costs & renovation, meter readings with forecast, maintenance plan, garden & plants, keys and documents.",
-    "fr": "Appartement ou maison – en location, en propriété ou loué : défauts, coûts et rénovation, relevés de compteurs avec prévision, plan d’entretien, jardin et plantes, clés et documents.",
-    "es": "Piso o casa – de alquiler, en propiedad o alquilada: desperfectos, costes y reformas, lecturas de contadores con previsión, plan de mantenimiento, jardín y plantas, llaves y documentos.",
-    "it": "Appartamento o casa – in affitto, di proprietà o affittata: difetti, costi e ristrutturazione, letture dei contatori con previsione, piano di manutenzione, giardino e piante, chiavi e documenti.",
-    "pt": "Apartamento ou casa – arrendada, própria ou arrendada a outros: defeitos, custos e obras, leituras de contadores com previsão, plano de manutenção, jardim e plantas, chaves e documentos.",
-    "pt-PT": "Apartamento ou casa – arrendada, própria ou arrendada a outros: defeitos, custos e obras, leituras de contadores com previsão, plano de manutenção, jardim e plantas, chaves e documentos.",
-    "zh": "公寓或住宅——租住、自有或出租：缺陷、费用与装修、带预测的表计读数、维护计划、花园与植物、钥匙和文件。",
-    "ja": "マンションや一戸建て――賃貸・持ち家・貸し出し中：不具合、費用とリフォーム、予測付きのメーター検針、メンテナンス計画、庭と植物、鍵、書類。",
-    "ko": "아파트나 주택 – 임차, 자가 또는 임대: 하자, 비용과 리모델링, 예측이 포함된 계량기 검침, 관리 계획, 정원과 식물, 열쇠와 문서.",
-    "ru": "Квартира или дом – в аренде, в собственности или сдаётся: недостатки, расходы и ремонт, показания счётчиков с прогнозом, план обслуживания, сад и растения, ключи и документы.",
-    "nl": "Appartement of huis – huur, koop of verhuurd: gebreken, kosten & verbouwing, meterstanden met prognose, onderhoudsplan, tuin & planten, sleutels en documenten.",
-    "tr": "Daire veya ev – kira, mülk ya da kiraya verilmiş: kusurlar, masraflar ve tadilat, tahminli sayaç okumaları, bakım planı, bahçe ve bitkiler, anahtarlar ve belgeler.",
-    "pl": "Mieszkanie lub dom – wynajmowane, własne lub wynajęte innym: usterki, koszty i remonty, odczyty liczników z prognozą, plan konserwacji, ogród i rośliny, klucze i dokumenty.",
-    "uk": "Квартира чи будинок – в оренді, у власності або здається: недоліки, витрати й ремонт, показники лічильників із прогнозом, план обслуговування, сад і рослини, ключі та документи.",
-    "cs": "Byt nebo dům – v nájmu, ve vlastnictví nebo pronajatý: závady, náklady a rekonstrukce, stavy měřidel s prognózou, plán údržby, zahrada a rostliny, klíče a dokumenty.",
-    "sv": "Lägenhet eller hus – hyrt, ägt eller uthyrt: brister, kostnader och renovering, mätarställningar med prognos, underhållsplan, trädgård och växter, nycklar och dokument.",
-    "da": "Lejlighed eller hus – lejet, ejet eller udlejet: mangler, udgifter og renovering, måleraflæsninger med prognose, vedligeholdelsesplan, have og planter, nøgler og dokumenter.",
-    "nb": "Leilighet eller hus – leid, eid eller utleid: mangler, kostnader og oppussing, måleravlesninger med prognose, vedlikeholdsplan, hage og planter, nøkler og dokumenter.",
-    "fi": "Asunto tai talo – vuokralla, omistuksessa tai vuokrattuna: viat, kulut ja remontit, mittarilukemat ennusteineen, huoltosuunnitelma, puutarha ja kasvit, avaimet ja asiakirjat.",
-    "hu": "Lakás vagy ház – bérelt, saját vagy kiadott: hibák, költségek és felújítás, mérőállások előrejelzéssel, karbantartási terv, kert és növények, kulcsok és dokumentumok."
+    "de": "Wohnung oder Haus – zur Miete, im Eigentum oder vermietet: Mängel, Kosten & Renovierung, Zählerstände mit Prognose, Wartungsplan, Garten & Pflanzen und Schlüssel.",
+    "en": "Flat or house – rented, owned or let: defects, costs & renovation, meter readings with forecast, maintenance plan, garden & plants and keys.",
+    "fr": "Appartement ou maison – en location, en propriété ou loué : défauts, coûts et rénovation, relevés de compteurs avec prévision, plan d’entretien, jardin et plantes et clés.",
+    "es": "Piso o casa – de alquiler, en propiedad o alquilada: desperfectos, costes y reformas, lecturas de contadores con previsión, plan de mantenimiento, jardín y plantas y llaves.",
+    "it": "Appartamento o casa – in affitto, di proprietà o affittata: difetti, costi e ristrutturazione, letture dei contatori con previsione, piano di manutenzione, giardino e piante e chiavi.",
+    "pt": "Apartamento ou casa – arrendada, própria ou arrendada a outros: defeitos, custos e obras, leituras de contadores com previsão, plano de manutenção, jardim e plantas e chaves.",
+    "pt-PT": "Apartamento ou casa – arrendada, própria ou arrendada a outros: defeitos, custos e obras, leituras de contadores com previsão, plano de manutenção, jardim e plantas e chaves.",
+    "zh": "公寓或住宅——租住、自有或出租：缺陷、费用与装修、带预测的表计读数、维护计划、花园与植物和钥匙。",
+    "ja": "マンションや一戸建て――賃貸・持ち家・貸し出し中：不具合、費用とリフォーム、予測付きのメーター検針、メンテナンス計画、庭と植物、鍵。",
+    "ko": "아파트나 주택 – 임차, 자가 또는 임대: 하자, 비용과 리모델링, 예측이 포함된 계량기 검침, 관리 계획, 정원과 식물, 열쇠.",
+    "ru": "Квартира или дом – в аренде, в собственности или сдаётся: недостатки, расходы и ремонт, показания счётчиков с прогнозом, план обслуживания, сад и растения и ключи.",
+    "nl": "Appartement of huis – huur, koop of verhuurd: gebreken, kosten & verbouwing, meterstanden met prognose, onderhoudsplan, tuin & planten en sleutels.",
+    "tr": "Daire veya ev – kira, mülk ya da kiraya verilmiş: kusurlar, masraflar ve tadilat, tahminli sayaç okumaları, bakım planı, bahçe ve bitkiler ve anahtarlar.",
+    "pl": "Mieszkanie lub dom – wynajmowane, własne lub wynajęte innym: usterki, koszty i remonty, odczyty liczników z prognozą, plan konserwacji, ogród i rośliny i klucze.",
+    "uk": "Квартира чи будинок – в оренді, у власності або здається: недоліки, витрати й ремонт, показники лічильників із прогнозом, план обслуговування, сад і рослини та ключі.",
+    "cs": "Byt nebo dům – v nájmu, ve vlastnictví nebo pronajatý: závady, náklady a rekonstrukce, stavy měřidel s prognózou, plán údržby, zahrada a rostliny a klíče.",
+    "sv": "Lägenhet eller hus – hyrt, ägt eller uthyrt: brister, kostnader och renovering, mätarställningar med prognos, underhållsplan, trädgård och växter och nycklar.",
+    "da": "Lejlighed eller hus – lejet, ejet eller udlejet: mangler, udgifter og renovering, måleraflæsninger med prognose, vedligeholdelsesplan, have og planter og nøgler.",
+    "nb": "Leilighet eller hus – leid, eid eller utleid: mangler, kostnader og oppussing, måleravlesninger med prognose, vedlikeholdsplan, hage og planter og nøkler.",
+    "fi": "Asunto tai talo – vuokralla, omistuksessa tai vuokrattuna: viat, kulut ja remontit, mittarilukemat ennusteineen, huoltosuunnitelma, puutarha ja kasvit ja avaimet.",
+    "hu": "Lakás vagy ház – bérelt, saját vagy kiadott: hibák, költségek és felújítás, mérőállások előrejelzéssel, karbantartási terv, kert és növények és kulcsok."
   },
   "client": {
     "css": [
@@ -67,7 +67,7 @@
       "section": "houseSection",
       "icon": "🏡",
       "before": "home",
-      "after": "documents",
+      "after": "finance",
       "guests": false,
       "kids": false
     }
@@ -84,91 +84,91 @@
     },
     {
       "path": "pb_public/i18n/home.cs.js",
-      "sha256": "db04556a6daf868fbf7f3a8f0e1c7705f04fb78003d2266b9a48b9630b286449"
+      "sha256": "cffbe84c15ba9d56382085747b8498748841581b028886cf9ad248214dff8b4a"
     },
     {
       "path": "pb_public/i18n/home.da.js",
-      "sha256": "eb007974d8c524540a473e7049e99e43540d5bb493eefe52991415db201b108f"
+      "sha256": "288d65dfdb25f47d9c9503cd60b38c04c3d2b3e28d1894f5af99f4c75545b5e3"
     },
     {
       "path": "pb_public/i18n/home.de.js",
-      "sha256": "66b303ba3521ad022f88d85c436051bd785f9e2414654e66fff46176afaaf788"
+      "sha256": "75289410f7a67619cb1af021c05b736f9b571477ada303a1c93bbd2446a09dcc"
     },
     {
       "path": "pb_public/i18n/home.en.js",
-      "sha256": "6c56bfecaa3f8821d75174f11c56a958a3840512ea245ebc7ab7ed8daf6dac3a"
+      "sha256": "887188966be75a79a8b48d79c0a84fc3272106a664e0bb8664d1e3ac5c69abf7"
     },
     {
       "path": "pb_public/i18n/home.es.js",
-      "sha256": "50323cd79757f5a88c8cdb625e6f17e8ad433ffd46907dc1cfacd26654272bf3"
+      "sha256": "19ed96cdbf2c59a0bd12a621a9a28d9a50786d32d3764315131ff9999317f6c1"
     },
     {
       "path": "pb_public/i18n/home.fi.js",
-      "sha256": "1c38392083090722653b1d9be7b4b5ccfa0fb18e984fd2b2e2cc1351c47837ef"
+      "sha256": "ce2f5a15754c16d2b39e77d7f161660cd7fdf7ee21e48bf344d1a8754da4b4e8"
     },
     {
       "path": "pb_public/i18n/home.fr.js",
-      "sha256": "cfae106e3f990343246af605af2fa9b6f52cf274dead91251fc286cc5d012f6c"
+      "sha256": "62806a258d90b7567acba7040898abfecf5de21f4348b29cdaf5e7e7d58136e6"
     },
     {
       "path": "pb_public/i18n/home.hu.js",
-      "sha256": "f07c4675854e6c2673900d523f1d479a36f541ed5f56a5ef589163ad5b17b6ee"
+      "sha256": "76282437c537705fd0a163e2ada87597a7aeb5cbff0a31f926ea8b1fde6bd0ef"
     },
     {
       "path": "pb_public/i18n/home.it.js",
-      "sha256": "b721118dbacdc8baccb2594661267a5572a4894dbb4565ed0efe2962d851b4d6"
+      "sha256": "3bce9c44b685a2183f1e8181c7705ea1d122ea53ebbf2d3bcf56f8ece2bc5b08"
     },
     {
       "path": "pb_public/i18n/home.ja.js",
-      "sha256": "3a804818475c77ecdf8ddf220f7165ca369c4a18ed4732d3caa06b0e886c39c9"
+      "sha256": "6308f5be4a4e9b18bf6c68ce6be716daaabf49a8d63d147ee8f2d76bf344cfec"
     },
     {
       "path": "pb_public/i18n/home.ko.js",
-      "sha256": "7cd30f3366c0d1b9746e71255ecd603d6d5b20c81f9efd55e56b2577c5b81c8d"
+      "sha256": "073b6989644d872cf91e1097fbf1b4f4ecc1f8f0216704adcf7303e2a13c7d44"
     },
     {
       "path": "pb_public/i18n/home.nb.js",
-      "sha256": "b91c045524f5e5ee910ffeacca26b16ea2e22c2c6d213ae86d77d71ec639e57f"
+      "sha256": "9d08421645cd6cb7e6e5e6cb634d81142631af2d80d093bcc77dcb052782730d"
     },
     {
       "path": "pb_public/i18n/home.nl.js",
-      "sha256": "34c0d289b1ddc8011bb4c451f4937507ba3b127e2d4352ee573443c43fb1ec75"
+      "sha256": "2c48c1cc9ef053ce8e22ea76ea33d87515de9fe05c64c8e8221f9f466ff95f8a"
     },
     {
       "path": "pb_public/i18n/home.pl.js",
-      "sha256": "29ad9d2c7096869defdea3eaa79c1da2838f08545ec26059f77dea44e6aaa514"
+      "sha256": "13e892571a45a3a84f55bc3a58d7a69ba5711616196cdbaf5c2860eb35fea26d"
     },
     {
       "path": "pb_public/i18n/home.pt-PT.js",
-      "sha256": "19477199dc666d2d414e2f5a567716de8af518f814a3f0a74a13cc7cbd3888aa"
+      "sha256": "b69af71d46d6036bab57136e8762a6276953b33c9689c27c011be6dccb572011"
     },
     {
       "path": "pb_public/i18n/home.pt.js",
-      "sha256": "87d237f19c467502af1f60a1adc0b1735a4b595b03fce75f6595fe12997a237f"
+      "sha256": "b9cbfabc6237649c0c9ffb6e32c2013afa1eab7b5b89b61c14a371f373d2f130"
     },
     {
       "path": "pb_public/i18n/home.ru.js",
-      "sha256": "b515ba199ca9855547b31398af5e458c7dbad83f1bac013f0d5333363120e22d"
+      "sha256": "897eed0be65971acd78797789606fcd0d8b2b360f181e5d735de9bfbd0b0b4bb"
     },
     {
       "path": "pb_public/i18n/home.sv.js",
-      "sha256": "3e127fe3a93e84535166df27bfc225c7d7b2315cc0b63fdb6d33ca425efefbe0"
+      "sha256": "ebfaa0814f01dd9df652b8d6dbfe75ab9ce5573599cf5fa8d3dc59fc363c309d"
     },
     {
       "path": "pb_public/i18n/home.tr.js",
-      "sha256": "408faaaca5fb34951f9f27777795dc1e0ea6eda07392697911f9036eef5e4a5f"
+      "sha256": "42bce42e5e6b9fc23f3c5eac12fadbd95b84b46696fb6970facf097c753181ed"
     },
     {
       "path": "pb_public/i18n/home.uk.js",
-      "sha256": "5602c11974679c46541e99ef58cd5cd0fe532ec2933725838a1f1bc1fc9e5b6f"
+      "sha256": "a8275b65ae488f432f95f901697f78a5117a36eaf1cda2c65f5c4f3ca6241f5b"
     },
     {
       "path": "pb_public/i18n/home.zh.js",
-      "sha256": "235318e76a0c913b52b633724607b31149ba4fafc70730dea8168d1d1bf51feb"
+      "sha256": "8068f6b0e109f3e98aea008462bfdeae8dc3ff5a5e1ce6b9d2243d7890173834"
     },
     {
       "path": "pb_public/js/home.js",
-      "sha256": "41fbad0468556ec1ea0bd769b49950a6c0f397bbfac6d0628fc8f93831896ee9"
+      "sha256": "33eb7d1ee8efda21be3f7b1580ea7c62fb1792d108e92703cb5a6ba7f39c1019"
     }
   ]
 }

@@ -606,6 +606,76 @@ async function onFinDocFilesChosen(e) {
   }
   await finUploadMany(files, target.reference, target.type);
 }
+function finIsImageName(n) { return /\.(jpe?g|png|webp|gif|heic|heif)$/i.test(String(n || '')); }
+function finIsPdfName(n) { return /\.pdf$/i.test(String(n || '')); }
+
+/* ---------- File viewer (PDF/image fullscreen) ---------- */
+// src: address or promise for an address. PDFs are drawn page by page with pdf.js
+// (reliable on iPhone/iPad, all pages scrollable); if pdf.js is missing, the browser shows them in an iframe.
+let fileViewerSeq = 0;
+async function openFileViewer(src, opts = {}) {
+  const box = document.getElementById('fileViewer');
+  const stage = document.getElementById('fileViewerStage');
+  const seq = ++fileViewerSeq;
+  const msg = (t) => { const el = document.createElement('div'); el.className = 'file-viewer-msg'; el.textContent = t; stage.replaceChildren(el); };
+  stage.classList.remove('img-mode');
+  msg(tk('doc.loading2'));
+  box.classList.remove('hidden');
+  stage.scrollTop = 0;
+  let url = null;
+  try { url = await src; } catch (e) { url = null; }
+  if (seq !== fileViewerSeq) return;
+  if (!url) { msg(tk('doc.fileCouldNotLoaded')); return; }
+  const isPdf = opts.pdf != null ? !!opts.pdf : finIsPdfName(opts.name || String(url).split('?')[0]);
+  if (!isPdf) {
+    stage.classList.add('img-mode');
+    const img = new Image();
+    img.alt = '';
+    img.onerror = () => { if (seq === fileViewerSeq) msg(tk('doc.imageCouldNotLoaded')); };
+    img.src = url;
+    stage.replaceChildren(img);
+    return;
+  }
+  try {
+    const lib = await finLoadPdfJs();
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const buf = await res.arrayBuffer();
+    if (seq !== fileViewerSeq) return;
+    const pdf = await lib.getDocument({ data: new Uint8Array(buf), isEvalSupported: false }).promise;
+    stage.replaceChildren();
+    const cssWidth = Math.max(240, Math.min(stage.clientWidth - 16, 1000));
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    for (let i = 1; i <= pdf.numPages; i++) {
+      if (seq !== fileViewerSeq) { pdf.destroy && pdf.destroy(); return; }
+      const page = await pdf.getPage(i);
+      const vp = page.getViewport({ scale: cssWidth / page.getViewport({ scale: 1 }).width * dpr });
+      const c = document.createElement('canvas');
+      c.width = Math.floor(vp.width);
+      c.height = Math.floor(vp.height);
+      c.style.width = Math.floor(vp.width / dpr) + 'px';
+      stage.appendChild(c);
+      await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+    }
+  } catch (err) {
+    if (seq !== fileViewerSeq) return;
+    const f = document.createElement('iframe');
+    f.title = 'PDF';
+    f.src = url;
+    stage.replaceChildren(f);
+  }
+}
+function closeFileViewer() {
+  fileViewerSeq++;
+  document.getElementById('fileViewer').classList.add('hidden');
+  document.getElementById('fileViewerStage').replaceChildren();
+}
+function fileViewerOpen() { return !document.getElementById('fileViewer').classList.contains('hidden'); }
+document.getElementById('fileViewerCloseBtn').addEventListener('click', (e) => { e.stopPropagation(); closeFileViewer(); });
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && fileViewerOpen()) { e.preventDefault(); e.stopImmediatePropagation(); closeFileViewer(); }
+}, true);
+
 // Clicks in document lists (contract and expense)
 document.addEventListener('click', async (ev) => {
   const link = ev.target.closest('a.fin-doc-link[data-doc]');
@@ -613,7 +683,7 @@ document.addEventListener('click', async (ev) => {
     const d = finDocs.find(x => x.id === link.dataset.doc);
     if (!d) return;
     // PDFs and images in the own viewer (with close X), other file types externally as before
-    if (docIsPdfName(d.file) || docIsImageName(d.file)) {
+    if (finIsPdfName(d.file) || finIsImageName(d.file)) {
       ev.preventDefault();
       const ready = (finDocToken && Date.now() - finDocTokenAt < 100 * 1000) ? Promise.resolve() : ensureFinDocToken(true).then(refreshDocLinks);
       openFileViewer(ready.then(() => finDocUrl(d)), { name: d.file });

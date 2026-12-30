@@ -29,8 +29,8 @@ const CHAT_PBKDF2 = 200000;
 const CHAT_CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // 32 characters, no I, O, 0, 1
 const CHAT_POLL_MS = 3000;
 const CHAT_BADGE_MS = 20000;
-const CHAT_REF_VIEWS = { task: 'tasks', pin: 'board', contract: 'finance', event: 'calendar', doc: 'documents', vehicle: 'vehicles', expense: 'finance', goal: 'finance' };
-const CHAT_REF_ICONS = { task: '✅', pin: '📌', contract: '📄', event: '📅', doc: '🗂️', vehicle: '🚗', expense: '💶', goal: '🎯' };
+const CHAT_REF_VIEWS = { task: 'tasks', pin: 'board', contract: 'finance', event: 'calendar', vehicle: 'vehicles', expense: 'finance', goal: 'finance' };
+const CHAT_REF_ICONS = { task: '✅', pin: '📌', contract: '📄', event: '📅', vehicle: '🚗', expense: '💶', goal: '🎯' };
 const chatEnc = new TextEncoder();
 const chatDec = new TextDecoder();
 let chatS = null;          // state of the logged-in profile (see chatNewState)
@@ -624,14 +624,13 @@ function chatOpenTask(id) {
 function chatOpenRef(r) {
   if (!r) return;
   const view = CHAT_REF_VIEWS[r.k];
-  if (!view) return;
+  if (!view) { chatToast(tk('chat.ref.gone')); return; }
   if (!isViewAllowed(view)) { chatToast(tk('chat.ref.noAccess')); return; }
   let ok = true;
   try {
     if (r.k === 'task') ok = chatOpenTask(r.id);
     else if (r.k === 'pin' && typeof pwOpenNote === 'function') ok = pwOpenNote(r.id);
     else if (r.k === 'contract' && typeof vtOpenContract === 'function') ok = vtOpenContract(r.id);
-    else if (r.k === 'doc' && typeof docById === 'function') { setView('documents'); ok = !!docById(r.id); if (ok) openDocDetail(r.id); }
     else if (r.k === 'vehicle' && typeof fzVehicle === 'function') { ok = !!fzVehicle(r.id); if (ok) fzOpenVehicle(r.id); else setView('vehicles'); }
     else if (r.k === 'expense' && typeof finOpenExpenseRef === 'function') ok = finOpenExpenseRef(r.id);
     else if (r.k === 'goal' && typeof finOpenGoalRef === 'function') ok = finOpenGoalRef(r.id);

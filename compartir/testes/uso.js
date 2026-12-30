@@ -50,7 +50,7 @@ let n = 0, bad = 0; const ok = (c, t, x) => { n++; if (!c) bad++; console.log((c
       })(),
       (async () => {
         const p = await load({ width: 844, height: 390 }), wide = [];
-        for (const v of ['overview', 'calendar', 'tasks', 'lists', 'finance', 'documents', 'family', 'settings', 'chat']) { await p.eval(`setView('${v}');0`); await pause(350); const x = await p.eval('document.documentElement.scrollWidth-innerWidth'); if (x > 0) wide.push(v + ' ' + x); }
+        for (const v of ['overview', 'calendar', 'tasks', 'lists', 'finance', 'family', 'settings', 'chat']) { await p.eval(`setView('${v}');0`); await pause(350); const x = await p.eval('document.documentElement.scrollWidth-innerWidth'); if (x > 0) wide.push(v + ' ' + x); }
         ok(!wide.length, 'telemóvel deitado: nada sai do ecrã para o lado', wide);
         await p.eval("setView('tasks');document.getElementById('openTaskModalBtn').click();0"); await pause(500);
         ok(await p.eval("(()=>{const e=document.getElementById('saveTask');e.scrollIntoView({block:'center'});const r=e.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight})()"), 'telemóvel deitado: o botão Guardar da tarefa alcança-se');
