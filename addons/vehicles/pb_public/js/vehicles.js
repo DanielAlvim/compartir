@@ -53,6 +53,9 @@ const FZ_KINDS = [
   { id: 'motorcycle', get label() { return tk('vehicle.kind.motorcycle'); }, icon: '🏍️', drives: ['petrol', 'electric'], defaultDrive: 'petrol', hu: 24, huFirst: 24, tires: false, plate: true, insure: true },
   { id: 'camper', get label() { return tk('vehicle.kind.camper'); }, icon: '🚐', drives: ['diesel', 'petrol', 'hybrid', 'electric', 'lpg', 'cng'], defaultDrive: 'diesel', hu: 24, huFirst: 24, tires: true, plate: true, insure: true },
   { id: 'trailer', get label() { return tk('vehicle.kind.trailer'); }, icon: '🏕️', drives: [], defaultDrive: '', hu: 24, huFirst: 36, tires: false, plate: true, insure: true },
+  // hours: usage is counted in hours instead of km (field odo of the log and of the vehicle), the plate is optional (since 2.0.1)
+  { id: 'tractor', get label() { return tk('vehicle.kind.tractor'); }, icon: '🚜', drives: ['diesel', 'petrol', 'electric'], defaultDrive: 'diesel', hu: 0, tires: false, plate: true, insure: true, hours: true },
+  { id: 'mower', get label() { return tk('vehicle.kind.mower'); }, icon: '🌱', drives: ['petrol', 'electric', 'diesel'], defaultDrive: 'petrol', hu: 0, tires: false, plate: false, noPlate: true, hours: true },
   { id: 'escooter', get label() { return tk('vehicle.kind.escooter'); }, icon: '🛴', drives: ['electric', 'petrol'], defaultDrive: 'electric', hu: 0, tires: false, plate: false, insure: true, vk: true },
   { id: 'ebike', get label() { return tk('vehicle.kind.ebike'); }, icon: '🚴', drives: ['electric'], defaultDrive: 'electric', hu: 0, tires: false, plate: false, bike: true },
   { id: 'bicycle', get label() { return tk('vehicle.kind.bicycle'); }, icon: '🚲', drives: [], defaultDrive: '', hu: 0, tires: false, plate: false, bike: true },
@@ -232,9 +235,9 @@ function fzTypesFor(v) {
     if (t.id === 'refuel') return fzCanFuel(v);
     if (t.id === 'charge') return fzCanCharge(v);
     if (t.id === 'hu') return !!k.hu;
-    if (t.id === 'parking') return !k.bike;
+    if (t.id === 'parking') return !k.bike && !k.hours;
     return true;
-  });
+  }).map(t => (t.id === 'km' && k.hours ? { id: t.id, icon: '⏱️', label: tk('vehicle.hours.reading') } : t));
 }
 
 /* ---------- Numbers, dates ---------- */
@@ -247,6 +250,17 @@ function fzNum(n, dec = 0) {
 function fzD(km) { const x = Number(km); return fzImp() && isFinite(x) ? Math.round(x / FZ_MI) : km; }
 // cost per km → cost per shown distance unit
 function fzPerD(c) { return fzImp() && isFinite(c) ? c * FZ_MI : c; }
+// Usage of a vehicle: km, or hours for tractors and mowers (one decimal, never converted to miles)
+function fzHours(v) { return !!fzKind(v && v.kind).hours; }
+function fzUseText(v, n) { return fzHours(v) ? fzNum(n, Number(n) % 1 ? 1 : 0) + ' ' + fzU('h') : fzKmText(n); }
+function fzUseInput(v, n) { return fzHours(v) ? fzDecInput(n, Number(n) % 1 ? 1 : null) : fzNum(fzD(n)); }
+function fzParseUse(v, raw) {
+  if (!fzHours(v)) return fzParseKm(raw);
+  const s = String(raw).trim();   // 1.234 or 1 234 are thousands here: hour meters show one or two decimals
+  return Math.round(fzParseDec(/^\d{1,3}([.,\s]\d{3})+$/.test(s) ? s.replace(/\D/g, '') : s) * 10) / 10;
+}
+// Label and options of the reading field
+function fzUseIn(v, id, value, opts) { return fzIn(id, tk(fzHours(v) ? 'vehicle.hours.reading' : 'vehicle.odometerReading'), value, { mode: fzHours(v) ? 'decimal' : 'numeric', unit: fzHours(v) ? 'h' : 'km', ...opts }); }
 function fzKmText(n) { return fzNum(fzD(n), 0) + ' ' + fzU('km'); }
 // Whole number typed by the user in km or miles → km
 function fzParseKm(t) { const v = fzParseInt(t); return fzImp() && isFinite(v) ? Math.round(v * FZ_MI) : v; }
@@ -257,7 +271,10 @@ function fzQV(fuel, q) { return fzLiq(fuel) && PINN_REGION.gallonFuel() ? PINN_R
 function fzQU(fuel) { return fzLiq(fuel) && PINN_REGION.gallonFuel() ? 'gal' : fzU(FZ_FUELS[fuel].unit); }
 function fzPV(fuel, p) { return fzLiq(fuel) && PINN_REGION.gallonFuel() ? PINN_REGION.fuelPriceTo(p) : p; }
 function fzCV(fuel, x) { return fzLiq(fuel) && PINN_REGION.customary() ? PINN_REGION.consTo(x) : x; }
-function fzCU(c) { return fzLiq(c.fuel) && PINN_REGION.customary() ? 'mpg' : fzU(c.unit); }
+function fzConsV(c, x) { return c.hours ? fzQV(c.fuel, x) : fzCV(c.fuel, x); }
+function fzCU(c) {
+  if (c.hours) return fzQU(c.fuel) + '/' + fzU('h');
+  return fzLiq(c.fuel) && PINN_REGION.customary() ? 'mpg' : fzU(c.unit); }
 // Tank size (l) of a vehicle for the form
 function fzTankV(l) { return PINN_REGION.gallonFuel() ? PINN_REGION.fuelTo(l) : l; }
 function fzParseInt(s) {
@@ -342,7 +359,8 @@ function fzOdoAt(pts, iso) {
 function fzKmIn(v, s, e) {
   const pts = fzOdoPoints(v);
   if (pts.length < 2) return 0;
-  return Math.max(0, Math.round(fzOdoAt(pts, e) - fzOdoAt(pts, s)));
+  const n = fzOdoAt(pts, e) - fzOdoAt(pts, s);
+  return Math.max(0, fzHours(v) ? Math.round(n * 10) / 10 : Math.round(n));
 }
 // Mileage per day from all readings (at least 30 days apart)
 function fzKmPerDay(v) {
@@ -361,7 +379,8 @@ function fzConsumption(v, fuel) {
   const logs = fzLogsFor(v.id).filter(l => (l.type === 'refuel' || l.type === 'charge') && fzLogFuel(l) === fuel && Number(l.qty) > 0 && Number(l.odo) > 0)
     .sort((a, b) => (Number(a.odo) - Number(b.odo)) || String(a.date).localeCompare(String(b.date)));
   if (logs.length < 2) return null;
-  const unit = FZ_FUELS[fuel].unit + '/100 km';
+  const h = fzHours(v), per = h ? 1 : 100;   // per hour or per 100 km
+  const unit = FZ_FUELS[fuel].unit + (h ? '/h' : '/100 km');
   const segs = [];
   let lastFull = -1, acc = 0;
   logs.forEach((l, i) => {
@@ -369,7 +388,7 @@ function fzConsumption(v, fuel) {
     if (l.full) {
       if (lastFull >= 0) {
         const km = Number(l.odo) - Number(logs[lastFull].odo);
-        if (km > 0 && acc > 0) segs.push({ date: l.date, km, qty: acc, value: acc / km * 100 });
+        if (km > 0 && acc > 0) segs.push({ date: l.date, km, qty: acc, value: acc / km * per });
       }
       lastFull = i; acc = 0;
     }
@@ -377,13 +396,13 @@ function fzConsumption(v, fuel) {
   if (segs.length) {
     const qty = segs.reduce((s, x) => s + x.qty, 0);
     const km = segs.reduce((s, x) => s + x.km, 0);
-    return { fuel, avg: qty / km * 100, segs, km, qty, estimated: false, unit };
+    return { fuel, avg: qty / km * per, segs, km, qty, estimated: false, unit, hours: h };
   }
   const km = Number(logs[logs.length - 1].odo) - Number(logs[0].odo);
-  if (km < 50) return null;
+  if (km < (h ? 5 : 50)) return null;
   const qty = logs.slice(1).reduce((s, l) => s + Number(l.qty), 0);
   if (!qty) return null;
-  return { fuel, avg: qty / km * 100, segs: [], km, qty, estimated: true, unit };
+  return { fuel, avg: qty / km * per, segs: [], km, qty, estimated: true, unit, hours: h };
 }
 function fzMainConsumption(v) {
   for (const f of fzMainFuels(v)) { const c = fzConsumption(v, f); if (c) return c; }
@@ -391,6 +410,7 @@ function fzMainConsumption(v) {
 }
 // Energy costs per 100 km (all energy sources, without the very first fill-up)
 function fzEnergyPer100(v) {
+  if (fzHours(v)) return null;
   const logs = fzLogsFor(v.id).filter(l => (l.type === 'refuel' || l.type === 'charge') && fzLogFuel(l) !== 'adblue' && Number(l.amount) > 0);
   const withOdo = logs.filter(l => Number(l.odo) > 0);
   if (withOdo.length < 2) return null;
@@ -499,7 +519,7 @@ function fzMonthlyCost(v) {
 function fzCostPerKm(v) {
   const today = finTodayIso();
   const b = fzBalanceFor(v, vtAddDays(vtAddMonths(today, -12, false), 1), today);
-  return b.km >= 200 && b.total > 0 ? b.total / b.km : null;
+  return b.km >= (fzHours(v) ? 10 : 200) && b.total > 0 ? b.total / b.km : null;
 }
 
 /* ---------- Notices & deadlines ---------- */
@@ -591,14 +611,14 @@ function fzDueItems(v, today = finTodayIso(), withInfo = false) {
   // Inspection / maintenance
   const svc = fzServiceState(v, today);
   if (svc && svc.missing && withInfo) {
-    out.push({ key: 'info:service', type: 'info', tone: 'muted', icon: '🔧', title: tk('vehicle.lastServiceMissing'), sub: tk('vehicle.enterDateOdometerReading'), when: '', date: '9999', act: 'edit' });
+    out.push({ key: 'info:service', type: 'info', tone: 'muted', icon: '🔧', title: tk('vehicle.lastServiceMissing'), sub: tk(k.hours ? 'vehicle.hours.lastMissing' : 'vehicle.enterDateOdometerReading'), when: '', date: '9999', act: 'edit' });
   } else if (svc && svc.eff) {
     const days = vtDiffDays(today, svc.eff);
     const over = days < 0 || (svc.kmLeft !== null && svc.kmLeft <= 0);
-    const tone = over ? 'urgent' : (days <= 30 || (svc.kmLeft !== null && svc.kmLeft <= 1000)) ? 'warn' : 'ok';
+    const tone = over ? 'urgent' : (days <= 30 || (svc.kmLeft !== null && svc.kmLeft <= (k.hours ? 10 : 1000))) ? 'warn' : 'ok';
     const parts = [];
     if (svc.dueDate) parts.push(tk(svc.dueDate < today ? 'vehicle.wasDueOn' : 'vehicle.latestOn', { date: vtFmt(svc.dueDate) }));
-    if (svc.kmLeft !== null) parts.push(svc.kmLeft > 0 ? tk('vehicle.kmLeft', { km: fzKmText(svc.kmLeft) }) : tk('vehicle.kmOver', { km: fzKmText(-svc.kmLeft) }));
+    if (svc.kmLeft !== null) parts.push(svc.kmLeft > 0 ? tk('vehicle.kmLeft', { km: fzUseText(v, svc.kmLeft) }) : tk('vehicle.kmOver', { km: fzUseText(v, -svc.kmLeft) }));
     out.push({
       key: svc.key, type: 'service', tone, icon: '🔧', date: svc.eff, act: 'service',
       title: k.bike ? tk('vehicle.bikeService') : tk('vehicle.service'),
@@ -812,7 +832,7 @@ function fzLogTitle(l) {
     const q = Number(l.qty) > 0 ? fzNum(fzQV(fzLogFuel(l), l.qty), f.unit === 'kWh' ? 1 : 2) + ' ' + fzQU(fzLogFuel(l)) + ' ' : '';
     return q + (l.sort || f.label) + (l.type === 'charge' && l.where ? ' · ' + ((FZ_CHARGE_WHERE.find(w => w.id === l.where) || {}).label || '') : '');
   }
-  if (l.type === 'km') return (tk('vehicle.odometerReading') + ' ') + fzKmText(l.odo);
+  if (l.type === 'km') { const v = fzVehicle(l.vehicle); return tk(fzHours(v) ? 'vehicle.hours.reading' : 'vehicle.odometerReading') + ' ' + fzUseText(v, l.odo); }
   if (l.type === 'hu') return tk('vehicle.log.hu') + (l.huResult ? ' · ' + fzHuResultLabel(l.huResult) : '');
   return l.desc || t.label;
 }
@@ -900,7 +920,7 @@ function renderVehicleList(pane) {
   }
   const rows = active.map(v => ({ v, monthly: fzMonthlyCost(v), cons: fzMainConsumption(v), due: fzDueItems(v, today), odo: fzCurrentOdo(v) }));
   const totalMonthly = rows.reduce((s, r) => s + r.monthly, 0);
-  const kmYear = rows.reduce((s, r) => s + fzKmPerDay(r.v) * 365, 0);
+  const kmYear = rows.reduce((s, r) => s + (fzHours(r.v) ? 0 : fzKmPerDay(r.v) * 365), 0);
   const allDue = [];
   rows.forEach(r => r.due.forEach(it => allDue.push({ v: r.v, it })));
   allDue.sort((a, b) => fzToneRank(a.it.tone) - fzToneRank(b.it.tone) || String(a.it.date).localeCompare(String(b.it.date)));
@@ -928,7 +948,7 @@ function renderVehicleList(pane) {
   const cards = rows.map(r => {
     const v = r.v;
     const d = fzDrive(v);
-    const sub = [[v.make, v.model].filter(Boolean).join(' '), d.id ? d.icon + ' ' + d.label : '', r.odo ? fzKmText(r.odo) : ''].filter(Boolean).map(escapeHtml).join(' · ');
+    const sub = [[v.make, v.model].filter(Boolean).join(' '), d.id ? d.icon + ' ' + d.label : '', r.odo ? fzUseText(v, r.odo) : ''].filter(Boolean).map(escapeHtml).join(' · ');
     const firstDue = r.due[0];
     return `
       <button type="button" class="fz-card" style="--fz:${fzColor(v)}" data-fzact="open" data-v="${escapeHtml(v.id)}">
@@ -944,7 +964,7 @@ function renderVehicleList(pane) {
         <span class="shrink-0 text-right">
           <span class="block text-sm font-semibold">${r.monthly > 0 ? fzEur(r.monthly) : '–'}</span>
           <span class="block text-[11px] text-ink/45">${tk('depot.perMonth')}</span>
-          ${r.cons ? `<span class="block text-[11px] text-ink/45 mt-1">${r.cons.estimated ? '≈ ' : 'Ø '}${fzNum(fzCV(r.cons.fuel, r.cons.avg), 1)} ${escapeHtml(fzLiq(r.cons.fuel) && PINN_REGION.customary() ? 'mpg' : fzU(r.cons.unit.replace('/100 km', '')))}</span>` : ''}
+          ${r.cons ? `<span class="block text-[11px] text-ink/45 mt-1">${r.cons.estimated ? '≈ ' : 'Ø '}${fzNum(fzConsV(r.cons, r.cons.avg), 1)} ${escapeHtml(r.cons.hours ? fzCU(r.cons) : fzLiq(r.cons.fuel) && PINN_REGION.customary() ? 'mpg' : fzU(r.cons.unit.replace('/100 km', '')))}</span>` : ''}
         </span>
       </button>`;
   }).join('');
@@ -1005,7 +1025,7 @@ function renderVehicleDetail(pane, v) {
         </div>
         <div class="flex items-center gap-1.5 flex-wrap mt-2">
           ${d.id ? `<span class="vt-chip">${escapeHtml(d.icon + ' ' + d.label)}</span>` : ''}
-          ${odo ? `<span class="vt-chip muted">📍 ${escapeHtml(fzKmText(odo))}</span>` : ''}
+          ${odo ? `<span class="vt-chip muted">${k.hours ? '⏱️' : '📍'} ${escapeHtml(fzUseText(v, odo))}</span>` : ''}
           ${holder ? `<span class="vt-chip muted">👤 ${escapeHtml(memberLabel(holder))}</span>` : ''}
           ${archived ? `<span class="vt-chip warn">${tk('vehicle.noLongerFamilySince', { vtFmt: escapeHtml(vtFmt(v.archived.date)) })}</span>` : ''}
         </div>
@@ -1021,14 +1041,14 @@ function renderVehicleDetail(pane, v) {
 
   // Key figures
   const consTile = cons.length
-    ? fzTile(tk('vehicle.consumption') + (cons.length > 1 ? ' · ' + FZ_FUELS[cons[0].fuel].label : ''), (cons[0].estimated ? '≈ ' : '') + fzNum(fzCV(cons[0].fuel, cons[0].avg), 1) + ' <span class="text-xs font-normal">' + escapeHtml(fzCU(cons[0])) + '</span>', cons.length > 1 ? cons.slice(1).map(c => FZ_FUELS[c.fuel].label + ' ' + fzNum(fzCV(c.fuel, c.avg), 1) + ' ' + fzCU(c)).join(' · ') : (cons[0].estimated ? tk('vehicle.estimatedMarkingFullMakes') : tk('vehicle.fromFillUps', { n: cons[0].segs.length })))
-    : (fzFuels(v).length ? fzTile(tk('vehicle.consumption'), '–', tk('vehicle.from2EntriesOdometer')) : fzTile(tk('vehicle.mileage'), kmYear > 0 ? fzKmText(Math.round(kmYear)) : '–', tk('vehicle.perYear')));
+    ? fzTile(tk('vehicle.consumption') + (cons.length > 1 ? ' · ' + FZ_FUELS[cons[0].fuel].label : ''), (cons[0].estimated ? '≈ ' : '') + fzNum(fzConsV(cons[0], cons[0].avg), 1) + ' <span class="text-xs font-normal">' + escapeHtml(fzCU(cons[0])) + '</span>', cons.length > 1 ? cons.slice(1).map(c => FZ_FUELS[c.fuel].label + ' ' + fzNum(fzConsV(c, c.avg), 1) + ' ' + fzCU(c)).join(' · ') : (cons[0].estimated ? tk('vehicle.estimatedMarkingFullMakes') : tk('vehicle.fromFillUps', { n: cons[0].segs.length })))
+    : (fzFuels(v).length ? fzTile(tk('vehicle.consumption'), '–', tk(k.hours ? 'vehicle.hours.from2' : 'vehicle.from2EntriesOdometer')) : fzTile(tk('vehicle.mileage'), kmYear > 0 ? fzKmText(Math.round(kmYear)) : '–', tk('vehicle.perYear')));
   const tiles = `
     <div class="grid grid-cols-2 gap-2">
       ${consTile}
       ${fzTile(tk('vehicle.costsMonth'), monthly > 0 ? fzEur(monthly) : '–', tk('vehicle.last12MonthsEverything'))}
-      ${fzTile(fzDL(tk('vehicle.fullCostKm')), perKm != null ? fmtEur(fzPerD(perKm)) : '–', e100 != null ? tk('vehicle.energyPer100', { amount: fzEur(e100) }) : fzDL(tk('vehicle.fromFewHundredKm')))}
-      ${fzTile(tk('vehicle.mileage'), kmYear > 0 ? fzKmText(Math.round(kmYear / 10) * 10) : '–', kmYear > 0 ? tk('vehicle.perYearExtrapolated') : tk('vehicle.enterOdometerReadings'))}
+      ${k.hours ? fzTile(tk('vehicle.hours.fullCost'), perKm != null ? fmtEur(perKm) : '–', tk('vehicle.hours.fromFew')) : fzTile(fzDL(tk('vehicle.fullCostKm')), perKm != null ? fmtEur(fzPerD(perKm)) : '–', e100 != null ? tk('vehicle.energyPer100', { amount: fzEur(e100) }) : fzDL(tk('vehicle.fromFewHundredKm')))}
+      ${fzTile(tk(k.hours ? 'vehicle.hours.reading' : 'vehicle.mileage'), kmYear > 0 ? (k.hours ? fzUseText(v, Math.round(kmYear)) : fzKmText(Math.round(kmYear / 10) * 10)) : '–', kmYear > 0 ? tk('vehicle.perYearExtrapolated') : tk(k.hours ? 'vehicle.hours.enterReadings' : 'vehicle.enterOdometerReadings'))}
     </div>`;
 
   // Consumption chart
@@ -1038,8 +1058,8 @@ function renderVehicleDetail(pane, v) {
     const segs = segCons.segs.slice(-12);
     chart = fzCard(`
       <div class="fz-h">${tk('vehicle.consumptionPerFillUp', { label: escapeHtml(FZ_FUELS[segCons.fuel].label) })}</div>
-      ${fzBarsHtml(segs.map(s => s.value), segs.map(s => s.date.slice(8, 10) + '.' + s.date.slice(5, 7) + '.'), fzColor(v), { avg: segCons.avg, avgLabel: fzNum(fzCV(segCons.fuel, segCons.avg), 1), short: val => fzNum(fzCV(segCons.fuel, val), 1), fmt: val => fzNum(fzCV(segCons.fuel, val), 1) + ' ' + fzCU(segCons) })}
-      <p class="text-[11px] text-ink/45 mt-2">${escapeHtml(tk('vehicle.segInfo', { unit: fzCU(segCons), km: fzKmText(segCons.km) }))}</p>`);
+      ${fzBarsHtml(segs.map(s => s.value), segs.map(s => s.date.slice(8, 10) + '.' + s.date.slice(5, 7) + '.'), fzColor(v), { avg: segCons.avg, avgLabel: fzNum(fzConsV(segCons, segCons.avg), 1), short: val => fzNum(fzConsV(segCons, val), 1), fmt: val => fzNum(fzConsV(segCons, val), 1) + ' ' + fzCU(segCons) })}
+      <p class="text-[11px] text-ink/45 mt-2">${escapeHtml(tk('vehicle.segInfo', { unit: fzCU(segCons), km: fzUseText(v, segCons.km) }))}</p>`);
   }
 
   // Appointments & maintenance
@@ -1047,9 +1067,9 @@ function renderVehicleDetail(pane, v) {
   if (k.hu) trows.push([tk('vehicle.mot2'), v.hu && fzIsYm(v.hu.due) ? fzMonthLabel(v.hu.due) + ' (' + fzSticker(v.hu.due) + ')' : tk('vehicle.notEntered')]);
   const svc = fzServiceState(v, today);
   const sv = v.service || {};
-  if (svc && !svc.missing) trows.push([tk('vehicle.nextService'), [svc.dueDate ? vtFmt(svc.dueDate) : '', svc.kmLeft !== null ? (svc.kmLeft > 0 ? tk('vehicle.inKm', { km: fzKmText(svc.kmLeft) }) : fzDL(tk('vehicle.kmReached'))) : ''].filter(Boolean).join(' · ') || '–']);
-  if (vtIsIso(sv.lastDate) || Number(sv.lastOdo) > 0) trows.push([tk('vehicle.lastService'), [vtIsIso(sv.lastDate) ? vtFmt(sv.lastDate) : '', Number(sv.lastOdo) > 0 ? fzKmText(sv.lastOdo) : ''].filter(Boolean).join(' · ')]);
-  if (parseInt(sv.months, 10) || parseInt(sv.km, 10)) trows.push([tk('household.interval'), [parseInt(sv.months, 10) ? tk('home.everyNMonths', { n: parseInt(sv.months, 10) }) : '', parseInt(sv.km, 10) ? tk('vehicle.everyKm', { km: fzKmText(parseInt(sv.km, 10)) }) : ''].filter(Boolean).join(' ' + tk('vehicle.or') + ' ')]);
+  if (svc && !svc.missing) trows.push([tk('vehicle.nextService'), [svc.dueDate ? vtFmt(svc.dueDate) : '', svc.kmLeft !== null ? (svc.kmLeft > 0 ? tk('vehicle.inKm', { km: fzUseText(v, svc.kmLeft) }) : k.hours ? tk('vehicle.hours.reached') : fzDL(tk('vehicle.kmReached'))) : ''].filter(Boolean).join(' · ') || '–']);
+  if (vtIsIso(sv.lastDate) || Number(sv.lastOdo) > 0) trows.push([tk('vehicle.lastService'), [vtIsIso(sv.lastDate) ? vtFmt(sv.lastDate) : '', Number(sv.lastOdo) > 0 ? fzUseText(v, sv.lastOdo) : ''].filter(Boolean).join(' · ')]);
+  if (parseInt(sv.months, 10) || parseInt(sv.km, 10)) trows.push([tk('household.interval'), [parseInt(sv.months, 10) ? tk('home.everyNMonths', { n: parseInt(sv.months, 10) }) : '', parseInt(sv.km, 10) ? tk('vehicle.everyKm', { km: fzUseText(v, parseInt(sv.km, 10)) }) : ''].filter(Boolean).join(' ' + tk('vehicle.or') + ' ')]);
   if (k.tires) {
     const t = fzTireSetting(v);
     const lbl = { summer: tk('vehicle.summerTyres'), winter: tk('vehicle.winterTyres') };
@@ -1111,7 +1131,7 @@ function renderVehicleDetail(pane, v) {
       <div class="fz-h" style="margin:0">${tk('vehicle.costs', { slice: escapeHtml(today.slice(0, 4)) })}</div>
       <button type="button" class="fz-mini-btn" data-fzact="to-balance" data-v="${escapeHtml(v.id)}">${tk('vehicle.balance')}</button>
     </div>
-    <div class="flex items-baseline gap-2 mb-3"><span class="font-serif text-2xl">${fzEur(bal.total)}</span>${bal.km > 0 ? `<span class="text-xs text-ink/50">${fzDL(tk('vehicle.km', { fzKmText: escapeHtml(fzKmText(bal.km)), fmtEur: escapeHtml(fmtEur(fzPerD(bal.total / bal.km))) }))}</span>` : ''}</div>
+    <div class="flex items-baseline gap-2 mb-3"><span class="font-serif text-2xl">${fzEur(bal.total)}</span>${bal.km > 0 ? `<span class="text-xs text-ink/50">${k.hours ? escapeHtml(tk('vehicle.hours.cost', { h: fzUseText(v, bal.km), amount: fmtEur(bal.total / bal.km) })) : fzDL(tk('vehicle.km', { fzKmText: escapeHtml(fzKmText(bal.km)), fmtEur: escapeHtml(fmtEur(fzPerD(bal.total / bal.km))) }))}</span>` : ''}</div>
     ${gRows.length ? `<div class="flex flex-col gap-2">${gRows.map(x => `
       <div>
         <div class="flex items-center justify-between gap-2 text-xs mb-1"><span class="truncate">${escapeHtml(x.g.icon + ' ' + x.g.label)}</span><span class="shrink-0 font-medium">${fzEur(x.val)}</span></div>
@@ -1131,7 +1151,7 @@ function renderVehicleDetail(pane, v) {
   const logRows = flt.slice(0, fzLogLimit).map(l => {
     const t = fzLogType(l.type);
     const segVal = (l.type === 'refuel' || l.type === 'charge') && l.full ? consBySeg[fzLogFuel(l) + '|' + l.date] : null;
-    const sub = [vtFmt(l.date), Number(l.odo) > 0 && l.type !== 'km' ? fzKmText(l.odo) : '', l.station || '', Number(l.price) > 0 ? fzNum(fzPV(fzLogFuel(l), l.price), 3) + ' ' + curSym() + '/' + fzQU(fzLogFuel(l)) : ''].filter(Boolean).join(' · ');
+    const sub = [vtFmt(l.date), Number(l.odo) > 0 && l.type !== 'km' ? fzUseText(v, l.odo) : '', l.station || '', Number(l.price) > 0 ? fzNum(fzPV(fzLogFuel(l), l.price), 3) + ' ' + curSym() + '/' + fzQU(fzLogFuel(l)) : ''].filter(Boolean).join(' · ');
     const nDocs = finDocsFor('expense:' + l.id).length;
     return `
       <button type="button" class="fz-log-row" data-fzact="log-edit" data-id="${escapeHtml(l.id)}">
@@ -1142,7 +1162,7 @@ function renderVehicleDetail(pane, v) {
         </span>
         <span class="shrink-0 text-right">
           ${Number(l.amount) > 0 ? `<span class="block text-sm font-semibold">${fzEur(l.amount)}</span>` : ''}
-          ${segVal ? `<span class="block text-[11px] text-ink/45">${fzNum(fzCV(fzLogFuel(l), segVal), 1)} ${escapeHtml(fzLiq(fzLogFuel(l)) && PINN_REGION.customary() ? 'mpg' : fzU(FZ_FUELS[fzLogFuel(l)].unit) + '/100')}</span>` : (Number(l.amount) > 0 && !l.booked ? ('<span class="block text-[10px] text-ink/40">' + tk('home.notFinance') + '</span>') : '')}
+          ${segVal ? `<span class="block text-[11px] text-ink/45">${k.hours ? fzNum(fzQV(fzLogFuel(l), segVal), 1) + ' ' + escapeHtml(fzQU(fzLogFuel(l)) + '/' + fzU('h')) : fzNum(fzCV(fzLogFuel(l), segVal), 1) + ' ' + escapeHtml(fzLiq(fzLogFuel(l)) && PINN_REGION.customary() ? 'mpg' : fzU(FZ_FUELS[fzLogFuel(l)].unit) + '/100')}</span>` : (Number(l.amount) > 0 && !l.booked ? ('<span class="block text-[10px] text-ink/40">' + tk('home.notFinance') + '</span>') : '')}
         </span>
       </button>`;
   }).join('');
@@ -1172,7 +1192,7 @@ function renderVehicleDetail(pane, v) {
   if (fzIsYm(v.firstReg)) drows.push([k.bike ? tk('home.yearManufacture') : tk('vehicle.firstRegistration'), v.firstReg.slice(5, 7) + '/' + v.firstReg.slice(0, 4)]);
   if (Number(v.tank) > 0) drows.push([tk('vehicle.tank'), fzNum(fzTankV(v.tank), 0) + ' ' + (PINN_REGION.gallonFuel() ? 'gal' : fzU('l'))]);
   if (Number(v.battery) > 0) drows.push([tk('vehicle.battery'), fzNum(v.battery, 1) + ' ' + fzU('kWh')]);
-  if (vtIsIso(v.purchaseDate) || Number(v.purchasePrice) > 0) drows.push([tk('vehicle.bought'), [vtIsIso(v.purchaseDate) ? vtFmt(v.purchaseDate) : '', Number(v.purchasePrice) > 0 ? fzEur(v.purchasePrice) : '', v.odoStart !== '' && Number(v.odoStart) >= 0 && v.odoStart != null ? 'bei ' + fzKmText(v.odoStart) : ''].filter(Boolean).join(' · ')]);
+  if (vtIsIso(v.purchaseDate) || Number(v.purchasePrice) > 0) drows.push([tk('vehicle.bought'), [vtIsIso(v.purchaseDate) ? vtFmt(v.purchaseDate) : '', Number(v.purchasePrice) > 0 ? fzEur(v.purchasePrice) : '', v.odoStart !== '' && Number(v.odoStart) >= 0 && v.odoStart != null ? fzUseText(v, v.odoStart) : ''].filter(Boolean).join(' · ')]);
   if (Number(v.value) > 0) drows.push([tk('vehicle.currentValue'), fzEur(v.value) + (vtIsIso(v.valueDate) ? ' ' + tk('vehicle.asOfDate', { date: vtFmt(v.valueDate) }) : '')]);
   if (fzLossPerDay(v) > 0) drows.push([tk('vehicle.depreciation'), '≈ ' + tk('home.amountPerMonth', { amount: fzEur(fzLossPerDay(v) * 30.44) })]);
   const dataCard = fzCard(`
@@ -1214,7 +1234,9 @@ function renderVehicleBalance(pane) {
   const list = fzBalVehicle ? [fzVehicle(fzBalVehicle)] : fzVehicles().filter(v => fzStartDate(v) <= rng.e && (!fzIsArchived(v) || v.archived.date >= rng.s));
   const bals = list.map(v => fzBalanceFor(v, rng.s, rng.e));
   const total = bals.reduce((s, b) => s + b.total, 0);
-  const km = bals.reduce((s, b) => s + b.km, 0);
+  // hours and km are never added up: all vehicles = those with km; one picked tractor or mower = its hours
+  const one = fzBalVehicle && fzHours(list[0]) ? list[0] : null, driven = one ? bals : bals.filter(b => !fzHours(b.v));
+  const km = driven.reduce((s, b) => s + b.km, 0), kmCost = driven.reduce((s, b) => s + b.total, 0);
   const months = Math.max(1, ...bals.map(b => b.months));
   const groups = {};
   bals.forEach(b => Object.keys(b.groups).forEach(g => { groups[g] = (groups[g] || 0) + b.groups[g]; }));
@@ -1274,8 +1296,8 @@ function renderVehicleBalance(pane) {
     <div class="font-serif text-3xl">${fzEur(total)}</div>
     <div class="grid grid-cols-3 gap-2 mt-3">
       ${fzTile(tk('depot.perMonth2'), fzEur(total / months), tk('vehicle.average'))}
-      ${fzTile(tk('vehicle.driven'), km > 0 ? fzKmText(km) : '–', tk('vehicle.fromOdometerReadings'))}
-      ${fzTile(fzDL(tk('vehicle.perKm')), km >= 100 ? fmtEur(fzPerD(total / km)) : '–', tk('vehicle.fullCosts'))}
+      ${one ? fzTile(tk('vehicle.hours.reading'), km > 0 ? fzUseText(one, km) : '–', '') : fzTile(tk('vehicle.driven'), km > 0 ? fzKmText(km) : '–', tk('vehicle.fromOdometerReadings'))}
+      ${one ? fzTile(tk('vehicle.hours.fullCost'), km >= 10 ? fmtEur(kmCost / km) : '–', '') : fzTile(fzDL(tk('vehicle.perKm')), km >= 100 ? fmtEur(fzPerD(kmCost / km)) : '–', tk('vehicle.fullCosts'))}
     </div>
     ${total > 0 ? `<div class="mt-3"><div class="flex justify-between text-[11px] text-ink/50 mb-1"><span>${tk('vehicle.fixed', { fzEur: fzEur(fixed) })}</span><span>${tk('vehicle.variable', { fzEur: fzEur(total - fixed) })}</span></div><div class="vt-bar"><span style="width:${Math.round(fixed / total * 100)}%;background:#4A6FA5"></span></div></div>` : ''}`);
 
@@ -1296,7 +1318,7 @@ function renderVehicleBalance(pane) {
   const cmp = !fzBalVehicle && bals.length > 1 ? fzCard(`
     <div class="fz-h">${tk('vehicle.comparison')}</div>
     <div style="overflow-x:auto"><table class="fz-cmp w-full"><thead><tr><th>${tk('search.type.vehicle')}</th><th>${tk('shop.done.total')}</th><th>${tk('contract.perMonthSlash')}</th><th>${fzU('km')}</th><th>/ ${fzU('km')}</th></tr></thead><tbody>
-      ${bals.slice().sort((a, b) => b.total - a.total).map(b => `<tr><td><button type="button" class="text-left hover:text-pine" data-fzact="bal-pick" data-v="${escapeHtml(b.v.id)}">${escapeHtml(fzKind(b.v.kind).icon + ' ' + fzName(b.v))}</button></td><td>${fzEur(b.total)}</td><td>${fzEur(b.total / b.months)}</td><td>${b.km ? fzNum(fzD(b.km)) : '–'}</td><td>${b.km >= 100 ? fmtEur(fzPerD(b.total / b.km)) : '–'}</td></tr>`).join('')}
+      ${bals.slice().sort((a, b) => b.total - a.total).map(b => `<tr><td><button type="button" class="text-left hover:text-pine" data-fzact="bal-pick" data-v="${escapeHtml(b.v.id)}">${escapeHtml(fzKind(b.v.kind).icon + ' ' + fzName(b.v))}</button></td><td>${fzEur(b.total)}</td><td>${fzEur(b.total / b.months)}</td><td>${!b.km ? '–' : fzHours(b.v) ? fzUseText(b.v, b.km) : fzNum(fzD(b.km))}</td><td>${fzHours(b.v) ? (b.km >= 10 ? fmtEur(b.total / b.km) + '/' + fzU('h') : '–') : b.km >= 100 ? fmtEur(fzPerD(b.total / b.km)) : '–'}</td></tr>`).join('')}
     </tbody></table></div>`) : '';
 
   const energyCard = energyRows ? fzCard(`
@@ -1316,8 +1338,10 @@ function fzToolIn(id, label, value, unit, opts = {}) {
   else if (PINN_REGION.gallonFuel() && unit === curSym() + '/l') { value = fzDecInput(PINN_REGION.fuelPriceTo(fzParseDec(value))); unit = curSym() + '/gal'; }
   return `<div class="fz-field"><label class="fz-lbl" for="${id}">${escapeHtml(label)}</label><div class="fz-unit"><input id="${id}" class="fz-in fz-calc" type="text" inputmode="${opts.int ? 'numeric' : 'decimal'}" autocomplete="off" value="${escapeHtml(value)}" />${unit ? `<span${unit === curSym() ? ' class="cur-sym"' : ''}>${escapeHtml(unit === curSym() ? unit : fzDL(fzU(unit)))}</span>` : ''}</div></div>`;
 }
+// The calculators work per km: without tractors and mowers
+function fzToolVehicles() { return fzActiveVehicles().filter(v => !fzHours(v)); }
 function fzToolDefaults() {
-  const v = fzVehicle(fzToolVehicle) || fzActiveVehicles()[0] || null;
+  const v = fzToolVehicles().find(x => x.id === fzToolVehicle) || fzToolVehicles()[0] || null;
   const fuel = v ? (fzMainFuels(v)[0] || 'petrol') : 'petrol';
   const cons = v ? fzConsumption(v, fuel) : null;
   const petrolCons = v && fzMainFuels(v).includes('petrol') && fzConsumption(v, 'petrol') ? fzConsumption(v, 'petrol').avg : 7;
@@ -1338,11 +1362,11 @@ function fzToolDefaults() {
 function renderVehicleTools(pane) {
   const d = fzToolDefaults();
   const dec = x => fzDecInput(x);
-  const vSel = fzActiveVehicles().length ? `
+  const vSel = fzToolVehicles().length ? `
     <div class="flex items-center gap-2">
       <span class="text-xs text-ink/50 shrink-0">${tk('vehicle.valuesFrom')}</span>
       <select id="fzToolVehicleSel" class="min-w-0 flex-1 rounded-lg border border-ink/15 px-2 py-1.5 text-xs bg-white">
-        ${fzActiveVehicles().map(v => `<option value="${escapeHtml(v.id)}"${d.v && v.id === d.v.id ? ' selected' : ''}>${escapeHtml(fzIcon(v) + ' ' + fzName(v))}</option>`).join('')}
+        ${fzToolVehicles().map(v => `<option value="${escapeHtml(v.id)}"${d.v && v.id === d.v.id ? ' selected' : ''}>${escapeHtml(fzIcon(v) + ' ' + fzName(v))}</option>`).join('')}
       </select>
     </div>` : '';
   const tool = (id, icon, title, sub, body, open) => `
@@ -1583,11 +1607,11 @@ function fzOpenVehicleModal(id, kindPreset) {
     </div>
     <div class="fz-grid2">
       ${fzSel('fzvSvcMonths', tk('vehicle.serviceEvery'), [['', '–'], ['6', tk('contract.6Months')], ['12', tk('contract.12Months')], ['24', tk('contract.24Months')], ['36', tk('contract.36Months')]], String(parseInt(sv.months, 10) || ''))}
-      ${fzIn('fzvSvcKm', tk('vehicle.orEvery'), parseInt(sv.km, 10) ? fzNum(fzD(parseInt(sv.km, 10))) : '', { mode: 'numeric', unit: 'km', ph: fzImp() ? '12,000' : tk('vehicle.egKm') })}
+      ${fzIn('fzvSvcKm', tk('vehicle.orEvery'), parseInt(sv.km, 10) ? fzUseInput(draft, parseInt(sv.km, 10)) : '', { mode: 'numeric', unit: 'km', ph: fzImp() ? '12,000' : tk('vehicle.egKm') })}
     </div>
     <div class="fz-grid2">
       ${fzIn('fzvSvcDate', tk('vehicle.lastService2'), vtIsIso(sv.lastDate) ? sv.lastDate : '', { type: 'date' })}
-      ${fzIn('fzvSvcOdo', tk('vehicle.odometerReading2'), sv.lastOdo !== '' && sv.lastOdo != null && isFinite(Number(sv.lastOdo)) ? fzNum(fzD(sv.lastOdo)) : '', { mode: 'numeric', unit: 'km' })}
+      ${fzIn('fzvSvcOdo', tk('vehicle.odometerReading2'), sv.lastOdo !== '' && sv.lastOdo != null && isFinite(Number(sv.lastOdo)) ? fzUseInput(draft, sv.lastOdo) : '', { mode: 'numeric', unit: 'km' })}
     </div>
     <div id="fzvTireWrap">
       <div class="fz-grid2">
@@ -1619,7 +1643,7 @@ function fzOpenVehicleModal(id, kindPreset) {
       ${fzIn('fzvBuyPrice', tk('home.purchasePrice'), Number(draft.purchasePrice) > 0 ? euroInputValue(draft.purchasePrice) : '', { mode: 'decimal', unit: curSym() })}
     </div>
     <div class="fz-grid2">
-      ${fzIn('fzvOdoStart', tk('vehicle.odometerPurchase'), draft.odoStart !== '' && draft.odoStart != null && isFinite(Number(draft.odoStart)) ? fzNum(fzD(draft.odoStart)) : '', { mode: 'numeric', unit: 'km' })}
+      ${fzIn('fzvOdoStart', tk('vehicle.odometerPurchase'), draft.odoStart !== '' && draft.odoStart != null && isFinite(Number(draft.odoStart)) ? fzUseInput(draft, draft.odoStart) : '', { mode: 'numeric', unit: 'km' })}
       ${fzYmIn('fzvFirstReg', tk('vehicle.firstRegistration'), draft.firstReg, { wrapId: 'fzvFirstRegWrap' })}
     </div>
     ${fzIn('fzvValue', tk('vehicle.currentValueEstimated'), Number(draft.value) > 0 ? euroInputValue(draft.value) : '', { mode: 'decimal', unit: curSym(), ph: tk('vehicle.eGFromOnline') })}
@@ -1659,7 +1683,7 @@ function fzOpenVehicleModal(id, kindPreset) {
     body.querySelectorAll('#fzvKinds .fz-kind-btn').forEach(b => b.addEventListener('click', () => {
       draft.kind = b.dataset.kind;
       const k = fzKind(draft.kind);
-      if (!k.drives.includes(draft.drive)) draft.drive = k.defaultDrive;
+      if (!v || !k.drives.includes(draft.drive)) draft.drive = k.defaultDrive;
       body.querySelectorAll('#fzvKinds .fz-kind-btn').forEach(x => x.classList.toggle('active', x === b));
       const ib = body.querySelector('#fzvIcon + [data-symp]');
       if (ib && !fzVal('fzvIcon')) ib.textContent = k.icon;
@@ -1696,10 +1720,18 @@ function fzVehicleFormUi() {
   show('fzvDriveWrap', drives.length > 1);
   show('fzvTankWrap', fuels.some(f => f !== 'electricity'));
   show('fzvBatteryWrap', fuels.includes('electricity'));
-  show('fzvPlateWrap', !k.bike);
+  show('fzvPlateWrap', !k.bike && !k.noPlate);
   show('fzvPlateStyleWrap', !!k.plate);
   fzPlatePreviewUi();
-  document.querySelector('label[for="fzvPlate"]').textContent = k.plate ? tk('vehicle.licencePlate') : tk('vehicle.insurancePlate');
+  document.querySelector('label[for="fzvPlate"]').textContent = k.hours ? tk('vehicle.hours.plate') : k.plate ? tk('vehicle.licencePlate') : tk('vehicle.insurancePlate');
+  // km or hours: labels, units and keypad of the three readings
+  [['fzvSvcKm', '', 'vehicle.orEvery'], ['fzvSvcOdo', 'vehicle.hours.atService', 'vehicle.odometerReading2'], ['fzvOdoStart', 'vehicle.hours.purchase', 'vehicle.odometerPurchase']].forEach(([id, hoursKey, kmKey]) => {
+    const inp = document.getElementById(id);
+    inp.inputMode = k.hours ? 'decimal' : 'numeric';
+    inp.nextElementSibling.textContent = fzU(k.hours ? 'h' : 'km');
+    document.querySelector(`label[for="${id}"]`).textContent = tk(k.hours && hoursKey ? hoursKey : kmKey);
+  });
+  document.getElementById('fzvSvcKm').placeholder = k.hours ? '50' : fzImp() ? '12,000' : tk('vehicle.egKm');
   show('fzvHuWrap', !!k.hu);
   show('fzvTireWrap', !!k.tires);
   const mode = fzVal('fzvTireMode') || 'seasonal';
@@ -1743,17 +1775,20 @@ function fzSaveVehicle() {
   const firstReg = regVal.ym;
   if (regVal.invalid) return err(tk('vehicle.pleaseEnterFirstRegistration'));
   const num = (id, parser) => { const raw = fzVal(id); return raw ? parser(raw) : ''; };
-  const svcKm = num('fzvSvcKm', fzParseKm);
-  const svcOdo = num('fzvSvcOdo', fzParseKm);
-  const odoStart = num('fzvOdoStart', fzParseKm);
+  const use = raw => fzParseUse(d, raw);
+  const svcKm = num('fzvSvcKm', raw => Math.round(use(raw)));
+  const svcOdo = num('fzvSvcOdo', use);
+  const odoStart = num('fzvOdoStart', use);
   const buyPrice = num('fzvBuyPrice', parseEuro);
   const value = num('fzvValue', parseEuro);
   const tax = num('fzvTax', parseEuro);
   const tank = num('fzvTank', t => { const x = fzParseDec(t); return PINN_REGION.gallonFuel() && isFinite(x) ? PINN_REGION.fuelFrom(x) : x; });
   const battery = num('fzvBattery', fzParseDec);
-  for (const [x, label] of [[svcKm, tk('vehicle.serviceKm')], [svcOdo, tk('vehicle.odometerReadingService')], [odoStart, tk('vehicle.odometerPurchase')], [buyPrice, tk('home.purchasePrice')], [value, tk('depot.value')], [tax, tk('vehicle.vehicleTax')], [tank, tk('vehicle.tank')], [battery, tk('vehicle.battery')]]) {
+  for (const [x, label] of [[svcKm, tk(k.hours ? 'vehicle.orEvery' : 'vehicle.serviceKm')], [svcOdo, tk(k.hours ? 'vehicle.hours.atService' : 'vehicle.odometerReadingService')], [odoStart, tk(k.hours ? 'vehicle.hours.purchase' : 'vehicle.odometerPurchase')], [buyPrice, tk('home.purchasePrice')], [value, tk('depot.value')], [tax, tk('vehicle.vehicleTax')], [tank, tk('vehicle.tank')], [battery, tk('vehicle.battery')]]) {
     if (x !== '' && (!isFinite(x) || x < 0)) return err(tk('vehicle.enterValidNumber', { label }));
   }
+  // Other kind with the other unit: the stored readings stay as they are but now mean hours (or km)
+  if (existing && fzHours(existing) !== !!k.hours && fzOdoPoints(existing).length && !confirm(tk(k.hours ? 'vehicle.hours.toHours' : 'vehicle.hours.toKm'))) return;
   const taxDate = fzVal('fzvTaxDate');
   if (tax > 0 && !vtIsIso(taxDate)) return err(tk('vehicle.pleaseSpecifyWhenVehicle'));
   const sets = {};
@@ -1773,7 +1808,7 @@ function fzSaveVehicle() {
   const vehicle = {
     ...(existing || {}),
     id, kind: d.kind, name, make, model, icon: fzVal('fzvIcon'),
-    plate: k.bike ? '' : fzPlateText(fzVal('fzvPlate')).slice(0, 16),
+    plate: k.bike || k.noPlate ? '' : fzPlateText(fzVal('fzvPlate')).slice(0, 16),
     plateStyle: k.plate ? fzPlateStyleCode(fzVal('fzvPlateStyle')) : '',
     color: fzColor(d), drive: k.drives.length ? d.drive : '',
     tank: tank === '' ? '' : Math.round(tank * 10) / 10, battery: battery === '' ? '' : Math.round(battery * 10) / 10,
@@ -1901,7 +1936,7 @@ function fzOpenLogModal({ vehicleId = '', logId = '', type = '', fromDue = null 
 
     <div class="fz-grid2">
       ${fzIn('fzlDate', tk('fin.csv.date'), vtIsIso(l.date) ? l.date : today, { type: 'date' })}
-      ${fzIn('fzlOdo', tk('vehicle.odometerReading'), Number(l.odo) > 0 ? fzNum(fzD(l.odo)) : '', { mode: 'numeric', unit: 'km', ph: lastOdo ? tk('vehicle.lastOdoPh', { odo: fzNum(fzD(lastOdo)) }) : '' })}
+      ${fzUseIn(v, 'fzlOdo', Number(l.odo) > 0 ? fzUseInput(v, l.odo) : '', { ph: lastOdo ? tk('vehicle.lastOdoPh', { odo: fzUseInput(v, lastOdo) }) : '' })}
     </div>
     <div id="fzlMoney">
       <div class="fz-grid2">
@@ -2035,9 +2070,9 @@ function fzSaveLog() {
   const date = fzVal('fzlDate');
   if (!vtIsIso(date)) return err(tk('fin.err.needDate'));
   const odoRaw = fzVal('fzlOdo');
-  const odo = odoRaw ? fzParseKm(odoRaw) : 0;
-  if (odoRaw && (!isFinite(odo) || odo < 0 || odo > 3000000)) return err(tk('vehicle.pleaseEnterValidOdometer'));
-  if (t === 'km' && !odo) return err(tk('vehicle.pleaseEnterOdometerReading'));
+  const odo = odoRaw ? fzParseUse(v, odoRaw) : 0;
+  if (odoRaw && (!isFinite(odo) || odo < 0 || odo > 3000000)) return err(tk(fzHours(v) ? 'vehicle.hours.valid' : 'vehicle.pleaseEnterValidOdometer'));
+  if (t === 'km' && !odo) return err(tk(fzHours(v) ? 'vehicle.hours.enter' : 'vehicle.pleaseEnterOdometerReading'));
   const energy = t === 'refuel' || t === 'charge';
   const logFuel = t === 'charge' ? 'electricity' : (fzVal('fzlFuel') || 'petrol');
   // typed in gal / per gal where gallons are used – stored in litres
@@ -2053,7 +2088,7 @@ function fzSaveLog() {
     const before = pts.filter(p => p.date < date).map(p => p.odo);
     const after = pts.filter(p => p.date > date).map(p => p.odo);
     if ((before.length && odo < Math.max(...before)) || (after.length && odo > Math.min(...after))) {
-      if (!confirm(tk('vehicle.odometerReadingDoesntFit'))) return;
+      if (!confirm(tk(fzHours(v) ? 'vehicle.hours.doesntFit' : 'vehicle.odometerReadingDoesntFit'))) return;
     }
   }
   let huNext = '';
@@ -2273,7 +2308,7 @@ function fzNewContract(vid) {
   const v = fzVehicle(vid);
   if (!v) return;
   const k = fzKind(v.kind);
-  openContractModal({ preset: { name: (k.bike ? (tk('vehicle.bikeInsurance') + ' ') : k.id === 'escooter' ? (tk('family.insurance') + ' ') : (tk('vehicle.carInsurance') + ' ')) + fzName(v), category: 'insurance', vehicle: vid, finCat: 'insurance' } });
+  openContractModal({ preset: { name: (k.bike ? (tk('vehicle.bikeInsurance') + ' ') : k.id === 'escooter' || k.hours ? (tk('family.insurance') + ' ') : (tk('vehicle.carInsurance') + ' ')) + fzName(v), category: 'insurance', vehicle: vid, finCat: 'insurance' } });
 }
 /* ---------- Notice "Erledigt" (done) ----------
    Since 1.167.0 tyre change, HU and service open a short popup with only what that occasion needs (fzOpenQuickDone);
@@ -2333,7 +2368,7 @@ function fzOpenQuickDone(v, it) {
     ${it.act === 'vk' ? fzIn('fzqPlate', tk('qdone.vkPlate'), '', { ph: v.plate ? fzPlateText(v.plate) : tk('doc.optional'), max: 16 }) : ''}
     <div class="fz-grid2">
       ${fzIn('fzqDate', tk('fin.csv.date'), today, { type: 'date' })}
-      ${it.act === 'vk' ? '<div></div>' : fzIn('fzqOdo', tk('vehicle.odometerReading'), '', { mode: 'numeric', unit: 'km', ph: lastOdo ? tk('vehicle.lastOdoPh', { odo: fzNum(fzD(lastOdo)) }) : tk('doc.optional') })}
+      ${it.act === 'vk' ? '<div></div>' : fzUseIn(v, 'fzqOdo', '', { ph: lastOdo ? tk('vehicle.lastOdoPh', { odo: fzUseInput(v, lastOdo) }) : tk('doc.optional') })}
     </div>
     <div class="fz-grid2">
       ${fzIn('fzqAmount', tk('qdone.costOptional'), '', { mode: 'decimal', unit: curSym() })}
@@ -2373,8 +2408,8 @@ function fzSaveQuickDone(vid, it, st) {
   const date = fzVal('fzqDate');
   if (!vtIsIso(date)) return err(tk('fin.err.needDate'));
   const odoRaw = it.act === 'vk' ? '' : fzVal('fzqOdo');
-  const odo = odoRaw ? fzParseKm(odoRaw) : 0;
-  if (odoRaw && (!isFinite(odo) || odo < 0 || odo > 3000000)) return err(tk('vehicle.pleaseEnterValidOdometer'));
+  const odo = odoRaw ? fzParseUse(v, odoRaw) : 0;
+  if (odoRaw && (!isFinite(odo) || odo < 0 || odo > 3000000)) return err(tk(fzHours(v) ? 'vehicle.hours.valid' : 'vehicle.pleaseEnterValidOdometer'));
   const amountRaw = fzVal('fzqAmount');
   const amount = amountRaw ? parseEuro(amountRaw) : 0;
   if (amountRaw && (!isFinite(amount) || amount < 0 || amount > 1000000)) return err(tk('home.pleaseEnterValidAmount'));
@@ -2389,7 +2424,7 @@ function fzSaveQuickDone(vid, it, st) {
     const before = pts.filter(p => p.date < date).map(p => p.odo);
     const after = pts.filter(p => p.date > date).map(p => p.odo);
     if ((before.length && odo < Math.max(...before)) || (after.length && odo > Math.min(...after))) {
-      if (!confirm(tk('vehicle.odometerReadingDoesntFit'))) return;
+      if (!confirm(tk(fzHours(v) ? 'vehicle.hours.doesntFit' : 'vehicle.odometerReadingDoesntFit'))) return;
     }
   }
   const type = it.act === 'tires' ? 'tires' : it.act === 'hu' ? 'hu' : it.act === 'vk' ? 'other' : 'service';
@@ -2568,7 +2603,7 @@ function fzEnsurePage() {
       return fzVehicles().filter(Boolean).map(v => ({
         icon: fzIcon(v) || '🚗', title: fzName(v),
         sub: [tk('search.type.vehicle'), fzPlateText(v.plate), [v.make, v.model].filter(Boolean).join(' ')].filter(Boolean).join(' · ') || tk('search.openVehicle'),
-        hay: [fzName(v), fzPlateText(v.plate), v.make, v.model, v.vin, 'auto fahrzeug vehicle car'].join(' '),
+        hay: [fzName(v), fzPlateText(v.plate), v.make, v.model, v.vin, 'auto fahrzeug vehicle car', fzKind(v.kind).label].join(' '),
         run: () => fzOpenVehicle(v.id),
       }));
     },

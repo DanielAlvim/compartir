@@ -1,4 +1,4 @@
-/* pinn. – texts Português (Brasil) (pt), key based – pb_public/i18n/pt.i18n.js
+/* pinn. – texts Português (Portugal) (pt-PT), key based – pb_public/i18n/pt-PT.i18n.js
    One line per key, sorted. A text is a string or an object with plural forms (one, other).
    Placeholders {name} are filled by the app. "<key>#wg" = variant for a flat share.
    English (en) is the reference. How to add or change texts: .github/CONTRIBUTING.md → "Texts". */

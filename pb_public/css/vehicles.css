@@ -76,6 +76,7 @@ select.fz-in { font-size: 0.875rem; }
 .fz-grid3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 0.5rem; }
 .fz-field { margin-bottom: 0.75rem; min-width: 0; }
 .fz-check { display: flex; align-items: flex-start; gap: 8px; font-size: 0.875rem; cursor: pointer; user-select: none; margin-bottom: 0.6rem; }
+:is(.fz-grid2, .fz-grid3, .fz-check).hidden { display: none; }
 .fz-check input { width: 18px; height: 18px; margin-top: 1px; flex-shrink: 0; accent-color: var(--c-pine); }
 .fz-due-row { width: 100%; display: flex; align-items: center; gap: 10px; border-radius: 14px; padding: 9px 10px; text-align: left; background: rgba(255,255,255,0.7); }
 .fz-due-ic { flex-shrink: 0; width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; font-size: 18px; background: rgba(37,35,31,0.06); }

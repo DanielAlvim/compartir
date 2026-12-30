@@ -63,3 +63,4 @@ im selben Schritt das Add-on „Fahrzeuge“ anpassen (neue Add-on-Version, neue
 - 1.0.1 (pinn. 1.183.0): its styles that were still in the css of pinn. are now in the add-on – month/year field and car picture (css/vehicles.css). pinn. 1.183.0 and newer no longer have them and fetch this version by themselves (`minVersion` in `CARVED`).
 - 2.0.0 (pinn. 2.0.4): new ID `vehicles` (was `fahrzeuge`), English kinds, drives, log types, tires and inspection results, file names, page and links.
 - 2.0.1 (Compartir 2.3.0, which no longer has the page Documents): links to the page Documents, uploads and the takeover of older files are gone; existing receipts are still shown.
+- 2.0.1 also (Compartir 2.3.0): kinds `tractor` and `mower` – `odo` counts hours of use for them, the plate is optional.
