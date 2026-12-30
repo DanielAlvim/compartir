@@ -304,7 +304,11 @@ async function chatSetupNew(replace) {
     S.priv = priv; S.pub = id.pub; S.code = code; S.phase = 'code';
     S.plain.clear(); S.prev.clear(); S.rooms.clear();
     await chatLoadRoster();
-  } catch (err) { S.phase = 'error'; S.err = err.message; }
+  } catch (err) {
+    S.phase = 'error'; S.err = err.message;
+    // another device of the same person was faster: the key is there, so ask for the recovery code
+    if (!replace) try { await chatLoadRoster(); if (S.mineSrv && S.mineSrv.publicKey) S.phase = 'unlock'; } catch (e) { /* the first error stays */ }
+  }
   chatRender();
 }
 async function chatUnlock(codeText) {

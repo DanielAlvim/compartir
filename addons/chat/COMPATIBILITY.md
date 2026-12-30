@@ -7,6 +7,8 @@ pinn. 2.0.3 updates an installed 1.x on its own, also with automatic updates off
 (the encrypted messages stay readable – the room ID `familie` of the family chat is part of their encryption and keeps its name). It changes no file of pinn. If a pinn. change
 touches one of the points below, the add-on must be adapted in the same step (new add-on version, `check-addons.js --write`).
 
+Since 2.0.2: two devices of one person that open the chat for the first time at once - the slower one asks for the recovery code.
+
 ## Own files
 
 | File | Purpose |

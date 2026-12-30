@@ -176,8 +176,19 @@ function view(userId) {
     return t ? { zone: t.zone, until: t.until, isDefault: false } : { zone: "Europe/Berlin", until: 0, isDefault: true };
 }
 
-// Save the table of one profile (data: { zone, transitions, until }, former keys wechsel/bis of an older app as well); throws on an invalid table
+// Two people at the same moment: one after the other (a transaction has the only writing connection) and from the file, not from the
+// memory of this runtime - otherwise the later one removes the zone of the earlier one
 function setForUser(userId, data) {
+    let out = null, error = null;
+    $app.runInTransaction(() => {
+        cache.data = null;
+        try { out = saveForUser(userId, data); } catch (e) { error = e; }
+    });
+    if (error) throw error;
+    return out;
+}
+// Save the table of one profile (data: { zone, transitions, until }, former keys wechsel/bis of an older app as well); throws on an invalid table
+function saveForUser(userId, data) {
     const id = String(userId || "");
     if (!/^[A-Za-z0-9_-]{1,40}$/.test(id)) throw new Error(srvMsg("srv.unknownPerson"));
     const t = cleanTable(data);
