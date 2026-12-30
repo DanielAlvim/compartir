@@ -5495,7 +5495,7 @@
 
   /* ---------- Rendering ---------- */
   var CSS = '' +
-    '#setupScreen{z-index:405;background:var(--c-paper,#FFFBFB);color:#25231F;font-family:Inter,system-ui,-apple-system,sans-serif}' +
+    '#setupScreen{z-index:405;background:var(--c-paper,#FFFBFB);color:#25231F;font-family:IBM Plex Sans,system-ui,-apple-system,sans-serif}' +
     'html.dark #setupScreen{background:#16181a;color:#ECE9E4}' +
     '#setupScreen .pinn-auth-inner{padding-top:calc(env(safe-area-inset-top,0px) + 1.25rem)}' +
     '.ps-wrap{width:100%;max-width:560px}' +

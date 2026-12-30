@@ -1,4 +1,4 @@
-Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
+Copyright © 2017 IBM Corp. with Reserved Font Name "Plex"
 ﻿Copyright 2019 The Baloo 2 Project Authors (https://github.com/EkType/Baloo2)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

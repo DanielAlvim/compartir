@@ -3,7 +3,7 @@
    pinn-setup.sh). The styles are in css/winterlook.css.
    Contents:
    - Calendar: winter look from 1 December to 6 January, Christmas extras from 1 to 26 December (device time).
-   - Switch: personal design value seasonFx (on by default, see currentDesignValues in js/design.js) – applies on every
+   - Switch: personal design value seasonLook (off by default, see currentDesignValues in js/design.js) – applies on every
      device of the profile. Before sign-in (and on the family dashboard) the last state of the device is used.
    - Movement only now and then, to save battery: a short snow shower when pinn. is opened, after a longer break and
      when the logo is tapped; at Christmas Santa flies across the top every 10–18 minutes (every 4–6 on 24 December).
@@ -20,7 +20,7 @@
      Classes on <html>: pinn-nosnow, pinn-noland, pinn-nolights, pinn-nodeco. The preview always shows everything.
    The look only adds classes on <html> and one fixed layer – it never changes the layout (see css/winterlook.css). */
 
-var seasonFx = true;                 // personal switch
+var seasonFx = false;                // personal switch
 var SEASON_PARTS = ['snow', 'flurry', 'land', 'lights', 'deco', 'santa'];
 var SEASON_DEFAULT = { winter: '12-01|01-06', xmas: '12-01|12-26' };
 var seasonOff = {};                  // part -> true when switched off (since 1.147.0)
@@ -34,7 +34,7 @@ var seasonLayer = null;
 var seasonHiddenAt = 0;
 var seasonStarted = false;           // first snow shower after the start done?
 var seasonLastFlurry = 0;
-var SEASON_DEVICE_KEY = 'pinn.season';        // '1' | '0' – last state of the switch on this device
+var SEASON_DEVICE_KEY = 'pinn.seasonLook';    // '1' | '0' – last state of the switch on this device
 var SEASON_SANTA_KEY = 'pinn.season.santa';   // time of the last flight on this device
 var SEASON_PARTS_KEY = 'pinn.season.parts';   // { off, winter, xmas } – last state of the season settings on this device
 var SEASON_FLURRY_MS = 32000;                 // length of a snow shower
@@ -578,7 +578,7 @@ function seasonStoreDevice() {
 
 // Takes the switches from the personal design (called by applyPersonalDesign in js/design.js)
 function seasonLoad(w) {
-  seasonFx = !(w && w.seasonFx === false);
+  seasonFx = !!(w && w.seasonLook === true);   // off by default; the former value seasonFx (on for everybody) is not read any more
   seasonReadParts(w && w.seasonOff, w && w.seasonWinter, w && w.seasonXmas);
   seasonStoreDevice();
   seasonApply();
@@ -587,7 +587,7 @@ function seasonLoad(w) {
 
 // Values for the personal design (js/design.js → currentDesignValues)
 function seasonDesignValues() {
-  return { seasonFx: seasonFx, seasonOff: seasonOffText(), seasonWinter: seasonRange.winter, seasonXmas: seasonRange.xmas };
+  return { seasonLook: seasonFx, seasonOff: seasonOffText(), seasonWinter: seasonRange.winter, seasonXmas: seasonRange.xmas };
 }
 
 function seasonSyncInputs() {
@@ -708,7 +708,7 @@ function seasonLogoTap() {
 }
 
 (function seasonInit() {
-  try { seasonFx = localStorage.getItem(SEASON_DEVICE_KEY) !== '0'; } catch (e) { seasonFx = true; }
+  try { seasonFx = localStorage.getItem(SEASON_DEVICE_KEY) === '1'; } catch (e) { seasonFx = false; }
   try {
     var dev = JSON.parse(localStorage.getItem(SEASON_PARTS_KEY) || 'null') || {};
     seasonReadParts(dev.off, dev.winter, dev.xmas);

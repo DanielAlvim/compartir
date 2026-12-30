@@ -13,10 +13,10 @@
   --c-paper: #FFFBFB;
   --c-pine: #006F6E;
   --c-mustard: #BF5517;
-  /* Since 1.186.0 the app has no serif font any more: headings and numbers use Inter (semibold). Old rules of add-ons that ask for
-     var(--font-serif) get Inter as well. Do not bring a serif font back unless it is asked for explicitly. */
-  --font-serif: 'Inter', system-ui, sans-serif;
-  --font-head: 'Inter', system-ui, sans-serif;
+  /* Since 1.186.0 the app has no serif font any more: headings and numbers use IBM Plex Sans (semibold). Old rules of add-ons that ask for
+     var(--font-serif) get it as well. Do not bring a serif font back unless it is asked for explicitly. */
+  --font-serif: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-head: 'IBM Plex Sans', system-ui, sans-serif;
 }
 /* Readable secondary text: the light greys of the utilities had a contrast of about 2.4 on white, now at least 4.5. No more specific
    than the utilities themselves (:where), so every active or coloured state still wins; the dark mode has its own greys below. */
@@ -113,7 +113,7 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
   outline-offset: 2px;
 }
 
-textarea { font-family: 'Inter', sans-serif; }
+textarea { font-family: 'IBM Plex Sans', sans-serif; }
 
 /* Shopping input: text field and plus button look like ONE element. That is why the focus ring
    sits on the shared wrapper instead of on the text field alone. */
@@ -341,7 +341,7 @@ html.dark .hamburger-bar { background-color: #EDEAE2 !important; } /* FIX: menu 
 
 /* ---------- Design (formerly the "Minimal" theme, now the only, fixed design) ---------- */
 body { background: var(--c-paper); }
-.font-serif { font-family: 'Inter', system-ui, sans-serif !important; font-weight: 600; }
+.font-serif { font-family: 'IBM Plex Sans', system-ui, sans-serif !important; font-weight: 600; }
 .recipe-card,
 section,
 header,

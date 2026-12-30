@@ -72,7 +72,7 @@ function applyPersonalDesign() {
   document.documentElement.classList.toggle('dark', typeof w.darkMode === 'boolean' ? w.darkMode : fd.darkMode);
   // Automatic dark mode (js/autodark.js) overrides the fixed state while it is switched on
   if (typeof darkAutoLoad === 'function') darkAutoLoad(w);
-  // Winter & Christmas look (js/winterlook.js), on unless switched off in the profile
+  // Winter & Christmas look (js/winterlook.js), only if switched on in the profile
   if (typeof seasonLoad === 'function') seasonLoad(w);
   applyOverviewPrefs(w);
   if (typeof nbApplyPrefs === 'function') nbApplyPrefs(w); // menu bar at the bottom (js/menubar.js, since 1.181.0)
@@ -121,8 +121,6 @@ function currentDesignValues() {
     darkAuto: typeof darkAuto === 'string' ? darkAuto : 'off',
     darkFrom: typeof darkFrom === 'string' ? darkFrom : '20:00',
     darkTo: typeof darkTo === 'string' ? darkTo : '07:00',
-    // Winter & Christmas look in December/January (js/winterlook.js)
-    seasonFx: typeof seasonFx === 'boolean' ? seasonFx : true,
     // Seasons (since 1.147.0): parts switched off and the periods of winter and Christmas
     ...(typeof seasonDesignValues === 'function' ? seasonDesignValues() : {}),
     colorPaper: themeColors.paper, colorPine: themeColors.pine, colorMustard: themeColors.mustard,

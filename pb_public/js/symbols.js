@@ -602,7 +602,7 @@ var SYM_MAP = {
   var size = sym.length === 1 ? 11 : sym.length === 2 ? 8.4 : sym.length === 3 ? 6.6 : 5.4;
   var esc = sym.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   WX_ICON_PATHS.coin = '<circle cx="12" cy="12" r="9"/><text x="12" y="12.4" text-anchor="middle" dominant-baseline="central" fill="currentColor"'
-    + ' stroke="none" font-size="' + size + '" font-weight="600" font-family="Inter, system-ui, sans-serif">' + esc + '</text>';
+    + ' stroke="none" font-size="' + size + '" font-weight="600" font-family="IBM Plex Sans, system-ui, sans-serif">' + esc + '</text>';
 })();
 
 // Places where emoji must stay emoji: user content, pickers, avatars, form fields

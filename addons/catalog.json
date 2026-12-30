@@ -217,7 +217,7 @@
         "fi": "Perheen chat päästä päähän -salauksella: ryhmät, kuvat ja videot, ääniviestit, sijainnit, kyselyt ja ”keskustele chatissa”.",
         "hu": "Végpontok közötti titkosítású családi csevegés: csoportok, fotók és videók, hangüzenetek, helyek, szavazások és „beszéljük meg a csevegésben”."
       },
-      "sha256": "b835ef4f4df742c2df369e7edcf81ff05925257490c6f8b5019d904f0d9e6197"
+      "sha256": "1c57ef3c0043c75a2ef34ca085f969ffcfe38b603cde6ecada017b94d3a109bc"
     },
     {
       "id": "health",
@@ -654,7 +654,7 @@
         "fi": "Lemmikkiprofiilit ruokinnalla, ulkoilulla, rokotuksilla ja hoidolla, päiväkirjalla, vuorolistalla, painolla, ruoka-automaatilla, hoitajan lapulla ja kadonnut-julisteella – push-muistutuksin.",
         "hu": "Kisállatprofilok etetéssel, sétával, oltásokkal és gondozással, naplóval, beosztással, testsúllyal, etetőautomatával, gondozói cetlivel és eltűnési plakáttal – push-emlékeztetőkkel."
       },
-      "sha256": "12a208dde27dfe401a73703de50e1c64fdc9e46fa80b408cdc2f65f5e7f736de",
+      "sha256": "54676875a50bbcd565857f41c8ed165f9414abb4a51ff5514ddabb4485806dff",
       "former": "haustiere"
     },
     {

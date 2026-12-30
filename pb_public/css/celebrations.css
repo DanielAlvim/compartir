@@ -40,7 +40,7 @@ html.dark .hh-rotate { background: rgba(255,255,255,.05); }
   position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 445; display: grid; place-items: center; padding: 1.5rem;
   padding-top: calc(env(safe-area-inset-top, 0px) + 1.5rem); padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 1.5rem);
   background: linear-gradient(180deg, #A9E0FF 0%, #D6F3FF 60%, #FFF4C2 100%);
-  font-family: 'Baloo 2', 'Inter', system-ui, sans-serif; color: #2B2340; text-align: center;
+  font-family: 'Baloo 2', 'IBM Plex Sans', system-ui, sans-serif; color: #2B2340; text-align: center;
 }
 .kid-gate-box { max-width: 420px; }
 .kid-gate-icon { font-size: 84px; line-height: 1.1; display: inline-block; animation: kidBob 3.2s ease-in-out infinite; }

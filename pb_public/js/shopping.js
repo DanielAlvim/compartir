@@ -634,7 +634,7 @@ function shoppingListLogoHtml(list, size = 44) {
   const domain = shoppingDomainFor(list);
   const fallback = (store && store.emoji && !domain)
     ? `<div style="${box}background:#fff;border:1px solid rgba(37,35,31,0.1);"><span style="font-size:${Math.round(size * 0.5)}px;line-height:1;color:#006F6E;">${store.emoji}</span>`
-    : `<div style="${box}background:${color};"><span style="color:#fff;font-weight:700;font-family:Inter,system-ui,sans-serif;font-size:${Math.round(size * 0.36)}px;line-height:1;">${escapeHtml(shoppingListInitials(list.name))}</span>`;
+    : `<div style="${box}background:${color};"><span style="color:#fff;font-weight:700;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:${Math.round(size * 0.36)}px;line-height:1;">${escapeHtml(shoppingListInitials(list.name))}</span>`;
   let img = '';
   const imgStyle = `position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:${Math.round(size * 0.1)}px;box-sizing:border-box;`;
   if (list.logo) {
