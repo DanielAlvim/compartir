@@ -141,7 +141,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys("pt-PT", {
   "loc.editShop": "Editar loja",
   "loc.endsImMyWay": "Encerra o “Estou a caminho” na chegada.",
   "loc.enterInternetConnectionsAddress": "Indique como servidor o endereço da sua ligação de internet (por exemplo, o seu endereço MyFRITZ!) – geralmente por comando SMS, conforme o manual do rastreador.",
-  "loc.enterShopAddressesUnder": "Informa os endereços das lojas em Listas → Editar lista de compras – se uma loja existir mais de uma vez, também várias filiais. Se alguém ficar lá um tempo, a ida às compras planeada é marcada.",
+  "loc.enterShopAddressesUnder": "Informa os endereços das lojas em Compras → Editar lista de compras – se uma loja existir mais de uma vez, também várias filiais. Se alguém ficar lá um tempo, a ida às compras planeada é marcada.",
   "loc.err.deviceExists": "Esta pessoa já tem um dispositivo desse tipo.",
   "loc.err.homeFixed": "“Casa” vem de Definições → Casa e não pode ser eliminado aqui. Pode desativar as notificações aqui.",
   "loc.err.idChars": "O ID do dispositivo só pode conter letras, números e . _ : - (3–64 caracteres).",

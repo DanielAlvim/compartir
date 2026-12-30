@@ -94,7 +94,6 @@ function resumeApplyRecipeScroll(detail, pos) {
 function resumeSnapshot() {
   if (typeof currentView !== 'string' || !currentView) return null;
   const s = { t: Date.now(), view: currentView };
-  try { s.mobileTab = mobileOverviewTab; } catch (e) { /* not loaded */ }
   try {
     const detail = document.getElementById('recipeDetailView');
     const open = detail && !detail.classList.contains('hidden') && recipeDetailCurrent &&
@@ -181,8 +180,6 @@ function resumeRestore() {
     if (!isViewAllowed(view)) return false;
   } catch (e) { return false; }
   // details first: the page reads them while it is built (each page checks them itself)
-  const mobileTab = ({ kalender: 'calendar', rezepte: 'recipes', aufgaben: 'tasks' })[s.mobileTab] || s.mobileTab; // until 2.0.0 German
-  try { if (['calendar', 'recipes', 'tasks'].includes(mobileTab)) mobileOverviewTab = mobileTab; } catch (e) { /* ignore */ }
   try {
     if (view === 'lists' && s.lists) {
       const tab = PINN_VOCAB.value('listType', String(s.lists.tab || '')); // "leihe" until 2.0.2
@@ -199,7 +196,6 @@ function resumeRestore() {
   resumeAddonState = { view, data: s.addon || (view === 'vehicles' ? s.vehicles : null) || oldHouse || null };
   const changed = view !== 'overview';
   if (changed) setView(view);
-  else { try { applyMobileOverviewTab(); } catch (e) { /* ignore */ } }
   if (s.recipe && (view === 'recipes' || view === 'overview')) {
     resumeOpenRecipe(s.recipe).catch(() => { /* recipe gone */ });
     return true;

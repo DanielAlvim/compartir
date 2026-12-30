@@ -71,20 +71,6 @@ function openDashboardKidPageIfNeeded() {
   openKidsOnlyPageIfNeeded();
 }
 // guests: hide finances, settings and the menus chosen by the admin
-// Only show separators between visible groups of the side menu (also called by js/extensions.js when the menu entry of an add-on
-// comes or goes – since 1.179.0 Home is an add-on, so the last group can be empty until it registered)
-function navUpdateDividers() {
-  const items = [...document.querySelectorAll('#sidebarScroll > .nav-item, #sidebarScroll > .nav-divider')];
-  let seenVisible = false;
-  items.forEach((el, i) => {
-    if (!el.classList.contains('nav-divider')) {
-      if (!el.classList.contains('hidden')) seenVisible = true;
-      return;
-    }
-    const laterVisible = items.slice(i + 1).some(x => !x.classList.contains('nav-divider') && !x.classList.contains('hidden'));
-    el.classList.toggle('hidden', !(seenVisible && laterVisible));
-  });
-}
 function applyRoleRestrictions() {
   document.body.classList.toggle('child-lock', childLockActive());
   // child lock on/off or family members reloaded: filter the tasks again
@@ -94,15 +80,11 @@ function applyRoleRestrictions() {
       renderTasks();
     }
   } catch (e) { /* tasks not ready yet */ }
-  document.querySelectorAll('#sidebar .nav-item').forEach(b => b.classList.toggle('hidden', !isViewAllowed(b.dataset.view)));
-  navUpdateDividers();
-  if (typeof nbRefresh === 'function') nbRefresh(); // menu bar at the bottom follows the menus of the side menu (js/menubar.js, since 1.181.0)
+  document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('hidden', !isViewAllowed(b.dataset.view)));
+  menuRefresh();
   // kids' page only switched on meanwhile (e.g. by an admin on another device): show the kids' page
   try { if (familyRecordId) openKidsOnlyPageIfNeeded(); updateKidPageCloseButton(); } catch (e) { /* kids' page not ready yet */ }
   if (typeof currentView !== 'undefined' && currentView && familyRecordId && !isViewAllowed(currentView)) setView(firstAllowedView());
-  // overview open and the admin just showed or hid the calendar for guests: rebuild it
-  else if (typeof currentView !== 'undefined' && currentView === 'overview' && familyRecordId &&
-           lastOverviewCalendarHidden !== null && lastOverviewCalendarHidden !== isCalendarHiddenForGuest()) setView('overview');
 }
 // admins: choose which menus guests see
 function renderGuestMenuSettings() {

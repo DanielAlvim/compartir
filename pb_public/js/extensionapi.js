@@ -16,11 +16,9 @@
    changing it never changes the data of pinn.
 
    What else this file brings (interface version 12):
-     register({ navButtons: [{ id, icon, label(), run(), badge(), available(), kids }] })   own buttons for the menu bar at the
-                  bottom and its grid "More" (js/menubar.js) – not a page, an action (e.g. a quick window)
-     pinnAddon.badge(addonId, value)      number or dot at the menu entry of the page of the add-on (side menu and menu bar):
+     pinnAddon.badge(addonId, value)      number or dot at the menu entry of the page of the add-on on the Menu:
                   value = number, short text (max. 4 characters), true (= dot) or '' / 0 / false (= none)
-     pinnAddon.refreshNav()               draw the menu bar again (e.g. after the badge() of a button changed)
+     pinnAddon.refreshNav()               draw the Menu again
      errors of add-ons                    every guarded call into an add-on and every uncaught error from a file of an add-on
                   ends up in the error log of the app (Settings → System → Error log, area "Add-ons"), at most once per
                   message and session
@@ -112,44 +110,12 @@ function paEmit(name, payload) {
   }), 0);
 }
 
-/* ---------- own buttons in the menu bar (js/menubar.js) ---------- */
-// Id of a button in the stored list of the menu bar: "b_<add-on>_<button>"
-function paNavButtonId(aid, bid) { return 'b_' + aid + '_' + bid; }
-function paNavButtons() {
-  const out = [];
-  Object.keys(paDefs).forEach(aid => {
-    const def = paDefs[aid];
-    if (!Array.isArray(def.navButtons) || !paEntry(aid)) return;
-    def.navButtons.slice(0, 6).forEach(b => {
-      if (!b || !/^[a-z][a-z0-9]{0,20}$/.test(String(b.id || '')) || typeof b.run !== 'function') return;
-      if (b.kids === false && paSafe(() => childLockActive(), false)) return;
-      if (typeof b.available === 'function' && !paSafe(() => !!b.available(), false, aid, 'navButtons.available')) return;
-      out.push({
-        id: paNavButtonId(aid, b.id), addon: aid, btn: true,
-        icon: String(b.icon || (paViewOf(aid) || {}).icon || paEntry(aid).icon || '🧩'),
-        get label() { return paSafe(() => String(b.label()), paName(aid), aid, 'navButtons.label'); },
-        run: b.run, badge: typeof b.badge === 'function' ? b.badge : null,
-      });
-    });
-  });
-  return out;
-}
-function paNavButton(id) { return paNavButtons().find(b => b.id === id) || null; }
-function paNavButtonRun(id) {
-  const b = paNavButton(id);
-  if (b) paSafe(() => b.run(), undefined, b.addon, 'navButtons.run');
-}
 function paBadgeText(v) {
   if (v === true) return '•';
   if (typeof v === 'number') return v > 0 ? (v > 99 ? '99+' : String(Math.floor(v))) : '';
   if (typeof v === 'string') return v.trim().slice(0, 4);
   return '';
 }
-function paNavButtonBadge(id) {
-  const b = paNavButton(id);
-  return b && b.badge ? paBadgeText(paSafe(() => b.badge(), '', b.addon, 'navButtons.badge')) : '';
-}
-
 /* ---------- number or dot at the menu entry of an add-on page ---------- */
 function paSetBadge(aid, value) {
   if (!/^[a-z][a-z0-9]{1,23}$/.test(String(aid || ''))) return false;
@@ -157,11 +123,11 @@ function paSetBadge(aid, value) {
   paBadges[aid] = value;
   return paApplyBadge(aid);
 }
-// Called after the menu entry was put into the side menu (paMountNav) – the value survives switching it off and on
+// Called after the menu entry was put into the Menu (paMountNav) – the value survives switching it off and on
 function paApplyBadge(aid) {
   const v = paViewOf(aid);
   if (!v) return false;
-  const btn = document.querySelector('#sidebarScroll > .nav-item[data-view="' + v.id + '"]');
+  const btn = document.querySelector('#menuGrid > .nav-item[data-view="' + v.id + '"]');
   if (!btn) return false;
   let el = btn.querySelector('.pa-nav-badge');
   const text = paBadgeText(paBadges[aid]);
@@ -300,7 +266,7 @@ function paApiFor(id) {
     },
     nav: {
       badge: (value) => paSetBadge(id, value),
-      refresh: () => paSafe(() => nbRefresh()),
+      refresh: () => paSafe(() => menuRefresh()),
     },
     server: {
       get: (path) => serverCall('GET', path),
@@ -399,7 +365,7 @@ Object.assign(window.pinnAddon, {
   version: PA_API_VERSION,
   api: paApiFor,
   badge: paSetBadge,
-  refreshNav: () => paSafe(() => nbRefresh()),
+  refreshNav: () => paSafe(() => menuRefresh()),
   permissions: Object.freeze(PA_PERMS.slice()),
   events: Object.freeze(Object.keys(PA_EVENTS)),
 });

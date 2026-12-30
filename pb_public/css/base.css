@@ -225,7 +225,6 @@ input[type="date"], input[type="time"], input[type="datetime-local"], input[type
   color: #fff;
 }
 
-.hamburger-bar { background-color: #25231F; }
 
 /* Disable text selection in the calendar - otherwise a long press on an event on the iPad
    first starts the native text selection instead of opening the detail popover. */
@@ -337,7 +336,6 @@ html.dark .text-ink\/50, html.dark .text-ink\/60, html.dark .text-ink\/70, html.
 }
 html.dark .bg-ink\/5 { background-color: rgba(255,255,255,0.08) !important; }
 html.dark ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.18); }
-html.dark .hamburger-bar { background-color: #EDEAE2 !important; } /* FIX: menu icon was invisible in dark mode */
 
 /* ---------- Design (formerly the "Minimal" theme, now the only, fixed design) ---------- */
 body { background: var(--c-paper); }

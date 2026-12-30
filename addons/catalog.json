@@ -112,8 +112,8 @@
     },
     {
       "id": "board",
-      "version": "2.0.0",
-      "tag": "addon-board-2.0.0",
+      "version": "2.0.1",
+      "tag": "addon-board-2.0.1",
       "minCore": "2.0.4",
       "icon": "📌",
       "name": {
@@ -122,8 +122,8 @@
         "fr": "Tableau",
         "es": "Tablón",
         "it": "Bacheca",
-        "pt": "Mural",
-        "pt-PT": "Mural",
+        "pt": "Lembretes",
+        "pt-PT": "Lembretes",
         "zh": "留言板",
         "ja": "掲示板",
         "ko": "게시판",
@@ -162,7 +162,7 @@
         "fi": "Lappuja, listoja, kuvia, kyselyjä, kiitoslappuja ja laskureita koko perheelle – muistutuksin, arkistolla ja yleiskatsauksen ruudulla.",
         "hu": "Cetlik, listák, fotók, szavazások, köszönőcetlik és visszaszámlálók az egész családnak – emlékeztetőkkel, archívummal és csempével az áttekintésben."
       },
-      "sha256": "8ebca726016a3e2a3a0398f68fc798ffdbc50903497a1f6e53a0733a7794a2b3",
+      "sha256": "d4068246bf54f26a5491c7f4318938eb5742233fb158eba6a34fc0613a8ec4ec",
       "former": "pinnwand"
     },
     {
@@ -217,7 +217,7 @@
         "fi": "Perheen chat päästä päähän -salauksella: ryhmät, kuvat ja videot, ääniviestit, sijainnit, kyselyt ja ”keskustele chatissa”.",
         "hu": "Végpontok közötti titkosítású családi csevegés: csoportok, fotók és videók, hangüzenetek, helyek, szavazások és „beszéljük meg a csevegésben”."
       },
-      "sha256": "1c57ef3c0043c75a2ef34ca085f969ffcfe38b603cde6ecada017b94d3a109bc"
+      "sha256": "ba0b71da9ca31ad8ef7735c0ce6b76a1d1374c302cebfd26978255f7a679a1cb"
     },
     {
       "id": "health",
@@ -326,7 +326,7 @@
         "fi": "Asunto tai talo – vuokralla, omistuksessa tai vuokrattuna: viat, kulut ja remontit, mittarilukemat ennusteineen, huoltosuunnitelma, puutarha ja kasvit ja avaimet.",
         "hu": "Lakás vagy ház – bérelt, saját vagy kiadott: hibák, költségek és felújítás, mérőállások előrejelzéssel, karbantartási terv, kert és növények és kulcsok."
       },
-      "sha256": "4bb55e064b6ac3808f2e10191f1e408aea9d49cdb5dfb66381757fa0da724d14",
+      "sha256": "2e0231599360822dd4ba770cc9eb879bfe7a1c63d478ba2322d749930465031e",
       "former": "zuhause"
     },
     {
@@ -549,8 +549,8 @@
     },
     {
       "id": "location",
-      "version": "2.0.0",
-      "tag": "addon-location-2.0.0",
+      "version": "2.0.1",
+      "tag": "addon-location-2.0.1",
       "minCore": "2.0.4",
       "icon": "📍",
       "name": {
@@ -599,7 +599,7 @@
         "fi": "Perhekartta reaaliaikaisilla sijainneilla, paikat push-ilmoituksella saapuessa ja lähtiessä, ”Olen matkalla kotiin”, ”Missä olet?”, kaupat osoitteineen ja GPS-paikantimet – SOS jää pinn.iin.",
         "hu": "Családi térkép élő helyzettel, helyek push-értesítéssel érkezéskor és távozáskor, „Úton vagyok haza”, „Hol vagy?”, címmel ellátott boltok és GPS-nyomkövetők – az SOS a Compartir-ben marad."
       },
-      "sha256": "2a6136a8304ef64ad9fb832189ec8e31e7275b2beca4fa5a783cd5eb586fdb51",
+      "sha256": "d768ebaada942ab3c3f776f6d4cd61eae1d0b04c5a7f28b2eba752162877d9df",
       "former": "ortung"
     },
     {
@@ -989,8 +989,8 @@
     },
     {
       "id": "voice",
-      "version": "2.0.1",
-      "tag": "addon-voice-2.0.1",
+      "version": "2.0.2",
+      "tag": "addon-voice-2.0.2",
       "minCore": "2.0.3",
       "icon": "🎙️",
       "name": {
@@ -1039,7 +1039,7 @@
         "fi": "Siri- ja Android-pikakomennot (”maito ostoslistalle”), widgetit iPhonelle ja Androidille sekä Apple Watch – henkilökohtaisen linkin kautta.",
         "hu": "Siri- és Android-parancsok („tej a bevásárlólistára”), widgetek iPhone-ra és Androidra, valamint Apple Watch – személyes linken keresztül."
       },
-      "sha256": "d10ee2f0bacc3dbc395ecc116bac4f6ea1d99ba91d33419eea6960fea1938a50",
+      "sha256": "b33a62aded33f27365fe9bdf6667b2757944d3470d2c8034d3de997bf0e3edf2",
       "former": "sprache"
     },
     {

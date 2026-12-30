@@ -21,9 +21,6 @@
 .ov-weather-stale { font-size: 0.7rem; opacity: 0.72; margin-top: 0.5rem; }
 .ov-weather-sun { font-size: 0.7rem; opacity: 0.72; margin-top: 0.45rem; }
 /* Header weather (iPad & computer, 1.61): today, tomorrow, the day after next to date and time – tap opens the weather view */
-#headerWeather:not(.hidden) { display: flex; align-items: stretch; gap: 0.3rem; background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-#headerWeather:active .hw-day { transform: scale(0.97); }
-body.mobile-mode #headerWeather { display: none !important; }
 .hw-day {
   width: 4rem; min-width: 0; border-radius: 10px; padding: 0.2rem 0.2rem 0.22rem; text-align: center;
   display: flex; flex-direction: column; align-items: center; justify-content: center;

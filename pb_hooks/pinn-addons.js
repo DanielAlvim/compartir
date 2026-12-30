@@ -75,12 +75,12 @@ const LANGS = ["de", "en", "fr", "es", "it", "pt", "pt-PT", "zh", "ja", "ko", "r
 // Since 2.0.2 the entries carry the English ID of the add-on (former: its ID until 2.0.2); "collections" names the collections in
 // both spellings (the add-on renames them when it is updated to its English version).
 const CARVED = [
-    { id: "board", former: "pinnwand", since: "1.172.0", files: ["pb_public/js/pinnwand.js", "pb_public/css/pinnwand.css", "pb_hooks/pinnwand.pb.js", "pb_hooks/pinn-pinnwand.js"],
+    { id: "board", former: "pinnwand", since: "1.172.0", minVersion: "2.0.1", files: ["pb_public/js/pinnwand.js", "pb_public/css/pinnwand.css", "pb_hooks/pinnwand.pb.js", "pb_hooks/pinn-pinnwand.js"],
         collections: ["board_images", "pinnwand_bilder"] },
     { id: "chat", since: "1.172.0", minVersion: "2.0.2", files: ["pb_public/js/chat.js", "pb_public/js/chatmedien.js", "pb_public/js/chatstimme.js", "pb_public/js/chatextras.js",
         "pb_public/js/chatgruppen.js", "pb_public/css/chat.css", "pb_hooks/chat.pb.js", "pb_hooks/pinn-chat.js"], collections: [] },
     { id: "review", former: "rueckblick", since: "1.172.0", files: [], collections: [] },
-    { id: "voice", former: "sprache", since: "1.172.0", files: ["pb_public/js/sprachsteuerung.js", "pb_hooks/sprache.pb.js", "pb_hooks/pinn-sprache.js"],
+    { id: "voice", former: "sprache", since: "1.172.0", minVersion: "2.0.2", files: ["pb_public/js/sprachsteuerung.js", "pb_hooks/sprache.pb.js", "pb_hooks/pinn-sprache.js"],
         collections: ["voice_access", "sprache_zugaenge"] },
     // since 1.173.0: School & daycare (was part of js/familie.js) and Pets (js/familie.js + two hooks)
     { id: "school", former: "schule", since: "1.173.0", minVersion: "2.0.0", files: [], collections: [] },
@@ -89,7 +89,7 @@ const CARVED = [
     { id: "vehicles", former: "fahrzeuge", since: "1.174.0", minVersion: "2.0.1", files: ["pb_public/js/fahrzeuge.js", "pb_public/js/kennzeichen.js"], collections: [] },
     // since 1.175.0: Location (js/familie.js, js/hinweise.js, js/wobistdu.js and four hooks; the SOS, the map tiles and the address
     // search stay in the core: pinn-sos.js, pinn-map.js)
-    { id: "location", former: "ortung", since: "1.175.0", minVersion: "2.0.0", files: ["pb_public/js/wobistdu.js", "pb_hooks/ortung.pb.js", "pb_hooks/pinn-ortung.js",
+    { id: "location", former: "ortung", since: "1.175.0", minVersion: "2.0.1", files: ["pb_public/js/wobistdu.js", "pb_hooks/ortung.pb.js", "pb_hooks/pinn-ortung.js",
         "pb_hooks/wobistdu.pb.js", "pb_hooks/pinn-wobistdu.js"], collections: ["locations", "ortung"] },
     // since 1.176.0: Lending and Date polls (one script and two hooks each; the data stays in the family data of pinn.)
     { id: "lending", former: "ausleihe", since: "1.176.0", files: ["pb_public/js/ausleihe.js", "pb_hooks/ausleihe.pb.js", "pb_hooks/pinn-ausleihe.js"], collections: [] },

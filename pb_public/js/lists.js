@@ -2181,7 +2181,6 @@ function gsSyncLayout() {
 /* ---------- Open / close ---------- */
 function openGlobalSearch() {
   if (!familyRecordId) return;
-  if (typeof setSidebar === 'function') setSidebar(false);
   const wrap = document.getElementById('globalSearch');
   const input = document.getElementById('globalSearchInput');
   gsOpen = true;

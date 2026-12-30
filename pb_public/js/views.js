@@ -2,7 +2,7 @@
    Part of the app code that used to be a single block in index.html. Classic script, no build step:
    it is loaded right after the inline script of index.html and before the other files in js/
    (the load order is listed at the bottom of index.html and in pinn-setup.sh).
-   Contents: side menu (setSidebar, closing on taps outside the open menu without triggering the page behind it),
+   Contents: switching the pages (setView),
    switching pages (setView – locked menus for guests, overview tiles, default list/calendar view, tasks | household),
    responsive mode (MOBILE_BREAKPOINT, isMobile, isPortraitOrientation, mobile overview tabs, updateResponsiveMode
    on resize/rotation) and swipe navigation in the calendar (attachSwipeNavigation).
@@ -12,109 +12,6 @@
 /* ==========================================================
    Views & sidebar
    ========================================================== */
-function setSidebar(open) {
-  sidebarOpen = open;
-  const sidebar = document.getElementById('sidebar');
-  sidebar.classList.toggle('w-64', open);
-  sidebar.classList.toggle('w-0', !open);
-  // An open menu locks the page behind it completely (see CSS "body.sidebar-open")
-  document.body.classList.toggle('sidebar-open', open);
-  if (open) {
-    const active = document.activeElement;
-    if (active && active !== document.body && !sidebar.contains(active)) active.blur(); // Close the keyboard/focus of the page
-  }
-  const shell = document.getElementById('appShell');
-  if (shell) { if (open) shell.setAttribute('inert', ''); else shell.removeAttribute('inert'); }
-}
-document.getElementById('menuToggle').addEventListener('click', () => setSidebar(!sidebarOpen));
-// Icons of the menu entries (the same as in the menu bar at the bottom, add-ons included), who is signed in, and the door in the header.
-// Called by nbRefresh (js/menubar.js) whenever menus or rights change and by renderAccountAvatar (js/account.js).
-function navDecorate() {
-  document.querySelectorAll('#sidebarScroll > .nav-item').forEach(btn => {
-    const icon = nbIcon(nbTab(btn.dataset.view) || {});
-    let el = btn.querySelector('.nav-ico');
-    if (!el) {
-      el = document.createElement('span');
-      el.className = 'nav-ico';
-      el.setAttribute('aria-hidden', 'true');
-      el.setAttribute('data-keep-emoji', '');
-      btn.prepend(el);
-    }
-    if (el.dataset.icon !== icon) { el.dataset.icon = icon; el.innerHTML = nbIconHtml(icon); }
-  });
-  const u = currentUser(), m = currentMember(), name = (m && m.name) || (u && u.username) || '';
-  document.getElementById('navMeAvatar').innerHTML = memberAvatarInnerHTML(m || { name });
-  document.getElementById('navMeName').textContent = name;
-  const fam = document.querySelector('.nt-famname');
-  document.getElementById('navMeFamily').textContent = fam ? fam.textContent.trim().replace(/\s+/g, ' ') : '';
-  document.getElementById('homeDoorBtn').classList.toggle('hidden', !isViewAllowed('overview'));
-}
-// The door opens at once, then the overview comes
-document.getElementById('homeDoorBtn').addEventListener('click', (e) => {
-  const door = e.currentTarget;
-  door.classList.add('is-open');
-  setTimeout(() => { setView('overview'); setTimeout(() => door.classList.remove('is-open'), 350); }, 250);
-});
-
-// Menu open: every tap outside the menu only closes the menu - the page behind it
-// (incl. buttons, links, input fields, tab bar) does not react to it.
-// It closes on release (touchend/pointerup), because iOS sends no "click" after a blocked
-// touchstart. The click that may still follow is swallowed,
-// so that it does not trigger a button on the (then free again) page.
-let sidebarSwallowClickUntil = 0;
-function isOutsideSidebarOnPage(target) {
-  const sidebar = document.getElementById('sidebar');
-  if (sidebar.contains(target)) return false;
-  // Open dialogs/overlays outside the page (e.g. search, PIN) stay usable
-  const appRoot = document.getElementById('appRoot');
-  return appRoot.contains(target) || target === document.body || target === document.documentElement;
-}
-function sidebarBlockEvent(e) {
-  if (e.cancelable) e.preventDefault();
-  e.stopPropagation();
-  e.stopImmediatePropagation();
-}
-function sidebarOutsideRelease(e) {
-  if (!sidebarOpen || !isOutsideSidebarOnPage(e.target)) return;
-  sidebarBlockEvent(e);
-  sidebarSwallowClickUntil = Date.now() + 600;
-  setSidebar(false);
-}
-// Press outside: only block (no focus, no scrolling, no page handlers)
-['pointerdown', 'mousedown', 'touchstart', 'touchmove'].forEach(type => {
-  document.addEventListener(type, (e) => {
-    if (sidebarOpen && isOutsideSidebarOnPage(e.target)) sidebarBlockEvent(e);
-  }, { capture: true, passive: false });
-});
-// Release outside: close the menu
-document.addEventListener('touchend', sidebarOutsideRelease, { capture: true, passive: false });
-document.addEventListener('pointerup', (e) => { if (e.pointerType !== 'touch') sidebarOutsideRelease(e); }, { capture: true });
-// Clicks: block outside while the menu is open (and close it if no touchend/pointerup came);
-// swallow the trailing click right after closing
-document.addEventListener('click', (e) => {
-  if (Date.now() < sidebarSwallowClickUntil) {
-    sidebarSwallowClickUntil = 0;
-    if (!document.getElementById('sidebar').contains(e.target)) sidebarBlockEvent(e);
-    return;
-  }
-  if (!sidebarOpen || !isOutsideSidebarOnPage(e.target)) return;
-  sidebarBlockEvent(e);
-  setSidebar(false);
-}, { capture: true });
-
-// Tap on the logo next to the family name in the top bar leads to the overview page (since 1.150.11; in winter the same tap also
-// starts the snow shower, see js/winterlook.js). Not on the login page, which has its own logo.
-(function logoToOverview() {
-  var logo = document.querySelector('header .pinn-logo-wrap');
-  if (!logo) return;
-  logo.style.cursor = 'pointer';
-  logo.addEventListener('click', function () {
-    if (typeof currentUser === 'function' && !currentUser()) return;
-    if (typeof setView === 'function' && currentView !== 'overview') setView('overview');
-    if (typeof sidebarOpen !== 'undefined' && sidebarOpen && typeof setSidebar === 'function') setSidebar(false);
-  });
-})();
-
 function setView(view) {
   view = viewNew(view); // a former page ID (until 2.0.0) is still understood
   // Since 1.164.0 the account is part of the settings: "account" opens the settings at the top ("Logged in as")
@@ -130,11 +27,9 @@ function setView(view) {
   currentView = view;
   try { if (typeof paCallAll === 'function') paCallAll('view.changed', view); } catch (e) { /* add-ons: e.g. the shopping notice hides on the lists page */ }
   if (typeof paEmit === 'function') paEmit('view.changed', view);   // event for pinnAddon.api(id).on (since 1.192.0)
-  try { if (typeof nbOnView === 'function') nbOnView(); } catch (e) { /* menu bar at the bottom (js/menubar.js, since 1.181.0) */ }
   try { if (typeof setmOnView === 'function') setmOnView(view); } catch (e) { /* settings menu (js/settingsmenu.js, since 1.184.0) */ }
   try { if (typeof ztOnView === 'function') ztOnView(view); } catch (e) { /* back button (js/returnkey.js, since 1.184.0) */ }
   if (view !== 'overview') { expandedMealCardId = null; }
-  applyMealCardLayout();
   const mainGrid = document.getElementById('mainGrid');
   const settingsView = document.getElementById('settingsView');
   const calendarSection = document.getElementById('calendarSection');
@@ -147,7 +42,6 @@ function setView(view) {
   const familySection = document.getElementById('familySection');
   const recipeControls = document.getElementById('recipeControls');
   const calendarModeToggle = document.getElementById('calendarModeToggle');
-  const mobileSectionTabs = document.getElementById('mobileSectionTabs');
 
   const navView = view === 'household' ? 'tasks' : view; // Household belongs to "Tasks"
   document.querySelectorAll('.nav-item').forEach(btn => {
@@ -158,9 +52,7 @@ function setView(view) {
     btn.classList.toggle('border-mustard', active);
     btn.classList.toggle('border-transparent', !active);
   });
-  document.querySelectorAll('.bottom-tab-item').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.view === navView);
-  });
+  menuOnView();
 
   // Pages of add-ons (js/extensions.js, since 1.171.0): the add-on draws its own page in its container
   const addonView = typeof paViewInfo === 'function' ? paViewInfo(view) : null;
@@ -170,33 +62,36 @@ function setView(view) {
   if (typeof paCalHostSync === 'function') paCalHostSync(view);
   if (addonView && !calHost) {
     mainGrid.classList.add('hidden');
-    mobileSectionTabs.classList.add('hidden');
     settingsView.classList.add('hidden');
     settingsView.classList.remove('flex', 'flex-col');
-    overviewUndock();
     famStopPolling();
     paShowPage(view);
-    setSidebar(false);
+    return;
+  }
+
+  if (view === 'overview') {   // the Menu (js/menu.js)
+    mainGrid.classList.add('hidden');
+    settingsView.classList.add('hidden');
+    settingsView.classList.remove('flex', 'flex-col');
+    famStopPolling();
+    refreshOverviewTiles();
     return;
   }
 
   if (view === 'settings') {
     mainGrid.classList.add('hidden');
-    mobileSectionTabs.classList.add('hidden');
     settingsView.classList.remove('hidden');
     settingsView.classList.add('flex', 'flex-col');
     // Guests have no settings: they only see the "Logged in as" card
     settingsView.classList.toggle('set-account-only', !settingsFullAccess());
     if (settingsTop) { const sc = document.getElementById('settingsScroll'); if (sc) sc.scrollTop = 0; }
     renderSettings();
-    setSidebar(false);
     return;
   }
 
   settingsView.classList.add('hidden');
   settingsView.classList.remove('flex', 'flex-col');
   mainGrid.classList.remove('hidden');
-  mobileSectionTabs.classList.add('hidden');
   mainGrid.style.gridTemplateRows = '';
   householdSection.classList.add('hidden');
   householdSection.classList.remove('flex');
@@ -234,8 +129,6 @@ function setView(view) {
     sec.classList.remove('shrink-0', 'border-t', 'border-l');
   });
   taskSection.classList.add('border-l');
-  // Tiles parked in the side column of the overview go back into the grid (see overviewUndock)
-  if (view !== 'overview') overviewUndock();
 
   if (view === 'calendar' || calHost) {
     mainGrid.classList.remove('lg:grid-cols-[1.1fr_0.8fr_0.8fr]', 'grid-cols-[1.1fr_0.8fr_0.8fr]', 'grid-cols-[1.3fr_1fr]', 'grid-cols-[1.3fr_minmax(0,1fr)]');
@@ -336,16 +229,6 @@ function setView(view) {
     if (isNavigatingToNewView) paCall('location.resetView');
     renderFamily();
     if (famPollWanted()) famStartPolling(); else famStopPolling();
-  } else {
-    // Overview: tiles in the personally chosen order (Settings → Overview).
-    // If the calendar is hidden for guests, it is missing here as well.
-    document.querySelectorAll('.calendar-only-mode').forEach(b => b.classList.add('hidden'));
-    applyOverviewLayout();
-    renderWeatherTile();
-    renderBirthdayTile();
-    renderFamilyTile();
-    renderContractTile();
-    renderShortcutsTile();
   }
 
   // Switch tasks | household (not in the overview)
@@ -356,15 +239,13 @@ function setView(view) {
   document.getElementById('taskKindTabsMain').classList.toggle('is-off', view !== 'tasks');
   recipeControls.classList.toggle('hidden', view !== 'recipes');
   recipeControls.classList.toggle('flex', view === 'recipes');
-  document.getElementById('addMealOverviewBtn').classList.toggle('hidden', view !== 'overview');
+  document.getElementById('addMealOverviewBtn').classList.add('hidden');
 
   // When entering the overview or events, apply the default view chosen in the settings
   // (list/calendar) - separately for iPad/desktop and phone, and only if its
   // scope includes this view.
   const defaultViewMode = isMobile() ? defaultViewModeMobile : defaultViewModeDesktop;
-  const defaultViewScope = isMobile() ? defaultViewScopeMobile : defaultViewScopeDesktop;
-  if ((view === 'overview' && (defaultViewScope === 'both' || defaultViewScope === 'overview')) ||
-      ((view === 'calendar' || calHost) && (defaultViewScope === 'both' || defaultViewScope === 'calendar'))) {
+  if (view === 'calendar' || calHost) {
     dayViewDisplayMode = defaultViewMode;
     if (typeof clnSyncModeBtn === 'function') clnSyncModeBtn();
   }
@@ -372,9 +253,9 @@ function setView(view) {
   renderCalendar();
   renderRecipesForCurrentView();
   renderTasks();
-  setSidebar(false);
 }
 document.querySelectorAll('.nav-item').forEach(btn => btn.addEventListener('click', () => setView(btn.dataset.view)));
+document.getElementById('homeDoorBtn').addEventListener('click', () => setView('overview'));
 document.querySelectorAll('.task-kind-tabs .ls-tab').forEach(btn => btn.addEventListener('click', () => {
   if (btn.dataset.taskKind !== currentView) setView(btn.dataset.taskKind);
 }));
@@ -388,30 +269,6 @@ function isMobile() { return Math.min(window.innerWidth, window.innerHeight) < M
 // For the iPad (isMobile() is false there): portrait should be stacked like on the phone, only
 // landscape has enough width for the 2-column overview (calendar left, recipes/tasks right).
 function isPortraitOrientation() { return window.innerHeight > window.innerWidth; }
-
-let mobileOverviewTab = 'calendar';
-function applyMobileOverviewTab() {
-  const calendarSection = document.getElementById('calendarSection');
-  const recipeSection = document.getElementById('recipeSection');
-  const taskSection = document.getElementById('taskSection');
-  if (!isMobile() || currentView !== 'overview') return;
-  calendarSection.classList.toggle('hidden', mobileOverviewTab !== 'calendar');
-  recipeSection.classList.toggle('hidden', mobileOverviewTab !== 'recipes');
-  taskSection.classList.toggle('hidden', mobileOverviewTab !== 'tasks');
-  document.querySelectorAll('.mobile-section-tab').forEach(btn => {
-    const active = btn.dataset.section === mobileOverviewTab;
-    btn.classList.toggle('text-pine', active);
-    btn.classList.toggle('border-pine', active);
-    btn.classList.toggle('text-ink/40', !active);
-    btn.classList.toggle('border-transparent', !active);
-  });
-}
-document.querySelectorAll('.mobile-section-tab').forEach(btn => {
-  btn.addEventListener('click', () => {
-    mobileOverviewTab = btn.dataset.section;
-    applyMobileOverviewTab();
-  });
-});
 
 // Orientation the page was built for. Set right away (before 1.148.1 it started empty, so the first resize after the
 // start – e.g. when iOS shows the app again – rebuilt the page and closed a recipe that had just been opened again)

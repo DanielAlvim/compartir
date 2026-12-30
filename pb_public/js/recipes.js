@@ -630,35 +630,14 @@ let recipeDetailSetServings = null;
 function openRecipeDetailPage(recipeId, publicEntry = null) {
   const r = publicEntry ? publicEntryToRecipe(publicEntry) : recipes.find(x => x.id === recipeId);
   if (!r) return;
+  if (currentView === 'overview') setView('recipes');
   const isForeign = !!publicEntry;
   recipeDetailCurrent = isForeign ? { pub: publicEntry.id } : { id: r.id };
 
   document.getElementById('recipeListHeader').classList.add('hidden');
   document.getElementById('recipeListContainer').classList.add('hidden');
   document.getElementById('recipeDetailView').classList.remove('hidden');
-  document.getElementById('recipeDetailBackLabel').textContent = currentView === 'overview' ? tk('recipe.backOverview') : tk('recipe.title');
-
-  // Opened from the overview, the detail page shows full screen instead of squeezed into the
-  // narrow right column - hide calendar/tasks for a moment, the recipes section takes the full
-  // width. Undone again in closeRecipeDetailPage() when going back.
-  recipeDetailOpenedFromOverview = currentView === 'overview';
-  if (recipeDetailOpenedFromOverview) {
-    // every overview section except the recipes (since 1.150.2 taken from OVERVIEW_SECTION_IDS: shortcuts and pin board too)
-    Object.keys(OVERVIEW_SECTION_IDS).filter(k => k !== 'meals').forEach(k => { const el = document.getElementById(OVERVIEW_SECTION_IDS[k]); if (el) el.classList.add('hidden'); });
-    // The recipes may sit in the side column of the overview (tablet/PC) – back into the grid for the full width
-    overviewUndock();
-    const mainGrid = document.getElementById('mainGrid');
-    const recipeSection = document.getElementById('recipeSection');
-    mainGrid.classList.remove('grid-cols-[1.3fr_1fr]', 'grid-cols-[1.3fr_minmax(0,1fr)]');
-    mainGrid.classList.add('grid-cols-1');
-    mainGrid.style.gridTemplateRows = '';
-    mainGrid.style.gridTemplateColumns = '';
-    // Also when "Essen" is hidden in the overview (recipe e.g. opened from the calendar)
-    recipeSection.classList.remove('hidden', 'border-t');
-    recipeSection.style.gridColumn = '';
-    recipeSection.style.gridRow = '';
-    recipeSection.style.order = '';
-  }
+  document.getElementById('recipeDetailBackLabel').textContent = tk('recipe.title');
 
   const heroImg = document.getElementById('recipeDetailHeroImg');
   const heroPlaceholder = document.getElementById('recipeDetailHeroPlaceholder');
@@ -802,22 +781,12 @@ function scrollRecipeDetailToTop() {
   setTimeout(() => evts.forEach(t => window.removeEventListener(t, stop, { capture: true })), 600);
 }
 
-let recipeDetailOpenedFromOverview = false;
-
 function closeRecipeDetailPage() {
   recipeDetailCurrent = null;
   recipeDetailSetServings = null;
   document.getElementById('recipeDetailView').classList.add('hidden');
   document.getElementById('recipeListHeader').classList.remove('hidden');
   document.getElementById('recipeListContainer').classList.remove('hidden');
-  if (recipeDetailOpenedFromOverview) {
-    recipeDetailOpenedFromOverview = false;
-    // Restore the grid of the overview (personal tiles)
-    if (currentView === 'overview') {
-      applyOverviewLayout();
-      applyMealCardLayout();
-    }
-  }
 }
 document.getElementById('recipeDetailBackBtn').addEventListener('click', () => {
   closeRecipeDetailPage();
@@ -827,26 +796,6 @@ document.getElementById('recipeDetailBackBtn').addEventListener('click', () => {
 
 let expandedMealCardId = null;
 
-function applyMealCardLayout() {
-  const mainGrid = document.getElementById('mainGrid');
-  if (!mainGrid) return;
-  // The column shift only applies to the desktop/iPad view. In the mobile layout (calendar/meals/
-  // tasks as tabs instead of columns) the forced grid would squeeze the visible section to a
-  // fraction of the width.
-  if (currentView !== 'overview') {
-    mainGrid.style.gridTemplateColumns = '';
-    return;
-  }
-  let detailOpen = false;
-  try { detailOpen = recipeDetailOpenedFromOverview; } catch (e) { detailOpen = false; }
-  if (detailOpen || isMobile() || isPortraitOrientation()) return;
-  // Expanded meal: calendar narrower, meals column wider - otherwise the grid of the overview
-  if (expandedMealCardId && overviewCalendarSide) {
-    mainGrid.style.gridTemplateColumns = overviewCalendarSide === 'links' ? '0.6fr minmax(0, 1.4fr)' : 'minmax(0, 1.4fr) 0.6fr';
-  } else {
-    mainGrid.style.gridTemplateColumns = overviewGridColumns;
-  }
-}
 
 function renderOverviewMealList() {
   const list = document.getElementById('recipeList');
@@ -879,7 +828,6 @@ function renderOverviewMealList() {
   if (expandedMealCardId && !entries.some(p => p.id === expandedMealCardId)) {
     expandedMealCardId = null;
   }
-  applyMealCardLayout();
 
   entries.forEach(p => {
     const recipe = p.recipeId ? recipes.find(r => r.id === p.recipeId) : null;

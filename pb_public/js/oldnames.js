@@ -177,7 +177,6 @@
   def('readAufgabenCache', () => readTaskRecordsCache, v => { readTaskRecordsCache = v; });
   def('rebuildAufgaben', () => rebuildTaskRecords, v => { rebuildTaskRecords = v; });
   def('rebuildAusgaben', () => rebuildExpenses, v => { rebuildExpenses = v; });
-  def('recipeDetailOpenedFromUebersicht', () => recipeDetailOpenedFromOverview, v => { recipeDetailOpenedFromOverview = v; });
   def('regionNotruf', () => regionEmergencyCall, v => { regionEmergencyCall = v; });
   def('regionNotrufText', () => regionEmergencyCallText, v => { regionEmergencyCallText = v; });
   def('renderKasseEdit', () => renderFundEdit, v => { renderFundEdit = v; });

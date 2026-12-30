@@ -107,6 +107,15 @@ function ofsSubLine(st) {
   if (st.kid && st.kid.total) return { cls: '', t: st.kid.done + '/' + st.kid.total + ' ✓' };
   return null;
 }
+// Tap on a member: running SOS, kids' page or the sheet of the person
+function ofsTap(id) {
+  const m = memberById(id);
+  if (!m) return;
+  const a = sosActiveFor(id);
+  if (a) { sosOpen(a.id); return; }
+  if (kidPageAvailable(m) || kidPageAddonTakes(id)) { openKidPage(id); return; }
+  ofsOpen(id);
+}
 function renderFamilyTile() {
   const body = document.getElementById('familyTileBody');
   if (!body) return;
@@ -156,12 +165,7 @@ function renderFamilyTile() {
     b.addEventListener('contextmenu', (e) => e.preventDefault());
     b.addEventListener('click', () => {
       if (ofsPressFired) { ofsPressFired = false; return; }
-      const m = memberById(id);
-      if (!m) return;
-      const a = sosActiveFor(id);
-      if (a) { sosOpen(a.id); return; }
-      if (kidPageAvailable(m) || kidPageAddonTakes(id)) { openKidPage(id); return; }
-      ofsOpen(id);
+      ofsTap(id);
     });
   });
   ofsEnsurePolling();

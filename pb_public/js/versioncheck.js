@@ -12,7 +12,6 @@
    it there and the server (pb_hooks/pinn-system.js, pinn-maintenance.sh) reads the installed version from
    pb_public/index.html. */
 
-document.getElementById('sidebarVersionDisplay').textContent = APP_VERSION;
 document.getElementById('settingsVersionDisplay').textContent = APP_VERSION;
 document.getElementById('githubVersionDisplay').textContent = APP_VERSION;
 

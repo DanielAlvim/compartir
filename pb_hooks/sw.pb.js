@@ -50,9 +50,10 @@ const IMG_CACHE = 'pinn-images-v1'; // until 2.0.0 'pinn-bilder-v1' (dropped on 
 const OWN_CACHES = [SHELL_CACHE, IMG_CACHE, META_CACHE, 'pinn-data', 'pinn-daten'];
 const SHELL_URL = '/';
 const STATIC_FILES = ['/manifest.json', '/apple-touch-icon.png', '/favicon-32x32.png', '/favicon-16x16.png', '/pinn-logo.png', '/pinn-badge.png'];
-// Self-hosted libraries (pb_public/vendor/) - cached at installation
+// Self-hosted libraries (pb_public/vendor/) and the photos of the Menu (pb_public/img/) - cached at installation
 const VENDOR_FILES = ['/vendor/pinn.css', '/vendor/pocketbase/pocketbase.umd.js',
-  '/vendor/fonts.css', '/vendor/fonts/plexsans-latin.woff2', '/vendor/fonts/plexsans-latin-ext.woff2', '/vendor/fonts/plexcond-latin.woff2'];   // Compartir: nothing comes from outside any more
+  '/vendor/fonts.css', '/vendor/fonts/plexsans-latin.woff2', '/vendor/fonts/plexsans-latin-ext.woff2', '/vendor/fonts/plexcond-latin.woff2']
+  .concat(['tasks', 'lists', 'calendar', 'chat', 'board', 'pantry', 'recipes', 'finance', 'home', 'vehicles', 'health', 'family'].map(n => '/img/menu/' + n + '.webp'));   // Compartir: nothing comes from outside any more
 const MAX_IMAGES = 400;
 
 async function precache() {
@@ -183,7 +184,7 @@ self.addEventListener('fetch', (event) => {
     if (STATIC_FILES.indexOf(url.pathname) !== -1) { event.respondWith(staleWhileRevalidate(event, url.pathname)); return; }
     // Self-hosted libraries (pb_public/vendor/…): right away from the cache, refreshed in the
     // background. Stored under the path without version suffix (matches the precaching).
-    if (url.pathname.indexOf('/vendor/') === 0) { event.respondWith(staleWhileRevalidate(event, url.search ? req.url : url.pathname)); return; }
+    if (url.pathname.indexOf('/vendor/') === 0 || url.pathname.indexOf('/img/') === 0) { event.respondWith(staleWhileRevalidate(event, url.search ? req.url : url.pathname)); return; }
     // Language files (pb_public/lang/… and pb_public/i18n/…): loaded once per version (?v=…), then also available offline
     if (url.pathname.indexOf('/lang/') === 0 || url.pathname.indexOf('/i18n/') === 0) { event.respondWith(staleWhileRevalidate(event, req.url)); return; }
     // App files (pb_public/js/…): stored per version (?v=…), right away from the cache

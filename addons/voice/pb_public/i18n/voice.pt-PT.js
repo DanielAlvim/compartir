@@ -52,7 +52,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys("pt-PT", {
   "voice.widgetNote": "Tal como com a Siri, o iPhone tem de conseguir chegar ao Compartir (Wi-Fi em casa ou VPN). O link funciona como uma palavra-passe – não o partilhe.",
   "voice.widgetPick": "O que o widget deve mostrar? Marque e copie o script – um script por widget.",
   "voice.widgetQuickCopy": "🔗 Copiar script de acesso rápido",
-  "voice.widgetQuickHint": "Acesso rápido: um widget com três botões – listas, finanças (com o símbolo da sua moeda) e tarefas. Um toque abre essa página do Compartir no Safari, não na app instalada; inicie sessão aí uma vez.",
+  "voice.widgetQuickHint": "Acesso rápido: um widget com três botões – compras, finanças (com o símbolo da sua moeda) e tarefas. Um toque abre essa página do Compartir no Safari, não na app instalada; inicie sessão aí uma vez.",
   "voice.widgetScriptCopied": "Script copiado.",
   "voice.widgetTasks": "Tarefas (sem casa)",
   "voice.widgetTick": "No widget médio ou grande, toque numa tarefa para a marcar – fica marcada também no Compartir. O iOS abre o Scriptable por instantes.",

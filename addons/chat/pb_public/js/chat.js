@@ -521,7 +521,7 @@ async function chatBadgeTick() {
 
 /* ---------------------------------------------------------------- opening and leaving the page */
 function chatStart() {
-  const nav = document.querySelector('#sidebar [data-view="chat"]');
+  const nav = document.querySelector('.nav-item[data-view="chat"]');
   if (nav) nav.classList.toggle('hidden', !chatEnabled());
   // the timer always runs (the tick itself checks whether the chat may be used), so the number in the menu never depends on the start-up order
   if (chatBadgeTimer) clearInterval(chatBadgeTimer);

@@ -1,6 +1,6 @@
 /* pinn. – The back button of the phone and of the browser (js/returnkey.js, since 1.184.0)
    Taken over into the core from the add-on "Zurück-Taste" that a user of pinn. built and shared (thank you).
-   Order of one press: 1. close the popup that lies on top, then the side menu, 2. one level back inside the page
+   Order of one press: 1. close the popup that lies on top, 2. one level back inside the page
    (the settings and every add-on that offers levels), 3. the previous page. On the start page with nothing open the
    button does what it always did (it leaves pinn.).
    Every level has one entry in the history of the browser; pinn. keeps nothing else there.
@@ -53,7 +53,7 @@ function ztIsOpen(el) {
 function ztPopups() {
   try {
     const z = (el) => Number(getComputedStyle(el).zIndex) || 0;
-    // .hp-overlay: sheets without "fixed inset-0", e.g. "More" of the menu bar and the quick windows of the shortcuts
+    // .hp-overlay: sheets without "fixed inset-0", e.g. the quick windows of the shortcuts
     return Array.from(document.querySelectorAll('.fixed.inset-0, .hp-overlay')).filter(ztIsOpen).sort((a, b) => z(a) - z(b));
   } catch (e) { return []; }
 }
@@ -119,7 +119,6 @@ window.addEventListener('keydown', (e) => {
 });
 
 /* ---------- levels ---------- */
-function ztMenuOpen() { try { return !!sidebarOpen; } catch (e) { return false; } }
 function ztCount(n) { n = Number(n); return n > 0 ? Math.floor(n) : 0; }
 function ztInside() {
   let sum = 0;
@@ -128,13 +127,12 @@ function ztInside() {
   return sum;
 }
 function ztLevels() {
-  return ztActive() ? ztTrail.length + ztInside() + ztPopups().length + (ztMenuOpen() ? 1 : 0) : 0;
+  return ztActive() ? ztTrail.length + ztInside() + ztPopups().length : 0;
 }
 
 function ztStep() {
   const open = ztPopups();
   if (open.length) { ztClosePopup(open[open.length - 1]); return; }
-  if (ztMenuOpen()) { setSidebar(false); return; }
   for (const s of ztSources) {
     try { if (ztCount(s.depth())) { s.step(); return; } } catch (e) { /* ignore */ }
   }

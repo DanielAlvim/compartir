@@ -7,7 +7,6 @@
    recipes, tasks, events) as well as activeCategories and applyTheme. The family data variables are in js/state.js. */
 
 let currentView = 'overview';
-let sidebarOpen = false;
 let weekOffset = 0;
 let monthOffset = 0;
 let dayOffset = 0;

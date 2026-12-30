@@ -57,12 +57,12 @@ let n = 0, bad = 0; const ok = (c, t, x) => { n++; if (!c) bad++; console.log((c
       })(),
       (async () => {
         const p = await load({ width: 1366, height: 768, mobile: false }), seen = [];
-        await p.eval("document.activeElement.blur(); setView('tasks');0"); await pause(600);
+        await p.eval("document.activeElement.blur(); setView('overview');0"); await pause(600);
         const tab = async () => { for (const type of ['keyDown', 'keyUp']) await p.send('Input.dispatchKeyEvent', { type, key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 }); };
         for (let i = 0; i < 40; i++) { await tab(); await pause(220); seen.push(await p.eval("(()=>{const e=document.activeElement,c=getComputedStyle(e),r=e.getBoundingClientRect();return {page:e===document.body,id:(e.id||e.className||e.tagName).toString().slice(0,60),name:(e.getAttribute('aria-label')||e.innerText||e.title||e.placeholder||e.labels&&e.labels[0]&&e.labels[0].innerText||'').trim().slice(0,30),mark:c.outlineStyle!=='none'&&parseFloat(c.outlineWidth)>0||c.boxShadow!=='none',vis:r.width>0&&r.right>0&&r.left<innerWidth}})()")); }
         ok(new Set(seen.map(x => x.id + x.name)).size > 15, 'a tecla Tab percorre a página', seen.length); const body = seen.filter(x => x.id !== 'BODY' && !x.page);
         ok(body.every(x => x.mark), 'vê-se sempre onde está o foco', body.filter(x => !x.mark)); ok(body.every(x => x.name), 'cada elemento com foco tem nome', body.filter(x => !x.name)); ok(body.every(x => x.vis), 'o foco nunca está escondido', body.filter(x => !x.vis));
-        await p.eval("document.getElementById('openTaskModalBtn').focus();document.getElementById('openTaskModalBtn').click();0"); await pause(500); const out = [];
+        await p.eval("setView('tasks');0"); await pause(400); await p.eval("document.getElementById('openTaskModalBtn').focus();document.getElementById('openTaskModalBtn').click();0"); await pause(500); const out = [];
         for (let i = 0; i < 25; i++) { await tab(); if (!(await p.eval("document.getElementById('taskModal').contains(document.activeElement)||document.activeElement===document.body"))) out.push(i); }
         ok(!out.length, 'numa janela aberta o foco fica dentro dela', out.length);
         ok(await p.eval("(()=>{const m=document.getElementById('taskModal'),h=document.getElementById(m.getAttribute('aria-labelledby'));return m.getAttribute('role')==='dialog'&&!!h&&!!h.innerText.trim()&&document.getElementById('taskTitleInput').labels.length>0})()"), 'a janela e os campos têm nome para o leitor de ecrã');

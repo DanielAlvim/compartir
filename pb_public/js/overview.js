@@ -45,36 +45,6 @@ let overviewBdayOnlyUpcoming = true;
 var overviewBdayHidden = new Set();
 // Contract deadlines hidden by swiping on the overview (key per contract and date, since 1.118)
 var overviewVtHidden = new Set();
-let lastOverviewTileKey = '';
-let overviewGridColumns = '';
-let overviewCalendarSide = ''; // 'links' | 'rechts' | '' (no calendar next to other tiles)
-
-// The scrolling column on the right/left of the calendar (tablet/PC); created once, hidden when not needed
-function overviewSideColumn(mainGrid) {
-  let el = document.getElementById('ovSideCol');
-  if (!el) {
-    el = document.createElement('div');
-    el.id = 'ovSideCol';
-    el.className = 'hidden min-h-0 min-w-0 flex flex-col overflow-y-auto';
-    mainGrid.appendChild(el);
-  }
-  return el;
-}
-// Leaving the overview (or opening a recipe full screen from it): every tile goes back from the side column
-// into the grid itself. Otherwise e.g. the recipes page stayed inside the hidden-calendar column on the right
-// half, cut to the tile height (fixed in 1.167.0).
-function overviewUndock() {
-  const mainGrid = document.getElementById('mainGrid');
-  const sideCol = document.getElementById('ovSideCol');
-  if (!mainGrid || !sideCol) return;
-  Array.from(sideCol.children).forEach(sec => {
-    sec.classList.remove('ov-side-tile', 'ov-side-big');
-    mainGrid.appendChild(sec);
-  });
-  sideCol.classList.add('hidden');
-  sideCol.style.gridColumn = '';
-  sideCol.style.gridRow = '';
-}
 function overviewTile(id) { return OVERVIEW_TILES.find(t => t.id === id); }
 function overviewSection(id) { return document.getElementById(OVERVIEW_SECTION_IDS[id]); }
 
@@ -124,14 +94,6 @@ function overviewTileAvailable(id) {
   if (id === 'shortcuts') { try { return kzTileAvailable(); } catch (e) { return false; } }
   return true;
 }
-function visibleOverviewTiles() {
-  let v = overviewOrder.filter(id => !overviewHidden.includes(id) && overviewTileAvailable(id));
-  // iPad & computer: the weather sits in the header next to date and time, not as a tile
-  if (!isMobile()) v = v.filter(id => id !== 'weather');
-  if (!v.length) v = ['calendar', 'meals', 'tasks'].filter(overviewTileAvailable);
-  return v;
-}
-
 // Tile "Today" (phone): the next appointments of the coming week and the open tasks that are due
 function todayTileCan(what) {
   if (typeof mlsHidden === 'function' && mlsHidden(what)) return false;
@@ -168,128 +130,10 @@ document.addEventListener('click', (e) => {
   if (b.dataset.todayDay) jumpToDayView(b.dataset.todayDay); else setView(b.dataset.todayView);
 });
 
-// Builds the grid of the overview (without redrawing contents)
-function applyOverviewLayout() {
-  const mainGrid = document.getElementById('mainGrid');
-  const calendarModeToggle = document.getElementById('calendarModeToggle');
-  const visible = visibleOverviewTiles();
-  lastOverviewCalendarHidden = isCalendarHiddenForGuest();
-  lastOverviewTileKey = visible.join(',');
-
-  OVERVIEW_DEFAULT_ORDER.forEach(id => {
-    const sec = overviewSection(id);
-    if (!sec) return;
-    sec.classList.toggle('hidden', !visible.includes(id));
-    sec.style.order = '';
-    sec.style.flex = '';
-    sec.style.height = '';
-    sec.style.gridColumn = '';
-    sec.style.gridRow = '';
-    sec.classList.remove('shrink-0', 'border-t', 'border-l', 'border-r', 'ov-side-tile', 'ov-side-big');
-    // Back into the grid itself (tablet/PC puts the small tiles into the scrolling side column, see below)
-    if (sec.parentNode !== mainGrid) mainGrid.appendChild(sec);
-  });
-  const sideCol = overviewSideColumn(mainGrid);
-  sideCol.classList.add('hidden');
-  sideCol.style.gridColumn = '';
-  sideCol.style.gridRow = '';
-  mainGrid.classList.remove('grid-cols-1', 'lg:grid-cols-[1.1fr_0.8fr_0.8fr]', 'grid-cols-[1.1fr_0.8fr_0.8fr]', 'grid-cols-[1.3fr_1fr]', 'grid-cols-[1.3fr_minmax(0,1fr)]');
-  mainGrid.style.gridTemplateRows = '';
-  mainGrid.style.gridTemplateColumns = '';
-  overviewGridColumns = '';
-  overviewCalendarSide = '';
-
-  const hasCalendar = visible.includes('calendar');
-  // On the phone the overview always shows the day (swipe for previous/next) - the switch belongs to „Kalender“
-  const showModeToggle = hasCalendar && !isMobile();
-  calendarModeToggle.classList.toggle('hidden', !showModeToggle);
-  calendarModeToggle.classList.toggle('flex', showModeToggle);
-  const isBig = id => !!(overviewTile(id) && overviewTile(id).big);
-  const rowSize = id => isBig(id) ? 'minmax(0, 1fr)' : 'auto';
-
-  if (isMobile() || isPortraitOrientation()) {
-    // Everything one below the other for scrolling, in the chosen order
-    calendarMode = 'day';
-    mainGrid.classList.remove('grid');
-    mainGrid.classList.add('flex', 'flex-col', 'overflow-y-auto');
-    visible.forEach((id, i) => {
-      const sec = overviewSection(id);
-      sec.style.order = String(i + 1);
-      sec.style.flex = '0 0 auto';
-      sec.classList.add('shrink-0');
-      if (id === 'calendar') sec.style.height = '65vh'; // fixed height so the timeline has room
-      if (i > 0) sec.classList.add('border-t');
-    });
-  } else {
-    mainGrid.classList.remove('flex', 'flex-col', 'overflow-y-auto');
-    mainGrid.classList.add('grid');
-    const others = visible.filter(id => id !== 'calendar');
-    if (hasCalendar && others.some(isBig)) {
-      // Calendar over the full height, the other tiles next to it one below the other
-      const calLeft = visible.filter(isBig)[0] === 'calendar';
-      overviewCalendarSide = calLeft ? 'links' : 'rechts';
-      overviewGridColumns = calLeft ? '1.3fr minmax(0, 1fr)' : 'minmax(0, 1fr) 1.3fr';
-      mainGrid.style.gridTemplateColumns = overviewGridColumns;
-      // One row: the calendar over the full height and next to it ONE scrolling column that holds all other tiles
-      // one below the other. Every tile has a maximum height (its content scrolls inside), so nothing overlaps.
-      mainGrid.style.gridTemplateRows = 'minmax(0, 1fr)';
-      const cal = overviewSection('calendar');
-      cal.style.gridColumn = calLeft ? '1' : '2';
-      cal.style.gridRow = '1';
-      cal.classList.add(calLeft ? 'border-r' : 'border-l');
-      sideCol.classList.remove('hidden');
-      sideCol.style.gridColumn = calLeft ? '2' : '1';
-      sideCol.style.gridRow = '1';
-      sideCol.scrollTop = 0;
-      others.forEach((id, i) => {
-        const sec = overviewSection(id);
-        sideCol.appendChild(sec);
-        sec.classList.add('ov-side-tile', 'shrink-0');
-        if (isBig(id)) sec.classList.add('ov-side-big');
-        if (i > 0) sec.classList.add('border-t');
-      });
-    } else {
-      // Only one column over the full width
-      overviewGridColumns = 'minmax(0, 1fr)';
-      mainGrid.style.gridTemplateColumns = overviewGridColumns;
-      mainGrid.style.gridTemplateRows = visible.map(rowSize).join(' ');
-      visible.forEach((id, i) => {
-        const sec = overviewSection(id);
-        sec.style.gridColumn = '1';
-        sec.style.gridRow = String(i + 1);
-        if (i > 0) sec.classList.add('border-t');
-      });
-    }
-    if (hasCalendar && calendarMode !== 'day' && calendarMode !== 'week') calendarMode = 'week';
-  }
-  document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === calendarMode));
-  // The phone list view is only as high as its appointments – the fixed 65vh above is for the timeline.
-  // Without this the list stayed "unfolded" to the timeline height, e.g. after going back from a recipe (fixed in 1.118.4).
-  try { applyOverviewCalendarHeight(); } catch (e) { /* calendar not built yet */ }
-  try { renderHeaderWeather(); } catch (e) { /* header not ready yet */ }
-  // Tiles of add-ons are only drawn while they are shown (js/extensions.js paRenderTiles): a tile that just became visible
-  // (e.g. the security tile after its first answer, or an add-on switched on later) is drawn now (since 1.180.0)
-  if (typeof paRenderTiles === 'function') { try { paRenderTiles(); } catch (e) { /* add-ons not ready yet */ } }
-}
-
-// Redraw the tiles; if this changed which tiles are visible (e.g. a birthday is now
-// coming up), adjust the grid of the open overview.
+// Data changed (weather, tasks, contracts, members …): numbers, members and temperature of the Menu.
+// The tiles of the former overview are not drawn any more (since 2.3.0).
 function refreshOverviewTiles() {
-  try {
-    renderTodayTile();
-    renderWeatherTile();
-    renderBirthdayTile();
-    renderFamilyTile();
-    renderContractTile();
-    renderShortcutsTile();
-    if (typeof paRenderTiles === 'function') paRenderTiles();
-    if (currentView !== 'overview' || !familyRecordId || recipeDetailOpenedFromOverview) return;
-    if (visibleOverviewTiles().join(',') === lastOverviewTileKey) return;
-    const prevMode = calendarMode;
-    applyOverviewLayout();
-    applyMealCardLayout();
-    if (calendarMode !== prevMode) renderCalendar();
-  } catch (e) { /* app not fully built yet */ }
+  try { menuRender(); } catch (e) { /* app not fully built yet */ }
 }
 
 // Marks this file as loaded – the start check in index.html reports missing app files

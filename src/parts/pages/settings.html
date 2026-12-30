@@ -143,11 +143,6 @@
           <button data-tk="settings.display.rows" type="button" data-default-view-mode="rows" class="default-view-mode-btn-desktop px-3 py-1.5 rounded-full transition">🛤 Timeline</button>
           <button data-tk="settings.display.split" type="button" data-default-view-mode="split" class="default-view-mode-btn-desktop px-3 py-1.5 rounded-full transition">🎛 Split view</button>
         </div>
-        <select data-set-part="view" id="defaultViewScopeSelectDesktop" class="w-full max-w-xs rounded-lg border border-ink/15 px-3 py-2 text-sm mb-5">
-          <option data-tk="settings.display.scopeBoth" value="both">Applies to overview and events</option>
-          <option data-tk="settings.display.scopeOverview" value="overview">Applies only to overview</option>
-          <option data-tk="settings.display.scopeEvents" value="calendar">Applies only to events</option>
-        </select>
 
         <p data-set-part="view" data-tk="settings.display.phone" class="text-xs font-medium text-ink/70 mb-2">📱 Phone</p>
         <div data-set-part="view" class="flex flex-wrap items-center gap-1 bg-ink/5 rounded-2xl p-1 text-xs w-fit mb-3">
@@ -156,11 +151,6 @@
           <button data-tk="settings.display.rows" type="button" data-default-view-mode="rows" class="default-view-mode-btn-mobile px-3 py-1.5 rounded-full transition">🛤 Timeline</button>
           <button data-tk="settings.display.split" type="button" data-default-view-mode="split" class="default-view-mode-btn-mobile px-3 py-1.5 rounded-full transition">🎛 Split view</button>
         </div>
-        <select data-set-part="view" id="defaultViewScopeSelectMobile" class="w-full max-w-xs rounded-lg border border-ink/15 px-3 py-2 text-sm">
-          <option data-tk="settings.display.scopeBoth" value="both">Applies to overview and events</option>
-          <option data-tk="settings.display.scopeOverview" value="overview">Applies only to overview</option>
-          <option data-tk="settings.display.scopeEvents" value="calendar">Applies only to events</option>
-        </select>
       </div>
     </details>
     <details class="settings-accordion set-card" id="settingsLanguageAccordion">
@@ -215,23 +205,6 @@
         <p data-set-part="language region" id="langStatus" class="text-xs text-ink/50 mt-2 min-h-[1em]"></p>
       </div>
     </details>
-    <details class="settings-accordion set-card">
-      <summary class="set-sum">
-        <span class="set-ico">🧩</span>
-        <span class="set-head"><span data-tk="settings.overview.title" class="sa-title">Overview</span><small data-tk="settings.overview.subtitle">Arrange and hide tiles</small></span>
-        <svg class="accordion-chevron w-3.5 h-3.5 text-ink/30 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"></polyline></svg>
-      </summary>
-      <div class="set-body">
-        <p data-tk="settings.overview.intro" class="text-xs text-ink/50 mb-4">Order and display of the tiles on the overview. Applies only to your profile – on all devices you are logged in on.</p>
-        <div id="overviewTileSettingsList" class="flex flex-col gap-2 mb-2"></div>
-        <p data-tk="settings.overview.layoutHint" class="text-xs text-ink/40 mb-6">On phones and on the iPad in portrait mode, the tiles are stacked in this order. In landscape mode the calendar is on the left (or on the right if another large tile comes before it), all other tiles next to it, stacked.</p>
-
-        <div class="flex items-center flex-wrap gap-3">
-          <button data-tk="settings.overview.noContractsHidden" id="resetHiddenContractsBtn" type="button" class="px-3 py-2 rounded-lg border border-ink/15 text-sm text-ink/60 hover:text-pine hover:border-pine transition">No contract deadlines hidden</button>
-          <button data-tk="settings.overview.reset" id="resetOverviewBtn" type="button" class="text-xs text-ink/40 hover:text-pine transition">Reset overview</button>
-        </div>
-      </div>
-    </details>
     <details class="settings-accordion set-card" id="settingsShortcutsAccordion">
       <summary class="set-sum">
         <span class="set-ico">⚡</span>
@@ -248,15 +221,6 @@
         <p data-set-part="shortcutapps" id="kzSettingsNone" data-tk="settings.shortcuts.none" class="text-xs text-ink/40 mb-2">No app chosen yet.</p>
         <div data-set-part="shortcutapps" id="kzSettingsList"></div>
       </div>
-    </details>
-    <details class="settings-accordion set-card hidden" id="settingsNavBarAccordion">
-      <summary class="set-sum">
-        <span class="set-ico">🧭</span>
-        <span class="set-head"><span data-tk="navbar.title" class="sa-title">Menu bar</span><small data-tk="navbar.subtitle">Your menus at the bottom of the screen</small></span>
-        <svg class="accordion-chevron w-3.5 h-3.5 text-ink/30 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"></polyline></svg>
-      </summary>
-      <!-- Drawn by js/menubar.js (nbRenderSettings, since 1.181.0); only for profiles with full settings, not for guests -->
-      <div class="set-body"><div id="nbSettingsBox"></div></div>
     </details>
     <details class="settings-accordion set-card hidden" id="settingsStreakAccordion">
       <summary class="set-sum">
@@ -421,7 +385,7 @@
         <p data-set-part="tasks" data-tk="account.push.kidHint" id="pushKidHint" class="text-[11px] text-ink/40 -mt-2">Children are members with a kids' page or the role “Child”. You also get the notifications when someone else checks off a child's task.</p>
         <!-- only with the add-on "board" (js/extensions.js, since 1.172.0) -->
         <div data-set-part="board" data-addon-only="board" class="flex flex-col gap-4">
-          <h4 data-tk="nav.board" class="text-xs uppercase tracking-wide text-ink/40 mt-2 -mb-1">Board</h4>
+          <h4 data-tk="nav.board" class="text-xs uppercase tracking-wide text-ink/40 mt-2 -mb-1">Reminders</h4>
           <label class="flex items-center gap-3 cursor-pointer w-fit">
             <span class="relative inline-block w-11 h-6 shrink-0">
               <input id="pushOptBoardMe" type="checkbox" class="push-opt peer sr-only" />
@@ -724,26 +688,11 @@
         </div>
         <div data-set-part="birthdays" class="set-sub">
         <p data-tk="settings.birthdays.title" class="set-sub-title">Birthdays</p>
-        <select id="overviewBdayDaysSelect" class="w-full max-w-xs rounded-lg border border-ink/15 px-3 py-2 text-sm mb-3">
-          <option data-tk="settings.birthdays.next7" value="7">Show next 7 days</option>
-          <option data-tk="settings.birthdays.next14" value="14">Show next 14 days</option>
-          <option data-tk="settings.birthdays.next30" value="30">Show next 30 days</option>
-          <option data-tk="settings.birthdays.next60" value="60">Show next 60 days</option>
-        </select>
-        <label class="flex items-center gap-3 cursor-pointer mb-4">
-          <span class="ov-set-switch">
-            <input id="overviewBdayOnlyToggle" type="checkbox" />
-            <span class="ov-track"></span>
-            <span class="ov-knob"></span>
-          </span>
-          <span data-tk="settings.birthdays.onlyUpcoming" class="text-sm">Only show tile if a birthday is coming up in this period</span>
-        </label>
         <p data-tk="common.notLoadedYet" id="birthdaySyncStatus" class="text-xs text-ink/40 mb-2">Not loaded yet</p>
           <div class="flex items-center flex-wrap gap-3">
             <button data-tk="settings.birthdays.refresh" id="refreshBirthdaysBtn" type="button" class="px-3 py-2 rounded-lg border border-ink/15 text-sm text-ink/60 hover:text-pine hover:border-pine transition">Update birthdays now</button>
             <button data-tk="settings.birthdays.noneHidden" id="resetHiddenBirthdaysBtn" type="button" class="px-3 py-2 rounded-lg border border-ink/15 text-sm text-ink/60 hover:text-pine hover:border-pine transition">No birthdays hidden</button>
           </div>
-          <p data-tk="settings.birthdays.hideTip" class="text-[11px] text-ink/40 mt-2">Tip: Swipe a birthday to the left in the overview (on a computer click ×) to hide it.</p>
         </div>
       </div>
     </details>

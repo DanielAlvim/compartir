@@ -1,6 +1,6 @@
 {
   "id": "board",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "minCore": "2.0.4",
   "former": {
     "id": "pinnwand",
@@ -23,8 +23,8 @@
     "fr": "Tableau",
     "es": "Tablón",
     "it": "Bacheca",
-    "pt": "Mural",
-    "pt-PT": "Mural",
+    "pt": "Lembretes",
+    "pt-PT": "Lembretes",
     "zh": "留言板",
     "ja": "掲示板",
     "ko": "게시판",
@@ -173,7 +173,7 @@
     },
     {
       "path": "pb_public/i18n/board.pt-PT.js",
-      "sha256": "d93f6973c0b6dd021e4bd2faedf5db4db523633b10827ccd9971f80bc4627c77"
+      "sha256": "fce97af95ae0d4a84f04fc933a6418c2f4c22b6b77344302afab00105ebaa362"
     },
     {
       "path": "pb_public/i18n/board.pt.js",
@@ -205,7 +205,7 @@
     },
     {
       "path": "pb_public/js/boardpage.js",
-      "sha256": "d2acfb2784559e1bb00a4dc50ac89cfc190dae09ad94d1d11574427aec3c0886"
+      "sha256": "49374c0e299e3c3b6e1146b2b3fd6aba09eabaf79dfe36baad151efebf8eb036"
     }
   ]
 }

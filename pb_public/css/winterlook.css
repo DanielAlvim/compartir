@@ -42,14 +42,12 @@ html.pinn-winter .pinn-snowy::before {
 
 /* Parts switched off in the settings (Appearance → Seasons) */
 html.pinn-nosnow .pinn-logo-wrap::before,
-html.pinn-nosnow #sidebar .sidebar-foot:not(#sidebarVersionBtn)::before,
 html.pinn-nosnow .pinn-snowy::before,
 html.pinn-noland #dashboardScreen::after,
 html.pinn-nolights #appShell > header::after,
 html.pinn-nolights #appShell > header::before,
 html.pinn-nodeco .pinn-logo-wrap::after,
-html.pinn-nodeco .nt-bell::before,
-html.pinn-nodeco #sidebar .sidebar-foot:not(#sidebarVersionBtn)::after { display: none !important; }
+html.pinn-nodeco .nt-bell::before { display: none !important; }
 
 /* ---------- Bell: a sprig of holly ---------- */
 html.pinn-xmas .nt-bell::before {
@@ -75,17 +73,6 @@ html.pinn-xmas #appShell > header::before {
 html.pinn-xmas.pinn-season-live #appShell > header::before { animation: pinnLightsTwinkle 1.6s steps(2, jump-none) infinite; }
 @keyframes pinnLightsTwinkle { from { opacity: 0; } to { opacity: 1; } }
 html.dark.pinn-xmas #appShell > header::after { filter: brightness(1.15); }
-
-/* ---------- Sidebar: snowy ground above the footer, a small tree at Christmas ---------- */
-html.pinn-winter #sidebar .sidebar-foot:not(#sidebarVersionBtn) { position: relative; }
-html.pinn-winter #sidebar .sidebar-foot:not(#sidebarVersionBtn)::before {
-  content: ""; position: absolute; pointer-events: none; left: 0; right: 0; top: -8px; height: 10px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'%3E%3Cpath d='M0 10V6C10 3 18 5 26 4C36 2 44 5 54 5C64 5 70 2 80 3C90 4 98 6 108 4C113 3 117 4 120 5V10Z' fill='%23ffffff' opacity='.92'/%3E%3C/svg%3E") left top / 100% 100% no-repeat;
-}
-html.pinn-xmas #sidebar .sidebar-foot:not(#sidebarVersionBtn)::after {
-  content: ""; position: absolute; pointer-events: none; right: 22px; top: -31px; width: 22px; height: 27px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 27'%3E%3Cpath d='M11 3L4 12H7.5L2.5 18H6.5L1 25H21L15.5 18H19.5L14.5 12H18Z' fill='%23e8f1ea'/%3E%3Cpath d='M11 3L4 12H7.5L2.5 18H6.5L1 25H11Z' fill='%23d3e3d7'/%3E%3Cpath d='M11 0.3L11.9 2.3L14 2.5L12.4 3.8L12.9 5.9L11 4.8L9.1 5.9L9.6 3.8L8 2.5L10.1 2.3Z' fill='%23f2c94c'/%3E%3Ccircle cx='9' cy='11' r='1.1' fill='%23e23b3b'/%3E%3Ccircle cx='13.5' cy='15.5' r='1.1' fill='%23f2b632'/%3E%3Ccircle cx='7.5' cy='19.5' r='1.1' fill='%233b8fe2'/%3E%3Ccircle cx='15' cy='21.5' r='1.1' fill='%23e23b3b'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
-}
 
 /* ---------- Dashboard: small winter landscape at the bottom (behind the tiles, nothing can be covered) ---------- */
 html.pinn-winter #dashboardScreen::after {

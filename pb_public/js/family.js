@@ -725,6 +725,7 @@ function famSosLabel() {
   return tk('sos.alertFamilyNow');
 }
 function famSosPaint() {
+  menuSosPaint();
   const b = document.getElementById('famSosBtn');
   if (!b) return;
   b.textContent = famSosLabel();
@@ -1253,6 +1254,7 @@ function famSetTab(tab) {
   if (tab === 'uebersicht') tab = 'overview'; // name of the tab until 2.0.0 (add-ons not adapted yet)
   famTab = ['overview', 'health'].includes(tab) || famAddonTab(tab) ? tab : 'overview';
   famDetailId = null;
+  menuTitle();
   paCall('health.reset');
   paCall('pets.reset');
   if (famTab === 'location') paCall('location.resetView');

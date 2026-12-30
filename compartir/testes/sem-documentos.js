@@ -25,7 +25,7 @@ let n = 0, bad = 0; const ok = (c, t, x) => { n++; if (!c) bad++; console.log((c
     const views = await p.eval("[...new Set([...document.querySelectorAll('.nav-item[data-view]')].map(e=>e.dataset.view))]");
     for (const v of views) { const e = p.errors.length; await p.eval(`setView('${v}');0`); await pause(350); ok(p.errors.length === e, 'abre sem erros: ' + v, p.errors.slice(e)); }
     await p.eval("setView('documents');0"); await pause(300);
-    ok(views.includes(await p.eval('currentView')), 'um atalho antigo para Documentos abre outra página', await p.eval('currentView'));
+    ok(await p.eval('currentView') === 'overview', 'um atalho antigo para Documentos abre o Menu', await p.eval('currentView'));
     // Home and vehicles with links from before
     await p.eval(`finance.homes=[{id:'h1',name:'Casa',mode:'rent',docLinks:['${doc.id}']}];finance.homeLog=[{id:'l1',home:'h1',type:'invoice',title:'Sofá',date:'2026-01-02',amount:10,docLinks:['${doc.id}']}];finance.homeDefects=[{id:'d1',home:'h1',title:'Torneira',docLinks:['${doc.id}']}];finance.vehicles=[{id:'v1',name:'Carro',kind:'car',docLinks:['${doc.id}']}];0`);
     for (const [t, c] of Object.entries({

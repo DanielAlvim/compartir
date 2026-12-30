@@ -31,7 +31,7 @@ function weatherDayLabel(dateStr, index) {
 }
 function renderWeatherTile() {
   try { renderWeatherTileNow(); } catch (e) { /* app not fully built yet */ }
-  try { renderHeaderWeather(); } catch (e) { /* header not ready yet */ }
+  try { menuRender(); } catch (e) { /* Menu not ready yet */ }
 }
 function renderWeatherTileNow() {
   const body = document.getElementById('weatherTileBody');
@@ -58,45 +58,6 @@ function renderWeatherTileNow() {
         <div class="ov-weather-rain">${d.rain != null ? wxIcon('drop') + ' ' + d.rain + ' %' : ''}</div>
       </div>`).join('')}</div>${homeSunLine() ? `<p class="ov-weather-sun">${homeSunLine()}</p>` : ''}${wxTileTripsHtml()}${old ? `<p class="ov-weather-stale">${escapeHtml(tk('overview.weather.asOf', { time: new Date(weatherDaily.ts).toLocaleString(sysLocale(), { weekday: 'short', hour: '2-digit', minute: '2-digit' }) }))}</p>` : ''}`;
 }
-
-/* ---------- Header weather (iPad & computer, 1.61) ----------
-   Today, tomorrow and the day after, right of date and time. Replaces the weather tile on the
-   overview there (phone keeps the tile). Hidden when the weather tile is switched off in
-   Settings → Overview. Tap opens the weather view like the tile did. */
-function renderHeaderWeather() {
-  const el = document.getElementById('headerWeather');
-  if (!el) return;
-  readWeatherDailyCache();
-  const today = isoDate(new Date());
-  const days = weatherDaily && Array.isArray(weatherDaily.days) ? weatherDaily.days.filter(d => d && d.date >= today).slice(0, 3) : [];
-  let tileOff = false;
-  try { tileOff = overviewHidden.includes('weather'); } catch (e) { tileOff = false; }
-  const off = isMobile() || tileOff || !days.length;
-  el.classList.toggle('hidden', off);
-  if (off) { el.innerHTML = ''; tickClock(); return; }
-  // Current conditions first, then today, tomorrow and the day after
-  const now = weatherData && weatherData.temp != null ? `
-    <span class="hw-day is-now">
-      <span class="hw-label">${escapeHtml(tk('overview.weather.nowLabel'))}</span>
-      <span class="hw-main"><span class="hw-icon">${weatherIconForCode(weatherData.code)}</span><span class="hw-temp">${tDeg(weatherData.temp)}</span></span>
-      <span class="hw-rain">${weatherData.uv != null ? 'UV ' + weatherData.uv : ''}</span>
-    </span>` : '';
-  el.innerHTML = now + days.map(d => `
-    <span class="hw-day${d.date === today ? ' is-today' : ''}">
-      <span class="hw-label">${escapeHtml(weatherDayLabel(d.date, 0))}</span>
-      <span class="hw-main"><span class="hw-icon">${weatherIconForCode(d.code)}</span><span class="hw-temp">${d.max != null ? tDeg(d.max) : ''}<span class="hw-min">${d.min != null ? tDeg(d.min) : ''}</span></span></span>
-      <span class="hw-rain">${d.rain != null ? wxIcon('drop') + ' ' + d.rain + ' %' : ''}</span>
-    </span>`).join('');
-  tickClock();
-}
-document.getElementById('headerWeather').addEventListener('click', () => {
-  try { wxOpen('home'); } catch (e) { /* weather view not ready yet */ }
-});
-let headerWeatherResizeTimer = null;
-window.addEventListener('resize', () => {
-  clearTimeout(headerWeatherResizeTimer);
-  headerWeatherResizeTimer = setTimeout(() => { try { renderHeaderWeather(); } catch (e) { /* not ready */ } }, 200);
-});
 
 // Marks this file as loaded – the start check in index.html reports missing app files
 (window.PINN_PARTS = window.PINN_PARTS || []).push('weathertile');

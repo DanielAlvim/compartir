@@ -1,0 +1,21 @@
+  <!-- The Menu: start page with the family, the temperature and one button per page (js/menu.js, css/menu.css).
+       Pages of add-ons put their button into #menuGrid themselves (paMountNav, js/extensions.js) -->
+  <main id="menuView" class="menu-view">
+    <div class="menu-top">
+      <div id="menuMembers" class="menu-members"></div>
+      <button id="menuWeather" type="button" class="menu-weather hidden"></button>
+    </div>
+    <div id="menuGrid" class="menu-grid">
+      <button id="menuSosBtn" type="button" class="menu-tile menu-sos"><span id="menuSosPic" class="menu-pic" aria-hidden="true"></span><span id="menuSosLabel" class="nav-label">SOS</span></button>
+      <button type="button" data-view="tasks" class="nav-item menu-tile"><span class="nav-label" data-tk="nav.tasks">Tasks</span></button>
+      <button type="button" data-view="lists" class="nav-item menu-tile"><span class="nav-label" data-tk="nav.lists">Shopping</span></button>
+      <button type="button" data-view="calendar" class="nav-item menu-tile"><span class="nav-label" data-tk="nav.calendar">Calendar</span></button>
+      <button type="button" data-view="pantry" class="nav-item menu-tile"><span class="nav-label" data-tk="nav.pantry">Pantry</span></button>
+      <button type="button" data-view="recipes" class="nav-item menu-tile"><span class="nav-label" data-tk="nav.recipes">Recipes</span></button>
+      <button type="button" data-view="finance" class="nav-item menu-tile"><span class="nav-label" data-tk="nav.finance">Finance</span></button>
+      <button type="button" data-menu="health" class="menu-tile"><span class="nav-label" data-tk="nav.health">Health</span></button>
+      <button type="button" data-view="family" class="nav-item menu-tile"><span class="nav-label" data-tk="nav.family">Family</span></button>
+      <!-- place of "Home": add-ons that go "before": "home" come in here -->
+      <span data-nav-slot="home" class="hidden" aria-hidden="true"></span>
+    </div>
+  </main>

@@ -99,7 +99,6 @@
      since 1.192.0 (interface version 12, js/extensionapi.js):
        pinnAddon.api(id)    fixed, versioned way into the core (user, members, family, ui, format, nav, server, tasks, calendar, shopping,
                         on(event, fn)); what needs a permission only works with "permissions" in the manifest
-       navButtons [{ id, icon, label(), run(), badge(), available(), kids }]   own buttons for the menu bar at the bottom and "More"
        pinnAddon.badge(id, value), pinnAddon.refreshNav()   number or dot at the menu entry of the page of the add-on
        manifest "requires": { "<add-on>": "<oldest version>" }   add-ons that build on other add-ons: the server loads the base first
                         and leaves an add-on out while its base is off or too old; switching on asks to switch the base on as well
@@ -196,8 +195,7 @@ function paUndeclare(id) {
     paSafe(() => { const i = MLS_VIEWS.findIndex(x => x[0] === viewId); if (i >= 0) MLS_VIEWS.splice(i, 1); });
     paSafe(() => { const i = GUEST_SELECTABLE_VIEWS.indexOf(viewId); if (i >= 0) GUEST_SELECTABLE_VIEWS.splice(i, 1); });
     document.querySelectorAll('.nav-item[data-view="' + viewId + '"]').forEach(b => b.remove());
-    paSafe(() => { if (typeof navUpdateDividers === 'function') navUpdateDividers(); });
-    paSafe(() => { if (typeof nbRefresh === 'function') nbRefresh(); }); // menu bar at the bottom (js/menubar.js, since 1.181.0)
+    paSafe(menuRefresh);
     const sec = document.getElementById(paSectionId(v));
     if (sec) { sec.classList.add('hidden'); sec.classList.remove('flex', 'flex-col'); }
     paSafe(() => { if (currentView === viewId) setView(firstAllowedView()); });
@@ -221,24 +219,20 @@ function paMountNav(v, id) {
   // mark of a menu that left the core (<span data-nav-slot="home">: Home is the add-on "home", Vehicles goes "before": "home").
   let before = null;
   String(v.before || '').split(',').filter(Boolean).map(viewNew).some(b => {
-    before = document.querySelector('.nav-item[data-view="' + b + '"]') || document.querySelector('#sidebarScroll > [data-nav-slot="' + b + '"]');
+    before = document.querySelector('.nav-item[data-view="' + b + '"]') || document.querySelector('#menuGrid > [data-nav-slot="' + b + '"]');
     return !!before;
   });
   const afterList = String(v.after || '').split(',').filter(Boolean).map(viewNew); // former page IDs of manifests before 2.0.0
   let ref = null;
   afterList.some(a => { ref = document.querySelector('.nav-item[data-view="' + a + '"]'); return !!ref; });
   // nothing found: at the end of the menu (right above the mark of Home, like before 1.179.0 after "Home")
-  if (!ref && !before) before = document.querySelector('#sidebarScroll > [data-nav-slot]');
+  if (!ref && !before) before = document.querySelector('#menuGrid > [data-nav-slot]');
   ref = ref || document.querySelector('.nav-item[data-view]');
   if (before) ref = before;
   if (!ref || !ref.parentNode) return;
   const btn = document.createElement('button');
   btn.type = 'button';
-  // copy the classes of the neighbour without its "active" state - whole class names only, so "hover:bg-white/10" stays
-  // (the mark of a menu that left the core is no menu entry: then the classes of "Finance")
-  const proto = ref.classList.contains('nav-item') ? ref : (document.querySelector('#sidebarScroll > .nav-item[data-view="finance"]') || document.querySelector('.nav-item[data-view]') || ref);
-  btn.className = proto.className.split(/\s+/).filter(c => c && c !== 'is-on' && c !== 'bg-white/10' && c !== 'border-mustard' && c !== 'border-transparent').concat('border-transparent').join(' ');
-  if (!/\bhover:bg-white\/10\b/.test(btn.className)) btn.className += ' hover:bg-white/10 transition';
+  btn.className = 'nav-item menu-tile';
   btn.dataset.view = v.id;
   btn.dataset.addon = id;
   // the name sits in a span of its own, so an add-on can put a badge next to it
@@ -248,8 +242,7 @@ function paMountNav(v, id) {
   btn.appendChild(label);
   btn.addEventListener('click', () => setView(v.id));
   ref.parentNode.insertBefore(btn, before ? ref : ref.nextSibling);
-  if (typeof navUpdateDividers === 'function') navUpdateDividers(); // a divider above may have been hidden while nothing stood below it
-  paSafe(() => { if (typeof nbRefresh === 'function') nbRefresh(); }); // menu bar at the bottom: the menu can be chosen and shown (since 1.181.0)
+  paSafe(menuRefresh);
   paSafe(() => { if (typeof paApplyBadge === 'function') paApplyBadge(id); });   // number or dot of the add-on (since 1.192.0)
 }
 // Texts of the menu entries after a change of the language or after the add-on registered its own label
@@ -398,8 +391,6 @@ function paAfterRegister(def) {
   paSafe(() => { if (currentView === 'settings') paRenderSettingsCards(); });
   // own tabs on the Lists page (since 1.176.0): show them, open the one "continue where you left off" remembered
   paSafe(() => { if (def.provides && typeof def.provides['lists.tabs'] === 'function' && typeof lsAddonTabsChanged === 'function') lsAddonTabsChanged(); });
-  // own buttons for the menu bar (since 1.192.0): they can be chosen and shown now
-  paSafe(() => { if (Array.isArray(def.navButtons) && def.navButtons.length && typeof nbRefresh === 'function') nbRefresh(); });
 }
 function paViewOf(id) {
   id = paIdNew(id);

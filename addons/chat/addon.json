@@ -254,7 +254,7 @@
     },
     {
       "path": "pb_public/i18n/chat.pt-PT.js",
-      "sha256": "fd208540a0ac9a933919f4b2979751c179acbfbc5fb3eb6ff8c6327e42b94cfd"
+      "sha256": "9b9c17232cb912f751686727574b0eeba7b0b33d2df8946fcf06e405f64e1e18"
     },
     {
       "path": "pb_public/i18n/chat.pt.js",
@@ -282,7 +282,7 @@
     },
     {
       "path": "pb_public/js/chat.js",
-      "sha256": "b7db8e6cd6d91f666b2b05561b90cc770fce2a7c7b17fd86de82e4c4a8bf608c"
+      "sha256": "c65e1d689b743d69e7e7502290a05563fd87f585b0fddba7ebf92b8e6cd21f87"
     },
     {
       "path": "pb_public/js/chatextras.js",

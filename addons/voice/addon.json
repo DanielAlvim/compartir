@@ -1,6 +1,6 @@
 {
   "id": "voice",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "minCore": "2.0.3",
   "former": {
     "id": "sprache",
@@ -144,7 +144,7 @@
     },
     {
       "path": "pb_public/i18n/voice.pt-PT.js",
-      "sha256": "2604866901a8fa9e0b5be6cf7311dd409d8a0d0a55f7ced7ca411ddd9fec0f75"
+      "sha256": "0d208895a53df29fc3ef361968427b43fb05b15a3bb259afafbb445fafc9bb14"
     },
     {
       "path": "pb_public/i18n/voice.pt.js",

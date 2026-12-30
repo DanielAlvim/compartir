@@ -1,0 +1,72 @@
+// Compartir - the Menu and the month of the calendar on a phone (390 x 844), a small screen (300 x 400) and a computer.
+// node compartir/testes/menu.js <pocketbase>       Only invented data.
+'use strict';
+const { start } = require('./servidor'), { open } = require('./navegador');
+const READY = "typeof ntStarted !== 'undefined' && ntStarted === true", pause = ms => new Promise(r => setTimeout(r, ms));
+let n = 0, bad = 0; const ok = (c, t, x) => { n++; if (!c) bad++; console.log((c ? 'ok      ' : 'FALHOU  ') + t + (c || x === undefined ? '' : ' -> ' + JSON.stringify(x).slice(0, 600))); };
+const ORDER = "[...document.querySelectorAll('#menuGrid .menu-tile')].filter(b=>b.offsetWidth).map(b=>b.dataset.menu||b.dataset.view||'sos')";
+(async () => {
+  const s = await start(process.argv[2], Number(process.env.COMPARTIR_PORT || 8129)), b = await open();
+  try {
+    const main = await s.login('', 'Admin', s.adminPassword);
+    await s.call('POST', '/api/pinn/families/create', { name: 'Exemplo', adminName: 'Maria', adminPassword: 'senha-teste-1' }, main.token);
+    const f = await s.login('Exemplo', 'Maria', 'senha-teste-1');
+    const a = (await s.call('POST', '/api/pinn/password', { oldPassword: 'senha-teste-1', newPassword: 'senha-teste-2' }, f.token)).json;
+    const own = (await s.call('GET', '/api/pinn/calendar/own', undefined, a.token)).json, cal = (own.calendars || own.list)[0];
+    const now = new Date(), month = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
+    for (const [day, list] of [['10', ['Reunião na escola', 'Natação', 'Jantar com os avós']], ['11', ['Um', 'Dois', 'Três', 'Quatro', 'Cinco']]])
+      for (const [i, title] of list.entries()) {
+        const D = month + '-' + day, r = await s.call('POST', '/api/create-calendar-event', { title, calendarName: 'pinn:' + cal.id, startDate: D, endDate: D, startTime: `1${i}:00`, endTime: `1${i}:30` }, a.token);
+        if (r.status !== 200) throw new Error('event: ' + r.text);
+      }
+    await s.call('POST', '/api/pinn/tasks/save', { id: 'tarefamenu00001', new: true, title: 'Levar o lixo', dueDate: '2026-01-01' }, a.token);
+    const go = async (p) => { await p.send('Page.navigate', { url: s.base + '/' }); if (!await p.until(READY, 40000)) throw new Error('a app não abriu'); await pause(3000); await p.eval("document.getElementById('hlpTour')?.remove();0"); };
+    const load = async (cfg) => {
+      const p = await b.page(cfg);
+      await p.send('Page.addScriptToEvaluateOnNewDocument', { source: `try{localStorage.setItem('pocketbase_auth', ${JSON.stringify(JSON.stringify({ token: a.token, record: a.record }))})}catch(e){}` });
+      await go(p); return p;
+    };
+    const click = (p, q) => p.eval(`document.querySelector(${JSON.stringify(q)}).click();0`);
+    await Promise.all([['telemóvel', { width: 390, height: 844 }], ['ecrã 300x400', { width: 300, height: 400 }], ['computador', { width: 1280, height: 800, mobile: false }]].map(async ([name, cfg]) => {
+      const p = await load(cfg), t = x => name + ': ' + x;
+      const list = await p.eval(ORDER);
+      ok(list[0] === 'sos', t('SOS é o primeiro botão'), list);
+      ok(['tasks', 'lists', 'calendar', 'chat', 'board', 'pantry', 'recipes', 'finance', 'home', 'vehicles', 'health', 'family'].every(v => list.includes(v)), t('todas as páginas têm botão'), list);
+      ok(await p.eval("[...document.querySelectorAll('#menuGrid img')].every(i=>i.naturalWidth>0)"), t('todas as fotografias abrem'));
+      ok(await p.eval("document.documentElement.scrollWidth<=innerWidth"), t('nada sai do ecrã'));
+      const cut = await p.eval("[...document.querySelectorAll('#menuGrid .nav-label,#menuGrid .pa-nav-label')].filter(e=>e.offsetWidth&&(e.scrollWidth>e.clientWidth+1||e.scrollHeight>e.clientHeight+1)).map(e=>e.textContent)");
+      ok(!cut.length, t('nenhum nome cortado'), cut);
+      ok(await p.eval("document.querySelector('[data-view=tasks] .pw-nav-badge').textContent") === '1', t('número de tarefas por fazer'));
+      ok(!(await p.eval("document.querySelector('#sidebar,#menuBar,.nb-bar')")), t('sem menu lateral nem barra em baixo'));
+      for (const v of list.slice(1)) {
+        const e = p.errors.length; await click(p, `#menuGrid [data-menu="${v}"],#menuGrid [data-view="${v}"]`); await pause(300);
+        const at = await p.eval("({v:currentView,t:pageTitle.textContent,door:homeDoorBtn.offsetWidth>0,over:document.documentElement.scrollWidth>innerWidth})");
+        ok(at.v !== 'overview' && at.t && at.door && !at.over && p.errors.length === e, t('abre ' + v), [at, p.errors.slice(e)]);
+        await click(p, '#homeDoorBtn'); await pause(120);
+        if (await p.eval('currentView') !== 'overview') ok(false, t('a porta volta ao Menu a partir de ' + v));
+      }
+      // month
+      await click(p, '#menuGrid [data-view="calendar"]'); await pause(300); await click(p, '#calendarModeToggle [data-mode="month"]'); await pause(600);
+      const cell = d => p.eval(`(()=>{const c=document.querySelector('.month-cell[data-day="${month}-${d}"]'),r=c.getBoundingClientRect();return {n:[...c.querySelectorAll('i')].filter(i=>i.offsetHeight>=15&&i.getBoundingClientRect().bottom<=r.bottom+1).length,more:(c.querySelector('em')||{}).textContent||'',size:parseFloat(getComputedStyle(c.querySelector('i')).fontSize)}})()`);
+      const c3 = await cell('10'), c5 = await cell('11');
+      ok(c3.n === 3 && !c3.more && c3.size >= 12, t('mês: 3 acontecimentos visíveis no mesmo dia'), c3);
+      ok(c5.n === 3 && /2/.test(c5.more), t('mês: com 5 mostra 3 e «+2 mais»'), c5);
+      ok(await p.eval("(()=>{calendarSection.scrollTop=calendarBody.scrollTop=1e5;return [...document.querySelectorAll('.month-cell')].pop().getBoundingClientRect().bottom<=innerHeight+1})()"), t('mês: chega-se à última semana'));
+      ok(!p.errors.length, t('sem erros de programa'), p.errors);
+      if (name !== 'telemóvel') return;
+      // back key, SOS, order
+      ok(await p.eval("getComputedStyle(document.querySelector('.hd-leaf')).animationDuration") === '1.5s', 'a porta abre e fecha em 1,5 s');
+      await p.eval('history.back();0'); await pause(500);
+      ok(await p.eval('currentView') === 'overview', 'o botão Voltar do telemóvel volta ao Menu', await p.eval('currentView'));
+      await click(p, '#menuSosBtn'); await pause(300);
+      ok(await p.eval("menuSosBtn.classList.contains('counting')&&menuSosPic.textContent==='3'"), 'SOS: um toque começa a contagem', await p.eval('menuSosPic.textContent'));
+      await click(p, '#menuSosBtn'); await pause(3500);
+      ok(await p.eval("!menuSosBtn.classList.contains('counting')&&!sosActiveFor(currentUser().id)"), 'SOS: um segundo toque cancela e nada é enviado');
+      for (let i = 0; i < 3; i++) { await click(p, '#menuGrid [data-view="recipes"]'); await pause(100); await click(p, '#homeDoorBtn'); await pause(100); }
+      ok((await p.eval(ORDER)).join() === list.join(), 'a ordem não muda com a app aberta');
+      await go(p);
+      ok((await p.eval(ORDER)).slice(0, 2).join() === 'sos,recipes', 'ao abrir de novo, a página mais usada vem a seguir ao SOS', await p.eval(ORDER));
+    }));
+  } finally { await b.close(); await s.stop(); }
+  console.log(`${n} verificações, ${bad} falhas\nMENU: ${bad ? 'FALHOU' : 'OK'}`); process.exit(bad ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(1); });

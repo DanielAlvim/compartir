@@ -57,20 +57,10 @@ const SETM_GROUPS = [
     ]],
     ['setm.s.view', [
       ['settings.display.defaultView', SETM_DISPLAY, { part: 'view' }],
-      ['navbar.title', '#settingsNavBarAccordion'],
     ]],
     ['settings.region.title', [
       ['settings.region.language', SETM_LANG, { part: 'language' }],
       ['setm.e.region', SETM_LANG, { part: 'region' }],
-    ]],
-  ]],
-  ['start', '🏠', 'setm.g.start', [
-    ['settings.overview.title', [
-      ['settings.overview.subtitle', '[data-tk="settings.overview.title"]'],
-    ]],
-    ['settings.shortcuts.title', [
-      ['setm.e.kzApps', SETM_SHORT, { part: 'shortcutapps' }],
-      ['setm.e.kzLayout', SETM_SHORT, { part: 'shortcutrows' }],
     ]],
   ]],
   ['notifications', '🔔', 'account.push.title', [
@@ -535,7 +525,7 @@ function setmRenderWho() {
 // pinnAddon.openSettings from the page of an add-on (js/extensions.js): remember the page for "back"
 function setmReturnTo(view) { setmReturn = /^[a-z][a-z0-9_-]{0,40}$/.test(String(view || '')) ? view : ''; }
 function setmReturnLabel() {
-  const n = document.querySelector('#sidebarScroll .nav-item[data-view="' + setmReturn + '"]');
+  const n = document.querySelector('#menuGrid .nav-item[data-view="' + setmReturn + '"]');
   const t = n ? n.textContent.replace(/\s+/g, ' ').trim() : '';
   return t || tk('setm.back');
 }

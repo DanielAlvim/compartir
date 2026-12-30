@@ -787,7 +787,7 @@ function renderHouse() {
     tabsEl.dataset.tabs = tabs.join(',');
     tabsEl.innerHTML = tabs.map(id => {
       const m = HS_MODULES.find(x => x.id === id);
-      return `<button type="button" data-hstab="${id}" class="hs-tab-btn flex-1 sm:flex-none px-2.5 sm:px-4 py-1.5 rounded-full transition" role="tab">${hsEsc(m ? (m.tabLabel || m.label) : tk('nav.overview'))}</button>`;
+      return `<button type="button" data-hstab="${id}" class="hs-tab-btn flex-1 sm:flex-none px-2.5 sm:px-4 py-1.5 rounded-full transition" role="tab">${hsEsc(m ? (m.tabLabel || m.label) : tk('shortcut.sheet.homeOverview'))}</button>`;
     }).join('');
   }
   document.querySelectorAll('.hs-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.hstab === hsTab));
@@ -2945,7 +2945,7 @@ const HS_PAGE = `
           </div>
         </div>
           <div data-tk-attr="aria-label:nav.home" id="hsTabs" class="flex items-center gap-1 bg-ink/5 rounded-full p-1 text-xs mt-3 w-full sm:w-fit overflow-x-auto" role="tablist" aria-label="Home">
-          <button data-tk="nav.overview" type="button" data-hstab="overview" class="hs-tab-btn flex-1 sm:flex-none px-2.5 sm:px-4 py-1.5 rounded-full transition" role="tab">Overview</button>
+          <button data-tk="shortcut.sheet.homeOverview" type="button" data-hstab="overview" class="hs-tab-btn flex-1 sm:flex-none px-2.5 sm:px-4 py-1.5 rounded-full transition" role="tab">Overview</button>
         </div>
       </div>
       <div id="hsScroll" class="flex-1 min-h-0 overflow-y-auto px-4 sm:px-6 py-4">

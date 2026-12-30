@@ -10,7 +10,7 @@
    only runs on DOMContentLoaded, after all files in js/ have loaded – so it is safe that they live here. */
 
 function renderTasks() {
-  try { renderTodayTile(); } catch (e) { /* overview not built yet */ }
+  try { menuRender(); } catch (e) { /* Menu not built yet */ }
   try { ntRefresh(); } catch (e) { /* Bell not ready yet */ }
   updateAppBadge();
   const list = document.getElementById('taskList');

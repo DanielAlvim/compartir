@@ -75,7 +75,6 @@ function applyPersonalDesign() {
   // Winter & Christmas look (js/winterlook.js), only if switched on in the profile
   if (typeof seasonLoad === 'function') seasonLoad(w);
   applyOverviewPrefs(w);
-  if (typeof nbApplyPrefs === 'function') nbApplyPrefs(w); // menu bar at the bottom (js/menubar.js, since 1.181.0)
   if (typeof srApplyPrefs === 'function') srApplyPrefs(w); // streaks & medals (js/streaks.js, since 1.186.0)
   finDepotsOut = Array.isArray(w.finDepotsOut) ? w.finDepotsOut.filter(x => typeof x === 'string' && x).map(x => PINN_VOCAB.value('depotId', x)).slice(0, 30) : [];
   try { if (currentView === 'finance' && finTab === 'savings' && finance) renderSavings(); } catch (e) { /* finance not ready yet */ }
@@ -110,9 +109,7 @@ function syncDesignSettingsInputs() {
   document.getElementById('colorPine').value = themeColors.pine;
   document.getElementById('colorMustard').value = themeColors.mustard;
   document.querySelectorAll('.default-view-mode-btn-desktop').forEach(b => b.classList.toggle('active', b.dataset.defaultViewMode === defaultViewModeDesktop));
-  document.getElementById('defaultViewScopeSelectDesktop').value = defaultViewScopeDesktop;
   document.querySelectorAll('.default-view-mode-btn-mobile').forEach(b => b.classList.toggle('active', b.dataset.defaultViewMode === defaultViewModeMobile));
-  document.getElementById('defaultViewScopeSelectMobile').value = defaultViewScopeMobile;
 }
 function currentDesignValues() {
   return {
@@ -135,8 +132,6 @@ function currentDesignValues() {
     ovShortcutsRowsTablet: typeof kzRows !== 'undefined' ? kzRows.tablet : 'multi',
     // Savings: depots hidden from the total overview
     finDepotsOut: finDepotsOut.slice(0, 30),
-    // Menu bar at the bottom (js/menubar.js, since 1.181.0): on/off, devices, add/replace, chosen menus
-    ...(typeof nbDesignValues === 'function' ? nbDesignValues() : {}),
     // Streaks & medals (js/streaks.js, since 1.186.0): state per source and areas switched off
     ...(typeof srDesignValues === 'function' ? srDesignValues() : {}),
     // Language of the app (pinnLangCode: stored on the device or currently active)

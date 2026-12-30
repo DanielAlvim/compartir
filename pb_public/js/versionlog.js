@@ -2856,12 +2856,5 @@ function closeChangelogTerminal() {
 }
 
 document.getElementById('openChangelogBtn').addEventListener('click', openChangelogTerminal);
-(function () {
-  const sideBtn = document.getElementById('sidebarVersionBtn');
-  if (!sideBtn) return;
-  sideBtn.addEventListener('click', openChangelogTerminal);
-  sideBtn.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); openChangelogTerminal(); } });
-})();
-
 // Marks this file as loaded – the start check in index.html reports missing app files
 (window.PINN_PARTS = window.PINN_PARTS || []).push('versionlog');

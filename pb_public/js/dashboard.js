@@ -30,11 +30,10 @@ const SS_DASH_KID = 'pinn.dashKid';         // kid profile: member whose kids' p
 const DASH_DEFAULT_TIMEOUT = 5;             // minutes without interaction until the profile selection
 const GUEST_BLOCKED_VIEWS = ['finance', 'home', 'settings']; // always locked for guests (settings: only "Logged in as", see settingsFullAccess)
 // menus an admin can additionally hide for guests (without the always locked ones)
-const GUEST_SELECTABLE_VIEWS = ['overview', 'calendar', 'tasks', 'recipes', 'pantry', 'lists', 'family'];
+const GUEST_SELECTABLE_VIEWS = ['calendar', 'tasks', 'recipes', 'pantry', 'lists', 'family'];
 // child lock (per family member): these menus are locked, deleting is not possible
 const CHILD_BLOCKED_VIEWS = ['finance', 'home'];
 // Most recently built overview: was the calendar hidden in it for the guest? (null = not built yet)
-let lastOverviewCalendarHidden = null;
 
 function readDashboardConfig() {
   try {
@@ -110,7 +109,7 @@ function viewNew(view) { return typeof view === 'string' && window.PINN_VOCAB ? 
 function isViewAllowed(view) {
   view = viewNew(view);
   if (view === 'household') view = 'tasks'; // household is part of "Tasks"
-  if (view === 'account' || view === 'settings') return true;
+  if (view === 'overview' || view === 'account' || view === 'settings') return true; // the Menu is the only way to the pages
   // a page that is neither part of pinn. nor of a switched-on add-on (e.g. the board while its add-on is off, since 1.172.0)
   if (typeof paUnknownView === 'function' && paUnknownView(view)) return false; // settings page: guests only see "Logged in as" (settingsFullAccess)
   // Chat on the dashboard: allowed since 1.143.0 once a profile is opened with its PIN (guests stay locked out via GUEST_BLOCKED_VIEWS, kids' page only has no menu)
