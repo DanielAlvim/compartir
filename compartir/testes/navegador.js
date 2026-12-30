@@ -22,9 +22,11 @@ async function open() {
     const { browserContextId } = await send('Target.createBrowserContext');
     const { targetId } = await send('Target.createTarget', { url: 'about:blank', browserContextId });
     const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
-    const s = (m, p) => send(m, p, sessionId), p = { errors: [], requests: [], failed: [] }, byId = {};
+    const s = (m, p) => send(m, p, sessionId), p = { errors: [], requests: [], failed: [], navigations: [] }, byId = {};
+    p.context = browserContextId;
     listeners.set(sessionId, (d) => {
       if (d.method === 'Runtime.exceptionThrown') p.errors.push((d.params.exceptionDetails.exception || {}).description || d.params.exceptionDetails.text);
+      if (d.method === 'Page.frameRequestedNavigation') p.navigations.push(d.params.url);
       if (d.method === 'Network.requestWillBeSent') { byId[d.params.requestId] = { url: d.params.request.url, method: d.params.request.method, bytes: 0, at: Date.now() }; p.requests.push(byId[d.params.requestId]); }
       if (d.method === 'Network.responseReceived' && byId[d.params.requestId]) { byId[d.params.requestId].status = d.params.response.status; byId[d.params.requestId].worker = d.params.response.fromServiceWorker; }
       if (d.method === 'Network.loadingFinished' && byId[d.params.requestId]) byId[d.params.requestId].bytes = d.params.encodedDataLength;
@@ -37,7 +39,16 @@ async function open() {
     p.shot = async (file) => fs.writeFileSync(file, Buffer.from((await s('Page.captureScreenshot', { format: 'png' })).data, 'base64'));
     return p;
   };
+  // notifications and location: allow them; and run code in the service worker of a page
+  const grant = (p, origin) => send('Browser.grantPermissions', { origin, browserContextId: p.context, permissions: ['notifications', 'geolocation'] });
+  const worker = async (p, code) => {
+    const { targetInfos } = await send('Target.getTargets'), w = targetInfos.find(x => x.type === 'service_worker' && x.browserContextId === p.context);
+    const { sessionId } = await send('Target.attachToTarget', { targetId: w.targetId, flatten: true });
+    const r = await send('Runtime.evaluate', { expression: code, awaitPromise: true, returnByValue: true }, sessionId);
+    if (r.exceptionDetails) throw new Error((r.exceptionDetails.exception || {}).description || r.exceptionDetails.text);
+    return r.result.value;
+  };
   const close = async () => { try { await send('Browser.close'); } catch (e) { proc.kill(); } await new Promise(r => setTimeout(r, 800)); try { fs.rmSync(dir, { recursive: true, force: true, maxRetries: 8, retryDelay: 300 }); } catch (e) { console.log('Pasta temporária por apagar: ' + dir); } };
-  return { page, close };
+  return { page, close, grant, worker };
 }
 module.exports = { open };

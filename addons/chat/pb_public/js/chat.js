@@ -538,8 +538,9 @@ function chatEnterReady() {
   const S = chatS;
   chatLoadRoster().then(() => { chatRenderConv(); }).catch(() => { /* keep the old list */ });
   chatLoadOverview();
-  if (!S.room && window.innerWidth >= 900) S.room = 'familie';
-  if (S.room) chatOpenRoom(S.room, true);
+  // straight into a conversation, so the box to write is there at once: the one with unread messages, otherwise the family (the arrow opens the list)
+  if (!S.room) { const o = [...S.ov.values()].filter(x => x.unread && chatRoomById(x.room) && !chatXMuted(x.room)).sort((x, y) => y.latest.time - x.latest.time)[0]; S.room = o ? o.room : 'familie'; }
+  chatOpenRoom(S.room, true);
   if (S.pollTimer) clearInterval(S.pollTimer);
   S.pollTimer = setInterval(chatPoll, CHAT_POLL_MS);
 }

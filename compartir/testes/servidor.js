@@ -11,6 +11,8 @@ const ADMIN_PASSWORD = 'teste-principal-1';
 const SU = { identity: 'teste@example.com', password: 'teste-superuser-1' };
 
 function freeDrive() {
+  // letters left behind by a test that was cut off: they point to a folder of these tests that is gone
+  for (const m of String(spawnSync('subst').stdout || '').matchAll(/^([A-Z]:)\\: => (.+)$/gm)) if (/compartir-teste-/.test(m[2]) && !fs.existsSync(m[2].trim())) spawnSync('subst', [m[1], '/D']);
   for (const l of 'TUVWXYRQON') if (!fs.existsSync(l + ':\\')) return l + ':';
   throw new Error('Sem letra de unidade livre');
 }

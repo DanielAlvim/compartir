@@ -74,7 +74,7 @@
 .chat-ctx { flex-shrink: 0; display: flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.75rem; background: var(--c-paper); border-top: 1px solid rgba(37,35,31,0.1); }
 .chat-ctx-body { flex: 1; min-width: 0; margin: 0; }
 .chat-composer { flex-shrink: 0; display: flex; align-items: flex-end; gap: 0.5rem; padding: 0.5rem 0.6rem calc(0.5rem + env(safe-area-inset-bottom, 0px)); background: color-mix(in srgb, var(--c-pine) 6%, var(--c-paper)); }
-.chat-input { flex: 1; min-width: 0; max-height: 130px; resize: none; padding: 0.55rem 0.85rem; border: 0; border-radius: 1.3rem; background: var(--c-paper); font: inherit; font-size: 16px; line-height: 1.3; box-shadow: 0 1px 1px rgba(0,0,0,0.08); outline: none; }
+.chat-input { flex: 1; min-width: 0; max-height: 130px; resize: none; padding: 0.55rem 0.85rem; border: 0; border-radius: 1.3rem; background: #fff; font: inherit; font-size: 16px; line-height: 1.3; box-shadow: 0 1px 1px rgba(0,0,0,0.08); outline: none; }
 .chat-send { flex-shrink: 0; width: 2.6rem; height: 2.6rem; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 999px; background: var(--c-pine); color: #fff; cursor: pointer; }
 
 /* Setup, unlock */

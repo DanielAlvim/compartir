@@ -133,18 +133,17 @@ async function chatVFinish(send) {
 }
 
 /* ---------------------------------------------------------------- composer: microphone button */
-// The microphone sits where the send button is while nothing is typed (like in messengers)
+// The microphone is there while nothing is typed; the send button always stays, so everybody sees where to send (since 2.3.0)
 function chatXBuildMic(bar, sendBtn, input) {
   const mic = chatEl('button', 'chat-send chat-mic'); mic.type = 'button'; mic.id = 'chatMicBtn'; mic.setAttribute('aria-label', tk('chat.voice.record')); mic.title = tk('chat.voice.record');
   mic.appendChild(chatSvg('M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z M19 10v2a7 7 0 01-14 0v-2 M12 19v4 M8 23h8', 20));
   mic.onmousedown = (e) => e.preventDefault();
   mic.onclick = () => chatVStart();
-  bar.insertBefore(mic, sendBtn);
+  bar.insertBefore(mic, input);
   window.chatXSyncMic = () => {
     const typed = !!input.value.trim() || !!(chatS && chatS.ref);
     const show = chatVSupported() && !typed;
     mic.classList.toggle('chat-hide', !show);
-    sendBtn.classList.toggle('chat-hide', show);
   };
   window.chatXSyncMic();
 }

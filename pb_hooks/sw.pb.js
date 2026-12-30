@@ -132,7 +132,7 @@ async function appShell(req) {
     if (cached) return cached;
     try { return await network; } catch (e2) { /* nothing available */ }
     return new Response('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Compartir</title>' +
-      '<body style="font-family:system-ui;padding:2rem;text-align:center;color:#006F6E;background:#FFFBFB">' +
+      '<body style="font-family:system-ui;padding:2rem;text-align:center;color:#006F6E;background:#FFF4D2">' +
       '<h2>O Compartir não está acessível neste momento</h2><p>Verifique a ligação e volte a abrir.</p></body>',
       { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
   }
@@ -327,7 +327,8 @@ async function showNextNotificationInner(event) {
   const picture = msg.image || msg.bild;   // "bild" until 2.0.0
   // (backslashes doubled: this file is a template string)
   // Chat preview and, since 2.2.0, the door picture of the add-on "homeassistant" (both with a short-lived key in the address)
-  if (picture && /^\\/api\\/pinn\\/(chat\\/vorschau|homeassistant\\/picture)\\?/.test(String(picture))) opts.image = picture;
+  if (picture && /^\\/api\\/pinn\\/(chat\\/(?:preview|vorschau)|homeassistant\\/picture)\\?/.test(String(picture))) opts.image = picture;
+  if (String(msg.tag || '').indexOf('chat-') === 0) opts.renotify = true;   // a new message replaces the old one of the same chat, but still rings
   if (sos || alarm) {
     // Emergency call: stays until someone reacts, vibrates long and alerts again
     opts.requireInteraction = true;
