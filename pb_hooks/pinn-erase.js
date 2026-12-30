@@ -145,6 +145,7 @@ function person(rec) {
     // the person in the family, unless another profile belongs to the same person
     if (!memberId || require(`${__hooks}/pinn-users.js`).profileLinkedTo(familyId, memberId, id)) return;
     step("Health", () => dropAll("health", "family = {:f} && member = {:m}", { f: familyId, m: memberId }));
+    step("Habits", () => dropAll("habits", "family = {:f} && member = {:m}", { f: familyId, m: memberId }));   // the stars go with them
     step("Location", () => dropLocation(familyId, memberId));
 }
 

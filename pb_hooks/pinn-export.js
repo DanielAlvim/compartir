@@ -163,7 +163,12 @@ function access(e, wish) {
 
 // What a family admin may not see: { funds: {id:1}, calendars: {id:1}, count: {funds, calendars} }
 function lock(z) {
-    const s = { funds: {}, calendars: {}, count: { funds: 0, calendars: 0 }, user: z.user.id };
+    const s = { funds: {}, calendars: {}, count: { funds: 0, calendars: 0 }, user: z.user.id, habits: {} };
+    // habits of the add-on "habits": the people the profile sees there, for the main admin as well
+    try {
+        const h = require(`${__hooks}/pinn-addons.js`).serverModule("habits", { evenOff: true });
+        if (h && h.visibleHabits) s.habits = h.visibleHabits(z.family, z.user);
+    } catch (err) { console.log("[Export] Habits could not be checked: " + err.message); }
     if (z.complete) return s;
     try {
         if (findCol("funds")) {
@@ -189,7 +194,10 @@ function lock(z) {
 }
 // Records only their owner sees (add-ons wins, alarm, library): never in the export of a family admin who is somebody else
 const OWNER_ONLY = { wins: () => true, alarms: () => true, library_items: (rec) => rec.getBool("private") };
+function locked(z, name, rec, sp) { return (!z.complete || name === "habits" || name === "habit_stars") && !allowed(name, rec, sp); }
 function allowed(name, rec, sp) {
+    if (name === "habits") return !!sp.habits[rec.id];
+    if (name === "habit_stars") return !!sp.habits[rec.getString("habit")];
     if (OWNER_ONLY[name] && OWNER_ONLY[name](rec) && rec.getString("owner") !== sp.user) return false;
     if (name === "health") return sp.health.indexOf(rec.getString("member")) >= 0;
     if (name === "funds") return !sp.funds[rec.id];
@@ -282,7 +290,7 @@ function overview(e, wish) {
         const recs = records(info, z.family);
         let n = 0, d = 0;
         recs.forEach(r => {
-            if (!z.complete && !allowed(info.name, r, sp)) { skipped++; return; }
+            if (locked(z, info.name, r, sp)) { skipped++; return; }
             n++;
             if (!withFiles) return;
             infos.forEach(f => {
@@ -323,7 +331,7 @@ function collection(e, wish, name) {
     const recs = records(info, z.family);
     const out = { name: info.name, records: [], files: [] };
     recs.forEach(r => {
-        if (!z.complete && !allowed(info.name, r, sp)) return;
+        if (locked(z, info.name, r, sp)) return;
         const obj = asObject(r, infos, lockFields);
         out.records.push(obj);
         filesFrom(obj, infos).forEach(d => {
@@ -352,7 +360,7 @@ function file(e, wish, name, record, fileName) {
     if (!rec) throw error(404, srvMsg("srv.entryGone"), "missing");
     const fam = info.field === "id" ? rec.id : rec.getString("family");
     if (fam !== z.family) throw error(403, srvMsg("srv.fileNotThisFamily"), "family");
-    if (!z.complete && !allowed(info.name, rec, lock(z))) throw error(403, srvMsg("srv.fileNoAccess"), "private");
+    if (locked(z, info.name, rec, lock(z))) throw error(403, srvMsg("srv.fileNoAccess"), "private");
     const infos = fieldInfos(rec.collection());
     let found = false;
     infos.forEach(f => {

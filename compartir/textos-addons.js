@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Compartir – texts of its own add-ons (wins, library, alarm): writes pb_public/i18n/<add-on>.<language>.js and the names in addon.json.
+/* Compartir – texts of its own add-ons (wins, library, habits, alarm): writes pb_public/i18n/<add-on>.<language>.js and the names in addon.json.
    Each text is [English, Portuguese]. Portuguese goes to pt and pt-PT, every other language gets the English text.
    After a change: node compartir/textos-addons.js && node .github/scripts/check-addons.js --write */
 'use strict';
@@ -55,6 +55,54 @@ const ADDONS = {
       'help.detail': ['Garden::Every day with a win grows a leaf in the colour of its category. Days without wins stay as they are.\nPrivate::Nobody else in the family sees your wins.', 'Jardim::Cada dia com uma vitória faz nascer uma folha na cor da categoria. Os dias sem vitórias ficam como estão.\nPrivado::Mais ninguém da família vê as suas vitórias.'],
     },
     man: { icon: '🌱', client: { js: ['js/wins.js'], css: ['css/wins.css'], i18n: ['wins'], view: { id: 'wins', section: 'winsSection', icon: '🌱', after: 'tasks', guests: false, kids: true } }, data: { collections: ['wins'], areas: [], localStorage: [] }, permissions: ['tasks'] },
+  },
+  habits: {
+    name: ['Habits', 'Hábitos'],
+    text: ['Daily habits such as brushing teeth, a shower or medication, with one star for every day they are done.', 'Hábitos diários, como lavar os dentes, tomar banho ou a medicação, com uma estrela por cada dia em que são feitos.'],
+    keys: {
+      'title': ['Habits', 'Hábitos'],
+      'one': ['Habit', 'Hábito'],
+      'new': ['New habit', 'Novo hábito'],
+      'edit': ['Edit habit', 'Editar hábito'],
+      'name': ['Name', 'Nome'],
+      'ideas': ['Or choose one', 'Ou escolha um'],
+      'idea.1': ['Brush teeth', 'Lavar os dentes'],
+      'idea.2': ['Take a shower', 'Tomar banho'],
+      'idea.3': ['Wash face', 'Lavar a cara'],
+      'idea.4': ['Put on cream', 'Pôr creme'],
+      'idea.5': ['Shave', 'Fazer a barba'],
+      'idea.6': ['Medication', 'Medicação'],
+      'days': ['On which days', 'Em que dias'],
+      'who': ['For whom', 'Para quem'],
+      'score': ['{n} of {all}', '{n} de {all}'],
+      'stars': ['Stars', 'Estrelas'],
+      'week': ['Week', 'Semana'],
+      'weekBefore': ['Week before', 'Semana anterior'],
+      'weekAfter': ['Week after', 'Semana seguinte'],
+      'done': ['done', 'feito'],
+      'notDone': ['not done', 'por fazer'],
+      'empty': ['No habits yet. Tap “+” to add the first one.', 'Ainda não há hábitos. Toque em «+» para criar o primeiro.'],
+      'emptyWeek': ['No habits in this week.', 'Não havia hábitos nesta semana.'],
+      'hint': ['Tap a star when it is done. Tap the name to change or delete the habit.', 'Toque na estrela quando estiver feito. Toque no nome para editar ou eliminar o hábito.'],
+      'hintBefore': ['Former weeks can only be looked at.', 'As semanas anteriores são só para consultar.'],
+      'old': ['No longer followed', 'Deixados de seguir'],
+      'stop': ['Stop following', 'Deixar de seguir'],
+      'resume': ['Follow again', 'Voltar a seguir'],
+      'deleteTitle': ['Delete this habit?', 'Eliminar este hábito?'],
+      'deleteText': ['“{name}” and all its stars will be deleted. To keep the stars, choose “Stop following”.', '«{name}» e todas as suas estrelas serão eliminados. Para guardar as estrelas, escolha «Deixar de seguir».'],
+      'noPerson': ['Your account does not belong to a person of the family yet. An admin can change that in the settings.', 'A sua conta ainda não está ligada a uma pessoa da família. Um administrador pode ligá-la nas definições.'],
+      'loading': ['Loading …', 'A carregar…'],
+      'retry': ['Try again', 'Tentar de novo'],
+      'err.load': ['The habits could not be loaded.', 'Não foi possível carregar os hábitos.'],
+      'err.save': ['That did not work. Please check the connection and try again.', 'Não foi possível concluir. Verifique a ligação e tente de novo.'],
+      'err.name': ['Please give the habit a name.', 'Escreva o nome do hábito.'],
+      'err.days': ['Please choose at least one day.', 'Escolha pelo menos um dia.'],
+      'err.many': ['There are already 50 habits. Please delete one first.', 'Já existem 50 hábitos. Elimine um primeiro.'],
+      'err.gone': ['This habit no longer exists.', 'Este hábito já não existe.'],
+      'help.quick': ['Tap “+ Habit” and choose or write one\nChoose the days\nTap the star when it is done', 'Toque em «+ Hábito» e escolha ou escreva um\nEscolha os dias\nToque na estrela quando estiver feito'],
+      'help.detail': ['Private::Only you see your habits. Those of a child are also seen by the adults of the family.\nMedication::This is only a star. It does not change the medicines or the stock in Health.', 'Privado::Só o próprio vê os seus hábitos. Os de uma criança também são vistos pelos adultos da família.\nMedicação::Aqui é só uma estrela. Não altera os medicamentos nem o stock em Saúde.'],
+    },
+    man: { icon: '⭐', client: { js: ['js/habits.js'], css: ['css/habits.css'], i18n: ['habits'], view: { id: 'habits', section: 'habitsSection', icon: '⭐', after: 'tasks', guests: false, kids: true } }, server: { module: 'pinn-habits.js' }, data: { collections: ['habits', 'habit_stars'], areas: [], localStorage: [] } },
   },
   library: {
     name: ['Library', 'Biblioteca'],
@@ -170,7 +218,7 @@ for (const [id, a] of Object.entries(ADDONS)) {
   }
   const old = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {};
   const version = old.version || '1.0.0';
-  const man = Object.assign({ id, version, minCore: '2.2.0', icon: a.man.icon, name: map(a.name), text: map(a.text) }, a.man, { files: old.files || [] });
+  const man = Object.assign({ id, version, minCore: old.minCore || '2.3.0', icon: a.man.icon, name: map(a.name), text: map(a.text) }, a.man, { files: old.files || [] });
   fs.writeFileSync(file, JSON.stringify(man, null, 2) + '\n');
   fs.writeFileSync(path.join(dir, 'VERSION'), version + '\n');
 }

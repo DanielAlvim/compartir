@@ -1,7 +1,7 @@
 /* pinn. – Adding by voice: what a spoken Portuguese sentence means (js/speechparse.js, since 2.3.0)
    vzParse(text, { now, page, members, vehicles }) -> [{ kind, ... }] ; [] = not understood. Only reads the sentence: no page, no network,
    nothing is saved here (that is js/speech.js, after the person has confirmed). Test: compartir/testes/voz-frases.js
-   Kinds: open { view } · task · event · reminder · shopping · pantry · glucose · maint · recipe · expense · vehicle · chat
+   Kinds: open { view } · task · event · reminder · shopping · pantry · glucose · maint · recipe · expense · vehicle · chat · habit
    Order: a named kind ("nova tarefa", "às compras", "lembra-me") > the page the microphone belongs to > the verb > a guess.
    All patterns work on the folded text (lower case, no accents); it is as long as the original, so what is found can be cut from both. */
 const VZ_DAYS = ['domingo', 'segunda', 'terca', 'quarta', 'quinta', 'sexta', 'sabado'];
@@ -14,13 +14,13 @@ const VZ_VERB = '(?:adicion(?:a|ar|e|as)|acrescent(?:a|ar|e)|junt(?:a|ar|e)|cri(
 const VZ_REMIND = '(?:nao me deixes? esquecer|(?:lembra|recorda)(?:r)?[- ]?(?:me|nos)|lembre-me)';
 // a named kind, with or without "adicionar (uma) nova" before it
 const VZ_NOUNS = { task: 'tarefas?', event: 'eventos?|compromissos?', reminder: 'lembretes?|recados?', maint: 'manutenc(?:ao|oes)', recipe: 'receitas?', expense: 'despesas?|gastos?',
-  glucose: 'glicemia|glicose', shopping: '(?:(?:artigos?|produtos?) )?(?:(?:a|as|na|nas|para a|para as) )?(?:lista(?: d[eo]s? (?:compras|supermercado))?|compras)', pantry: '(?:(?:a|na|para a) )?despensa', vehicle: 'abastecimento', chat: 'mensage(?:m|ns)' };
+  glucose: 'glicemia|glicose', habit: 'habitos?', shopping: '(?:(?:artigos?|produtos?) )?(?:(?:a|as|na|nas|para a|para as) )?(?:lista(?: d[eo]s? (?:compras|supermercado))?|compras)', pantry: '(?:(?:a|na|para a) )?despensa', vehicle: 'abastecimento', chat: 'mensage(?:m|ns)' };
 // … or behind it: "leite e ovos às compras"
 const VZ_ENDS = { shopping: '(?:as|a|na|nas|para a|para as) (?:(?:minha|nossa) )?(?:lista(?: d[eo]s? (?:compras|supermercado))?|compras)', pantry: '(?:a|na|para a) despensa', event: '(?:no|ao|na|a) (?:calendario|agenda)',
   reminder: '(?:aos|nos) lembretes', task: '(?:as|nas) tarefas', expense: '(?:as|nas) (?:financas|despesas)' };
 const VZ_PAGES = { tasks: 'tarefas', lists: 'compras|lista de compras', calendar: 'calendario|agenda', board: 'lembretes|recados', chat: 'chat|mensagens|conversas', pantry: 'despensa', recipes: 'receitas', finance: 'financas|dinheiro',
-  home: 'casa', vehicles: 'veiculos|viaturas|carros', health: 'saude|glicemia', family: 'familia', settings: 'definicoes', overview: 'menu|inicio', wins: 'pequenas vitorias|vitorias', library: 'biblioteca', alarm: 'alarmes?' };
-const VZ_KIND_OF_PAGE = { tasks: 'task', household: 'task', lists: 'shopping', calendar: 'event', board: 'reminder', chat: 'chat', pantry: 'pantry', recipes: 'recipe', finance: 'expense', home: 'maint', vehicles: 'vehicle', health: 'glucose' };
+  home: 'casa', vehicles: 'veiculos|viaturas|carros', health: 'saude|glicemia', family: 'familia', settings: 'definicoes', overview: 'menu|inicio', habits: 'habitos', wins: 'pequenas vitorias|vitorias', library: 'biblioteca', alarm: 'alarmes?' };
+const VZ_KIND_OF_PAGE = { tasks: 'task', household: 'task', lists: 'shopping', calendar: 'event', board: 'reminder', chat: 'chat', pantry: 'pantry', recipes: 'recipe', finance: 'expense', home: 'maint', vehicles: 'vehicle', health: 'glucose', habits: 'habit' };
 // where a second order starts in the same sentence: "… e lembra-me de …"
 const VZ_NEXT = new RegExp(`(?:\\s*[,;.]\\s*(?:e )?|\\s+e (?:tambem |depois )?|\\s+depois )(?=(?:${VZ_REMIND}|(?:marca|marcar|marque|agenda|agendar|cria|criar|adiciona|adicionar|acrescenta|acrescentar|regista|registar|manda|mandar|envia|enviar|gastei|paguei|recebi|abasteci|atestei|compra|comprar|preciso de|tenho de)\\s|diz (?:a|ao)\\s|nov[oa] (?:${VZ_NOUNS.task}|${VZ_NOUNS.event}|${VZ_NOUNS.reminder}|${VZ_NOUNS.maint}|${VZ_NOUNS.recipe}|${VZ_NOUNS.expense})\\b))`, 'g');
 
@@ -131,6 +131,15 @@ function vzFill(kind, s, o, person) {
     else if ((m = s.take('\\b(todos os meses|todos os anos|uma vez por ano|uma vez por mes|mensal(?:mente)?|trimestral(?:mente)?|semestral(?:mente)?|anual(?:mente)?)\\b'))) months = /mes|mens/.test(m[1]) && !/semes/.test(m[1]) ? 1 : /trim/.test(m[1]) ? 3 : /semes/.test(m[1]) ? 6 : 12;
     const w = vzWhen(s, now), title = vzTitle(s); return title ? { kind, title, months, date: w.date || today } : null;
   }
+  if (kind === 'habit') {
+    let days = '';
+    if (!s.take('\\b(?:todos os dias|cada dia|diariamente|diario)\\b')) {
+      if (s.take('\\b(?:(?:n?os|em|a?os) )?dias (?:uteis|de semana)\\b')) days = '12345';
+      else if (s.take('\\b(?:(?:n?os|aos|ao|no) )?fi(?:m|ns)[- ]de[- ]semana\\b')) days = '67';
+      else { let m; const re = '(?:,|\\be\\b|\\b[aàn]?[ao]s?\\b|\\ba\\b|\\s)*\\b(' + VZ_DAYS.join('|') + ')s?(?:[- ]feiras?)?\\b'; while ((m = s.take(re))) days += String(VZ_DAYS.indexOf(m[1]) || 7); }
+    }
+    const title = vzTitle(s); return title ? { kind, title, days: [...new Set(days || '1234567')].sort().join('') } : null;
+  }
   if (kind === 'recipe') { const title = vzTitle(s, true); return title ? { kind, title } : null; }
   if (kind === 'expense') {
     const amount = vzMoney(s), w = vzWhen(s, now, true), title = vzTitle(s, true);
@@ -206,7 +215,7 @@ function vzOne(text, o, page) {
     || (/^(?:marca|marcar|marque|agenda|agendar) /.test(f) && page !== 'calendar' && !!vzWhen(S(), o.now).time);
   if (page && !elsewhere) {
     const k = VZ_KIND_OF_PAGE[page];
-    r = k && from(k, k === 'task' ? `(?:${lead}(?!\\S*(?:ar|er|ir) )|${must})?` : k === 'shopping' ? '(?:(?:' + VZ_VERB + '|comprar?|faltam?|(?:preciso|precisamos|temos) de(?: comprar)?) )?' : '(?:' + VZ_VERB + ' )?');
+    r = k && from(k, k === 'task' ? `(?:${lead}(?!\\S*(?:ar|er|ir) )|${must})?` : k === 'shopping' ? '(?:(?:' + VZ_VERB + '|comprar?|faltam?|(?:preciso|precisamos|temos) de(?: comprar)?) )?' : k === 'habit' ? '(?:(?:adicion|acrescent|cri|regist)\\S+ )?' : '(?:' + VZ_VERB + ' )?');
     if (r) return r;
   }
 

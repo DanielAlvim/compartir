@@ -1071,6 +1071,13 @@ function hookFile(name) {
     return eq([c({}), c({ category: 'x' }).category, c({ text: 'x'.repeat(400) }).text.length], [{ text: 'a b', date: '2026-12-28', category: 'health' }, '', 280])
       || eq([code(() => c({ text: ' ' })), code(() => c({ date: '2026-02-30' })), code(() => c({ date: '2026-12-30' })), code(() => c({ date: '2026-12-29' }))], ['text', 'date', 'date', 'ok']);
   });
+  test('habits: names, days, dates and who counts as a child', () => {
+    const H = own('habits', 'pinn-habits.js'), day = (d) => code(() => H.cleanDay(d, '2026-12-30')), y = new Date().getFullYear();
+    return eq([H.clean({ name: ' a  b ', days: '7531x1' }), H.clean({ name: 'x'.repeat(99), days: '1' }).name.length], [{ name: 'a b', days: '1357' }, 60])
+      || eq([code(() => H.clean({ name: ' ', days: '1' })), code(() => H.clean({ name: 'a', days: '08' }))], ['name', 'days'])
+      || eq(['2026-12-31', '2027-01-01', '2026-12-22', '2026-12-21', '2026-02-30', ''].map(day), ['ok', 'date', 'ok', 'date', 'date', 'date'])
+      || eq([{ childLock: true }, { kid: { enabled: true } }, { birthday: (y - 10) + '-01-01' }, { birthday: (y - 30) + '-01-01' }, {}, { id: 'p' }].map(m => H.isChild(m, { p: { birth: (y - 5) + '-01-01' } })), [true, true, true, false, false, true]);
+  });
   test('library: players are only built for videos of TikTok, Instagram and Facebook', () => {
     const V = own('library', 'pinn-library.js').videoOf, e = u => { const v = V(u); return v && v.embed; };
     return eq(e('https://www.tiktok.com/@a.b/video/7301234567890123456?x=1'), 'https://www.tiktok.com/player/v1/7301234567890123456')

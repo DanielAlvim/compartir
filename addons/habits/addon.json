@@ -1,0 +1,184 @@
+{
+  "id": "habits",
+  "version": "1.0.0",
+  "minCore": "2.3.0",
+  "icon": "⭐",
+  "name": {
+    "de": "Habits",
+    "en": "Habits",
+    "fr": "Habits",
+    "es": "Habits",
+    "it": "Habits",
+    "pt": "Hábitos",
+    "pt-PT": "Hábitos",
+    "zh": "Habits",
+    "ja": "Habits",
+    "ko": "Habits",
+    "ru": "Habits",
+    "nl": "Habits",
+    "tr": "Habits",
+    "pl": "Habits",
+    "uk": "Habits",
+    "cs": "Habits",
+    "sv": "Habits",
+    "da": "Habits",
+    "nb": "Habits",
+    "fi": "Habits",
+    "hu": "Habits"
+  },
+  "text": {
+    "de": "Daily habits such as brushing teeth, a shower or medication, with one star for every day they are done.",
+    "en": "Daily habits such as brushing teeth, a shower or medication, with one star for every day they are done.",
+    "fr": "Daily habits such as brushing teeth, a shower or medication, with one star for every day they are done.",
+    "es": "Daily habits such as brushing teeth, a shower or medication, with one star for every day they are done.",
+    "it": "Daily habits such as brushing teeth, a shower or medication, with one star for every day they are done.",
+    "pt": "Hábitos diários, como lavar os dentes, tomar banho ou a medicação, com uma estrela por cada dia em que são feitos.",
+    "pt-PT": "Hábitos diários, como lavar os dentes, tomar banho ou a medicação, com uma estrela por cada dia em que são feitos.",
+    "zh": "Daily habits such as brushing teeth, a shower or medication, with one star for every day they are done.",
+    "ja": "Daily habits such as brushing teeth, a shower or medication, with one star for every day they are done.",
+    "ko": "Daily habits such as brushing teeth, a shower or medication, with one star for every day they are done.",
+    "ru": "Daily habits such as brushing teeth, a shower or medication, with one star for every day they are done.",
+    "nl": "Daily habits such as brushing teeth, a shower or medication, with one star for every day they are done.",
+    "tr": "Daily habits such as brushing teeth, a shower or medication, with one star for every day they are done.",
+    "pl": "Daily habits such as brushing teeth, a shower or medication, with one star for every day they are done.",
+    "uk": "Daily habits such as brushing teeth, a shower or medication, with one star for every day they are done.",
+    "cs": "Daily habits such as brushing teeth, a shower or medication, with one star for every day they are done.",
+    "sv": "Daily habits such as brushing teeth, a shower or medication, with one star for every day they are done.",
+    "da": "Daily habits such as brushing teeth, a shower or medication, with one star for every day they are done.",
+    "nb": "Daily habits such as brushing teeth, a shower or medication, with one star for every day they are done.",
+    "fi": "Daily habits such as brushing teeth, a shower or medication, with one star for every day they are done.",
+    "hu": "Daily habits such as brushing teeth, a shower or medication, with one star for every day they are done."
+  },
+  "client": {
+    "js": [
+      "js/habits.js"
+    ],
+    "css": [
+      "css/habits.css"
+    ],
+    "i18n": [
+      "habits"
+    ],
+    "view": {
+      "id": "habits",
+      "section": "habitsSection",
+      "icon": "⭐",
+      "after": "tasks",
+      "guests": false,
+      "kids": true
+    }
+  },
+  "server": {
+    "module": "pinn-habits.js"
+  },
+  "data": {
+    "collections": [
+      "habits",
+      "habit_stars"
+    ],
+    "areas": [],
+    "localStorage": []
+  },
+  "files": [
+    {
+      "path": "pb_hooks/habits.pb.js",
+      "sha256": "36bf9b9baaf0611cb80f4d651841ed43604cf21519cb8cd96c94a673c4d1f696"
+    },
+    {
+      "path": "pb_hooks/pinn-habits.js",
+      "sha256": "09841f6f03ce608885d1bbe8f693912d4234f3d920e6290cfa606b2bc8897879"
+    },
+    {
+      "path": "pb_public/css/habits.css",
+      "sha256": "1b4a78c4e82b23d895ba21ae34d823c88872bd84307d349899cebea8cc194d18"
+    },
+    {
+      "path": "pb_public/i18n/habits.cs.js",
+      "sha256": "0afe58765797cd565f5716aa2dfd010e581ca9f78ea75f894fc6724270c26963"
+    },
+    {
+      "path": "pb_public/i18n/habits.da.js",
+      "sha256": "af5c79635af95b666c6822eba09629d9d783e5141555a9b1fb115de33c7331ad"
+    },
+    {
+      "path": "pb_public/i18n/habits.de.js",
+      "sha256": "952ff2f78d1d55f96715ec9fd586ad3e9c460d51af8736672f2ac68e812896e5"
+    },
+    {
+      "path": "pb_public/i18n/habits.en.js",
+      "sha256": "84390ed45b4ba9652e8ee5a12166c3f5727ac3aa9214384ec0f1c4a8d00a5345"
+    },
+    {
+      "path": "pb_public/i18n/habits.es.js",
+      "sha256": "5986dbee4d2447d8879ee94378dc8c0a794f0ffff24796afc90e0c51c52d0892"
+    },
+    {
+      "path": "pb_public/i18n/habits.fi.js",
+      "sha256": "7d1dfe88f9ebe0d54306858f3f42d77075f3bc65388b3af2a12cb62c834adc8d"
+    },
+    {
+      "path": "pb_public/i18n/habits.fr.js",
+      "sha256": "d3dd0cc77adcc4bcfa313522cd80ec9f695234ccc9f1e11e16a9f8b29f1d320b"
+    },
+    {
+      "path": "pb_public/i18n/habits.hu.js",
+      "sha256": "a776703856412544f79704a2794de3ad29cad43d80ac5b9293b677ad1cde12ad"
+    },
+    {
+      "path": "pb_public/i18n/habits.it.js",
+      "sha256": "5fc40e26a6f2b36b86cd32f39998f1003b63b611d49cf05e83b483c7433ce0cc"
+    },
+    {
+      "path": "pb_public/i18n/habits.ja.js",
+      "sha256": "4837ef4bbf1546c717470a7404f91c52c6607c282458be9386c82f36d3b37630"
+    },
+    {
+      "path": "pb_public/i18n/habits.ko.js",
+      "sha256": "fb4104e451bddae809196f2bb0085b99fb971f96710089d8afec5557f67247fb"
+    },
+    {
+      "path": "pb_public/i18n/habits.nb.js",
+      "sha256": "fe5c1a0903661834fc4f521e7123971093f39f46f639ccaa4cc577dbe011626b"
+    },
+    {
+      "path": "pb_public/i18n/habits.nl.js",
+      "sha256": "6624478315e7fc55dae84c77dcd5eda7329ac0c6b2261ddbf04af2b966084daa"
+    },
+    {
+      "path": "pb_public/i18n/habits.pl.js",
+      "sha256": "c876f0202df815f7e5c46c6f578aaa51e8407b38217e9767160079f02bac0b13"
+    },
+    {
+      "path": "pb_public/i18n/habits.pt-PT.js",
+      "sha256": "a32b5273feb44451cacd286709ac0a4f2fbc3c0de5349f12f9e96a05297d003f"
+    },
+    {
+      "path": "pb_public/i18n/habits.pt.js",
+      "sha256": "31c338168e22e4ec193fb506b2ca1795105145cf7c9062df146e5b240ee7981f"
+    },
+    {
+      "path": "pb_public/i18n/habits.ru.js",
+      "sha256": "fb16aad324c6a0221adfb46c680eb3d153a2692d3f47b6ec0a009d4cb1bc0611"
+    },
+    {
+      "path": "pb_public/i18n/habits.sv.js",
+      "sha256": "0acc1ab489ff6547401a85715930f7c01e8c64175ff4dab12c6e8079724ab5a4"
+    },
+    {
+      "path": "pb_public/i18n/habits.tr.js",
+      "sha256": "1198f02e840db7da9959dcc2eaf24cd3f6359975ea6d0d2ab53e669db772d220"
+    },
+    {
+      "path": "pb_public/i18n/habits.uk.js",
+      "sha256": "37f59f2e7276a5a3e62191572ba5a2f570b68ff239ab196aeaa9d25b62d8a2c0"
+    },
+    {
+      "path": "pb_public/i18n/habits.zh.js",
+      "sha256": "55ce849b110ec30764fce6394786310f270ffcb719043f22a1e08efa62735b82"
+    },
+    {
+      "path": "pb_public/js/habits.js",
+      "sha256": "6c47a0b9e7360e1c139cbb97eeb9a2d61296418d5628558196a24795934f1694"
+    }
+  ]
+}

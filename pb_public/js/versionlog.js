@@ -30,6 +30,7 @@ const PINN_CHANGELOG = [
       ['new', 'Menu simples com fotografias, no lugar da barra e do menu lateral. A porta leva sempre de volta ao Menu.'],
       ['new', 'Adicionar por voz: toque no microfone, diga o que quer e confirme antes de guardar.'],
       ['new', 'Saúde: registo da glicemia, com histórico e gráfico. Só a própria pessoa vê, a não ser que escolha partilhar.'],
+      ['new', 'Hábitos: lavar os dentes, tomar banho, medicação e outros, com uma estrela por cada dia em que são feitos. Instala-se em Definições, Complementos.'],
       ['new', 'SOS: mensagem SMS preparada com a localização aproximada.'],
       ['info', 'Calendário: a vista do mês mostra 3 acontecimentos por dia.'],
       ['info', 'Tarefas, Casa, Viaturas, Despensa e Receitas mais simples, com botões maiores. A família é avisada quando uma tarefa fica concluída.'],

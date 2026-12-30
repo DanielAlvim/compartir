@@ -53,7 +53,7 @@ const STATIC_FILES = ['/manifest.json', '/apple-touch-icon.png', '/favicon-32x32
 // Self-hosted libraries (pb_public/vendor/) and the photos of the Menu (pb_public/img/) - cached at installation
 const VENDOR_FILES = ['/vendor/pinn.css', '/vendor/pocketbase/pocketbase.umd.js',
   '/vendor/fonts.css', '/vendor/fonts/plexsans-latin.woff2', '/vendor/fonts/plexsans-latin-ext.woff2', '/vendor/fonts/plexcond-latin.woff2']
-  .concat(['tasks', 'lists', 'calendar', 'chat', 'board', 'pantry', 'recipes', 'finance', 'home', 'vehicles', 'health', 'family', 'wins', 'library', 'alarm', 'shifts', 'homeassistant', 'sleep'].map(n => '/img/menu/' + n + '.webp'));   // Compartir: nothing comes from outside any more
+  .concat(['tasks', 'lists', 'calendar', 'chat', 'board', 'pantry', 'recipes', 'finance', 'home', 'vehicles', 'health', 'habits', 'family', 'wins', 'library', 'alarm', 'shifts', 'homeassistant', 'sleep'].map(n => '/img/menu/' + n + '.webp'));   // Compartir: nothing comes from outside any more
 const MAX_IMAGES = 400;
 
 async function precache() {

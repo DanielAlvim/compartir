@@ -32,6 +32,7 @@ async function pool(list, n, fn) { let i = 0; await Promise.all(Array.from({ len
     await s.call('POST', '/api/pinn/funds', { revision: {} }, t);   // the first visit creates the shared fund
     await must('despesa', '/api/pinn/finance/save', { id: id15(), amount: 12.5, date: today, category: 'other', title: MARK + ' despesa' });
     await must('vitória', '/api/pinn/wins/save', { text: MARK + ' vitoria', date: today, category: '' });
+    const hab = id15(); await must('hábito', '/api/pinn/habits/save', { id: hab, new: true, member: A.admin.user.member, name: MARK, days: '1234567' }); await must('estrela', '/api/pinn/habits/star', { habit: hab, day: today, on: true });
     await must('alarme', '/api/pinn/alarm/save', { time: '07:00', days: [1], label: MARK });
     await must('biblioteca', '/api/pinn/library/save', { kind: 'prompt', private: false, data: { title: MARK, text: MARK } });
     const mine = (await s.call('GET', '/api/pinn/health', undefined, t)).json;
@@ -139,7 +140,7 @@ async function pool(list, n, fn) { let i = 0; await Promise.all(Array.from({ len
     const added = Object.keys(after).filter(k => !before[k] && !/^(profiles|error_log|notices|push_messages|sessions)\//.test(k));
     ok(!added.length, 'apareceram registos novos na família A: ' + added.join(', '));
     // --- 4) inside the family: private things stay private
-    for (const u of ['/api/pinn/wins/list', '/api/pinn/alarm/list', '/api/pinn/health', '/api/pinn/export/overview'])
+    for (const u of ['/api/pinn/habits/list?week=' + today, '/api/pinn/wins/list', '/api/pinn/alarm/list', '/api/pinn/health', '/api/pinn/export/overview'])
       ok(!(await s.call('GET', u, undefined, A.member.token)).text.includes(MARK), 'outro membro da família vê o que é pessoal: ' + u);
     // --- 5) files that came back after a crash without their record go again, everything else stays
     if (d.json && d.json.id) {

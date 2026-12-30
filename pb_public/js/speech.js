@@ -12,8 +12,9 @@ const VZ_KINDS = {   // page the kind belongs to, name in the confirmation
   shopping: { view: 'lists', label: 'say.kind.shopping' }, pantry: { view: 'pantry', label: 'say.kind.pantry' }, glucose: { view: 'family', label: 'say.kind.glucose' },
   maint: { view: 'home', label: 'say.kind.maint' }, recipe: { view: 'recipes', label: 'say.kind.recipe' }, expense: { view: 'finance', label: 'say.kind.expense' },
   vehicle: { view: 'vehicles', label: 'say.kind.vehicle' }, chat: { view: 'chat', label: 'say.kind.chat' },
+  habit: { view: 'habits', label: 'say.kind.habit' },
 };
-const VZ_EXAMPLES = { tasks: ['say.ex.task', 'say.ex.task2'], calendar: ['say.ex.event', 'say.ex.event2'], lists: ['say.ex.shopping', 'say.ex.shopping2'], board: ['say.ex.reminder'], pantry: ['say.ex.pantry'], health: ['say.ex.glucose'],
+const VZ_EXAMPLES = { tasks: ['say.ex.task', 'say.ex.task2'], calendar: ['say.ex.event', 'say.ex.event2'], lists: ['say.ex.shopping', 'say.ex.shopping2'], board: ['say.ex.reminder'], pantry: ['say.ex.pantry'], health: ['say.ex.glucose'], habits: ['say.ex.habit', 'say.ex.habit2'],
   home: ['say.ex.maint'], recipes: ['say.ex.recipe'], finance: ['say.ex.expense'], vehicles: ['say.ex.vehicle', 'say.ex.vehicle2'], chat: ['say.ex.chat'], '': ['say.ex.task2', 'say.ex.shopping', 'say.ex.event'] };
 let vz = null;   // { page, heard, items, rec, run }
 
@@ -23,7 +24,7 @@ function vzCars() { return typeof fzActiveVehicles === 'function' ? fzActiveVehi
 function vzCan(kind) {
   const v = VZ_KINDS[kind].view;
   if (!isViewAllowed(v) || (typeof mlsHidden === 'function' && mlsHidden(v))) return false;
-  return kind === 'glucose' ? typeof hgOpenForm === 'function' : kind === 'vehicle' ? vzCars().length > 0 : kind === 'expense' ? !(fundsServer === true && !fundIsReal(activeFund())) : kind === 'maint' ? typeof hsCanEdit === 'function' && hsCanEdit() : true;
+  return kind === 'glucose' ? typeof hgOpenForm === 'function' : kind === 'habit' ? typeof hbVoice === 'function' : kind === 'vehicle' ? vzCars().length > 0 : kind === 'expense' ? !(fundsServer === true && !fundIsReal(activeFund())) : kind === 'maint' ? typeof hsCanEdit === 'function' && hsCanEdit() : true;
 }
 
 /* ---------- Window ---------- */
@@ -136,6 +137,7 @@ function vzFields(i) {
     case 'pantry': return [f('name', 'say.f.item', 'text', i.name, { need: true }), f('qty', 'say.f.qty', 'num', num(i.qty), { need: true }), f('unit', 'say.f.unit', 'text', i.unit)];
     case 'glucose': { const d = new Date(); return [f('value', 'say.f.value', 'num', i.value, { need: true, unit: 'mg/dL' }), f('date', 'say.f.when', 'when', i.date, { need: true, time: i.time || vzPad(d.getHours()) + ':' + vzPad(d.getMinutes()) }), f('note', 'say.f.note', 'text', i.note)]; }
     case 'maint': return [name(i.title), f('months', 'say.f.every', 'num', i.months, { need: true, unit: tk('say.months') }), date(i.date)];
+    case 'habit': return [name(i.title), f('days', 'say.f.days', 'choice', i.days, { opts: [...new Set(['1234567', '12345', '67', i.days])].map(d => [d, vzDays(d)]) })];
     case 'recipe': return [name(i.title)];
     case 'expense': return [f('title', 'say.f.title', 'text', i.title), f('amount', i.income ? 'say.f.income' : 'say.f.amount', 'num', num(i.amount), { need: true, unit: curSym(), income: i.income }), f('cat', 'say.f.cat', 'choice', i.income ? finDefaultIncomeCategory() || finDefaultExpenseCategory() : finDefaultExpenseCategory(), { opts: finActiveCategories().map(c => [c.id, i18nT(c.label)]) }), date(i.date)];
     case 'vehicle': {
@@ -147,6 +149,11 @@ function vzFields(i) {
     }
     default: { const r = typeof chatS !== 'undefined' && chatS && currentView === 'chat' && chatS.room ? chatRoomById(chatS.room) : null; vz.room = r ? r.id : 'familie'; return [f('text', 'say.f.text', 'text', i.text, { need: true }), f('to', 'say.f.to', 'fixed', r ? r.title : tk('say.family'))]; }
   }
+}
+// "135" -> Mon, Wed, Fri
+function vzDays(days) {
+  if (days === '1234567') return tk('say.everyDay');
+  return [...days].map(n => new Date(2024, 0, Number(n)).toLocaleDateString(sysLocale(), { weekday: 'short' }).replace('.', '')).join(', ');   // 1 January 2024 was a Monday
 }
 function vzDay(iso) {
   const d = new Date(iso + 'T12:00:00'); if (isNaN(d)) return '';
@@ -216,6 +223,7 @@ const VZ_SAVE = {
     if (![...s.options].some(o => o.value === m)) s.add(new Option(m + ' ' + tk('say.months'), m));
     vzSet('hswTitle', v.title); vzSet('hswMonths', m); vzSet('hswNext', v.date); hsSaveMaint(); return 'fzModal';
   },
+  async habit(v) { return await hbVoice(v) ? '' : 'fzModal2'; },
   recipe(v) { setView('recipes'); openRecipeModal(null); setRecipeInputMode('structured'); vzSet('rTitle', v.title); return ''; },
   expense(v, fields) {
     const income = fields.some(f => f.income) && !/^-/.test(v.amount);
