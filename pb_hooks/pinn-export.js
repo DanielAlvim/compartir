@@ -83,7 +83,7 @@ function fieldInfos(col) {
         let n = "", type = "", hidden = false;
         try { n = str(f.getName()); } catch (e) { try { n = str(f.name); } catch (e2) { n = ""; } }
         if (!n) return;
-        try { type = str(f.typee()); } catch (e) { try { type = str(f.typee); } catch (e2) { type = ""; } }
+        try { type = str(f.type()); } catch (e) { try { type = str(f.type); } catch (e2) { type = ""; } }
         try { hidden = !!f.getHidden(); } catch (e) { try { hidden = !!f.hidden; } catch (e2) { hidden = false; } }
         out.push({ name: n, type: type, hidden: hidden });
     };
