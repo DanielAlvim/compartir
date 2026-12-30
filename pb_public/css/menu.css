@@ -90,6 +90,7 @@ html.dark .menu-sos .menu-pic, html.dark .menu-sos:hover { color: #fff; }
   .app-header { min-height: calc(50px + env(safe-area-inset-top, 0px)); padding-left: 10px; padding-right: 2px; }
   .app-ico { width: 42px; } .home-door { height: 42px; gap: 6px; padding: 0 9px 0 7px; margin-left: -4px; } .hd-t { display: none; }
   .nt-famname, .page-title { font-size: 1.05rem; }
+  .nt-famname { font-size: 0.95rem; }
   .menu-view { padding: 10px 10px 14px; } .menu-top { margin-bottom: 10px; gap: 6px; } .menu-members { gap: 4px; }
   .menu-member { width: 46px; } .menu-weather { font-size: 1.2rem; gap: 3px; }
   .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .menu-tile { height: 98px; grid-template-rows: minmax(0, 1fr) 36px; }
