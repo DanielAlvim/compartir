@@ -228,8 +228,8 @@ function calWireMeals(root) {
 function renderWeekGrid() {
   const { monday, sunday } = currentWeekRange();
   const days = [...Array(7)].map((_, i) => { const d = new Date(monday); d.setDate(monday.getDate() + i); return d; });
-  document.getElementById('periodLabel').classList.add('truncate');
-  document.getElementById('periodLabel').textContent = fmtWeekLabel(monday, sunday);
+  document.getElementById('periodLabel').classList.toggle('truncate', !isMobile());
+  document.getElementById('periodLabel').textContent = isMobile() ? fmtWeekLabel(monday, sunday).replace(/[\/.]\d{4}\.?/g, '') : fmtWeekLabel(monday, sunday);   // phone: no room for the year
 
   const todayISO = isoDate(new Date());
   const dayISOs = days.map(isoDate);

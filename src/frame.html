@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" id="themeColorMeta" content="#FFFBFB">
+<meta name="theme-color" id="themeColorMeta" content="#FFF4D2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <!-- Not "black-translucent": with it, iOS 26 leaves a strip of status bar height OUTSIDE the
      web view at the bottom of the home screen app, which no page can fill.
@@ -109,7 +109,7 @@
         .concat(PINN_APP_PARTS.map(function (part) { return 'js/' + part + '.js'; }))
         .concat(window.PINN_I18N && PINN_I18N.keysMissing ? [PINN_I18N.keysMissing] : []);
       var box = document.createElement('div');
-      box.setAttribute('style', 'position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:24px;background:#FFFBFB;font-family:system-ui,sans-serif;color:#25231F;overflow:auto;');
+      box.setAttribute('style', 'position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:24px;background:#FFF4D2;font-family:system-ui,sans-serif;color:#25231F;overflow:auto;');
       box.innerHTML = '<div style="max-width:460px;line-height:1.5">'
         + '<div style="font-size:20px;font-weight:700;margin-bottom:10px">Compartir cannot start</div>'
         + '<p style="margin:0 0 10px">Missing on the NAS in the folder <code>pb_public/</code>:</p>'

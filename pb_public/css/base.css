@@ -10,7 +10,7 @@
 
 :root {
   /* Customisable theme colours (can be changed in the settings) */
-  --c-paper: #FFFBFB;
+  --c-paper: #FFF4D2;
   --c-pine: #006F6E;
   --c-mustard: #BF5517;
   /* Since 1.186.0 the app has no serif font any more: headings and numbers use IBM Plex Sans (semibold). Old rules of add-ons that ask for
@@ -342,6 +342,8 @@ html.dark ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.18); }
 
 /* ---------- Design (formerly the "Minimal" theme, now the only, fixed design) ---------- */
 body { background: var(--c-paper); }
+/* the pages show the background colour itself, not a white veil over it (since 2.3.0); cards stay white */
+html:not(.dark) #appRoot :is(section, #settingsView, .pinn-addon-page).bg-white\/40 { background: transparent; }
 .font-serif { font-family: 'IBM Plex Sans', system-ui, sans-serif !important; font-weight: 600; }
 .recipe-card,
 section,
