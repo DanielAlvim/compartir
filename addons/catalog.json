@@ -326,7 +326,7 @@
         "fi": "Asunto tai talo – vuokralla, omistuksessa tai vuokrattuna: viat, kulut ja remontit, mittarilukemat ennusteineen, huoltosuunnitelma, puutarha ja kasvit ja avaimet.",
         "hu": "Lakás vagy ház – bérelt, saját vagy kiadott: hibák, költségek és felújítás, mérőállások előrejelzéssel, karbantartási terv, kert és növények és kulcsok."
       },
-      "sha256": "626e1ee33045c534dcc20c6f7c2679487b6023411ea45ea9c1d4e5d7eb708abb",
+      "sha256": "dba0dd74c31a19119199366f9b6a7f71754234321b6f6af8fbd5f3fe44591cd9",
       "former": "zuhause"
     },
     {
@@ -984,7 +984,7 @@
         "fi": "Autot, moottoripyörät, matkailuautot, perävaunut ja polkupyörät: tankkaus ja lataus, korjaamo, renkaat, katsastus ja huolto, kulutase, laskurit ja automaattiset tehtävät.",
         "hu": "Autók, motorok, lakóautók, utánfutók és kerékpárok: tankolás és töltés, szerviz, gumik, műszaki vizsga és karbantartás, költségmérleg, kalkulátorok és automatikus feladatok."
       },
-      "sha256": "73675aaf8d834f1a4d38ee39878999b7b7944a15813c5f0724e2f9d852ccf3d7",
+      "sha256": "3d8cb2b1e872159f2b664fa34a30410a6d8fd2e72d565c8f95da829814ba6059",
       "former": "fahrzeuge"
     },
     {

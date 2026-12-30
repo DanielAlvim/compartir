@@ -122,38 +122,6 @@ const HS_METER_TYPES = [
   { id: 'heating_electricity', get label() { return tk('home.meter.heatingElectricity'); }, icon: '🌡️', unit: 'kWh', price: 0.28, base: 10, season: 'heat', color: '#8E6BBF' },
   { id: 'pv', get label() { return tk('home.meter.pv'); }, icon: '☀️', unit: 'kWh', price: 0.08, base: 0, season: 'sun', color: '#D4A017', income: true },
 ];
-// Maintenance plan: templates (months = interval, month = suggested month of the first due date)
-const HS_MAINT_TEMPLATES = [
-  { tpl: 'smoke_alarm', icon: '🚨', get title() { return tk('home.maint.smokeAlarm'); }, months: 12, month: 0 },
-  { tpl: 'bleed_radiators', icon: '♨️', get title() { return tk('home.maint.bleedRadiators'); }, months: 12, month: 10 },
-  { tpl: 'heating_service', icon: '🔧', get title() { return tk('home.maint.heatingService'); }, months: 12, month: 8, own: true },
-  { tpl: 'gutter', icon: '🍂', get title() { return tk('home.maint.gutter'); }, months: 12, month: 11, own: true },
-  { tpl: 'cooker_hood', icon: '🍳', get title() { return tk('home.maint.cookerHood'); }, months: 2, month: 0 },
-  { tpl: 'ventilation', icon: '🌬️', get title() { return tk('home.maint.ventilation'); }, months: 6, month: 0 },
-  { tpl: 'water_filter', icon: '💧', get title() { return tk('home.maint.waterFilter'); }, months: 6, month: 0 },
-  { tpl: 'drain', icon: '🚿', get title() { return tk('home.maint.drain'); }, months: 3, month: 0 },
-  { tpl: 'washing_machine', icon: '🧺', get title() { return tk('home.maint.washingMachine'); }, months: 2, month: 0 },
-  { tpl: 'fridge', icon: '❄️', get title() { return tk('home.maint.fridge'); }, months: 6, month: 0 },
-  { tpl: 'rcd', icon: '⚡', get title() { return tk('home.maint.rcd'); }, months: 6, month: 0 },
-  { tpl: 'outdoor_tap', icon: '🚰', get title() { return tk('home.maint.outdoorTap'); }, months: 12, month: 10, own: true },
-  { tpl: 'joints', icon: '🛁', get title() { return tk('home.maint.joints'); }, months: 12, month: 0 },
-  { tpl: 'windows', icon: '🪟', get title() { return tk('home.maint.windows'); }, months: 12, month: 4 },
-  { tpl: 'fire_extinguisher', icon: '🧯', get title() { return tk('home.maint.fireExtinguisher'); }, months: 24, month: 0 },
-  { tpl: 'meters', icon: '📟', get title() { return tk('home.maint.meters'); }, months: 1, month: 0 },
-  // Garden year (building block "Garden & plants") – run like the maintenance plan as household tasks
-  { tpl: 'g_fruit_trees', icon: '✂️', get title() { return tk('home.maint.gFruitTrees'); }, months: 12, month: 2, garden: true },
-  { tpl: 'g_beds', icon: '🌱', get title() { return tk('home.maint.gBeds'); }, months: 12, month: 3, garden: true },
-  { tpl: 'g_scarify', icon: '🟩', get title() { return tk('home.maint.gScarify'); }, months: 12, month: 4, garden: true },
-  { tpl: 'g_lawn_feed', icon: '🌾', get title() { return tk('home.maint.gLawnFeed'); }, months: 6, month: 4, garden: true },
-  { tpl: 'g_pond', icon: '🐸', get title() { return tk('home.maint.gPond'); }, months: 12, month: 4, garden: true },
-  { tpl: 'g_balcony', icon: '🌺', get title() { return tk('home.maint.gBalcony'); }, months: 12, month: 5, garden: true },
-  { tpl: 'g_hedge', icon: '🌳', get title() { return tk('home.maint.gHedge'); }, months: 12, month: 6, garden: true },
-  { tpl: 'g_tubs', icon: '🪴', get title() { return tk('home.maint.gTubs'); }, months: 12, month: 10, garden: true },
-  { tpl: 'g_leaves', icon: '🍂', get title() { return tk('home.maint.gLeaves'); }, months: 12, month: 10, garden: true },
-  { tpl: 'g_furniture', icon: '🪑', get title() { return tk('home.maint.gFurniture'); }, months: 12, month: 10, garden: true },
-  { tpl: 'g_mower', icon: '🔧', get title() { return tk('home.maint.gMower'); }, months: 12, month: 11, garden: true },
-  { tpl: 'g_rain_barrel', icon: '💧', get title() { return tk('home.maint.gRainBarrel'); }, months: 12, month: 11, garden: true },
-];
 // Building blocks per home: what belongs to it is determined by the tabs (overview is always there)
 const HS_MODULES = [
   { id: 'defects', icon: '🛠️', get label() { return tk('home.module.defects'); }, tab: true },
@@ -570,7 +538,7 @@ function hsMaintSyncFromTasks() {
    As soon as every active meter has a recent reading, the task ticks itself off – also when the readings
    are entered on the page Home. pinn. hsTaskAction for the button (taskAction). */
 let hsMeterRun = null; // { taskId, cutoff } while working through the meters
-function hsMaintIsMeter(m) { return !!m && (m.tpl === 'meters' || /zählerst/i.test(String(m.title || ''))); }
+function hsMaintIsMeter(m) { return !!m && (m.tpl === 'meters' || /zählerst|leitura d.*contador/i.test(String(m.title || ''))); }
 function hsMeterMaintForTask(task) {
   if (!task || !task.household) return null;
   return hsMaintItems().find(m => hsMaintIsMeter(m) && hsMaintKey(m) === task.household) || null;
@@ -792,7 +760,7 @@ function renderHouse() {
   }
   document.querySelectorAll('.hs-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.hstab === hsTab));
   const hb = document.getElementById('hsHeaderBtn');
-  const labels = { overview: h ? tk('home.edit') : tk('home.home'), defects: tk('home.defect'), costs: tk('home.invoice'), meters: tk('home.meterReading'), maintenance: tk('home.maintenance'), garden: tk('home.plant') };
+  const labels = { overview: h ? tk('home.edit') : tk('home.home'), defects: tk('home.defect'), costs: tk('home.invoice'), meters: tk('home.meterReading'), maintenance: '+ ' + tk('home.newMaintenance'), garden: tk('home.plant') };
   hb.textContent = labels[hsTab] || '+';
   hb.classList.toggle('hidden', !hsCanEdit() || (!h && hsTab !== 'overview' && hsTab !== 'maintenance'));
   // Locked area (js/menulock.js, since 1.168.0): lock card instead of the tab
@@ -1157,16 +1125,13 @@ function hsGardenHtml(h) {
     </div>
     ${plants.length ? `<div class="flex flex-col gap-1.5">${plants.map(x => hsPlantRowHtml(x.p, rain)).join('')}</div>` : ('<p class="text-xs text-ink/45">' + tk('home.housePlantsHerbsBalcony') + '</p>')}
     ${can && tpls.length ? `<div class="fz-h mt-4">${tk('home.templates')}</div><div class="flex flex-wrap gap-1.5">${tpls.map(t => `<button type="button" class="fz-filter-chip" data-hsact="plant-tpl" data-tpl="${t.id}">${hsEsc(t.icon + ' ' + t.name)}</button>`).join('')}</div>` : ''}`);
-  const gUsed = new Set(hsMaintItems().map(m => m.tpl).filter(Boolean));
-  const gTpls = HS_MAINT_TEMPLATES.filter(t => t.garden && !gUsed.has(t.tpl));
   const gList = hsMaintListHtml(false, 'garden');
   const yearCard = hsCard(`
     <div class="flex items-center justify-between gap-2 mb-2">
       <div class="fz-h" style="margin:0">${tk('home.gardenYear')}</div>
-      ${can ? ('<button type="button" class="fz-mini-btn" data-hsact="maint-new-garden">' + tk('home.custom') + '</button>') : ''}
+      ${can ? ('<button type="button" class="fz-mini-btn" data-hsact="maint-new-garden">+ ' + tk('home.newMaintenance') + '</button>') : ''}
     </div>
-    ${gList ? `<div class="flex flex-col gap-1.5">${gList}</div>` : ('<p class="text-xs text-ink/45">' + tk('home.trimHedgeRakeLeaves') + '</p>')}
-    ${can && gTpls.length ? `<div class="flex flex-wrap gap-1.5 mt-3">${gTpls.map(t => `<button type="button" class="fz-filter-chip" data-hsact="maint-tpl" data-tpl="${t.tpl}">${hsEsc(t.icon + ' ' + t.title)}</button>`).join('')}</div>` : ''}`);
+    ${gList ? `<div class="flex flex-col gap-1.5">${gList}</div>` : ('<p class="text-xs text-ink/45">' + tk('home.trimHedgeRakeLeaves') + '</p>')}`);
   const m = Number(finTodayIso().slice(5, 7));
   const cal = HS_GARDEN_MONTHS[m] || { s: [], p: [], e: [] };
   const col = (title, list) => list.length ? `<div class="hs-season-col"><h5>${hsEsc(title)}</h5><div class="flex flex-wrap gap-1">${list.map(x => `<span class="vt-chip muted">${hsEsc(tk(x))}</span>`).join('')}</div></div>` : '';
@@ -1862,7 +1827,8 @@ function hsAreaL(t) { return PINN_REGION.areaUnit() === 'm\u00b2' ? t : String(t
 function h_area() { const h = hsCurrent(); return h ? Number(h.area) || 0 : 0; }
 
 /* ---------- Maintenance ---------- */
-function hsMaintIsGarden(m) { return !!m.garden || HS_MAINT_TEMPLATES.some(t => t.garden && t.tpl === m.tpl); }
+// tpl: entries made from a template before 2.3.0 keep it (g_… = garden); there are no templates any more
+function hsMaintIsGarden(m) { return !!m.garden || /^g_/.test(m.tpl || ''); }
 function hsMaintListHtml(compact, which = 'all') {
   const items = hsMaintItems().filter(m => which === 'all' || (which === 'garden') === hsMaintIsGarden(m)).slice().sort((a, b) => (a.active === false) - (b.active === false) || hsMaintNext(a).localeCompare(hsMaintNext(b)));
   if (!items.length) return '';
@@ -1888,18 +1854,10 @@ function hsMaintPageHtml() {
   const h = hsCurrent();
   const gardenTab = !!h && hsHasModule(h, 'garden');
   const list = hsMaintListHtml(false, gardenTab ? 'house' : 'all');
-  const used = new Set(hsMaintItems().map(m => m.tpl).filter(Boolean));
-  const tpls = HS_MAINT_TEMPLATES.filter(t => !used.has(t.tpl) && !t.garden && (!t.own || !h || hsOwn(h)));
   return hsCard(`
-    <div class="flex items-center justify-between gap-2 mb-2">
-      <div class="fz-h" style="margin:0">${tk('home.maintenancePlan')}</div>
-      ${hsCanEdit() ? ('<button type="button" class="fz-mini-btn primary" data-hsact="maint-new">' + tk('home.custom') + '</button>') : ''}
-    </div>
+    <div class="fz-h">${tk('home.maintenancePlan')}</div>
     ${list ? `<div class="flex flex-col gap-1.5">${list}</div>` : ('<p class="text-xs text-ink/45">' + tk('home.nothingPlannedYetTap') + '</p>')}
-    <p class="text-[11px] text-ink/45 mt-2">${tk('home.tasksAppearUnderTasks')}</p>`)
-    + (hsCanEdit() && tpls.length ? hsCard(`
-    <div class="fz-h">${tk('home.templates')}</div>
-    <div class="flex flex-wrap gap-1.5">${tpls.map(t => `<button type="button" class="fz-filter-chip" data-hsact="maint-tpl" data-tpl="${t.tpl}">${hsEsc(t.icon + ' ' + t.title)}</button>`).join('')}</div>`) : '');
+    <p class="text-[11px] text-ink/45 mt-2">${tk('home.tasksAppearUnderTasks')}</p>`);
 }
 // Card on the household page
 function renderHouseholdMaintenance() {
@@ -2718,20 +2676,12 @@ function hsDeleteReading(id) {
 }
 
 /* ---------- Popup: maintenance ---------- */
-function hsOpenMaintModal(id, tplId, garden = false) {
+function hsOpenMaintModal(id, garden = false) {
   if (!hsCanEdit()) return;
   const x = id ? hsMaintItems().find(m => m.id === id) : null;
-  const tpl = tplId ? HS_MAINT_TEMPLATES.find(t => t.tpl === tplId) : null;
-  const today = finTodayIso();
-  let firstDue = today;
-  if (tpl && tpl.month) {
-    const y = Number(today.slice(0, 4));
-    firstDue = vtIso(y, tpl.month, 1);
-    if (firstDue < today) firstDue = tpl.month === Number(today.slice(5, 7)) ? today : vtIso(y + 1, tpl.month, 1);
-  }
-  const d = x || { icon: tpl ? tpl.icon : '🔧', title: tpl ? tpl.title : '', months: tpl ? tpl.months : 12, lead: 0, active: true, assignedMemberIds: [], rotate: '', tpl: tpl ? tpl.tpl : '' };
-  const next = x ? hsMaintNext(x) : firstDue;
-  hsModalState = { mode: 'maint', id: x ? x.id : null, tpl: d.tpl || '', nextStart: next, oldKey: x ? hsMaintKey(x) : '', garden: !!(garden || (tpl && tpl.garden) || (x && x.garden)) };
+  const d = x || { icon: '🔧', title: '', months: 12, lead: 0, active: true, assignedMemberIds: [], rotate: '', tpl: '' };
+  const next = x ? hsMaintNext(x) : finTodayIso();
+  hsModalState = { mode: 'maint', id: x ? x.id : null, tpl: d.tpl || '', nextStart: next, oldKey: x ? hsMaintKey(x) : '', garden: !!(garden || (x && x.garden)) };
   const monthsOpts = [[1, tk('fin.interval.monthly')], [2, tk('home.every2Months')], [3, tk('home.quarterly')], [6, tk('home.halfYearly2')], [12, tk('fin.interval.yearly')], [24, tk('home.every2Years')], [36, tk('home.every3Years')], [60, tk('home.every5Years')]];
   if (!monthsOpts.some(o => o[0] === Number(d.months))) monthsOpts.push([Number(d.months), tk('home.everyNMonthsCap', { n: Number(d.months) })]);
   const html = `
@@ -2903,13 +2853,11 @@ document.addEventListener('click', (e) => {
     case 'meter-toggle': hsMeterOpen = hsMeterOpen === id ? '' : id; renderHouse(); break;
     case 'reading-new': hsOpenReadingModal({ meterId: id }); break;
     case 'reading-edit': hsOpenReadingModal({ id }); break;
-    case 'maint-new': hsOpenMaintModal(null); break;
-    case 'maint-tpl': hsOpenMaintModal(null, el.dataset.tpl); break;
     case 'maint-edit': if (hsCanEdit()) hsOpenMaintModal(id); break;
     case 'maint-open': hsOpen('maintenance'); break;
     case 'maint-due': hsMaintDueOpen(id); break;
     case 'maint-act': hsMaintAct(id); break;
-    case 'maint-new-garden': hsOpenMaintModal(null, null, true); break;
+    case 'maint-new-garden': hsOpenMaintModal(null, true); break;
     case 'mod-toggle': hsToggleModule(id); break;
     case 'key-new': hsOpenKeyModal(null); break;
     case 'key-edit': if (hsCanEdit()) hsOpenKeyModal(id); break;

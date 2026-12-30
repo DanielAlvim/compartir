@@ -80,3 +80,4 @@ im selben Schritt das Add-on „Zuhause“ anpassen (neue Add-on-Version, neuer 
 - 2.0.0 (pinn. 2.0.4): new ID `home` (was `zuhause`), English files, page, tabs, values, links and text keys. Works again on pinn. 2.0:
   the page redraws after changes in Documents, Contracts and the funds, contracts for levies, categories of energy, insurance and loan costs; the costs of a year count every booking of a contract.
 - 2.0.1 (Compartir 2.3.0, which no longer has the page Documents): links to the page Documents, uploads and their buttons are gone.
+- 2.0.1 also (Compartir 2.3.0): the maintenance templates are gone, only “+ New maintenance” is left; entries made from a template stay as they are and keep `tpl`.
