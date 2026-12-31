@@ -25,6 +25,18 @@
 const PINN_CHANGELOG = [
   {
     // Compartir: in Portuguese for everybody, so there is no English text for it (i18n/versionlog.en.js)
+    v: '2.5', date: '31.12.2026', title: 'Saúde, Dinheiro e Casa',
+    points: [
+      ['new', 'Saúde: escolhe-se a pessoa no topo. Cada uma tem glicemia, consultas e medicamentos, com avisos.'],
+      ['new', 'Consultas e medicamentos também por voz, sempre com confirmação.'],
+      ['new', 'Cada pessoa decide se partilha a sua saúde. Quem a vê não pode alterar nada.'],
+      ['info', 'Finanças passa a chamar-se Dinheiro: orçamento do mês e despesas. Já não é preciso criar uma caixa.'],
+      ['new', 'Casa: sugestões de manutenção para aceitar, mudar ou recusar.'],
+      ['info', 'O resto do Dinheiro e da Casa saiu do ecrã; os dados continuam guardados.'],
+    ],
+  },
+  {
+    // Compartir: in Portuguese for everybody, so there is no English text for it (i18n/versionlog.en.js)
     v: '2.4', date: '31.12.2026', title: 'Menu, calendário e ditado',
     points: [
       ['new', 'Menu com 15 botões fixos, sempre à vista. Terminar sessão está no cimo do Menu.'],
