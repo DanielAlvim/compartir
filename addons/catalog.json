@@ -4,8 +4,8 @@
   "addons": [
     {
       "id": "alarm",
-      "version": "1.0.2",
-      "tag": "addon-alarm-1.0.2",
+      "version": "1.0.3",
+      "tag": "addon-alarm-1.0.3",
       "minCore": "2.2.0",
       "icon": "⏰",
       "name": {
@@ -54,7 +54,7 @@
         "fi": "Alarm clock with weekdays, name, sound and snooze. Rings while Compartir is open; otherwise a notification comes.",
         "hu": "Alarm clock with weekdays, name, sound and snooze. Rings while Compartir is open; otherwise a notification comes."
       },
-      "sha256": "8c43444d8df20f8c4ee474f0155ebffa363c47e950a07d87b8cddec032f6a5e9"
+      "sha256": "daa3d42818dc24856a860f997379ee59f9377402c82a0cc3fe46e6e44eb477fe"
     },
     {
       "id": "baby",
@@ -549,8 +549,8 @@
     },
     {
       "id": "library",
-      "version": "1.0.2",
-      "tag": "addon-library-1.0.2",
+      "version": "1.0.3",
+      "tag": "addon-library-1.0.3",
       "minCore": "2.3.0",
       "icon": "📚",
       "name": {
@@ -577,29 +577,29 @@
         "hu": "Library"
       },
       "text": {
-        "de": "Prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest.",
-        "en": "Prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest.",
-        "fr": "Prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest.",
-        "es": "Prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest.",
-        "it": "Prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest.",
-        "pt": "Prompts para o Claude, vídeos do TikTok, Instagram e Facebook com pré-visualização, e formações em desenvolvimento ou de interesse.",
-        "pt-PT": "Prompts para o Claude, vídeos do TikTok, Instagram e Facebook com pré-visualização, e formações em desenvolvimento ou de interesse.",
-        "zh": "Prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest.",
-        "ja": "Prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest.",
-        "ko": "Prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest.",
-        "ru": "Prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest.",
-        "nl": "Prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest.",
-        "tr": "Prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest.",
-        "pl": "Prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest.",
-        "uk": "Prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest.",
-        "cs": "Prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest.",
-        "sv": "Prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest.",
-        "da": "Prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest.",
-        "nb": "Prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest.",
-        "fi": "Prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest.",
-        "hu": "Prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest."
+        "de": "Books, prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest.",
+        "en": "Books, prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest.",
+        "fr": "Books, prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest.",
+        "es": "Books, prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest.",
+        "it": "Books, prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest.",
+        "pt": "Livros, prompts para o Claude, vídeos do TikTok, Instagram e Facebook com pré-visualização, e formações em desenvolvimento ou de interesse.",
+        "pt-PT": "Livros, prompts para o Claude, vídeos do TikTok, Instagram e Facebook com pré-visualização, e formações em desenvolvimento ou de interesse.",
+        "zh": "Books, prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest.",
+        "ja": "Books, prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest.",
+        "ko": "Books, prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest.",
+        "ru": "Books, prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest.",
+        "nl": "Books, prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest.",
+        "tr": "Books, prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest.",
+        "pl": "Books, prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest.",
+        "uk": "Books, prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest.",
+        "cs": "Books, prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest.",
+        "sv": "Books, prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest.",
+        "da": "Books, prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest.",
+        "nb": "Books, prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest.",
+        "fi": "Books, prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest.",
+        "hu": "Books, prompts for Claude, videos from TikTok, Instagram and Facebook with a preview, and trainings in progress or of interest."
       },
-      "sha256": "fa04fb6b0cdcac2105e552eb7ef413160d1a0b376be8bb9547db9e1f14d525fd"
+      "sha256": "5dd3f345d36339227371f2fb5277f43321d48aa43c065e11478c8c869dfc370f"
     },
     {
       "id": "location",
@@ -1098,8 +1098,8 @@
     },
     {
       "id": "wins",
-      "version": "1.0.2",
-      "tag": "addon-wins-1.0.2",
+      "version": "1.0.3",
+      "tag": "addon-wins-1.0.3",
       "minCore": "2.3.0",
       "icon": "🌱",
       "name": {
@@ -1148,7 +1148,7 @@
         "fi": "A private place for small everyday wins: a garden that grows over the year, totals and past wins to remember.",
         "hu": "A private place for small everyday wins: a garden that grows over the year, totals and past wins to remember."
       },
-      "sha256": "2069c5f328e8a2cb202a311842b0ca212fe0cc151ab68cdff00ce96b74ba0f52"
+      "sha256": "9726704dbf9f096c7dfed5409c77f14d2c83005001f9ed0359d6bf37edd7eeab"
     }
   ]
 }

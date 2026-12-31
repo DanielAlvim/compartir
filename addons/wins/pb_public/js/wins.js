@@ -48,6 +48,11 @@ async function winsTry(win) {
   try { await winsStore(win); finShowToast(tk('wins.saved')); return true; }
   catch (e) { finShowToast(tk(e.data && e.data.code === 'date' ? 'wins.err.date' : 'wins.err.save'), true); return false; }
 }
+// Called by the voice of pinn. (js/speech.js) after the person has confirmed
+async function winsVoice(v) {
+  try { await winsStore({ text: v.text, date: v.date, category: '' }); }
+  catch (e) { throw new Error(tk(e.data && e.data.code === 'date' ? 'wins.err.date' : 'wins.err.save')); }
+}
 async function winsDelete(id) {
   if (!await winsApi.ui.confirm({ title: tk('wins.deleteTitle'), text: (winsAll.find(w => w.id === id) || {}).text, ok: tk('common.delete'), danger: true })) return false;
   try { await winsApi.server.post('/delete', { id }); } catch (e) { finShowToast(tk('wins.err.save'), true); return false; }

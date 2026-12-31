@@ -33,4 +33,5 @@ html.dark .lib-card { background: #2E2C28; border-color: rgba(255,255,255,0.12);
 html.dark .lib-tabs, html.dark .lib-tag { background: rgba(255,255,255,0.08); }
 html.dark .lib-tabs .is-on { background: rgba(255,255,255,0.14); color: var(--dk-gold); }
 html.dark .lib-btn, html.dark .lib-link { color: var(--dk-gold); border-color: var(--dk-gold); }
+@media (max-width: 440px) { .lib-tabs { flex-wrap: wrap; } .lib-tabs button { flex: 1 1 40%; } }
 @media (max-width: 640px) { .lib-filter { flex: 0 0 48%; max-width: 48%; } .lib-btn, .lib-link { min-height: 2.5rem; } .lib-tabs button { min-height: 2.5rem; } }

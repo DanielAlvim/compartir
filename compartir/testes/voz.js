@@ -13,6 +13,7 @@ const FAKE = `window.webkitSpeechRecognition=undefined;window.SpeechRecognition=
     const main = await s.login('', 'Admin', s.adminPassword);
     await s.call('POST', '/api/pinn/families/create', { name: 'Um', adminName: 'Maria', adminPassword: 'senha-teste-1' }, main.token);
     const l = await s.login('Um', 'Maria', 'senha-teste-1'), a = (await s.call('POST', '/api/pinn/password', { oldPassword: 'senha-teste-1', newPassword: 'senha-teste-2' }, l.token)).json;
+    await s.call('POST', '/api/pinn/funds/settings', { name: 'Casa', all: true, split: false, members: [] }, a.token);
     const load = async (w, h, { fake = FAKE, more = '' } = {}) => {
       const p = await b.page({ width: w, height: h, scale: 2 });
       await p.send('Page.addScriptToEvaluateOnNewDocument', { source: `localStorage.setItem('pocketbase_auth',${JSON.stringify(JSON.stringify({ token: a.token, record: a.record }))});${more};${fake}` });
@@ -61,6 +62,13 @@ const FAKE = `window.webkitSpeechRecognition=undefined;window.SpeechRecognition=
     await t.say('pantry', '2 latas de atum'); await t.confirm("pantryItems.filter(i=>i.name==='Atum').length===1&&Number(pantryItems.find(i=>i.name==='Atum').qty)===5", 'o mesmo artigo soma em vez de repetir');
     await p.eval("setView('family');famSetTab('health');0"); await pause(900); await t.say('health', '110 em jejum'); await t.shot('voz-glicemia'); await t.confirm("hgNow()&&hgNow().readings.some(r=>r.value===110&&/jejum/i.test(r.note||''))", 'glicemia, com a nota');
     await t.go('home'); await t.say('home', 'limpar os filtros de 5 em 5 meses'); await t.confirm("houseMaintenance.some(m=>/Limpar os filtros/.test(m.title)&&m.months===5)", 'manutenção da casa, também com um intervalo fora da lista');
+    await t.go('wins'); await t.say('wins', 'hoje fui caminhar'); ok(/Pequena vitória/.test(await t.text()) && await p.eval("!(winsAll||[]).length"), 'vitória: confirma antes de guardar'); await t.confirm(`(winsAll||[]).some(w=>w.text==='Fui caminhar'&&w.date==='${D(0)}')&&currentView==='wins'`, 'pequena vitória');
+    await t.go('library'); await t.say('library', 'adicionar o livro Os Maias'); await t.confirm("libItems.some(i=>i.kind==='book'&&i.title==='Os Maias')", 'livro na Biblioteca');
+    await t.say('library', 'O Principezinho'); await t.confirm("libItems.some(i=>i.kind==='book'&&i.title==='O Principezinho')&&/O Principezinho/.test(document.getElementById('libList').innerText)", 'na Biblioteca basta dizer o título'); await t.shot('voz-livros');
+    await t.go('alarm'); await t.say('alarm', 'acordar às 7 horas'); await t.shot('voz-alarme'); await t.confirm("alarmList.some(a=>a.time==='07:00'&&a.label==='Acordar'&&!a.days.length&&a.date>=isoDate(new Date()))&&!events.some(e=>/Acordar/.test(e.title))", 'alarme, sem evento no Calendário');
+    await t.say('alarm', 'medicação todos os dias às 20h30'); await t.confirm("alarmList.some(a=>a.time==='20:30'&&a.days.length===7)", 'alarme de todos os dias');
+    await t.go('tasks'); await t.say('tasks', 'adicionar lavar a loiça'); await t.confirm("taskRecords.some(x=>x.title==='Lavar a loiça')", 'tarefa sem a palavra adicionar');
+    await t.go('finance'); await t.say('finance', 'Lidl 5'); ok(/Lidl/.test(await t.text()) && /5 €/.test(await t.text()), 'Dinheiro: “Lidl 5” são 5 € no Lidl', await t.text()); await t.confirm("expenses.some(e=>e.title==='Lidl'&&Number(e.amount)===5)", 'despesa guardada');
     await t.go('recipes'); await t.say('recipes', 'bolo de laranja'); await t.tap('save'); await pause(500);
     ok(await p.eval("!document.getElementById('recipeModal').classList.contains('hidden')&&document.getElementById('rTitle').value==='Bolo de laranja'&&!recipes.some(r=>r.title==='Bolo de laranja')"), 'receita: abre a receita nova com o nome, sem a guardar'); await t.shot('voz-receita');
     await p.eval("document.getElementById('recipeModal').classList.add('hidden');0");

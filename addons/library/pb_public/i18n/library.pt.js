@@ -1,12 +1,15 @@
 /* pinn. add-on "library" – texts (pt), written by compartir/textos-addons.js – do not edit by hand */
 window.PINN_I18N && window.PINN_I18N.addKeys('pt', {
   "library.title": "Biblioteca",
+  "library.tab.book": "Livros",
   "library.tab.prompt": "Prompts",
   "library.tab.video": "Vídeos",
   "library.tab.training": "Formações",
+  "library.new.book": "+ Livro",
   "library.new.prompt": "+ Prompt",
   "library.new.video": "+ Vídeo",
   "library.new.training": "+ Formação",
+  "library.edit.book": "Editar livro",
   "library.edit.prompt": "Editar prompt",
   "library.edit.video": "Editar vídeo",
   "library.edit.training": "Editar formação",
@@ -29,6 +32,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys('pt', {
   "library.progress": "Progresso",
   "library.winText": "Concluí a formação «{title}»",
   "library.f.title": "Título",
+  "library.f.author": "Autor",
   "library.f.prompt": "Prompt",
   "library.f.url": "Link",
   "library.f.notes": "Notas",
@@ -38,6 +42,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys('pt', {
   "library.f.end": "Fim",
   "library.saved": "Guardado.",
   "library.deleteTitle": "Eliminar esta entrada?",
+  "library.empty.book": "Ainda não há livros. Adicione o primeiro.",
   "library.empty.prompt": "Ainda não há prompts. Guarde aqui os que mais usa.",
   "library.empty.video": "Ainda não há vídeos. Cole um link do TikTok, Instagram ou Facebook.",
   "library.empty.doing": "Nada em curso.",
@@ -54,6 +59,6 @@ window.PINN_I18N && window.PINN_I18N.addKeys('pt', {
   "library.err.text": "Escreva o prompt.",
   "library.err.dates": "O fim é anterior ao início.",
   "library.err.copy": "Não é possível copiar aqui.",
-  "library.help.quick": "Escolha um separador: prompts, vídeos ou formações\nToque no botão verde para adicionar\n«Só para mim» esconde uma entrada da família",
+  "library.help.quick": "Escolha um separador: livros, prompts, vídeos ou formações\nToque no botão verde para adicionar\n«Só para mim» esconde uma entrada da família",
   "library.help.detail": "Vídeos::Cole o link de «Partilhar». Vídeos privados ou bloqueados pelo autor só abrem na própria app. O TikTok por vezes mostra apenas «Ver agora», que abre o vídeo lá.\nFormações::«Em desenvolvimento» mostra o progresso, «de interesse» é a lista para mais tarde."
 });

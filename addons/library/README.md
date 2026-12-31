@@ -1,6 +1,6 @@
 # 📚 Compartir add-on "Library" (`library`)
 
-One page with three tabs: prompts for Claude (copy, open in Claude), videos from TikTok, Instagram and Facebook with the official player of each
+One page with four tabs: books, prompts for Claude (copy, open in Claude), videos from TikTok, Instagram and Facebook with the official player of each
 site, and trainings (in progress, of interest, finished).
 
 - **Needs** version 2.2.0 or newer. **Install:** Settings → Add-ons.

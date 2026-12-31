@@ -1,12 +1,15 @@
 /* pinn. add-on "library" – texts (nl), written by compartir/textos-addons.js – do not edit by hand */
 window.PINN_I18N && window.PINN_I18N.addKeys('nl', {
   "library.title": "Library",
+  "library.tab.book": "Books",
   "library.tab.prompt": "Prompts",
   "library.tab.video": "Videos",
   "library.tab.training": "Trainings",
+  "library.new.book": "+ Book",
   "library.new.prompt": "+ Prompt",
   "library.new.video": "+ Video",
   "library.new.training": "+ Training",
+  "library.edit.book": "Edit book",
   "library.edit.prompt": "Edit prompt",
   "library.edit.video": "Edit video",
   "library.edit.training": "Edit training",
@@ -29,6 +32,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys('nl', {
   "library.progress": "Progress",
   "library.winText": "Finished the training “{title}”",
   "library.f.title": "Title",
+  "library.f.author": "Author",
   "library.f.prompt": "Prompt",
   "library.f.url": "Link",
   "library.f.notes": "Notes",
@@ -38,6 +42,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys('nl', {
   "library.f.end": "End",
   "library.saved": "Saved.",
   "library.deleteTitle": "Delete this entry?",
+  "library.empty.book": "No books yet. Add the first one.",
   "library.empty.prompt": "No prompts yet. Save the ones you use most here.",
   "library.empty.video": "No videos yet. Paste a link from TikTok, Instagram or Facebook.",
   "library.empty.doing": "Nothing in progress.",
@@ -54,6 +59,6 @@ window.PINN_I18N && window.PINN_I18N.addKeys('nl', {
   "library.err.text": "Please enter the prompt.",
   "library.err.dates": "The end is before the start.",
   "library.err.copy": "Copying is not possible here.",
-  "library.help.quick": "Choose a tab: prompts, videos or trainings\nTap the green button to add something\n“Only for me” hides an entry from the family",
+  "library.help.quick": "Choose a tab: books, prompts, videos or trainings\nTap the green button to add something\n“Only for me” hides an entry from the family",
   "library.help.detail": "Videos::Paste the link from “Share”. Private videos and videos blocked by the author can only be opened in their own app. TikTok sometimes shows only “Watch now”, which opens the video there.\nTrainings::“In progress” shows the progress, “of interest” is the list for later."
 });

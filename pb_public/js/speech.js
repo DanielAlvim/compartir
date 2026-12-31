@@ -12,10 +12,10 @@ const VZ_KINDS = {   // page the kind belongs to, name in the confirmation
   shopping: { view: 'lists', label: 'say.kind.shopping' }, pantry: { view: 'pantry', label: 'say.kind.pantry' }, glucose: { view: 'family', label: 'say.kind.glucose' },
   maint: { view: 'home', label: 'say.kind.maint' }, recipe: { view: 'recipes', label: 'say.kind.recipe' }, expense: { view: 'finance', label: 'say.kind.expense' },
   vehicle: { view: 'vehicles', label: 'say.kind.vehicle' }, chat: { view: 'chat', label: 'say.kind.chat' },
-  habit: { view: 'habits', label: 'say.kind.habit' },
+  habit: { view: 'habits', label: 'say.kind.habit' }, win: { view: 'wins', label: 'say.kind.win' }, book: { view: 'library', label: 'say.kind.book' }, alarm: { view: 'alarm', label: 'say.kind.alarm' },
 };
 const VZ_EXAMPLES = { tasks: ['say.ex.task', 'say.ex.task2'], calendar: ['say.ex.event', 'say.ex.event2'], lists: ['say.ex.shopping', 'say.ex.shopping2'], board: ['say.ex.reminder'], pantry: ['say.ex.pantry'], health: ['say.ex.glucose'], habits: ['say.ex.habit', 'say.ex.habit2'],
-  home: ['say.ex.maint'], recipes: ['say.ex.recipe'], finance: ['say.ex.expense'], vehicles: ['say.ex.vehicle', 'say.ex.vehicle2'], chat: ['say.ex.chat'], '': ['say.ex.task2', 'say.ex.shopping', 'say.ex.event'] };
+  home: ['say.ex.maint'], recipes: ['say.ex.recipe'], finance: ['say.ex.expense'], vehicles: ['say.ex.vehicle', 'say.ex.vehicle2'], chat: ['say.ex.chat'], wins: ['say.ex.win'], library: ['say.ex.book'], alarm: ['say.ex.alarm'], '': ['say.ex.task2', 'say.ex.shopping', 'say.ex.event'] };
 let vz = null;   // { page, heard, items, rec, run }
 
 function vzLang() { const c = pinnLangCode(); return c === 'pt' ? 'pt-BR' : c === 'pt-PT' ? 'pt-PT' : ''; }
@@ -24,7 +24,7 @@ function vzCars() { return typeof fzActiveVehicles === 'function' ? fzActiveVehi
 function vzCan(kind) {
   const v = VZ_KINDS[kind].view;
   if (!isViewAllowed(v) || (typeof mlsHidden === 'function' && mlsHidden(v))) return false;
-  return kind === 'glucose' ? typeof hgOpenForm === 'function' : kind === 'habit' ? typeof hbVoice === 'function' : kind === 'vehicle' ? vzCars().length > 0 : kind === 'expense' ? !(fundsServer === true && !fundIsReal(activeFund())) : kind === 'maint' ? typeof hsCanEdit === 'function' && hsCanEdit() : true;
+  return kind === 'glucose' ? typeof hgOpenForm === 'function' : kind === 'habit' ? typeof hbVoice === 'function' : kind === 'win' ? typeof winsVoice === 'function' : kind === 'book' ? typeof libVoice === 'function' : kind === 'alarm' ? typeof alarmVoice === 'function' : kind === 'vehicle' ? vzCars().length > 0 : kind === 'expense' ? !(fundsServer === true && !fundIsReal(activeFund())) : kind === 'maint' ? typeof hsCanEdit === 'function' && hsCanEdit() : true;
 }
 
 /* ---------- Window ---------- */
@@ -112,7 +112,7 @@ function vzWrite(msg, again) {
 function vzRead(text) {
   if (!vz) return;
   vz.heard = String(text || '').trim();
-  const items = vzParse(vz.heard, { page: vz.page, members: members.map(m => ({ id: m.id, name: m.name })), vehicles: vzCars() });
+  const items = vzParse(vz.heard, { page: vz.page, members: members.flatMap(m => [...new Set([m.name, memberShortName(m)])].map(name => ({ id: m.id, name }))), vehicles: vzCars() });
   if (items.length === 1 && items[0].kind === 'open') {   // only opens a page, there is nothing to confirm
     const v = items[0].view; vzClose();
     if (v === 'health') { setView('family'); if (currentView === 'family') famSetTab('health'); } else setView(v);
@@ -139,6 +139,9 @@ function vzFields(i) {
     case 'glucose': { const d = new Date(); return [f('value', 'say.f.value', 'num', i.value, { need: true, unit: 'mg/dL' }), f('date', 'say.f.when', 'when', i.date, { need: true, time: i.time || vzPad(d.getHours()) + ':' + vzPad(d.getMinutes()) }), f('note', 'say.f.note', 'text', i.note)]; }
     case 'maint': return [name(i.title), f('months', 'say.f.every', 'num', i.months, { need: true, unit: tk('say.months') }), date(i.date)];
     case 'habit': return [name(i.title), f('days', 'say.f.days', 'choice', i.days, { opts: [...new Set(['1234567', '12345', '67', i.days])].map(d => [d, vzDays(d)]) })];
+    case 'win': return [f('text', 'say.f.text', 'text', i.text, { need: true }), date(i.date)];
+    case 'book': return [name(i.title)];
+    case 'alarm': return [f('time', 'say.f.time', 'time', i.time, { need: true }), i.days ? f('days', 'say.f.days', 'choice', i.days, { opts: [...new Set(['1234567', '12345', '67', i.days])].map(d => [d, vzDays(d)]) }) : date(i.date), f('title', 'say.f.title', 'text', i.title)];
     case 'recipe': return [name(i.title)];
     case 'expense': return [f('title', 'say.f.title', 'text', i.title), f('amount', i.income ? 'say.f.income' : 'say.f.amount', 'num', num(i.amount), { need: true, unit: curSym(), income: i.income }), f('cat', 'say.f.cat', 'choice', i.income ? finDefaultIncomeCategory() || finDefaultExpenseCategory() : finDefaultExpenseCategory(), { opts: finActiveCategories().map(c => [c.id, i18nT(c.label)]) }), date(i.date)];
     case 'vehicle': {
@@ -171,7 +174,7 @@ function vzInput(f, n, j) {
   const id = `vzf${n}-${j}`, at = `id="${id}" data-vzf="${n}-${j}"`, bad = f.bad ? ' aria-invalid="true"' : '';
   if (f.type === 'choice') return `<select ${at}>${f.opts.map(o => `<option value="${escapeHtml(o[0])}"${o[0] === f.v ? ' selected' : ''}>${escapeHtml(o[1])}</option>`).join('')}</select>`;
   if (f.type === 'date' || f.type === 'when') return `<span class="vz-dt"><input ${at}${bad} type="date" value="${escapeHtml(f.v)}">${f.type === 'when' ? `<input type="time" data-vzt="${n}-${j}" value="${escapeHtml(f.time)}" aria-label="${escapeHtml(tk('say.f.time'))}">` : ''}</span>`;
-  return `<input ${at}${bad} type="text"${f.type === 'num' ? ' inputmode="decimal"' : ''} maxlength="${f.k === 'text' ? 500 : 120}" autocomplete="off" value="${escapeHtml(f.v)}">`;
+  return `<input ${at}${bad} type="${f.type === 'time' ? 'time' : 'text'}"${f.type === 'num' ? ' inputmode="decimal"' : ''} maxlength="${f.k === 'text' ? 500 : 120}" autocomplete="off" value="${escapeHtml(f.v)}">`;
 }
 function vzConfirm(msg) {
   const many = vz.items.length > 1, only = many ? null : vz.items[0], opens = only && only.kind === 'recipe', sends = only && only.kind === 'chat';
@@ -225,6 +228,10 @@ const VZ_SAVE = {
     vzSet('hswTitle', v.title); vzSet('hswMonths', m); vzSet('hswNext', v.date); hsSaveMaint(); return 'fzModal';
   },
   async habit(v) { return await hbVoice(v) ? '' : 'fzModal2'; },
+  // the add-ons save on the server themselves and throw with their own message
+  async win(v) { await winsVoice(v); return ''; },
+  async book(v) { await libVoice(v); return ''; },
+  async alarm(v) { await alarmVoice(v); return ''; },
   recipe(v) { setView('recipes'); openRecipeModal(null); setRecipeInputMode('structured'); vzSet('rTitle', v.title); return ''; },
   expense(v, fields) {
     const income = fields.some(f => f.income) && !/^-/.test(v.amount);

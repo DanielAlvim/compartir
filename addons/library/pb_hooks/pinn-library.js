@@ -1,14 +1,15 @@
 // pb_hooks/pinn-library.js
-// Add-on "library" (prompts, videos, trainings). Not a *.pb.js -> only included via require() (library.pb.js).
-// Collection "library_items": family, owner (profile), kind ("prompt" | "video" | "training"), private (only for the owner), data (JSON):
+// Add-on "library" (books, prompts, videos, trainings). Not a *.pb.js -> only included via require() (library.pb.js).
+// Collection "library_items": family, owner (profile), kind ("book" | "prompt" | "video" | "training"), private (only for the owner), data (JSON):
 //   all       title, category (prompt, video), notes (video, training)
+//   book      author, notes
 //   prompt    text
 //   video     url (as pasted), site ("tiktok" | "instagram" | "facebook"), embed (address of the official player, built here – never taken from the app)
 //   training  status ("doing" | "interest" | "done"), url, entity, start, end, progress (0-100)
 // Everyone of the family sees what is not private; only the owner changes or deletes an entry. The collection API is locked.
 
 const COL = "library_items";
-const KINDS = ["prompt", "video", "training"];
+const KINDS = ["book", "prompt", "video", "training"];
 const STATUS = ["doing", "interest", "done"];
 const DATA_MAX = 64 * 1024;
 const MAX_ITEMS = 2000;
@@ -89,7 +90,10 @@ function clean(kind, d) {
     d = d && typeof d === "object" ? d : {};
     if (KINDS.indexOf(kind) < 0) throw fail("kind", "Unknown kind.");
     const out = { title: str(d.title, 160) };
-    if (kind === "prompt") {
+    if (kind === "book") {
+        out.author = str(d.author, 120);
+        out.notes = str(d.notes, 2000);
+    } else if (kind === "prompt") {
         out.text = str(d.text, 20000);
         out.category = str(d.category, 40);
         if (!out.text) throw fail("text", "The prompt is empty.");

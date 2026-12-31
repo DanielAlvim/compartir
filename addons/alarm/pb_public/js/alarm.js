@@ -132,6 +132,13 @@ async function alarmStore(a) {
   alarmTick();
   return saved;
 }
+// Called by the voice of pinn. (js/speech.js) after the person has confirmed
+async function alarmVoice(v) {
+  const days = [...(v.days || '')].map(Number);
+  if (!days.length && new Date(v.date + 'T' + v.time + ':00').getTime() <= Date.now()) throw new Error(tk('alarm.err.past'));
+  alarmAudio();   // the tap on "Confirm" allows the sound later on
+  try { await alarmStore({ id: '', time: v.time, days, date: days.length ? '' : v.date, label: v.title.slice(0, 80), sound: 'soft', on: true }); } catch (e) { throw new Error(tk('alarm.err.save')); }
+}
 function alarmDraw() {
   const root = document.querySelector('#alarmSection .alarm-root');
   if (root && currentView === 'alarm') alarmRender(root);

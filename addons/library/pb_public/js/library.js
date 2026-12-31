@@ -1,15 +1,15 @@
-/* pinn. add-on "library" (js/library.js) – one page with three tabs: prompts for Claude, videos (TikTok, Instagram, Facebook) and trainings.
+/* pinn. add-on "library" (js/library.js) – one page with four tabs: books, prompts for Claude, videos (TikTok, Instagram, Facebook) and trainings.
    Classic script, loaded by pinn. after its texts (i18n/library.<language>.js), shares the global scope with pinn.
    Shared with the family by default, "only for me" per entry; only the owner changes an entry. Data: /api/pinn/library/…
    (pb_hooks/pinn-library.js). The address of a video player ("embed") is always built by the server. */
 
-const LIB_TABS = [{ id: 'prompt', icon: '💬' }, { id: 'video', icon: '🎬' }, { id: 'training', icon: '🎓' }];
+const LIB_TABS = [{ id: 'book', icon: '📖' }, { id: 'prompt', icon: '💬' }, { id: 'video', icon: '🎬' }, { id: 'training', icon: '🎓' }];
 const LIB_SITES = { tiktok: 'TikTok', instagram: 'Instagram', facebook: 'Facebook' };
 const LIB_URL_MAX = 4000;   // a longer prompt does not fit into the address of claude.ai: copied instead
 const libApi = window.pinnAddon.api('library');
 let libItems = null;
 let libFailed = false;
-let libTab = 'prompt';
+let libTab = 'book';
 let libQuery = '';
 let libCategory = '';
 
@@ -30,10 +30,18 @@ function libErr(e) {
 }
 async function libStore(item) {
   const saved = (await libApi.server.post('/save', item)).item;
+  if (!libItems) await libLoad();
+  if (!libItems) return saved;
   const i = libItems.findIndex(x => x.id === saved.id);
   if (i >= 0) libItems[i] = saved; else libItems.unshift(saved);
   libDraw();
   return saved;
+}
+// Called by the voice of pinn. (js/speech.js) after the person has confirmed
+async function libVoice(v) {
+  try { await libStore({ id: '', kind: 'book', private: false, data: { title: v.title } }); } catch (e) { throw new Error(libErr(e)); }
+  libTab = 'book'; libQuery = ''; libCategory = '';
+  const s = document.querySelector('[data-lib-search]'); if (s) s.value = '';
 }
 async function libDelete(it) {
   if (!await libApi.ui.confirm({ title: tk('library.deleteTitle'), text: it.title || it.url, ok: tk('common.delete'), danger: true })) return false;
@@ -73,6 +81,7 @@ function libCard(it) {
     ${it.embed ? `<div class="lib-video is-${escapeHtml(it.site)}">${libPlayer(it)}</div>` : `<p class="lib-hint">${escapeHtml(tk('library.noPreview'))}</p>`}
     ${it.notes ? `<p class="lib-notes">${escapeHtml(it.notes)}</p>` : ''}${libFoot(it, libBtn('open', it, tk('library.openIn', { site })))}</article>`;
   }
+  if (it.kind === 'book') return `<article class="lib-card" data-lib-card="${it.id}"><h4>${escapeHtml(it.title)} ${libTag(it.author)}</h4>${it.notes ? `<p class="lib-notes">${escapeHtml(it.notes)}</p>` : ''}${libFoot(it, '')}</article>`;
   const when = [libTryDate(it.start), libTryDate(it.end)].filter(Boolean).join(' – ');
   const acts = (it.mine && it.status === 'interest' ? libBtn('start', it, tk('library.start')) : '') + (it.mine && it.status === 'doing' ? libBtn('finish', it, tk('library.finish')) : '') + (it.url ? libBtn('open', it, tk('library.open')) : '');
   return `<article class="lib-card" data-lib-card="${it.id}"><h4>${escapeHtml(it.title)} ${libTag(it.entity)}</h4>${when ? `<p class="lib-hint">📅 ${escapeHtml(when)}</p>` : ''}
@@ -83,7 +92,7 @@ function libCard(it) {
 /* ---------- Page ---------- */
 function libMatches(it) {
   if (it.kind !== libTab || (libCategory && it.category !== libCategory)) return false;
-  const hay = gsNorm([it.title, it.text, it.category, it.notes, it.entity, it.by].join(' '));
+  const hay = gsNorm([it.title, it.text, it.category, it.notes, it.entity, it.author, it.by].join(' '));
   return gsNorm(libQuery).split(/\s+/).every(w => hay.includes(w));
 }
 // Draws only the changed cards, so a video that is playing goes on while another entry changes
@@ -151,7 +160,8 @@ function libEditor(it) {
   const cat = fzIn('libCategory', tk('library.category') + opt, v.category, { max: 40 });
   const url = fzIn('libUrl', tk('library.f.url') + (kind === 'training' ? opt : ''), v.url, { type: 'url', mode: 'url', max: 2000, ph: kind === 'video' ? 'https://www.tiktok.com/…' : 'https://' });
   const notes = libArea('libNotes', tk('library.f.notes') + opt, v.notes, 3, 2000);
-  const fields = kind === 'prompt' ? title + libArea('libText', tk('library.f.prompt'), v.text, 8, 20000) + cat
+  const fields = kind === 'book' ? title + fzIn('libAuthor', tk('library.f.author') + opt, v.author, { max: 120 }) + notes
+    : kind === 'prompt' ? title + libArea('libText', tk('library.f.prompt'), v.text, 8, 20000) + cat
     : kind === 'video' ? url + title + cat + notes
       : title + fzSel('libStatus', tk('library.f.status'), [['doing', tk('library.doing')], ['interest', tk('library.interest')], ['done', tk('library.done')]], v.status)
         + fzIn('libEntity', tk('library.f.entity') + opt, v.entity, { max: 120 }) + url
@@ -172,7 +182,7 @@ function libEditor(it) {
       e.preventDefault();
       const btn = body.querySelector('#libSave');
       btn.disabled = true;
-      const data = { title: fzVal('libTitle'), text: fzVal('libText'), category: fzVal('libCategory'), url: fzVal('libUrl'), notes: fzVal('libNotes'), status: fzVal('libStatus'), entity: fzVal('libEntity'), start: fzVal('libStart'), end: fzVal('libEnd'), progress: Number(fzVal('libProgress')) || 0 };
+      const data = { title: fzVal('libTitle'), text: fzVal('libText'), category: fzVal('libCategory'), url: fzVal('libUrl'), notes: fzVal('libNotes'), status: fzVal('libStatus'), entity: fzVal('libEntity'), author: fzVal('libAuthor'), start: fzVal('libStart'), end: fzVal('libEnd'), progress: Number(fzVal('libProgress')) || 0 };
       try {
         const saved = await libStore({ id: it ? it.id : '', kind, private: fzChecked('libPrivate'), data });
         fzCloseModal();
@@ -237,8 +247,8 @@ function libWire(root) {
       hide: (sec) => { const l = sec && sec.querySelector('#libList'); if (l) { l.innerHTML = ''; delete l.dataset.shape; } },
     },
     ready: () => { if (!isCurrentUserGuest()) libLoad(); },
-    search: (words) => (libItems || []).filter(i => { const h = gsNorm([i.title, i.text, i.category, i.notes, i.entity].join(' ')); return words.every(w => h.includes(w)); }).slice(0, 8)
-      .map(i => ({ icon: LIB_TABS.find(t => t.id === i.kind).icon, title: i.title || i.url, sub: tk(`library.tab.${i.kind}`), hay: [i.title, i.text, i.category, i.notes, i.entity].join(' '),
+    search: (words) => (libItems || []).filter(i => { const h = gsNorm([i.title, i.text, i.category, i.notes, i.entity, i.author].join(' ')); return words.every(w => h.includes(w)); }).slice(0, 8)
+      .map(i => ({ icon: LIB_TABS.find(t => t.id === i.kind).icon, title: i.title || i.url, sub: tk(`library.tab.${i.kind}`), hay: [i.title, i.text, i.category, i.notes, i.entity, i.author].join(' '),
         run: () => { libTab = i.kind; libQuery = i.title || ''; libCategory = ''; setView('library'); const s = document.querySelector('[data-lib-search]'); if (s) s.value = libQuery; } })),
     help: { icon: '📚', title: () => tk('library.title'), quick: () => tk('library.help.quick'), detail: () => tk('library.help.detail') },
     exportLabels: { library_items: () => tk('library.title') },

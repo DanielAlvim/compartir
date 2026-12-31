@@ -1,7 +1,7 @@
 /* pinn. – Adding by voice: what a spoken Portuguese sentence means (js/speechparse.js, since 2.3.0)
    vzParse(text, { now, page, members, vehicles }) -> [{ kind, ... }] ; [] = not understood. Only reads the sentence: no page, no network,
    nothing is saved here (that is js/speech.js, after the person has confirmed). Test: compartir/testes/voz-frases.js
-   Kinds: open { view } · task · event · reminder · shopping · pantry · glucose · maint · recipe · expense · vehicle · chat · habit
+   Kinds: open { view } · task · event · reminder · shopping · pantry · glucose · maint · recipe · expense · vehicle · chat · habit · win · book · alarm
    Order: a named kind ("nova tarefa", "às compras", "lembra-me") > the page the microphone belongs to > the verb > a guess.
    All patterns work on the folded text (lower case, no accents); it is as long as the original, so what is found can be cut from both. */
 const VZ_DAYS = ['domingo', 'segunda', 'terca', 'quarta', 'quinta', 'sexta', 'sabado'];
@@ -11,16 +11,18 @@ const VZ_WORDS = { um: 1, uma: 1, dois: 2, duas: 2, tres: 3, quatro: 4, cinco: 5
 const VZ_W = Object.keys(VZ_WORDS).sort((a, b) => b.length - a.length).join('|');
 const VZ_N = `(?:\\d{1,3}(?:[. ]\\d{3})+(?:,\\d+)?|\\d+(?:[.,]\\d+)?|\\b(?:${VZ_W})(?: e (?:${VZ_W}))*\\b)`;   // 40 · 12,50 · 1.200 · cento e dez
 const VZ_VERB = '(?:adicion(?:a|ar|e|as)|acrescent(?:a|ar|e)|junt(?:a|ar|e)|cri(?:a|ar|e)|faz(?:er)?|poe|por|ponha|met(?:e|er)|regist(?:a|ar|e|as)|marc(?:a|ar)|marque|agend(?:a|ar|e)|anot(?:a|ar|e)|apont(?:a|ar|e)|escrev(?:e|er|a)|abr(?:e|ir))';
+const VZ_ADD = '(?:adicion(?:a|ar|e|as)|acrescent(?:a|ar|e)|cri(?:a|ar|e))';   // only ever "add"; "marcar" or "fazer" may be the thing to do
 const VZ_REMIND = '(?:nao me deixes? esquecer|(?:lembra|recorda)(?:r)?[- ]?(?:me|nos)|lembre-me)';
 // a named kind, with or without "adicionar (uma) nova" before it
 const VZ_NOUNS = { task: 'tarefas?', event: 'eventos?|compromissos?', reminder: 'lembretes?|recados?', maint: 'manutenc(?:ao|oes)', recipe: 'receitas?', expense: 'despesas?|gastos?',
-  glucose: 'glicemia|glicose', habit: 'habitos?', shopping: '(?:(?:artigos?|produtos?) )?(?:(?:a|as|na|nas|para a|para as) )?(?:lista(?: d[eo]s? (?:compras|supermercado))?|compras)', pantry: '(?:(?:a|na|para a) )?despensa', vehicle: 'abastecimento', chat: 'mensage(?:m|ns)' };
+  glucose: 'glicemia|glicose', habit: 'habitos?', shopping: '(?:(?:artigos?|produtos?) )?(?:(?:a|as|na|nas|para a|para as) )?(?:lista(?: d[eo]s? (?:compras|supermercado))?|compras)', pantry: '(?:(?:a|na|para a) )?despensa', vehicle: 'abastecimento', chat: 'mensage(?:m|ns)',
+  alarm: 'alarmes?|despertador', win: '(?:pequenas? )?vitorias?', book: 'livros?' };
 // … or behind it: "leite e ovos às compras"
 const VZ_ENDS = { shopping: '(?:as|a|na|nas|para a|para as) (?:(?:minha|nossa) )?(?:lista(?: d[eo]s? (?:compras|supermercado))?|compras)', pantry: '(?:a|na|para a) despensa', event: '(?:no|ao|na|a) (?:calendario|agenda)',
   reminder: '(?:aos|nos) lembretes', task: '(?:as|nas) tarefas', expense: '(?:as|nas) (?:financas|despesas)' };
 const VZ_PAGES = { tasks: 'tarefas', lists: 'compras|lista de compras', calendar: 'calendario|agenda', board: 'lembretes|recados', chat: 'chat|mensagens|conversas', pantry: 'despensa', recipes: 'receitas', finance: 'financas|dinheiro',
   home: 'casa', vehicles: 'veiculos|viaturas|carros', health: 'saude|glicemia', family: 'familia', settings: 'definicoes', overview: 'menu|inicio', habits: 'habitos', wins: 'pequenas vitorias|vitorias', library: 'biblioteca', alarm: 'alarmes?' };
-const VZ_KIND_OF_PAGE = { tasks: 'task', household: 'task', lists: 'shopping', calendar: 'event', board: 'reminder', chat: 'chat', pantry: 'pantry', recipes: 'recipe', finance: 'expense', home: 'maint', vehicles: 'vehicle', health: 'glucose', habits: 'habit' };
+const VZ_KIND_OF_PAGE = { tasks: 'task', household: 'task', lists: 'shopping', calendar: 'event', board: 'reminder', chat: 'chat', pantry: 'pantry', recipes: 'recipe', finance: 'expense', home: 'maint', vehicles: 'vehicle', health: 'glucose', habits: 'habit', wins: 'win', library: 'book', alarm: 'alarm' };
 // where a second order starts in the same sentence: "… e lembra-me de …"
 const VZ_NEXT = new RegExp(`(?:\\s*[,;.]\\s*(?:e )?|\\s+e (?:tambem |depois )?|\\s+depois )(?=(?:${VZ_REMIND}|(?:marca|marcar|marque|agenda|agendar|cria|criar|adiciona|adicionar|acrescenta|acrescentar|regista|registar|manda|mandar|envia|enviar|gastei|paguei|recebi|abasteci|atestei|compra|comprar|preciso de|tenho de)\\s|diz (?:a|ao)\\s|nov[oa] (?:${VZ_NOUNS.task}|${VZ_NOUNS.event}|${VZ_NOUNS.reminder}|${VZ_NOUNS.maint}|${VZ_NOUNS.recipe}|${VZ_NOUNS.expense})\\b))`, 'g');
 
@@ -64,17 +66,18 @@ function vzClock(h, m, extra, part, guess) {
   else if (!part && guess && hour >= 1 && hour <= 6) hour += 12;   // "às 3" is the afternoon; the person sees it before saving
   return vzPad(hour) + ':' + vzPad(min);
 }
-function vzWhen(s, now, past) {
-  const out = { date: '', time: '', end: '' }, day = n => { const d = new Date(now); d.setDate(d.getDate() + n); return vzIso(d); }, guess = !past;
+// early: an alarm clock – "às 6" is the morning, and a bare "7" is a time
+function vzWhen(s, now, past, early) {
+  const out = { date: '', time: '', end: '' }, day = n => { const d = new Date(now); d.setDate(d.getDate() + n); return vzIso(d); }, guess = !past && !early;
   // "às 15": the grave accent tells the time from "as 2 camisas"; without it only with "horas", "h" or a part of the day
-  const isTime = (m, said) => /^(?:às|à|pelas|ao)\s/i.test(said) || /\d\s?h|:|horas?|meia|quarto|manha|tarde|noite/.test(m[0]);
+  const isTime = (m, said) => early || /^(?:às|à|pelas|ao)\s/i.test(said) || /\d\s?h|:|horas?|meia|quarto|manha|tarde|noite/.test(m[0]);
   let m = s.take('\\bd?as ' + VZ_CLOCK + ' (?:as|ate as|a) ' + VZ_CLOCK, (x, said) => /das\s/i.test(said));
   if (m) {
     out.time = vzClock(m[1], m[2], m[3], m[4] || m[8], guess); out.end = vzClock(m[5], m[6], m[7], m[8], guess);
   } else if ((m = s.take('\\bdaqui a (' + VZ_N + ') (minutos?|horas?)\\b'))) {
     const d = new Date(now.getTime() + vzNum(m[1]) * (m[2][0] === 'm' ? 60000 : 3600000)); out.date = vzIso(d); out.time = vzPad(d.getHours()) + ':' + vzPad(d.getMinutes());
   } else if ((m = s.take('\\b(?:ao |pelo )?meio[- ]dia(?: e (meia))?\\b'))) out.time = m[1] ? '12:30' : '12:00';
-  else if ((m = s.take('\\b(?:as|a|pelas|ate as) ' + VZ_CLOCK, isTime)) || (m = s.take('\\b(\\d{1,2})(?:h|:)(\\d{2})?()()\\b'))) out.time = vzClock(m[1], m[2], m[3], m[4], guess);
+  else if ((m = s.take('\\b(?:as|a|pelas|ate as) ' + VZ_CLOCK, isTime)) || (m = s.take('\\b(\\d{1,2})(?:h|:)(\\d{2})?()()\\b')) || (early && (m = s.take('\\b' + VZ_CLOCK)))) out.time = vzClock(m[1], m[2], m[3], m[4], guess);
   if ((m = s.take('\\b(?:esta|hoje a) (manha|tarde|noite)\\b'))) { out.date = day(0); out.part = m[1]; }
   else if ((m = s.take('\\b(?:de|da|a|pela) (manha|tarde|noite)\\b', (x, said) => !/^a\s/.test(said)))) out.part = m[1];
   if (out.part && !out.time) out.time = { manha: '09:00', tarde: '15:00', noite: '20:00' }[out.part];
@@ -109,6 +112,17 @@ function vzMoney(s) {
   const m = s.take('(?:\\bpor |\\bde |\\bem )?(?<![\\d,.])(' + VZ_N + ')\\s*(?:euros?|€|eur\\b)(?: e (' + VZ_N + ')(?: centimos)?)?');
   return m ? vzNum(m[1]) + (m[2] ? vzNum(m[2]) / 100 : 0) : null;
 }
+// "todos os dias", "de segunda a sexta", "às segundas e quartas" -> "1234567", "12345", "13"; '' = no day said. plural: "na segunda" is one day, not every week
+function vzWeek(s, plural) {
+  let days = '', m;
+  const no = d => VZ_DAYS.indexOf(d) || 7, names = '(' + VZ_DAYS.join('|') + ')';
+  if (s.take('\\b(?:todos os dias|cada dia|diariamente|diario)\\b')) return '1234567';
+  if (s.take('\\b(?:(?:n?os|em|a?os) )?dias (?:uteis|de semana)\\b')) return '12345';
+  if (s.take('\\b(?:(?:n?os|aos|ao|no) )?fi(?:m|ns)[- ]de[- ]semana\\b')) return '67';
+  if ((m = s.take('\\bde ' + names + '(?:[- ]feira)? a ' + names + '(?:[- ]feira)?\\b'))) { for (let d = no(m[1]); ; d = d % 7 + 1) { days += d; if (d === no(m[2])) break; } }
+  else { const re = '(?:,|\\be\\b|\\b[aàn]?[ao]s?\\b|\\ba\\b|\\s)*\\b' + names + 's' + (plural ? '' : '?') + '(?:[- ]feiras?)?\\b'; while ((m = s.take(re))) days += no(m[1]); }
+  return [...new Set(days)].sort().join('');
+}
 // Fills the kind from what is left of the sentence. null = the sentence has nothing for this kind.
 function vzFill(kind, s, o, person) {
   const now = o.now, today = vzIso(now), past = ['expense', 'glucose', 'vehicle'].includes(kind);
@@ -132,17 +146,28 @@ function vzFill(kind, s, o, person) {
     const w = vzWhen(s, now), title = vzTitle(s); return title ? { kind, title, months, date: w.date || today } : null;
   }
   if (kind === 'habit') {
-    let days = '';
-    if (!s.take('\\b(?:todos os dias|cada dia|diariamente|diario)\\b')) {
-      if (s.take('\\b(?:(?:n?os|em|a?os) )?dias (?:uteis|de semana)\\b')) days = '12345';
-      else if (s.take('\\b(?:(?:n?os|aos|ao|no) )?fi(?:m|ns)[- ]de[- ]semana\\b')) days = '67';
-      else { let m; const re = '(?:,|\\be\\b|\\b[aàn]?[ao]s?\\b|\\ba\\b|\\s)*\\b(' + VZ_DAYS.join('|') + ')s?(?:[- ]feiras?)?\\b'; while ((m = s.take(re))) days += String(VZ_DAYS.indexOf(m[1]) || 7); }
-    }
-    const title = vzTitle(s); return title ? { kind, title, days: [...new Set(days || '1234567')].sort().join('') } : null;
+    const days = vzWeek(s);
+    const title = vzTitle(s); return title ? { kind, title, days: days || '1234567' } : null;
+  }
+  if (kind === 'win') {   // only a day at either end is the date, everything else belongs to the win
+    const m = s.take('^\\s*(?:hoje|ontem|anteontem)\\b') || s.take('\\b(?:hoje|ontem|anteontem)(?=[\\s.!]*$)'), text = vzUp(s.t.replace(/^[\s,:]+|[\s,:.]+$/g, ''));
+    return text ? { kind, text, date: m ? vzWhen(vzText(m[0]), now, true).date : today } : null;
+  }
+  if (kind === 'book') { const title = vzUp(s.t.replace(/^[\s,:]+|[\s,:.]+$/g, '')); return title ? { kind, title } : null; }
+  if (kind === 'alarm') {
+    const days = vzWeek(s, true), w = vzWhen(s, now, false, true);
+    if (!w.time) return null;
+    const next = new Date(now); if (w.time <= vzPad(now.getHours()) + ':' + vzPad(now.getMinutes())) next.setDate(next.getDate() + 1);
+    return { kind, time: w.time, days, date: days ? '' : w.date || vzIso(next), title: vzTitle(s) };
   }
   if (kind === 'recipe') { const title = vzTitle(s, true); return title ? { kind, title } : null; }
   if (kind === 'expense') {
-    const amount = vzMoney(s), w = vzWhen(s, now, true), title = vzTitle(s, true);
+    let amount = vzMoney(s); const w = vzWhen(s, now, true);
+    if (amount == null) {   // "Lidl 5", "5 no café": without "euros"
+      const m = s.take('(?:\\b(?:por|de) )?(?<![\\d,.])(' + VZ_N + ')(?: e (\\d{1,2}))?(?=[\\s.]*$)') || s.take('^\\s*(\\d+(?:[.,]\\d{1,2})?)(?: e (\\d{1,2}))?' + (o.page === 'finance' ? '(?= )' : '(?= (?:n[oa]s?|em|de|com) )'));
+      if (m) amount = vzNum(m[1]) + (Number(m[2]) || 0) / 100;
+    }
+    const title = vzTitle(s, true);
     return amount || title ? { kind, amount, title, date: w.date || today, income: !!s.income } : null;
   }
   if (kind === 'vehicle') {
@@ -175,6 +200,7 @@ function vzOne(text, o, page) {
 
   /* 1. the kind is named */
   if ((r = from('reminder', VZ_REMIND + '(?: d[eao]s?| que| para)?\\b'))) return r;
+  if ((r = from('alarm', '(?:acorda|desperta)r?[- ]me\\b'))) return r;
   if ((r = from('chat', '(?:manda|mandar|envia|enviar|escreve|escrever)(?: uma)? mensagem(?: (?:a|para a|no|ao) (?:familia|todos|chat(?: da familia)?))?(?: a dizer)?(?: que)?\\b'))) return r;
   if ((r = from('chat', '(?:diz|dizer|manda|envia) (?:a familia|a todos|no chat)(?: que)?\\b'))) return r;
   const lead = `(?:(?:quero|queria|podes|preciso de) )?(?:${VZ_VERB} )?(?:(?:uma?|o|a|os|as|mais) )?(?:nov[oa]s? )?(?:uma? )?`;
@@ -182,10 +208,12 @@ function vzOne(text, o, page) {
     const m = new RegExp(`^(${lead})(?:${VZ_NOUNS[k]})\\b`).exec(f);
     if (m && page === 'chat' && !/\bnov[oa]s? |^(?:adicion|acrescent|cri|regist|marc|marq|agend)/.test(m[1])) continue;   // in the chat "tarefa feita" is a message
     if (!m || (['shopping', 'pantry'].includes(k) && !m[1] && !/^(?:compras|lista|despensa)\b/.test(f))) continue;
+    if (['win', 'book'].includes(k) && !/^(?:.* )?(?:adicion|acrescent|cri|regist|anot|apont|junt|nov[oa])/.test(m[1])) continue;   // Vitória is also a name
+    if (k === 'book' && page && page !== 'library') continue;   // "adicionar livros da escola" on Shopping
     let person = '';
     const s = S(); s.cut(0, m[0].length);
     if (k === 'task') (o.members || []).forEach(p => { if (!person && p.name && s.take('^\\s*(?:para|d)[oa ]*\\b' + vzFold(p.name).replace(/[^a-z0-9]+/g, '[^a-z0-9]+') + '\\b')) person = p.id; });
-    s.take('^\\s*(?:para (?!a semana|hoje|amanha)|de |do |da |que |a dizer )');
+    if (k !== 'book') s.take('^\\s*(?:para (?!a semana|hoje|amanha)|de |do |da |que |a dizer )');
     s.t = s.t.replace(/^[\s,:]+/, ''); s.f = s.f.replace(/^[\s,:]+/, '');
     if (k === 'vehicle') s.fuel = true;
     if ((r = vzFill(k, s, o, person))) return r;
@@ -215,20 +243,22 @@ function vzOne(text, o, page) {
     || (/^(?:marca|marcar|marque|agenda|agendar) /.test(f) && page !== 'calendar' && !!vzWhen(S(), o.now).time);
   if (page && !elsewhere) {
     const k = VZ_KIND_OF_PAGE[page];
-    r = k && from(k, k === 'task' ? `(?:${lead}(?!\\S*(?:ar|er|ir) )|${must})?` : k === 'shopping' ? '(?:(?:' + VZ_VERB + '|comprar?|faltam?|(?:preciso|precisamos|temos) de(?: comprar)?) )?' : k === 'habit' ? '(?:(?:adicion|acrescent|cri|regist)\\S+ )?' : '(?:' + VZ_VERB + ' )?');
-    if (r) return r;
+    r = k && from(k, k === 'task' ? `(?:(?:(?:quero|queria|podes) )?${VZ_ADD} (?:uma? )?|${must})?` : k === 'shopping' ? '(?:(?:' + VZ_VERB + '|comprar?|faltam?|(?:preciso|precisamos|temos) de(?: comprar)?) )?' : ['habit', 'win', 'book'].includes(k) ? '(?:(?:adicion|acrescent|cri|regist)\\S+ )?' : '(?:' + VZ_VERB + ' )?');
+    if (r || page === 'alarm') return r;   // without a time there is no alarm: ask again
   }
 
   /* 3. the verb */
+  if (!page && /^acordar\b/.test(f) && (r = vzFill('alarm', S(), o))) return r;
   if ((r = from('event', '(?:marca|marcar|marque|agenda|agendar) '))) return r;
   const buy = '(?:(?:preciso|precisamos|tenho|temos) de )?(?:compra|comprar) |faltam? (?!\\S+[aeio]r )|(?:precisamos|preciso) de (?!\\S+[aeio]r )';
   if (new RegExp('^(?:' + buy + ')').test(f)) { const s = S(), w = vzWhen(s, o.now); return !w.date && !w.time ? from('shopping', buy) : from('task', must + '|') ; }
   if (new RegExp('^' + must + '\\S+[aeio]r\\b').test(f)) return from('task', must);
 
   /* 4. a guess */
+  const said = () => { const s = S(); s.take(`^${VZ_ADD} (?:uma? )?`); return s; };
   const bare = S(), w = vzWhen(bare, o.now);
-  if (w.time) return vzFill('event', S(), o);
-  if (/^\S{2,}[aeio]r(?:-\S+)? \S/.test(f) || (w.date && vzTitle(bare).length > 2)) return vzFill('task', S(), o);
+  if (w.time) return vzFill('event', said(), o);
+  if (/^\S{2,}[aeio]r(?:-\S+)? \S/.test(f) || (w.date && vzTitle(bare).length > 2)) return vzFill('task', said(), o);
   return null;
 }
 

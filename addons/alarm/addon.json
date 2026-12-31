@@ -1,6 +1,6 @@
 {
   "id": "alarm",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "minCore": "2.2.0",
   "icon": "⏰",
   "name": {
@@ -180,7 +180,7 @@
     },
     {
       "path": "pb_public/js/alarm.js",
-      "sha256": "c62fa3e3ce85a51ef3c24af14706b924a5e8480a89014f7b9fe22ad948715db9"
+      "sha256": "1a0a6ee7d9a385d0e95f24e6fead7cc418d5fa8fc571e7d3c6f89eaff4ad2a33"
     }
   ]
 }

@@ -135,5 +135,11 @@
   "common.logOut": "Terminar sessão",
   "kid.logOutQ": "Terminar sessão?",
   "event.concerns": "Para quem",
-  "event.assignHint": "Sem ninguém escolhido, o compromisso é de todos."
+  "event.assignHint": "Sem ninguém escolhido, o compromisso é de todos.",
+  "say.kind.win": "Pequena vitória",
+  "say.kind.book": "Livro",
+  "say.kind.alarm": "Alarme",
+  "say.ex.win": "Hoje fui caminhar",
+  "say.ex.book": "Adicionar o livro Os Maias",
+  "say.ex.alarm": "Acordar às 7 horas"
 }
