@@ -86,7 +86,7 @@ function calEventEndMin(ev) {
 }
 // Common order for all calendar lists: system calendars (holidays/waste/school) always at the very top,
 // then all active calendars together by time – all-day first, then by start, end and
-// title. Person filters only dim, they don't re-sort.
+// title.
 function calListCompare(a, b) {
   const w = minorSortWeight(a, b);
   if (w) return w;
@@ -105,6 +105,8 @@ function colorForCalendarEvent(ev) {
   if (ev && ev.pinnHoliday === 'trip') return ev.pinnColor || '#D9822B'; // trip (packing list, 1.62)
   if (ev && ev.pinnHoliday === 'addon') return ev.pinnColor || ICS_EVENT_COLOR; // entries of an add-on (since 1.188.0, e.g. shifts)
   if (ev && ev.pinnHoliday) return ev.pinnHoliday === 'schoolHoliday' ? '#2E9C7A' : '#C0392B'; // School holidays / public holidays (home)
+  const who = getAssignedMembersForEvent(ev);   // for one person: the colour of that person
+  if (who.length === 1 && /^#[0-9a-f]{6}$/i.test(who[0].color || '')) return who[0].color;
   const pc = ev && pinnCalByName(ev.pinnCalName); // own calendar
   if (pc) return pc.color || ICS_EVENT_COLOR;
   if (ev && ev.pinnCalName && appleCalendar.calendarColors[ev.pinnCalName]) {

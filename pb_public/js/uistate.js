@@ -13,7 +13,8 @@ let dayOffset = 0;
 let dayViewDisplayMode = 'timeline'; // 'timeline' (calendar), 'list', 'rows' (timeline) or 'split' (split view) - switch at the top right of the calendar
 let yearOffset = 0;
 let calendarMode = 'week';
-let activeMemberFilter = new Set();
+let activeMemberFilter = new Set();   // tasks and the calendar pages of add-ons
+let calPerson = '';                   // calendar: whose appointments are shown, '' = everyone
 let pendingMealDay = null;
 let pendingMealType = null;
 // Meal times (1.61: breakfast added). Older entries only know 'lunch' and 'dinner'; anything else counts as dinner.

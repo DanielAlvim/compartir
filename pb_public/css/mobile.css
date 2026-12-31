@@ -65,7 +65,6 @@ body.mobile-mode #calendarModeToggle .mode-btn { flex: 1 1 0; text-align: center
 .cal-agenda-badge { font-size: 0.65rem; font-weight: 600; color: var(--c-pine); text-transform: uppercase; letter-spacing: 0.05em; }
 .cal-agenda-items { display: flex; flex-direction: column; gap: 0.35rem; padding: 0 0.75rem 0.65rem 3.35rem; }
 .cal-agenda-ev { display: flex; align-items: baseline; gap: 0.5rem; padding: 0.35rem 0.55rem; border-radius: 9px; border-left: 3px solid; font-size: 0.8rem; min-width: 0; -webkit-user-select: none; user-select: none; }
-.cal-agenda-ev.is-dim { opacity: 0.3; }
 .cal-agenda-time { flex-shrink: 0; font-size: 0.75rem; opacity: 0.72; min-width: 4.6rem; }
 .cal-agenda-title { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
 .cal-agenda-meal { font-size: 0.75rem; padding: 0.3rem 0.55rem; border-radius: 9px; background: color-mix(in srgb, var(--c-mustard) 16%, transparent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -88,13 +87,13 @@ html.dark .cal-month-days { background: #211F1C; }
 .month-cell i { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; flex-shrink: 0; padding: 0 0 0 2px; border-left: 2px solid; border-radius: 2px; font: 500 12px/15px 'IBM Plex Sans Condensed', 'IBM Plex Sans', sans-serif; overflow-wrap: anywhere; hyphens: auto; }
 .month-cell.is-full i { display: block; white-space: nowrap; }
 .month-cell i.minor { opacity: 0.8; }
-.month-cell i.is-dim { opacity: 0.3; }
 .month-cell em { font: 500 12px/15px 'IBM Plex Sans Condensed', 'IBM Plex Sans', sans-serif; color: var(--menu-sub); white-space: nowrap; }
 @media (min-width: 900px) { .month-cell { padding: 4px; } .month-cell i { font-size: 13px; line-height: 17px; padding-left: 5px; } }
 /* low screens: the whole page scrolls, otherwise the month would be a slit */
 @media (max-height: 560px) {
-  #calendarSection:has(.cal-month-grid) { overflow-y: auto; }
-  #calendarSection:has(.cal-month-grid) #calendarBody { flex: none; overflow: visible; }
+  #calendarSection:not(:has(.cln-root)) { overflow-y: auto; }
+  #calendarSection:not(:has(.cln-root)) #calendarBody { flex: none; overflow: visible; }
+  .cal-meals { position: static; }
 }
 /* School holidays and waste collection: smaller than normal events and always behind them */
 .cal-minor { font-size: 9px !important; line-height: 1.2 !important; padding-top: 1px !important; padding-bottom: 1px !important; border-radius: 5px !important; }
@@ -316,8 +315,8 @@ body.mobile-mode :is(.ls-tab, .cal-meals-add, .fin-empty-btn, .pin-chip) { min-h
 body.mobile-mode #appShell > header ~ * button.w-9.h-9,
 body.mobile-mode #prevPeriod, body.mobile-mode #nextPeriod { width: 2.5rem; height: 2.5rem; }
 body.mobile-mode #todayBtn, body.mobile-mode #calendarModeToggle .mode-btn { height: 2.5rem; }
-body.mobile-mode #memberChips, body.mobile-mode #memberChipsTasks { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 3px; margin: -3px; }
-body.mobile-mode #memberChips > button, body.mobile-mode #memberChipsTasks > button { min-height: 2.5rem; padding-left: 0.4rem; flex-shrink: 0; }
+body.mobile-mode #memberChipsTasks { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 3px; margin: -3px; }
+body.mobile-mode #memberChipsTasks > button { min-height: 2.5rem; padding-left: 0.4rem; flex-shrink: 0; }
 body.mobile-mode #appShell > header ~ * select.min-w-0.flex-1 { flex-basis: 40%; }
 body.mobile-mode div:has(> .pantry-group-btn) { flex: 1 0 100%; }
 body.mobile-mode .pantry-group-btn { flex: 1; }

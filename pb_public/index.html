@@ -45,7 +45,7 @@
 <script src="js/storagemove.js?v=2.3.1-05544000"></script>
 <script src="js/idlemode.js?v=2.3.1-75fc5f42"></script>
 <script src="js/textcore.js?v=2.3.1-1e5b1d8f"></script>
-<script src="js/languages.js?v=2.3.1-897f80d7"></script>
+<script src="js/languages.js?v=2.3.1-d6b57e52"></script>
 <script src="js/region.js?v=2.3.1-3a654c46"></script>
 <script src="vendor/pocketbase/pocketbase.umd.js"></script>
 <!-- If the file sits somewhere else on the NAS or has another name: try further places -->
@@ -144,7 +144,7 @@
 </script>
 <link rel="stylesheet" href="vendor/fonts.css">
 <link rel="stylesheet" href="css/base.css?v=2.3.1-c6a4f145">
-<link rel="stylesheet" href="css/mobile.css?v=2.3.1-50ad1cac">
+<link rel="stylesheet" href="css/mobile.css?v=2.3.1-2394e366">
 <link rel="stylesheet" href="css/settings.css?v=2.3.1-b22a2c67">
 <link rel="stylesheet" href="css/sidebar.css?v=2.3.1-a94e6799">
 <link rel="stylesheet" href="css/finance.css?v=2.3.1-7d2c7eca">
@@ -172,7 +172,7 @@
 <link rel="stylesheet" href="css/speech.css?v=2.3.1-c3c8f6b1">
 <link rel="stylesheet" href="css/streaks.css?v=2.3.1-0eb7df54">
 <link rel="stylesheet" href="css/settingsmenu.css?v=2.3.1-d42c9ab7">
-<link rel="stylesheet" href="css/calendarlanes.css?v=2.3.1-527c87a9">
+<link rel="stylesheet" href="css/calendarlanes.css?v=2.3.1-51b1e0f3">
 <link rel="stylesheet" href="css/timewheel.css?v=2.3.1-e4bf7d79">
 <link rel="stylesheet" href="css/darkcolors.css?v=2.3.1-aa1e9b98">
 <link rel="stylesheet" href="css/winterlook.css?v=2.3.1-75342eb9">
@@ -497,7 +497,7 @@
         </div>
 
         <div class="flex items-center gap-2 flex-wrap">
-          <div id="memberChips" class="flex items-center gap-2 flex-wrap"></div>
+          <div id="calWho" class="cal-who" role="group" aria-label="Concerns" data-tk-attr="aria-label:event.concerns"></div>
         </div>
       </div>
 
@@ -4640,7 +4640,7 @@
     <input id="eventTitleInput" class="w-full rounded-lg border border-ink/15 px-3 py-2 text-sm mb-3" data-tk-attr="placeholder:event.titlePlaceholder" placeholder="e.g. dentist" />
 
     <label data-tk="event.concerns" class="block text-xs uppercase tracking-wide text-ink/40 mb-2">Concerns</label>
-    <div id="eventAssigneeChips" class="flex items-center gap-2 flex-wrap mb-3"></div>
+    <div id="eventAssigneeChips" class="cal-who mb-3"></div>
     <p data-tk="event.assignHint" class="text-[11px] text-ink/40 mb-3">Written readably into the event's notes (e.g. &quot;Assigned: Mum, Dad&quot;) so that we can recognise the person(s) by colour when displaying.</p>
 
     <label data-tk="event.calendar" class="block text-xs uppercase tracking-wide text-ink/40 mb-1">Calendar</label>
@@ -4987,7 +4987,7 @@ const APP_VERSION = '2.3.1';
 <script src="js/account.js?v=2.3.1-236e1ed7"></script>
 <script src="js/profiles.js?v=2.3.1-7a3db580"></script>
 <script src="js/state.js?v=2.3.1-133ff6c0"></script>
-<script src="js/uistate.js?v=2.3.1-9135a85e"></script>
+<script src="js/uistate.js?v=2.3.1-a3b30fae"></script>
 <script src="js/recipeimages.js?v=2.3.1-bf3bf629"></script>
 <script src="js/merge.js?v=2.3.1-3923ffe7"></script>
 <script src="js/persist.js?v=2.3.1-5e5e8d29"></script>
@@ -5002,21 +5002,21 @@ const APP_VERSION = '2.3.1';
 <script src="js/overviewsettings.js?v=2.3.1-7b45aa26"></script>
 <script src="js/familysync.js?v=2.3.1-aba06e65"></script>
 <script src="js/areas.js?v=2.3.1-713053a5"></script>
-<script src="js/calendarsources.js?v=2.3.1-e18968d2"></script>
+<script src="js/calendarsources.js?v=2.3.1-d841588c"></script>
 <script src="js/icsparser.js?v=2.3.1-bcce83c9"></script>
-<script src="js/timelayout.js?v=2.3.1-2c110f7f"></script>
+<script src="js/timelayout.js?v=2.3.1-da1d6a5f"></script>
 <script src="js/eventdetails.js?v=2.3.1-1611ed74"></script>
 <script src="js/calendarfile.js?v=2.3.1-f10b4ef2"></script>
 <script src="js/weather.js?v=2.3.1-b3f2d6fe"></script>
 <script src="js/residence.js?v=2.3.1-36faeabd"></script>
 <script src="js/holidays.js?v=2.3.1-396d7b48"></script>
 <script src="js/wastecalendar.js?v=2.3.1-54ab3f04"></script>
-<script src="js/members.js?v=2.3.1-4474650d"></script>
+<script src="js/members.js?v=2.3.1-2c3abe66"></script>
 <script src="js/profilepicture.js?v=2.3.1-ccc9f802"></script>
 <script src="js/member.js?v=2.3.1-ac993199"></script>
 <script src="js/kidsdata.js?v=2.3.1-d9a0c4ae"></script>
-<script src="js/calendarview.js?v=2.3.1-b4da2c11"></script>
-<script src="js/calendarlanes.js?v=2.3.1-4b248739"></script>
+<script src="js/calendarview.js?v=2.3.1-6a76d1a0"></script>
+<script src="js/calendarlanes.js?v=2.3.1-335d1281"></script>
 <script src="js/mealplan.js?v=2.3.1-8d845f00"></script>
 <script src="js/recipeparser.js?v=2.3.1-ba3e1831"></script>
 <script src="js/recipedialog.js?v=2.3.1-ef7f515e"></script>
@@ -5037,9 +5037,9 @@ const APP_VERSION = '2.3.1';
 <script src="js/taskdata.js?v=2.3.1-60e61711"></script>
 <script src="js/household.js?v=2.3.1-79e63791"></script>
 <script src="js/rotation.js?v=2.3.1-ff03d8b7"></script>
-<script src="js/tasks.js?v=2.3.1-091b938f"></script>
+<script src="js/tasks.js?v=2.3.1-9d62a38e"></script>
 <script src="js/smarthome.js?v=2.3.1-5048c28a"></script>
-<script src="js/events.js?v=2.3.1-f2a6850d"></script>
+<script src="js/events.js?v=2.3.1-3a6dfa72"></script>
 <script src="js/views.js?v=2.3.1-f012fcf0"></script>
 <script src="js/versioncheck.js?v=2.3.1-9affcb30"></script>
 <script src="js/backups.js?v=2.3.1-d7f6ac9e"></script>
@@ -5071,7 +5071,7 @@ const APP_VERSION = '2.3.1';
 <script src="js/quickwindows.js?v=2.3.1-4f7dc0eb"></script>
 <script src="js/menu.js?v=2.3.1-79350753"></script>
 <script src="js/speechparse.js?v=2.3.1-c9583fc5"></script>
-<script src="js/speech.js?v=2.3.1-c9905479"></script>
+<script src="js/speech.js?v=2.3.1-3319f501"></script>
 <script src="js/streaks.js?v=2.3.1-860a2349"></script>
 <script src="js/returnkey.js?v=2.3.1-3ec39968"></script>
 <script src="js/settingsmenu.js?v=2.3.1-26800146"></script>

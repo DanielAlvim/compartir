@@ -241,7 +241,7 @@ function renderWeekGrid() {
 
   // Common time window over ALL appointments of the week, so all days are scaled the same and
   // comparable (as requested: relative to all appointments in the week).
-  const weekEvents = events.filter(e => dayISOs.includes(e.date) && isEventVisibleAsCalendarEntry(e));
+  const weekEvents = events.filter(e => dayISOs.includes(e.date) && calShows(e));
   const { start: rangeStart, end: rangeEnd } = computeTimeRange(weekEvents);
   const rangeSpan = rangeEnd - rangeStart;
   const hourStepPercent = (60 / rangeSpan) * 100;
@@ -275,10 +275,9 @@ function renderWeekGrid() {
   days.forEach(d => {
     const dISO = isoDate(d);
     const isToday = dISO === todayISO;
-    const allDayEvents = events.filter(e => e.date === dISO && !e.time && isEventVisibleAsCalendarEntry(e))
-      .sort((a, b) => memberFilterSortWeight(a) - memberFilterSortWeight(b))
+    const allDayEvents = events.filter(e => e.date === dISO && !e.time && calShows(e))
       .sort(minorSortWeight);
-    const timedEvents = computeEventLayout(events.filter(e => e.date === dISO && isEventVisibleAsCalendarEntry(e)));
+    const timedEvents = computeEventLayout(events.filter(e => e.date === dISO && calShows(e)), rangeSpan * 0.03);
 
     // Header row
     const header = document.createElement('div');
@@ -298,7 +297,7 @@ function renderWeekGrid() {
     allDayEvents.forEach(ev => {
       const chip = document.createElement('div');
       const minor = isMinorCalEvent(ev);
-      chip.className = 'rounded-md px-1.5 py-1 text-[10px] text-ink truncate' + (minor ? ' cal-minor' : '') + (matchesActiveMemberFilter(ev) ? '' : ' opacity-30');
+      chip.className = 'rounded-md px-1.5 py-1 text-[10px] text-ink truncate' + (minor ? ' cal-minor' : '');
       const calColor1 = colorForCalendarEvent(ev);
       chip.style.backgroundColor = hexToRgba(calColor1, minor ? 0.16 : 0.26);
       chip.style.border = `1px solid ${hexToRgba(calColor1, minor ? 0.4 : 0.55)}`;
@@ -322,17 +321,16 @@ function renderWeekGrid() {
       const top = ev.fullDayFiller ? 0 : Math.min(Math.max((ev.startMin - rangeStart) / rangeSpan * 100, 0), 100);
       const bottom = ev.fullDayFiller ? 100 : Math.min(Math.max((ev.endMin - rangeStart) / rangeSpan * 100, 0), 100);
       const block = document.createElement('div');
-      block.className = 'absolute rounded-md px-1.5 py-1 text-[10px] leading-tight text-ink overflow-hidden fade-in' + (matchesActiveMemberFilter(ev) ? '' : ' opacity-30');
+      block.className = 'absolute rounded-md px-1.5 py-1 text-[10px] leading-tight text-ink overflow-hidden fade-in';
       block.style.top = top + '%';
       block.style.height = Math.max(bottom - top, 3) + '%';
       const calColor = colorForCalendarEvent(ev);
-      block.style.backgroundColor = hexToRgba(calColor, ev._lvl % 2 === 1 ? 0.16 : 0.26);
+      block.style.backgroundColor = hexToRgba(calColor, 0.26);
       block.style.border = `1px solid ${hexToRgba(calColor, 0.55)}`;
-      // stacked layout since 1.190.0 (js/timelayout.js)
-      calStackApply(block, ev, 2, hexToRgba(calColor, ev._lvl % 2 === 1 ? 0.16 : 0.26), hexToRgba(calColor, 0.55));
+      block.style.cssText += ';' + calColumnCss(ev, 2);
       const assignedBar = assignedMembersBarHtml(ev);
       if (assignedBar) block.style.paddingLeft = '0.5rem';
-      block.innerHTML = assignedBar + `<div class="cal-ev-txt font-medium truncate">${escapeHtml(ev.title)}</div>`;
+      block.innerHTML = assignedBar + `<div class="cal-ev-txt font-medium">${escapeHtml(ev.title)}</div>`;
       attachLongPress(block, () => ev);
       timelineCell.appendChild(block);
     });
@@ -347,7 +345,6 @@ function renderWeekGrid() {
   });
 
   calWireMeals(body);
-  calStackTexts(timelineRow);
 }
 
 // List mode of the week view: the same Mon-Sun column layout as the timeline, but each
@@ -360,14 +357,14 @@ function renderWeekAgenda(days, todayISO) {
   body.innerHTML = `<div class="cal-agenda">${days.map(d => {
     const dISO = isoDate(d);
     const isToday = dISO === todayISO;
-    const items = events.filter(e => e.date === dISO && isEventVisibleAsCalendarEntry(e))
+    const items = events.filter(e => e.date === dISO && calShows(e))
       .sort(calListCompare);
     const meals = (calShowMeals() ? mealPlan : []).filter(p => p.date === dISO)
       .sort((a, b) => mealTypeRank(a.mealType) - mealTypeRank(b.mealType));
     const evHtml = items.map(ev => {
       const c = colorForCalendarEvent(ev);
       const t = (ev.fullDayFiller || !ev.time) ? tk('cal.allDay') : `${ev.time}${ev.endTime ? '–' + ev.endTime : ''}`;
-      return `<div class="cal-agenda-ev${isMinorCalEvent(ev) ? ' cal-minor-ag' : ''}${matchesActiveMemberFilter(ev) ? '' : ' is-dim'}" data-ev="${escapeHtml(ev.id)}" style="border-left-color:${c};background:${hexToRgba(c, isMinorCalEvent(ev) ? 0.08 : 0.13)}">
+      return `<div class="cal-agenda-ev${isMinorCalEvent(ev) ? ' cal-minor-ag' : ''}" data-ev="${escapeHtml(ev.id)}" style="border-left-color:${c};background:${hexToRgba(c, isMinorCalEvent(ev) ? 0.08 : 0.13)}">
         <span class="cal-agenda-time">${t}</span><span class="cal-agenda-title">${escapeHtml(ev.title)}</span></div>`;
     }).join('');
     const mealHtml = meals.map(p => {
@@ -408,9 +405,8 @@ function renderWeekListGrid(days, todayISO) {
   days.forEach(d => {
     const dISO = isoDate(d);
     const isToday = dISO === todayISO;
-    const allDayEvents = events.filter(e => e.date === dISO && !e.time && isEventVisibleAsCalendarEntry(e))
-      .sort((a, b) => memberFilterSortWeight(a) - memberFilterSortWeight(b));
-    const dayEventsRaw = events.filter(e => e.date === dISO && isEventVisibleAsCalendarEntry(e));
+    const allDayEvents = events.filter(e => e.date === dISO && !e.time && calShows(e));
+    const dayEventsRaw = events.filter(e => e.date === dISO && calShows(e));
 
     // Header row (identical to the timeline view)
     const header = document.createElement('div');
@@ -437,7 +433,7 @@ function renderWeekListGrid(days, todayISO) {
       const calColor = colorForCalendarEvent(ev);
       const timeLabel = (ev.fullDayFiller || !ev.time) ? tk('cal.allDay') : `${ev.time}${ev.endTime ? '–' + ev.endTime : ''}`;
       const card = document.createElement('div');
-      card.className = 'rounded-lg border overflow-hidden fade-in px-1.5 py-1' + (isMinorCalEvent(ev) ? ' cal-minor-wl' : '') + (matchesActiveMemberFilter(ev) ? '' : ' opacity-30');
+      card.className = 'rounded-lg border overflow-hidden fade-in px-1.5 py-1' + (isMinorCalEvent(ev) ? ' cal-minor-wl' : '');
       card.style.backgroundColor = hexToRgba(calColor, 0.16);
       card.style.borderColor = hexToRgba(calColor, 0.55);
       card.innerHTML = `
@@ -522,14 +518,13 @@ function renderDayView() {
       : d.toLocaleDateString(sysLocale(), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   }
 
-  const allDayEvents = events.filter(e => e.date === dISO && !e.time && isEventVisibleAsCalendarEntry(e))
-    .sort((a, b) => memberFilterSortWeight(a) - memberFilterSortWeight(b))
+  const allDayEvents = events.filter(e => e.date === dISO && !e.time && calShows(e))
     .sort(minorSortWeight);
-  const dayEventsRaw = events.filter(e => e.date === dISO && isEventVisibleAsCalendarEntry(e));
-  const timedEvents = computeEventLayout(dayEventsRaw);
+  const dayEventsRaw = events.filter(e => e.date === dISO && calShows(e));
 
   const { start: rangeStart, end: rangeEnd } = computeTimeRange(dayEventsRaw);
   const rangeSpan = rangeEnd - rangeStart;
+  const timedEvents = computeEventLayout(dayEventsRaw, rangeSpan * 0.03);
   const hourStepPercent = (60 / rangeSpan) * 100;
 
   const body = document.getElementById('calendarBody');
@@ -559,7 +554,7 @@ function renderDayView() {
       const timeLabel = (ev.fullDayFiller || !ev.time) ? tk('cal.allDay') : `${ev.time}${ev.endTime ? '–' + ev.endTime : ''}`;
       const assignedBar = assignedMembersBarHtml(ev);
       const card = document.createElement('div');
-      card.className = 'rounded-xl border overflow-hidden fade-in flex relative' + (isMinorCalEvent(ev) ? ' cal-minor-card' : '') + (matchesActiveMemberFilter(ev) ? '' : ' opacity-30');
+      card.className = 'rounded-xl border overflow-hidden fade-in flex relative' + (isMinorCalEvent(ev) ? ' cal-minor-card' : '');
       card.style.backgroundColor = hexToRgba(calColor, 0.16);
       card.style.borderColor = hexToRgba(calColor, 0.55);
       card.innerHTML = `
@@ -574,13 +569,14 @@ function renderDayView() {
       listWrap.appendChild(card);
     });
   } else {
+  // an hour is at least 42 px high, so the titles can be read; a low screen scrolls
   body.innerHTML = `
-    <div class="flex flex-col flex-1 min-h-0 w-full">
+    <div class="flex flex-col flex-1 w-full">
       <div class="flex px-4 pt-3">
         <div class="w-10 shrink-0 pt-0.5"><div class="cal-allday-label text-ink/40">${tk('cal.allDay')}</div></div>
         <div id="dayAllDayWrap" class="flex-1 min-w-0 flex flex-col gap-1.5"></div>
       </div>
-      <div class="flex-1 min-h-0 px-4 py-2 flex">
+      <div class="flex-1 px-4 py-2 flex" style="min-height:${Math.round(rangeSpan * 0.7)}px">
         <div id="dayHourGutter" class="relative w-10 shrink-0">${buildHourGutterHtml(rangeStart, rangeEnd)}</div>
         <div id="dayTimeline" class="relative flex-1 min-w-0" style="background-image: repeating-linear-gradient(to bottom, rgba(37,35,31,0.08) 0, rgba(37,35,31,0.08) 1px, transparent 1px, transparent ${hourStepPercent}%);"></div>
       </div>
@@ -592,7 +588,7 @@ function renderDayView() {
   allDayEvents.forEach(ev => {
     const row = document.createElement('div');
     const minor = isMinorCalEvent(ev);
-    row.className = 'rounded-lg px-3 py-2 text-sm text-ink fade-in' + (minor ? ' cal-minor-row' : '') + (matchesActiveMemberFilter(ev) ? '' : ' opacity-30');
+    row.className = 'rounded-lg px-3 py-2 text-sm text-ink fade-in' + (minor ? ' cal-minor-row' : '');
     const calColor2 = colorForCalendarEvent(ev);
     row.style.backgroundColor = hexToRgba(calColor2, minor ? 0.16 : 0.26);
     row.style.border = `1px solid ${hexToRgba(calColor2, minor ? 0.4 : 0.55)}`;
@@ -613,21 +609,19 @@ function renderDayView() {
     const top = ev.fullDayFiller ? 0 : Math.min(Math.max((ev.startMin - rangeStart) / rangeSpan * 100, 0), 100);
     const bottom = ev.fullDayFiller ? 100 : Math.min(Math.max((ev.endMin - rangeStart) / rangeSpan * 100, 0), 100);
     const block = document.createElement('div');
-    block.className = 'absolute rounded-lg px-2 py-1.5 text-xs text-ink overflow-hidden fade-in' + (matchesActiveMemberFilter(ev) ? '' : ' opacity-30');
+    block.className = 'absolute rounded-lg px-2 py-1.5 text-xs text-ink overflow-hidden fade-in';
     block.style.top = top + '%';
     block.style.height = Math.max(bottom - top, 3) + '%';
     const calColor = colorForCalendarEvent(ev);
-    block.style.backgroundColor = hexToRgba(calColor, ev._lvl % 2 === 1 ? 0.16 : 0.26);
+    block.style.backgroundColor = hexToRgba(calColor, 0.26);
     block.style.border = `1px solid ${hexToRgba(calColor, 0.55)}`;
-    // stacked layout since 1.190.0 (js/timelayout.js)
-    calStackApply(block, ev, 4, hexToRgba(calColor, ev._lvl % 2 === 1 ? 0.16 : 0.26), hexToRgba(calColor, 0.55));
+    block.style.cssText += ';' + calColumnCss(ev, 4);
     const assignedBar = assignedMembersBarHtml(ev);
     if (assignedBar) block.style.paddingLeft = '0.75rem';
-    block.innerHTML = assignedBar + `<div class="cal-ev-txt font-medium truncate">${escapeHtml(ev.title)}</div>`;
+    block.innerHTML = assignedBar + `<div class="cal-ev-txt font-medium">${escapeHtml(ev.title)}</div>`;
     attachLongPress(block, () => ev);
     timeline.appendChild(block);
   });
-  calStackTexts(timeline);
   }
 
   if (showInlineMeals) {
@@ -663,14 +657,14 @@ function renderMonthGrid() {
     <div class="cal-month-grid">
       ${cells.map(d => {
         const dISO = isoDate(d);
-        const dayEvents = events.filter(e => e.date === dISO && isEventVisibleAsCalendarEntry(e))
+        const dayEvents = events.filter(e => e.date === dISO && calShows(e))
           .sort(calListCompare);
         // three events are always readable: up to three get two lines each, from four on one line each and "+n"
         const more = dayEvents.length - 3;
         const hasMeals = calShowMeals() && mealPlan.some(p => p.date === dISO);
         return `<button class="month-cell${d.getMonth() === monthIndex ? '' : ' is-other'}${dISO === todayISO ? ' is-today' : ''}${more > 0 ? ' is-full' : ''}" data-day="${dISO}">
           <span class="cal-month-top"><b>${d.getDate()}</b>${hasMeals ? '<span title="' + tk('cal.mealPlanned') + '">🍽</span>' : ''}</span>
-          ${dayEvents.slice(0, 3).map(ev => `<i class="${isMinorCalEvent(ev) ? 'minor' : ''}${matchesActiveMemberFilter(ev) ? '' : ' is-dim'}" style="background:${hexToRgba(colorForCalendarEvent(ev), 0.22)};border-left-color:${colorForCalendarEvent(ev)}">${escapeHtml(ev.title)}</i>`).join('')}
+          ${dayEvents.slice(0, 3).map(ev => `<i class="${isMinorCalEvent(ev) ? 'minor' : ''}" style="background:${hexToRgba(colorForCalendarEvent(ev), 0.22)};border-left-color:${colorForCalendarEvent(ev)}">${escapeHtml(ev.title)}</i>`).join('')}
           ${more > 0 ? `<em>${escapeHtml(tk('cal.lanes.more', { n: more }))}</em>` : ''}
         </button>`;
       }).join('')}
@@ -733,7 +727,7 @@ function renderYearGrid() {
               const dISO = isoDate(d);
               const inMonth = d.getMonth() === monthIndex;
               const isToday = dISO === todayISO;
-              const hasItems = events.some(e => e.date === dISO) || (meals && mealPlan.some(p => p.date === dISO));
+              const hasItems = events.some(e => e.date === dISO && calShows(e)) || (meals && mealPlan.some(p => p.date === dISO));
               const mk = inMonth ? marks[dISO] : null;
               if (mk && (mk.fill.length || mk.dots.length)) {
                 // marks of an add-on (since 1.189.0): round background in the colours, dots under the number

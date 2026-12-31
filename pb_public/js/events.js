@@ -173,23 +173,18 @@ function evDatesPayloads(payload, dates) {
   }, i ? { quiet: true } : { moreDays: dates.length - 1 }));
 }
 
+// For whom: one or more people, or everyone (nobody chosen)
 function renderEventAssigneeChips() {
-  const wrap = document.getElementById('eventAssigneeChips');
-  wrap.innerHTML = '';
-  members.forEach(m => {
-    const isActive = pendingEventAssignees.includes(m.id);
-    const chip = document.createElement('button');
-    chip.type = 'button';
-    chip.className = 'inline-flex items-center gap-1.5 pl-0.5 pr-2.5 py-0.5 rounded-full text-xs font-medium bg-ink/5 transition' + (isActive ? ' ring-2 ring-offset-1 ring-ink/70' : '');
-    chip.innerHTML = `<span class="w-6 h-6 rounded-full overflow-hidden border-2 shrink-0" style="border-color:${memberBorderColor(m)}">${memberAvatarInnerHTML(m)}</span><span>${escapeHtml(memberLabel(m))}</span>`;
-    chip.addEventListener('click', () => {
-      if (pendingEventAssignees.includes(m.id)) pendingEventAssignees = pendingEventAssignees.filter(id => id !== m.id);
-      else pendingEventAssignees.push(m.id);
-      renderEventAssigneeChips();
-    });
-    wrap.appendChild(chip);
-  });
+  document.getElementById('eventAssigneeChips').innerHTML = members.map(m => [m.id, memberShortName(m), memberBorderColor(m)]).concat([['', tk('tasks.everyone'), 'transparent']])
+    .map(([id, name, color]) => `<button type="button" data-who="${escapeHtml(id)}" aria-pressed="${id ? pendingEventAssignees.includes(id) : !pendingEventAssignees.length}" style="--who:${escapeHtml(color)}">${escapeHtml(name)}</button>`).join('');
 }
+document.getElementById('eventAssigneeChips').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-who]');
+  if (!b) return;
+  const id = b.dataset.who;
+  pendingEventAssignees = !id ? [] : pendingEventAssignees.includes(id) ? pendingEventAssignees.filter(x => x !== id) : [...pendingEventAssignees, id];
+  renderEventAssigneeChips();
+});
 
 let editingEventHref = null;
 let editingEventUid = null;
@@ -288,7 +283,7 @@ function openAddEventModal() {
   document.getElementById('saveAddEvent').textContent = tk('event.createInCalendar');
   const d = new Date(); d.setDate(d.getDate() + dayOffset);
   // the chosen day at the current time (rounded up to 5 minutes), one hour long (since 1.187.0; before: always 09:00–10:00)
-  fillEventForm(zrNewSlot(isoDate(d), 60));
+  fillEventForm(Object.assign(zrNewSlot(isoDate(d), 60), { assigneeIds: calPerson ? [calPerson] : [] }));
   document.getElementById('addEventModal').classList.remove('hidden');
   armModalSnapshot('addEventModal');
 }

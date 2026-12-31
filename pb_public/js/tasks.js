@@ -160,7 +160,7 @@ function taskFilterButton() {
 }
 document.getElementById('taskFilterBtn').addEventListener('click', () => {
   taskFilterOpen = document.getElementById('memberChipsTasks').classList.contains('hidden');
-  if (!taskFilterOpen && activeMemberFilter.size) { activeMemberFilter.clear(); renderMemberChips(); renderCalendar(); renderTasks(); } else taskFilterButton();
+  if (!taskFilterOpen && activeMemberFilter.size) { activeMemberFilter.clear(); renderMemberChips(); renderTasks(); } else taskFilterButton();
 });
 
 // Builds the assignment line from the chosen people (as for events; language of the app since 1.185.1).

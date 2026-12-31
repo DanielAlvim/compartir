@@ -128,10 +128,11 @@ function vzRead(text) {
 // The lines of one entry: k key, l label, type, v value, opts for a choice, need = must not be empty
 function vzFields(i) {
   const f = (k, l, type, v, more) => Object.assign({ k, l, type, v: v == null ? '' : String(v) }, more), num = n => (n == null ? '' : String(n).replace('.', ',')), name = v => f('title', 'say.f.title', 'text', v, { need: true });
+  const who = v => f('who', 'say.f.who', 'choice', v, { opts: [['', tk('say.everyone')]].concat(members.map(m => [m.id, memberShortName(m)])) });
   const date = v => f('date', 'say.f.when', 'date', v, { need: true }), when = (more) => f('date', 'say.f.when', 'when', i.date, Object.assign({ time: i.time || '' }, more));
   switch (i.kind) {
-    case 'task': return [name(i.title), when({ need: true, end: i.end || '' }), f('who', 'say.f.who', 'choice', i.who, { opts: [['', tk('say.everyone')]].concat(members.map(m => [m.id, memberLabel(m)])) })];
-    case 'event': return [name(i.title), when({ need: true, end: i.end || '', allDay: true })];
+    case 'task': return [name(i.title), when({ need: true, end: i.end || '' }), who(i.who)];
+    case 'event': return [name(i.title), when({ need: true, end: i.end || '', allDay: true }), who(vz.page === 'calendar' ? calPerson : '')];
     case 'reminder': return [f('text', 'say.f.text', 'text', i.text, { need: true }), when({ none: tk('say.noAlert') })];
     case 'shopping': { const lists = allShoppingLists(); return [f('text', 'say.f.items', 'text', i.text, { need: true })].concat(lists.length > 1 ? [f('list', 'say.f.list', 'choice', activeShoppingListId(), { opts: lists.map(l => [l.id, l.name || '']) })] : []); }
     case 'pantry': return [f('name', 'say.f.item', 'text', i.name, { need: true }), f('qty', 'say.f.qty', 'num', num(i.qty), { need: true }), f('unit', 'say.f.unit', 'text', i.unit)];
@@ -198,7 +199,7 @@ const VZ_SAVE = {
   },
   event(v) {
     const e = v.time ? vzLater(v.date, v.time) : { date: v.date, time: '' };
-    openAddEventModal(); vzSet('eventTitleInput', v.title); vzSet('eventAllDay', !v.time); vzSet('eventStartDate', v.date);
+    openAddEventModal(); pendingEventAssignees = v.who ? [v.who] : []; renderEventAssigneeChips(); vzSet('eventTitleInput', v.title); vzSet('eventAllDay', !v.time); vzSet('eventStartDate', v.date);
     if (v.time) { vzSet('eventStartTime', v.time); vzSet('eventEndTime', v.end || e.time); }
     vzSet('eventEndDate', v.end && v.end > v.time ? v.date : e.date);
     document.getElementById('saveAddEvent').click(); return 'addEventModal';

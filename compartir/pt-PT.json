@@ -133,5 +133,7 @@
   "pantry.belowMin": "Abaixo do mínimo",
   "pantry.itemOne": "Artigo",
   "common.logOut": "Terminar sessão",
-  "kid.logOutQ": "Terminar sessão?"
+  "kid.logOutQ": "Terminar sessão?",
+  "event.concerns": "Para quem",
+  "event.assignHint": "Sem ninguém escolhido, o compromisso é de todos."
 }

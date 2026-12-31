@@ -52,7 +52,7 @@ function clnCycleMode() {
 // ---------- Lanes: who is shown, which appointment belongs where ----------
 function clnLaneMembers() {
   const all = Array.isArray(members) ? members : [];
-  return activeMemberFilter.size ? all.filter(m => activeMemberFilter.has(m.id)) : all.slice();
+  return all.filter(calPersonOn);
 }
 // Lane ids of one appointment: the assigned people, or "everyone" (nobody assigned / all members assigned)
 function clnLanesOf(ev, laneIds) {
@@ -109,18 +109,11 @@ function clnTimeLabel(ev) {
   return clnIsAllDay(ev) ? tk('cal.allDay') : `${ev.time}${ev.endTime ? '–' + ev.endTime : ''}`;
 }
 
-// Appointment blocks of one lane, laid out against overlaps (computeEventLayout gives the stacking level _lvl per cluster)
-function clnTimedLayout(items) {
-  const timed = computeEventLayout(items.filter(e => !clnIsAllDay(e)));
-  const lanesUsed = timed.reduce((n, e) => Math.max(n, e._colCount || 1), 1);
-  return { timed, lanesUsed };
-}
-
 // ---------- "Now / Up next" (timeline, only on today) ----------
 function clnUpcoming() {
   const now = clnNowMin();
   const todayISO = isoDate(new Date());
-  const ok = ev => isEventVisibleAsCalendarEntry(ev) && matchesActiveMemberFilter(ev) && ev.time && !ev.fullDayFiller;
+  const ok = ev => calShows(ev) && ev.time && !ev.fullDayFiller;
   const endOf = ev => ev.endTime ? toMinutes(ev.endTime) : Math.min(toMinutes(ev.time) + 60, 1439);
   const running = events.filter(ev => ev.date === todayISO && ok(ev) && toMinutes(ev.time) <= now && endOf(ev) > now)
     .sort((a, b) => toMinutes(a.time) - toMinutes(b.time));
@@ -219,7 +212,7 @@ function clnHourMarks(start, end) {
 // wrap = the element of renderDayView that takes the lanes; dayEvents = all visible appointments of the day
 function clnRenderDay(wrap, dISO, dayEvents) {
   const isToday = dISO === isoDate(new Date());
-  const list = dayEvents.filter(isEventVisibleAsCalendarEntry);
+  const list = dayEvents.filter(calShows);
   const lanes = clnBuildLanes(list);
   const { start, end } = clnRange(list.filter(e => !clnIsAllDay(e)), isToday);
   const span = end - start;
@@ -276,15 +269,13 @@ function clnRenderDay(wrap, dISO, dayEvents) {
   } else {
     const minCol = isMobile() ? 84 : 150; // phone: four people fit next to each other
     const cols = lanes.map(lane => {
-      const { timed } = clnTimedLayout(lane.items);
+      const timed = computeEventLayout(lane.items.filter(e => !clnIsAllDay(e)), span * 0.025);
       const blocks = timed.map(ev => {
         const t = Math.max(0, (ev.startMin - start) / span * 100);
         const b = Math.min(100, (ev.endMin - start) / span * 100);
         const c = colorForCalendarEvent(ev);
-        const strong = (ev._lvl || 0) % 2 === 0;
-        // stacked layout since 1.190.0 (js/timelayout.js)
-        return `<div class="cln-ev cln-ev-v${ev._lvl ? ' cal-stack' : ''}" data-cln-ev="${escapeHtml(ev.id)}" ${calStackAttrs(ev)} title="${escapeHtml(ev.title + ' · ' + clnTimeLabel(ev))}"
-          style="top:${t}%;height:${Math.max(b - t, 2.5)}%;${calStackCss(ev, 3, hexToRgba(c, strong ? 0.3 : 0.2), hexToRgba(c, 0.6))}${clnEventStyle(ev, strong)}">
+        return `<div class="cln-ev cln-ev-v" data-cln-ev="${escapeHtml(ev.id)}" title="${escapeHtml(ev.title + ' · ' + clnTimeLabel(ev))}"
+          style="top:${t}%;height:${Math.max(b - t, 2.5)}%;${calColumnCss(ev, 3)}${clnEventStyle(ev, true)}">
           <span class="cln-ev-t cal-ev-txt">${escapeHtml(ev.title)}</span><span class="cln-ev-time cal-ev-txt">${clnTimeLabel(ev)}</span></div>`;
       }).join('');
       return `<div class="cln-col" data-lane="${escapeHtml(lane.id)}">${blocks}</div>`;
@@ -316,7 +307,6 @@ function clnRenderDay(wrap, dISO, dayEvents) {
   wrap.innerHTML = html;
   const root = wrap.querySelector('.cln-root');
   if (mode === 'rows') clnLayoutRows(root);
-  else calStackTexts(root);
   clnWireNext(root);
   attachDayDropTarget(root.querySelector('.cln-scroll'), dISO);
   if (!list.length) {
@@ -386,7 +376,7 @@ function clnRenderWeek(days, todayISO, opts) {
   const body = document.getElementById('calendarBody');
   const isos = days.map(isoDate);
   const isoSet = new Set(isos);
-  const list = events.filter(e => isoSet.has(e.date) && isEventVisibleAsCalendarEntry(e));
+  const list = events.filter(e => isoSet.has(e.date) && calShows(e));
   const lanes = clnBuildLanes(list);
   const loc = sysLocale();
   const dayHead = (d, iso) => {

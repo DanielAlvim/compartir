@@ -3,8 +3,8 @@
    it is loaded right after the inline script of index.html and before the other files in js/
    (the load order is listed at the bottom of index.html and in pinn-setup.sh).
    Contents: member lookup and labels (memberById, memberLabel = "Me" for the own profile, memberLabelRaw, memberSelfTk, memberAvatarInnerHTML, memberBorderColor), people assigned to
-   appointments (assignment line "Zugewiesen:" in every language, colour bar), the member chips and the member filter (passesMemberFilter,
-   matchesActiveMemberFilter, memberFilterSortWeight, isEventVisibleAsCalendarEntry) and the emoji/avatar grids of the member
+   appointments (assignment line "Zugewiesen:" in every language, colour bar), the member chips and the member filter (matchesActiveMemberFilter,
+   calShows, isEventVisibleAsCalendarEntry) and the emoji/avatar grids of the member
    popup. Profile pictures are in js/profilepicture.js, the member popup in js/member.js. */
 
 /* ==========================================================
@@ -96,8 +96,36 @@ function emptyStateFill(el, icon, title, hint, label, buttonId) {
 }
 function memberBorderColor(m) { return (!m.color || m.color === 'transparent') ? 'transparent' : m.color; }
 
+// Short name of a person: the role ("Pai"), otherwise the first name
+function memberShortName(m) { return m.role || String(m.name || '').trim().split(/\s+/)[0]; }
+/* ---------- Calendar: one button per person and "Everyone" ---------- */
+function calPeople() { return members.filter(m => !lsIsPet(m)); }
+function renderCalWho() {
+  if (calPerson && !memberById(calPerson)) calPerson = '';
+  const people = calPeople(), el = document.getElementById('calWho');
+  el.classList.toggle('hidden', people.length < 2);
+  el.innerHTML = people.map(m => [m.id, memberShortName(m), memberBorderColor(m)]).concat([['', tk('tasks.everyone'), 'transparent']])
+    .map(([id, name, color]) => `<button type="button" data-who="${escapeHtml(id)}" aria-pressed="${id === calPerson}" style="--who:${escapeHtml(color)}">${escapeHtml(name)}</button>`).join('');
+}
+document.getElementById('calWho').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-who]');
+  if (!b) return;
+  calPerson = b.dataset.who;
+  renderCalWho();
+  renderCalendar();
+});
+// On the calendar page of an add-on its own choice of people counts
+function calPersonOn(m) { return calIsHostPage() ? !activeMemberFilter.size || activeMemberFilter.has(m.id) : !calPerson || m.id === calPerson; }
+// Shown in the calendar? An appointment without a person is for everyone
+function calShows(ev) {
+  if (!isEventVisibleAsCalendarEntry(ev)) return false;
+  const who = getAssignedMembersForEvent(ev);
+  return !who.length || who.some(calPersonOn);
+}
+
 function renderMemberChips() {
-  ['memberChips', 'memberChipsTasks'].forEach(containerId => {
+  renderCalWho();
+  ['memberChipsTasks'].forEach(containerId => {
     const wrap = document.getElementById(containerId);
     if (!wrap) return;
     wrap.innerHTML = '';
@@ -115,7 +143,6 @@ function renderMemberChips() {
         if (activeMemberFilter.has(m.id)) activeMemberFilter.delete(m.id);
         else activeMemberFilter.add(m.id);
         renderMemberChips();
-        renderCalendar();
         renderTasks();
       });
       wrap.appendChild(chip);
@@ -124,21 +151,12 @@ function renderMemberChips() {
   try { renderFamilyTile(); } catch (e) { /* overview not built yet */ }
 }
 
-function passesMemberFilter(memberId) {
-  if (!memberId) return true; // imported Apple calendar appointments don't belong to a specific person
-  return activeMemberFilter.size === 0 || activeMemberFilter.has(memberId);
-}
-// Replaces passesMemberFilter for appointments/tasks: checks the REAL assignment (the "Zugewiesen:
+// Tasks: checks the REAL assignment (the "Zugewiesen:
 // ..." line in the notes) instead of the memberId field, which is unused for imported appointments.
 // If no person is selected, everything concerns the active selection (by definition).
 function matchesActiveMemberFilter(item) {
   if (activeMemberFilter.size === 0) return true;
   return getAssignedMembersForEvent(item).some(m => activeMemberFilter.has(m.id));
-}
-// Sort weight: 0 = concerns the active selection (should go to the top), 1 = does not concern it.
-// With an empty selection everything gets the same weight (no re-sorting).
-function memberFilterSortWeight(item) {
-  return matchesActiveMemberFilter(item) ? 0 : 1;
 }
 // Appointments from the calendar marked as "Aufgaben-Kalender" by default appear ONLY with the
 // tasks, not additionally as normal calendar entries - unless the checkbox
