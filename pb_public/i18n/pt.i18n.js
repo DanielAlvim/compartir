@@ -4658,6 +4658,8 @@ window.PINN_I18N && window.PINN_I18N.keys("pt", {
   "settings.waste.wholeFamily": "vale para a família toda",
   "settings.waste.wholeFamily#wg": "vale para a casa toda",
   "shop.allChecked": "Tudo marcado 🎉",
+  "shop.allEmpty": "Ainda não há nada para comprar.",
+  "shop.allShops": "Todas as lojas",
   "shop.autoMirroredTo": "🔗 Espelhado automaticamente em “{name}”",
   "shop.budget.catLeft": "restam {amount}",
   "shop.budget.catOver": "{amount} acima",

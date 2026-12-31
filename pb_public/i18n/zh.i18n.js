@@ -4658,6 +4658,8 @@ window.PINN_I18N && window.PINN_I18N.keys("zh", {
   "settings.waste.wholeFamily": "适用于全家",
   "settings.waste.wholeFamily#wg": "适用于整个合租",
   "shop.allChecked": "全部已勾选 🎉",
+  "shop.allEmpty": "There is nothing to buy yet.",
+  "shop.allShops": "All shops",
   "shop.autoMirroredTo": "🔗 已自动镜像到“{name}”",
   "shop.budget.catLeft": "剩余 {amount}",
   "shop.budget.catOver": "超出 {amount}",

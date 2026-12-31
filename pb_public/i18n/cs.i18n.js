@@ -4664,6 +4664,8 @@ window.PINN_I18N && window.PINN_I18N.keys("cs", {
   "settings.waste.wholeFamily": "platí pro celou rodinu",
   "settings.waste.wholeFamily#wg": "platí pro celou domácnost",
   "shop.allChecked": "Vše odškrtnuto 🎉",
+  "shop.allEmpty": "There is nothing to buy yet.",
+  "shop.allShops": "All shops",
   "shop.autoMirroredTo": "🔗 Automaticky zrcadleno do „{name}“",
   "shop.budget.catLeft": "zbývá {amount}",
   "shop.budget.catOver": "o {amount} více",

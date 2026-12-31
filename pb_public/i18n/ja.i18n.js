@@ -4646,6 +4646,8 @@ window.PINN_I18N && window.PINN_I18N.keys("ja", {
   "settings.waste.wholeFamily": "家族全体に適用されます",
   "settings.waste.wholeFamily#wg": "ルームシェア全体に適用されます",
   "shop.allChecked": "すべてチェックしました 🎉",
+  "shop.allEmpty": "There is nothing to buy yet.",
+  "shop.allShops": "All shops",
   "shop.autoMirroredTo": "🔗 「{name}」に自動でミラー中",
   "shop.budget.catLeft": "残り {amount}",
   "shop.budget.catOver": "{amount}超過",

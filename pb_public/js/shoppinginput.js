@@ -579,6 +579,7 @@ function confirmShopPaste() {
   document.getElementById('clearDoneShoppingItemsBtn').addEventListener('click', () => {
     openShoppingCheckout(currentShoppingListId || SHOPPING_MEAL_LIST_ID);
   });
+  document.getElementById('shoppingAllBtn').addEventListener('click', () => openShoppingPlanView(SHOPPING_ALL));
   // Combined shopping trip: check off the task -> "Einkauf erledigt" (book amounts per shop)
   document.getElementById('finishShoppingPlanBtn').addEventListener('click', () => {
     const task = currentShoppingPlanTaskId ? shoppingPlanTask(currentShoppingPlanTaskId) : null;
@@ -612,15 +613,17 @@ document.getElementById('shoppingListNextWeekBtn').addEventListener('click', () 
 function buildShoppingListText(from, to) {
   // Combined shopping trip: every list with its own heading, separated by blank lines
   if (!currentShoppingListId && currentShoppingPlanTaskId) {
+    const all = currentShoppingPlanTaskId === SHOPPING_ALL;
     return shoppingCombinedListIds().map(id => {
       const list = getShoppingList(id);
-      const body = buildShoppingListTextFor(id, from, to);
+      const body = buildShoppingListTextFor(id, from, to, all);
+      if (all && !body) return '';
       return '== ' + (list.name || '') + ' ==\n' + (body || '(' + tk('shop.nothingOpen') + ')');
-    }).join('\n\n');
+    }).filter(Boolean).join('\n\n');
   }
   return buildShoppingListTextFor(activeShoppingListId(), from, to);
 }
-function buildShoppingListTextFor(listId, from, to) {
+function buildShoppingListTextFor(listId, from, to, once) {   // once: an ingredient only in its own shop, not mirrored
   const manualLines = shoppingItemsOfList(listId)
     .filter(it => !it.done)
     .map(it => {
@@ -629,7 +632,7 @@ function buildShoppingListTextFor(listId, from, to) {
     });
   const recipeLines = (listHasRecipeItems(listId) && from && to && from <= to)
     ? recipeItemsForList(listId, computeShoppingList(from, to).items)
-        .filter(item => !getShoppingItemAdjustment(item.key).excluded)
+        .filter(item => !getShoppingItemAdjustment(item.key).excluded && (!once || recipeItemHomeListId(item) === listId))
         .map(item => { const lq = shoppingRecipeLabelQty(item); return '- ' + (item.hasQuantity ? lq.qtyText + ' ' + lq.label : item.text); })
     : [];
   const parts = [];
@@ -684,7 +687,7 @@ if (navigator.share) {
     const combined = !currentShoppingListId && currentShoppingPlanTaskId;
     const list = getShoppingList(activeShoppingListId());
     const title = combined
-      ? tk('shop.shareTitle') + ' – ' + shoppingCombinedListIds().map(id => getShoppingList(id).name || '').join(', ')
+      ? tk('shop.shareTitle') + ' – ' + (currentShoppingPlanTaskId === SHOPPING_ALL ? tk('shop.allShops') : shoppingCombinedListIds().map(id => getShoppingList(id).name || '').join(', '))
       : tk('shop.shareTitle') + (list ? ' – ' + list.name : '');
     try { await navigator.share({ title, text }); } catch (e) { /* cancelled */ }
   });

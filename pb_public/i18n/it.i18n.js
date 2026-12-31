@@ -4657,6 +4657,8 @@ window.PINN_I18N && window.PINN_I18N.keys("it", {
   "settings.waste.wholeFamily": "vale per tutta la famiglia",
   "settings.waste.wholeFamily#wg": "vale per tutta la casa",
   "shop.allChecked": "Tutto completato 🎉",
+  "shop.allEmpty": "There is nothing to buy yet.",
+  "shop.allShops": "All shops",
   "shop.autoMirroredTo": "🔗 Verrà sincronizzato automaticamente con «{name}»",
   "shop.budget.catLeft": "ancora {amount}",
   "shop.budget.catOver": "oltre di {amount}",

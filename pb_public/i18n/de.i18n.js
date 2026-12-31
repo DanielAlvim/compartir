@@ -4658,6 +4658,8 @@ window.PINN_I18N && window.PINN_I18N.keys("de", {
   "settings.waste.wholeFamily": "gilt für die ganze Familie",
   "settings.waste.wholeFamily#wg": "gilt für die ganze WG",
   "shop.allChecked": "Alles abgehakt 🎉",
+  "shop.allEmpty": "There is nothing to buy yet.",
+  "shop.allShops": "All shops",
   "shop.autoMirroredTo": "🔗 Wird automatisch nach „{name}“ gespiegelt",
   "shop.budget.catLeft": "noch {amount}",
   "shop.budget.catOver": "{amount} drüber",

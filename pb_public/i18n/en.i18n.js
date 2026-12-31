@@ -4658,6 +4658,8 @@ window.PINN_I18N && window.PINN_I18N.keys("en", {
   "settings.waste.wholeFamily": "applies to the whole family",
   "settings.waste.wholeFamily#wg": "applies to the whole flatshare",
   "shop.allChecked": "All checked off 🎉",
+  "shop.allEmpty": "There is nothing to buy yet.",
+  "shop.allShops": "All shops",
   "shop.autoMirroredTo": "🔗 Automatically mirrored to “{name}”",
   "shop.budget.catLeft": "{amount} left",
   "shop.budget.catOver": "{amount} over",

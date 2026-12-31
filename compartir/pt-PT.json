@@ -141,5 +141,7 @@
   "say.kind.alarm": "Alarme",
   "say.ex.win": "Hoje fui caminhar",
   "say.ex.book": "Adicionar o livro Os Maias",
-  "say.ex.alarm": "Acordar às 7 horas"
+  "say.ex.alarm": "Acordar às 7 horas",
+  "shop.allShops": "Todas as lojas",
+  "shop.allEmpty": "Ainda não há nada para comprar."
 }

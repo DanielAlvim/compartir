@@ -4657,6 +4657,8 @@ window.PINN_I18N && window.PINN_I18N.keys("nl", {
   "settings.waste.wholeFamily": "geldt voor het hele gezin",
   "settings.waste.wholeFamily#wg": "geldt voor het hele huis",
   "shop.allChecked": "Alles afgevinkt 🎉",
+  "shop.allEmpty": "There is nothing to buy yet.",
+  "shop.allShops": "All shops",
   "shop.autoMirroredTo": "🔗 Automatisch gespiegeld naar “{name}”",
   "shop.budget.catLeft": "nog {amount} over",
   "shop.budget.catOver": "{amount} te veel",

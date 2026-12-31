@@ -67,7 +67,7 @@ function openShoppingForTask(taskId) {
 }
 function showShoppingOverview() {
   // Switched from the combined view into a single list? Then back there.
-  if (currentShoppingListId && shoppingBackToPlanTaskId && shoppingPlanForTask(shoppingBackToPlanTaskId)) {
+  if (currentShoppingListId && shoppingBackToPlanTaskId && (shoppingBackToPlanTaskId === SHOPPING_ALL || shoppingPlanForTask(shoppingBackToPlanTaskId))) {
     openShoppingPlanView(shoppingBackToPlanTaskId);
     return;
   }
@@ -160,6 +160,7 @@ function renderShoppingOverview() {
     `;
   }).join('');
   grid.innerHTML = cards + ('\n    <button type="button" id="shoppingNewListCard" class="rounded-2xl border-2 border-dashed border-ink/15 text-ink/40 hover:text-pine hover:border-pine transition p-4 min-h-[11rem] flex flex-col items-center justify-center gap-2 select-none">\n      <span class="text-3xl leading-none">+</span>\n      <span class="text-sm">' + tk('lists.modal.newTitle') + '</span>\n    </button>\n  ');
+  document.getElementById('shoppingAllBtn').classList.toggle('hidden', !shoppingLists.length);
   if (typeof kbRenderPending === 'function') kbRenderPending(); // e-receipts of the last 48 h (js/receipts.js)
   grid.querySelectorAll('.shopping-list-card').forEach(card => {
     card.addEventListener('click', () => {
@@ -609,6 +610,7 @@ function shoppingPlanTask(taskId) {
    which shop. Checking off & co. work exactly as on the single list. */
 function renderShoppingCombinedDetail() {
   const taskId = currentShoppingPlanTaskId;
+  const isAll = taskId === SHOPPING_ALL;
   const listIds = shoppingCombinedListIds();
   const lists = listIds.map(id => getShoppingList(id));
   const task = shoppingPlanTask(taskId);
@@ -620,8 +622,8 @@ function renderShoppingCombinedDetail() {
   const actionsEl = document.getElementById('shoppingListActions');
 
   document.getElementById('shoppingDetailLogo').innerHTML =
-    `<div class="shopping-combined-logos">${lists.slice(0, 3).map(l => shoppingListLogoHtml(l, 30)).join('')}</div>`;
-  document.getElementById('shoppingDetailTitle').textContent = (task && task.title) || tk('shop.shoppingAt', { names: lists.map(l => l.name || '').join(', ') });
+    isAll ? '' : `<div class="shopping-combined-logos">${lists.slice(0, 3).map(l => shoppingListLogoHtml(l, 30)).join('')}</div>`;
+  document.getElementById('shoppingDetailTitle').textContent = isAll ? tk('shop.allShops') : (task && task.title) || tk('shop.shoppingAt', { names: lists.map(l => l.name || '').join(', ') });
   document.getElementById('editShoppingListBtn').classList.add('hidden');
   document.getElementById('openShoppingMoveBtn').classList.add('hidden');
   document.getElementById('shoppingDateRangeBlock').classList.toggle('hidden', !hasMeal);
@@ -631,17 +633,19 @@ function renderShoppingCombinedDetail() {
   let recipeItems = [];
   if (hasMeal && rangeValid) recipeItems = computeShoppingList(from, to).items;
 
-  const totalOpen = listIds.reduce((sum, id) => sum + shoppingListSummary(id).count, 0);
-  const metaParts = [tk('shop.listsMerged', { n: lists.length }), tk('shop.itemsOpen', { n: totalOpen })];
-  if (task && task.dueDate) metaParts.push((tk('shop.due') + ' ') + fmtDateTime(task.dueDate, null));
-  metaEl.textContent = metaParts.join(' · ');
-  emptyEl.classList.add('hidden');
 
   // Filter and "important" across all lists of the trip (since 1.167.0, same as on a single list)
   const perList = lists.map(list => {
     const isMeal = listHasRecipeItems(list.id);
-    return { list, isMeal, manual: shoppingItemsOfList(list.id), items: isMeal ? recipeItemsForList(list.id, recipeItems) : [] };
-  });
+    const items = isMeal ? recipeItemsForList(list.id, recipeItems) : [];
+    // all shops: an ingredient mirrored to the main shop is listed once, in its shop
+    return { list, isMeal, manual: shoppingItemsOfList(list.id), items: isAll ? items.filter(i => recipeItemHomeListId(i) === list.id) : items };
+  }).filter(p => !isAll || p.manual.length || p.items.length);
+  const openOf = p => p.manual.filter(it => !it.done).length + p.items.filter(i => !getShoppingItemAdjustment(i.key).excluded).length;
+  metaEl.textContent = [tk('shop.listsMerged', { n: perList.length }), tk('shop.itemsOpen', { n: perList.reduce((n, p) => n + openOf(p), 0) })].concat(task && task.dueDate ? (tk('shop.due') + ' ') + fmtDateTime(task.dueDate, null) : []).join(' · ');
+  if (isAll) document.getElementById('shoppingDateRangeBlock').classList.toggle('hidden', !perList.some(p => p.items.length));
+  emptyEl.textContent = tk('shop.allEmpty');
+  emptyEl.classList.toggle('hidden', perList.length > 0);
   const counts = {};
   SHOPPING_FILTERS.forEach(f => {
     counts[f] = perList.reduce((n, p) => n + p.manual.filter(it => !it.done && shoppingManualMatchesFilter(it, f)).length
@@ -671,12 +675,13 @@ function renderShoppingCombinedDetail() {
     </div>
     ${impOpen ? `<div class="mx-auto w-full max-w-xl flex justify-end mb-3 -mt-1"><button type="button" class="ls-imp-top${lsImpTop() ? ' is-on' : ''}" data-shop-imptop="1" aria-pressed="${lsImpTop() ? 'true' : 'false'}">⬆ ${escapeHtml(tk('lists.importantTop'))}</button></div>` : ''}` : ''}` : '';
 
-  const sectionsHtml = perList.map(({ list, isMeal, manual: allManual, items: allItems }) => {
+  const sectionsHtml = perList.map((p) => {
+    const { list, isMeal, manual: allManual, items: allItems } = p;
     const manual = allManual.filter(it => shoppingManualMatchesFilter(it, filter));
     const items = shoppingRecipeMatchesFilter(filter) ? allItems : [];
     if (filter && !manual.length && !items.length) return ''; // filtered: lists without a match are left out
     const showRoute = list.id === SHOPPING_MEAL_LIST_ID;
-    const { count } = shoppingListSummary(list.id);
+    const count = openOf(p);
     const color = shoppingListColor(list);
     const allDone = manual.length > 0 && manual.every(it => it.done);
     const body = (manual.length || items.length)
@@ -703,8 +708,8 @@ function renderShoppingCombinedDetail() {
     ? `<div class="text-center py-6"><p class="text-sm text-ink/45 mb-2">${escapeHtml(tk('shop.filter.empty'))}</p><button type="button" class="shop-filter-reset text-sm text-pine underline">${escapeHtml(tk('shop.filter.reset'))}</button></div>` : '';
   contentEl.innerHTML = hintHtml + toolbarHtml + filteredEmpty + `<div class="flex flex-col gap-5">${sectionsHtml}</div>`;
 
-  actionsEl.classList.remove('hidden');
-  actionsEl.classList.add('flex');
+  actionsEl.classList.toggle('hidden', !perList.length);
+  actionsEl.classList.toggle('flex', perList.length > 0);
   const finishBtn = document.getElementById('finishShoppingPlanBtn');
   finishBtn.classList.toggle('hidden', !task || !!task.done || !!(plan && plan.bookedAt));
 

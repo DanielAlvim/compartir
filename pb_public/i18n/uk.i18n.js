@@ -4638,6 +4638,8 @@ window.PINN_I18N && window.PINN_I18N.keys("uk", {
   "settings.waste.wholeFamily": "діє для всієї сім’ї",
   "settings.waste.wholeFamily#wg": "діє для всієї квартири",
   "shop.allChecked": "Усе відмічено 🎉",
+  "shop.allEmpty": "There is nothing to buy yet.",
+  "shop.allShops": "All shops",
   "shop.autoMirroredTo": "🔗 Автоматично дзеркалиться до «{name}»",
   "shop.budget.catLeft": "залишилося {amount}",
   "shop.budget.catOver": "перевищено на {amount}",

@@ -4657,6 +4657,8 @@ window.PINN_I18N && window.PINN_I18N.keys("ko", {
   "settings.waste.wholeFamily": "가족 전체에 적용돼요",
   "settings.waste.wholeFamily#wg": "셰어하우스 전체에 적용돼요",
   "shop.allChecked": "모두 체크했어요 🎉",
+  "shop.allEmpty": "There is nothing to buy yet.",
+  "shop.allShops": "All shops",
   "shop.autoMirroredTo": "🔗 ‘{name}’에 자동으로 미러링 중",
   "shop.budget.catLeft": "{amount} 남음",
   "shop.budget.catOver": "{amount} 초과",

@@ -292,6 +292,8 @@ html.dark .member-type-btn.active { color: #fff; }
 /* Keep shopping lists on the phone visibly narrower than the screen instead of simply
    filling the whole available width - should look like a single sheet of paper. */
 /* Planned shopping: several lists merged - each list as its own, colour-marked note */
+.shop-all { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 3rem; padding: .5rem 1rem; margin-bottom: .75rem; border-radius: 1rem; background: var(--c-pine); color: #fff; font-weight: 600; text-align: left; }
+.shop-all.hidden { display: none; }
 .shopping-combined-section { position: relative; }
 .shopping-combined-head { display:flex; align-items:center; gap:.6rem; padding:.55rem .75rem .55rem .9rem; border-radius: .9rem .9rem 0 0; background: color-mix(in srgb, var(--list-color) 12%, transparent); border: 1px solid color-mix(in srgb, var(--list-color) 35%, transparent); border-bottom: 0; }
 .shopping-combined-paper { border-top: 4px solid var(--list-color) !important; border-left: 1px solid color-mix(in srgb, var(--list-color) 35%, transparent) !important; border-right: 1px solid color-mix(in srgb, var(--list-color) 35%, transparent) !important; border-bottom: 1px solid color-mix(in srgb, var(--list-color) 35%, transparent) !important; border-radius: 0 0 .9rem .9rem; background: color-mix(in srgb, var(--list-color) 4%, transparent); }

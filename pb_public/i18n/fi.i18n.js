@@ -4675,6 +4675,8 @@ window.PINN_I18N && window.PINN_I18N.keys("fi", {
   "settings.waste.wholeFamily": "koskee koko perhettä",
   "settings.waste.wholeFamily#wg": "koskee koko kotitaloutta",
   "shop.allChecked": "Kaikki merkitty tehdyksi 🎉",
+  "shop.allEmpty": "There is nothing to buy yet.",
+  "shop.allShops": "All shops",
   "shop.autoMirroredTo": "🔗 Peilataan automaattisesti listalle ”{name}”",
   "shop.budget.catLeft": "{amount} jäljellä",
   "shop.budget.catOver": "{amount} yli",

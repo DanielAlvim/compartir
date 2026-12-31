@@ -4679,6 +4679,8 @@ window.PINN_I18N && window.PINN_I18N.keys("ru", {
   "settings.waste.wholeFamily": "действует для всей семьи",
   "settings.waste.wholeFamily#wg": "действует для всей квартиры",
   "shop.allChecked": "Всё отмечено 🎉",
+  "shop.allEmpty": "There is nothing to buy yet.",
+  "shop.allShops": "All shops",
   "shop.autoMirroredTo": "🔗 Автоматически дублируется в «{name}»",
   "shop.budget.catLeft": "осталось {amount}",
   "shop.budget.catOver": "превышение на {amount}",

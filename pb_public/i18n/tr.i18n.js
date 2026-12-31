@@ -4658,6 +4658,8 @@ window.PINN_I18N && window.PINN_I18N.keys("tr", {
   "settings.waste.wholeFamily": "tüm aile için geçerlidir",
   "settings.waste.wholeFamily#wg": "tüm ev için geçerlidir",
   "shop.allChecked": "Hepsi işaretlendi 🎉",
+  "shop.allEmpty": "There is nothing to buy yet.",
+  "shop.allShops": "All shops",
   "shop.autoMirroredTo": "🔗 “{name}” listesine otomatik yansıtılıyor",
   "shop.budget.catLeft": "{amount} kaldı",
   "shop.budget.catOver": "{amount} fazla",

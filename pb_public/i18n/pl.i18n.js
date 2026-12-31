@@ -4661,6 +4661,8 @@ window.PINN_I18N && window.PINN_I18N.keys("pl", {
   "settings.waste.wholeFamily": "dotyczy całej rodziny",
   "settings.waste.wholeFamily#wg": "dotyczy całego wspólnego mieszkania",
   "shop.allChecked": "Wszystko odznaczone 🎉",
+  "shop.allEmpty": "There is nothing to buy yet.",
+  "shop.allShops": "All shops",
   "shop.autoMirroredTo": "🔗 Automatycznie odbijane do „{name}”",
   "shop.budget.catLeft": "zostaje {amount}",
   "shop.budget.catOver": "{amount} ponad",

@@ -4655,6 +4655,8 @@ window.PINN_I18N && window.PINN_I18N.keys("hu", {
   "settings.waste.wholeFamily": "az egész családra vonatkozik",
   "settings.waste.wholeFamily#wg": "az egész háztartásra vonatkozik",
   "shop.allChecked": "Minden kipipálva 🎉",
+  "shop.allEmpty": "There is nothing to buy yet.",
+  "shop.allShops": "All shops",
   "shop.autoMirroredTo": "🔗 Automatikusan tükrözve ide: „{name}”",
   "shop.budget.catLeft": "{amount} maradt",
   "shop.budget.catOver": "{amount} túllépés",

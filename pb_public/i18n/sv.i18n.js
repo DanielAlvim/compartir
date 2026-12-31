@@ -4656,6 +4656,8 @@ window.PINN_I18N && window.PINN_I18N.keys("sv", {
   "settings.waste.wholeFamily": "gäller hela familjen",
   "settings.waste.wholeFamily#wg": "gäller hela hushållet",
   "shop.allChecked": "Allt avbockat 🎉",
+  "shop.allEmpty": "There is nothing to buy yet.",
+  "shop.allShops": "All shops",
   "shop.autoMirroredTo": "🔗 Speglas automatiskt till ”{name}”",
   "shop.budget.catLeft": "{amount} kvar",
   "shop.budget.catOver": "{amount} över",

@@ -4660,6 +4660,8 @@ window.PINN_I18N && window.PINN_I18N.keys("nb", {
   "settings.waste.wholeFamily": "gjelder hele familien",
   "settings.waste.wholeFamily#wg": "gjelder hele husstanden",
   "shop.allChecked": "Alt avkrysset 🎉",
+  "shop.allEmpty": "There is nothing to buy yet.",
+  "shop.allShops": "All shops",
   "shop.autoMirroredTo": "🔗 Automatisk speilet til «{name}»",
   "shop.budget.catLeft": "{amount} igjen",
   "shop.budget.catOver": "{amount} over",
