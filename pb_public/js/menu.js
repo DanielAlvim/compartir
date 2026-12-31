@@ -126,6 +126,7 @@ document.getElementById('menuMembers').addEventListener('click', (e) => {
   const b = e.target.closest('[data-mid]');
   if (b) ofsTap(b.dataset.mid);
 });
+document.getElementById('menuLogoutBtn').addEventListener('click', () => { if (confirm(tk('kid.logOutQ'))) logout(); });
 document.getElementById('menuWeather').addEventListener('click', () => wxOpen('home'));
 
 // Marks this file as loaded – the start check in index.html reports missing app files

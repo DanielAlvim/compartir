@@ -131,5 +131,7 @@
   "pantry.scan.newItemOpt": "– Novo artigo –",
   "pantry.group.soon": "A acabar ou a vencer",
   "pantry.belowMin": "Abaixo do mínimo",
-  "pantry.itemOne": "Artigo"
+  "pantry.itemOne": "Artigo",
+  "common.logOut": "Terminar sessão",
+  "kid.logOutQ": "Terminar sessão?"
 }

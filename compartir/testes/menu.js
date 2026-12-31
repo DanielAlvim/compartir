@@ -1,4 +1,4 @@
-// Compartir - the Menu (15 fixed buttons that never scroll) and the month of the calendar on a phone (390 x 844), a small screen (300 x 400) and a computer.
+// Compartir - the Menu (15 fixed buttons that never scroll, log out) and the month of the calendar on a phone (390 x 844), a small screen (300 x 400) and a computer.
 // node compartir/testes/menu.js <pocketbase>       Only invented data.
 'use strict';
 const { start } = require('./servidor'), { open } = require('./navegador');
@@ -37,9 +37,9 @@ const ORDER = "[...document.querySelectorAll('#menuGrid .menu-tile')].filter(b=>
         const g = await p.eval(`(()=>{const V=menuView,R=e=>e.getBoundingClientRect(),tiles=[...document.querySelectorAll('#menuGrid .menu-tile')].filter(b=>b.offsetWidth),cols=new Set(tiles.map(b=>Math.round(R(b).left))).size;
           const bad=tiles.filter(b=>{const l=b.querySelector('.nav-label,.pa-nav-label'),a=R(l),c=R(b);return !l.offsetHeight||l.scrollHeight>l.clientHeight+1||l.scrollWidth>l.clientWidth+1||a.top<c.top-1||a.bottom>c.bottom+1||a.left<c.left||a.right>c.right||parseFloat(getComputedStyle(l).fontSize)<13||a.bottom>innerHeight||c.height<40}).map(b=>b.innerText);
           const over=[...appHeader.children].filter(e=>e.offsetWidth&&R(e).right>innerWidth+0.5).map(e=>e.id),nm=R(document.querySelector('.nt-famname')),fam=lastNameDisplay.parentNode;
-          return {n:tiles.length,cols,scroll:V.scrollHeight-V.clientHeight,bad,over,wide:document.documentElement.scrollWidth-innerWidth,fam:nm.width>=55&&fam.scrollHeight<=fam.clientHeight+1&&fam.scrollWidth<=fam.clientWidth+1}})()`);
+          return {n:tiles.length,cols,scroll:V.scrollHeight-V.clientHeight,bad,over,wide:document.documentElement.scrollWidth-innerWidth,fam:nm.width>=55&&fam.scrollHeight<=fam.clientHeight+1&&fam.scrollWidth<=fam.clientWidth+1,out:menuLogoutBtn.offsetWidth>=40}})()`);
         ok(g.n === 15 && g.cols === (w > h ? 5 : 3) && g.scroll <= 0 && !g.bad.length && g.wide <= 0, `Menu ${w}x${h}${dark ? ' escuro' : ''}: cabe tudo sem scroll e com os nomes`, g);
-        ok(!g.over.length && g.fam, `cabeçalho ${w}x${h}${dark ? ' escuro' : ''}: cabem os botões e o nome da família`, g);
+        ok(!g.over.length && g.out && g.fam, `cabeçalho ${w}x${h}${dark ? ' escuro' : ''}: cabem os botões e o nome da família`, g);
         if (process.env.COMPARTIR_FOTO) await p.shot(`${process.env.COMPARTIR_FOTO}-menu-${w}x${h}${dark ? '-escuro' : ''}.png`);
       }
       if (name === 'telemóvel') { await p.send('Emulation.setDeviceMetricsOverride', { width: cfg.width, height: cfg.height, deviceScaleFactor: 1, mobile: true }); await p.eval("document.documentElement.classList.remove('dark');0"); await pause(300); }
@@ -51,7 +51,7 @@ const ORDER = "[...document.querySelectorAll('#menuGrid .menu-tile')].filter(b=>
       ok(!(await p.eval("document.querySelector('#sidebar,#menuBar,.nb-bar')")), t('sem menu lateral nem barra em baixo'));
       for (const v of list.slice(0, -1)) {
         const e = p.errors.length; await click(p, `#menuGrid [data-menu="${v}"],#menuGrid [data-view="${v}"]`); await pause(300);
-        const at = await p.eval("({v:currentView,t:pageTitle.textContent,door:homeDoorBtn.offsetWidth>0,over:document.documentElement.scrollWidth>innerWidth})");
+        const at = await p.eval("({v:currentView,t:pageTitle.textContent,door:homeDoorBtn.offsetWidth>0&&!menuLogoutBtn.offsetWidth,over:document.documentElement.scrollWidth>innerWidth})");
         ok(at.v !== 'overview' && at.t && at.door && !at.over && p.errors.length === e, t('abre ' + v), [at, p.errors.slice(e)]);
         await click(p, '#homeDoorBtn'); await pause(120);
         if (await p.eval('currentView') !== 'overview') ok(false, t('a porta volta ao Menu a partir de ' + v));
@@ -75,6 +75,13 @@ const ORDER = "[...document.querySelectorAll('#menuGrid .menu-tile')].filter(b=>
       ok(await p.eval("!menuSosBtn.classList.contains('counting')&&!sosActiveFor(currentUser().id)"), 'SOS: um segundo toque cancela e nada é enviado');
       for (let i = 0; i < 3; i++) { await click(p, '#menuGrid [data-view="recipes"]'); await pause(100); await click(p, '#homeDoorBtn'); await pause(100); }
       await go(p); ok((await p.eval(ORDER)).join() === FIXED.join(), 'a ordem nunca muda, mesmo com páginas mais usadas', await p.eval(ORDER));
+      // log out: moves, stands still on request, asks first
+      const anim = () => p.eval("getComputedStyle(document.querySelector('.lo-arrow')).animationName");
+      ok(await anim() === 'menuLogout', 'Terminar sessão: o botão é animado');
+      await p.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] }); ok(await anim() === 'none', 'Terminar sessão: parado com «reduzir movimento»');
+      await p.eval("window.__q=[];window.confirm=t=>{__q.push(t);return false};menuLogoutBtn.click();0"); await pause(500);
+      ok(await p.eval("__q.join()==='Terminar sessão?'&&!!currentUser()&&currentView==='overview'"), 'Terminar sessão: pergunta, e «Cancelar» não sai', await p.eval('__q'));
+      await p.eval("window.confirm=()=>true;sessionStorage.OUT=1;menuLogoutBtn.click();0"); ok(await p.until("typeof loginScreen!=='undefined'&&!loginScreen.classList.contains('hidden')&&!localStorage.pocketbase_auth", 20000), 'Terminar sessão: depois de confirmar volta ao ecrã de entrada');
     }));
   } finally { await b.close(); await s.stop(); }
   console.log(`${n} verificações, ${bad} falhas\nMENU: ${bad ? 'FALHOU' : 'OK'}`); process.exit(bad ? 1 : 0);

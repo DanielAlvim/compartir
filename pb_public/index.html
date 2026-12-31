@@ -45,7 +45,7 @@
 <script src="js/storagemove.js?v=2.3.1-05544000"></script>
 <script src="js/idlemode.js?v=2.3.1-75fc5f42"></script>
 <script src="js/textcore.js?v=2.3.1-1e5b1d8f"></script>
-<script src="js/languages.js?v=2.3.1-c2f70c39"></script>
+<script src="js/languages.js?v=2.3.1-897f80d7"></script>
 <script src="js/region.js?v=2.3.1-3a654c46"></script>
 <script src="vendor/pocketbase/pocketbase.umd.js"></script>
 <!-- If the file sits somewhere else on the NAS or has another name: try further places -->
@@ -167,7 +167,7 @@
 <link rel="stylesheet" href="css/symbolcolors.css?v=2.3.1-ac2516c9">
 <link rel="stylesheet" href="css/banner.css?v=2.3.1-ad52ffd9">
 <link rel="stylesheet" href="css/tabarrows.css?v=2.3.1-e0d00fc9">
-<link rel="stylesheet" href="css/menu.css?v=2.3.1-844df3b4">
+<link rel="stylesheet" href="css/menu.css?v=2.3.1-5e1b301a">
 <link rel="stylesheet" href="css/startscreen.css?v=2.3.1-6ad34a18">
 <link rel="stylesheet" href="css/speech.css?v=2.3.1-c3c8f6b1">
 <link rel="stylesheet" href="css/streaks.css?v=2.3.1-0eb7df54">
@@ -434,6 +434,7 @@
     <button id="globalSearchBtn" type="button" class="app-ico" aria-label="Search" title="Search" data-tk-attr="aria-label:nav.search;title:nav.search"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M16.1 17.16a8 8 0 1 1 1.06-1.06l4.62 4.62a.75.75 0 1 1-1.06 1.06zM17.5 11a6.5 6.5 0 1 0-13 0 6.5 6.5 0 0 0 13 0"/></svg></button>
     <button id="ntBellBtn" type="button" class="app-ico nt-bell" aria-label="Hinweise" title="Notifications" data-tk-attr="title:app.notifications"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M12 2a7.5 7.5 0 0 1 7.5 7.25v4.35l1.38 3.15a1.25 1.25 0 0 1-1.15 1.75H15a3 3 0 0 1-6 .18v-.18H4.27a1.25 1.25 0 0 1-1.14-1.75L4.5 13.6V9.5C4.5 5.35 7.85 2 12 2m1.5 16.5h-3a1.5 1.5 0 0 0 3 .15zM12 3.5c-3.32 0-6 2.67-6 6v4.4L4.66 17h14.7L18 13.9V9.29a6 6 0 0 0-6-5.78"/></svg><span id="ntBellBadge" class="nt-badge hidden">0</span></button>
     <button id="appSettingsBtn" data-view="settings" type="button" class="nav-item app-ico" aria-label="Settings" title="Settings" data-tk-attr="aria-label:nav.settings;title:nav.settings"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M12.01 2.25q1.11.01 2.18.25c.32.07.55.33.59.65l.17 1.53a1.38 1.38 0 0 0 1.92 1.11l1.4-.61c.3-.13.64-.06.85.17a10 10 0 0 1 2.2 3.8c.1.3 0 .63-.26.82l-1.25.92a1.38 1.38 0 0 0 0 2.22l1.25.92c.26.19.36.52.27.82a10 10 0 0 1-2.2 3.8.75.75 0 0 1-.85.17l-1.4-.62a1.38 1.38 0 0 0-1.93 1.12l-.17 1.52a.75.75 0 0 1-.58.65 9.5 9.5 0 0 1-4.4 0 .75.75 0 0 1-.57-.65l-.17-1.52a1.38 1.38 0 0 0-1.93-1.11l-1.4.62a.75.75 0 0 1-.85-.18 10 10 0 0 1-2.2-3.8c-.1-.3 0-.63.26-.82l1.25-.92a1.38 1.38 0 0 0 0-2.22l-1.24-.92a.75.75 0 0 1-.28-.82 10 10 0 0 1 2.2-3.8c.23-.23.57-.3.86-.17l1.4.62c.4.17.86.15 1.25-.08.38-.22.63-.6.68-1.04l.17-1.53a.75.75 0 0 1 .58-.65q1.08-.24 2.2-.25m0 1.5q-.67 0-1.35.12l-.11.97a2.9 2.9 0 0 1-4.03 2.33l-.9-.4A8 8 0 0 0 4.29 9.1l.8.59a2.88 2.88 0 0 1 0 4.64l-.8.59a8 8 0 0 0 1.35 2.32l.9-.4a2.88 2.88 0 0 1 4.02 2.32l.1.99q1.35.22 2.7 0l.1-.99a2.88 2.88 0 0 1 4.02-2.32l.9.4a8 8 0 0 0 1.35-2.32l-.8-.59a2.88 2.88 0 0 1 0-4.64l.8-.59a8 8 0 0 0-1.35-2.32l-.9.4q-.55.24-1.15.24c-1.47 0-2.7-1.1-2.86-2.57l-.11-.97q-.68-.11-1.34-.12M12 8.25a3.75 3.75 0 1 1 0 7.5 3.75 3.75 0 0 1 0-7.5m0 1.5a2.25 2.25 0 1 0 0 4.5 2.25 2.25 0 0 0 0-4.5"/></svg></button>
+    <button id="menuLogoutBtn" type="button" class="app-ico" aria-label="Log out" title="Log out" data-tk-attr="aria-label:common.logOut;title:common.logOut"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3.5H6.5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2H13"/><path class="lo-arrow" d="M10 12h9m-3.5-3.5L19 12l-3.5 3.5"/></svg></button>
   </header>
 
   <!-- Banner: newer version detected on the server -->
@@ -5068,7 +5069,7 @@ const APP_VERSION = '2.3.1';
 <script src="js/timezone.js?v=2.3.1-9c47078f"></script>
 <script src="js/shortcuts.js?v=2.3.1-852adb0c"></script>
 <script src="js/quickwindows.js?v=2.3.1-4f7dc0eb"></script>
-<script src="js/menu.js?v=2.3.1-add8882f"></script>
+<script src="js/menu.js?v=2.3.1-79350753"></script>
 <script src="js/speechparse.js?v=2.3.1-c9583fc5"></script>
 <script src="js/speech.js?v=2.3.1-c9905479"></script>
 <script src="js/streaks.js?v=2.3.1-860a2349"></script>

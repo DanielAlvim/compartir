@@ -46,6 +46,13 @@ html.dark .hd { --hd-lit: #E8C987; }
 html.dark .hd-leaf svg { background: color-mix(in srgb, currentColor 78%, #000); }
 @media (prefers-reduced-motion: reduce) { .hd-leaf, .hd-leaf::after { animation: none; } .hd-leaf { transform: rotateY(-48deg); } }
 
+/* ---------- Log out: only on the Menu; the arrow leaves through the door ---------- */
+body:not(.on-menu) #menuLogoutBtn { display: none; }
+.lo-arrow { animation: menuLogout 1.8s ease-in-out infinite; }
+@keyframes menuLogout { 0%, 100% { transform: translateX(-2px); } 50% { transform: translateX(2.5px); } }
+html.pinn-idle .lo-arrow { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .lo-arrow { animation: none; } }
+
 /* ---------- Menu ---------- */
 .menu-view { flex: 1; min-height: 0; overflow: hidden auto; display: flex; flex-direction: column; padding: 14px 14px calc(14px + env(safe-area-inset-bottom, 0px)); }
 body.mobile-mode .menu-view { scrollbar-width: none; }
