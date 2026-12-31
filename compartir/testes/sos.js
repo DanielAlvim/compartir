@@ -1,5 +1,5 @@
 // Compartir - the SOS button with a pretended location: the alert carries the place, no SMS is opened,
-// a late or older location is told as such, and without internet the app says so, offers 112 and tries again.
+// the other member gets the notification and the alert, 3 seconds to cancel, a late or older location is told as such, and without internet the app says so, offers 112 and tries again.
 // node compartir/testes/sos.js <pocketbase>       Only invented data and numbers.
 'use strict';
 const { start } = require('./servidor'), { open } = require('./navegador');
@@ -15,7 +15,7 @@ let n = 0, bad = 0; const ok = (c, t, x) => { n++; if (!c) bad++; console.log((c
       const f = await s.login(name, 'Maria', 'senha-teste-1');
       const a = (await s.call('POST', '/api/pinn/password', { oldPassword: 'senha-teste-1', newPassword: 'senha-teste-2' }, f.token)).json;
       await s.call('POST', '/api/pinn/users/create', { username: 'Rui', password: 'senha-rui-1', role: 'member' }, a.token);
-      return a;
+      const r = await s.login(name, 'Rui', 'senha-rui-1'); a.rui = (await s.call('POST', '/api/pinn/password', { oldPassword: 'senha-rui-1', newPassword: 'senha-rui-2' }, r.token)).json; return a;
     };
     const load = async (a, ua, where, size = { width: 390, height: 844 }) => {
       const p = await b.page(size);
@@ -34,10 +34,15 @@ let n = 0, bad = 0; const ok = (c, t, x) => { n++; if (!c) bad++; console.log((c
     const [one, two, three, four] = [await family('Um'), await family('Dois'), await family('Tres'), await family('Quatro')];
     await Promise.all([
       (async () => {
-        const p = await load(one, UA.android, LISBON); await press(p); ok(await p.until("sosOpenId!==''", 12000), 'o alerta sai e a janela do SOS abre'); await pause(800);
+        const p = await load(one, UA.android, LISBON), rui = await load(one.rui, UA.android); await press(p); const at = Date.now();
+        ok(await p.eval("menuSosPic.textContent==='3'&&menuSosLabel.textContent==='Cancelar'"), 'a contagem começa em 3 e o botão diz Cancelar', await p.eval('menuSosPic.textContent+menuSosLabel.textContent')); await pause(1800);
+        if (Date.now() - at < 2900) ok(!(await alarms(one)).length, 'antes dos 3 segundos nada foi enviado');
+        ok(await p.until("sosOpenId!==''", 12000), 'o alerta sai e a janela do SOS abre'); await pause(800);
         const [a] = await alarms(one); ok(a && a.pos && Math.abs(a.pos.lat - 38.71234) < 1e-4 && a.pos.accuracy === 25, 'a família recebe a localização e a precisão', a);
         ok(!(await sms(p)) && !p.navigations.some(u => u.startsWith('sms:')), 'não há botão de SMS nem se abrem as mensagens', p.navigations);
         if (process.env.COMPARTIR_FOTO) await p.shot(process.env.COMPARTIR_FOTO + '-enviado.png');
+        ok(await rui.until("sosOpenId!==''&&document.getElementById('sosCard').checkVisibility()", 40000) && await rui.eval("/Maria/.test(sosCard.innerText)"), 'o alerta abre no telemóvel do outro membro, com o nome', await rui.eval('sosCard.innerText'));
+        const bell = await s.call('GET', '/api/pinn/notices', undefined, one.rui.token); ok(bell.status === 200 && /"tag":"sos-|sos=/.test(bell.text), 'a notificação do SOS fica também no sino do outro membro', bell.text);
         // a better place arrives later: same alarm, no second one
         await p.send('Emulation.setGeolocationOverride', { ...LISBON, latitude: 38.7125, accuracy: 8 });
         for (let i = 0; i < 40 && ((await alarms(one))[0].pos || {}).accuracy !== 8; i++) await pause(250);
@@ -45,7 +50,7 @@ let n = 0, bad = 0; const ok = (c, t, x) => { n++; if (!c) bad++; console.log((c
         await s.call('POST', '/api/pinn/sos/end', { id: a.id }, one.token);
         const late = await s.call('POST', '/api/pinn/sos/trigger', { lat: 38.7, lon: -9.1, accuracy: 5, only: a.id }, one.token);
         ok(late.status === 200 && !(await alarms(one)).some(q => q.active), 'depois de "Estou bem", uma localização atrasada não volta a dar o alarme', late.text);
-        ok(!p.errors.length, 'sem erros de programa', p.errors);
+        ok(!p.errors.length && !rui.errors.length, 'sem erros de programa', [p.errors, rui.errors]);
       })(),
       (async () => {
         const p = await load(two, UA.iphone, null, { width: 300, height: 400 }); await press(p); ok(await p.until("sosOpenId!==''", 12000), 'sem localização, o alerta sai na mesma'); await pause(500);
