@@ -24,6 +24,16 @@
    ========================================================== */
 const PINN_CHANGELOG = [
   {
+    v: '2.3.1', date: '31.12.2026', title: 'Arranque com animação, alarme e SOS',
+    points: [
+      ['new', 'Animação do Compartir ao abrir e ao entrar, em vez de páginas misturadas.'],
+      ['fix', 'A app só abre depois de receber os dados do servidor. Até lá, fica a animação.'],
+      ['fix', 'Um erro do servidor já não termina a sessão.'],
+      ['fix', 'Alarme: o nome e a data voltam a ler-se na app Android.'],
+      ['info', 'SOS: avisa pela aplicação e já não abre as mensagens SMS.'],
+    ],
+  },
+  {
     // Compartir: in Portuguese for everybody, so there is no English text for it (i18n/versionlog.en.js)
     v: '2.3', date: '30.12.2026', title: 'Menu com fotografias, voz e páginas mais simples',
     points: [

@@ -27,9 +27,11 @@ function openPageFromUrl() {
 }
 async function bootApp() {
   registerOfflineWorker(); // keep the app on the device so that it also starts offline
+  await startOnline(); // the animation stays until the server answers (js/startscreen.js)
   await ensureAuthenticated();
   if (isCurrentUserMainAdmin()) {
     showMainAdminScreen(); // the main admin only manages the families
+    startDone();
     return;
   }
   if (!currentUser() || !currentUser().family) {
@@ -44,7 +46,7 @@ async function bootApp() {
   } catch (err) {
     console.error('Could not load the family data', err);
     hideDashboardScreen();
-    alert(tk('app.serverConnectFailed', { url: PB_URL }));
+    startFailed(); // js/startscreen.js
     return;
   }
   await enforceDashboardPin(); // the family has a dashboard and this profile has no PIN yet: set it now
@@ -86,6 +88,7 @@ async function bootApp() {
   googleReturnFromUrl(); // return from the Google login (Android calendar): open the calendar settings
   openPageFromUrl(); // from a widget tile: open lists, finances or tasks
   hideDashboardScreen();
+  startDone(); // the first page stands (js/startscreen.js)
   if (dashSession) startDashboardIdleWatch();
 
   await syncAppleCalendarFile(true);

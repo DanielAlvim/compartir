@@ -43,6 +43,9 @@ function showForcePasswordScreen() {
   });
 }
 
+// Only a real refusal ends the login. No connection (0), too many requests (429) or a server that is starting (5xx) does not.
+function loginRefused(e) { return !!e && [400, 401, 403, 404].includes(e.status); }
+
 // Before loading the data, make sure a profile is logged in.
 async function ensureAuthenticated() {
   // Family dashboard: profile selection instead of login. A profile opened at the dashboard only counts
@@ -55,7 +58,7 @@ async function ensureAuthenticated() {
       try {
         await pb.collection(PINN_USERS).authRefresh();
       } catch (e) {
-        if (!(e && e.status === 0)) pb.authStore.clear(); // offline: keep working with the existing login
+        if (loginRefused(e)) pb.authStore.clear(); // offline or server trouble: keep working with the existing login
       }
     }
     if (pb.authStore.isValid) return;
@@ -63,9 +66,11 @@ async function ensureAuthenticated() {
     ssSet(SS_DASH_FOREIGN, null);
     ssSet(SS_DASH_KID, null);
     const result = await showDashboardScreen(dash);
+    startAgain();
     if (result === 'ok') return; // no forced password change at the dashboard (access via profile/PIN)
     if (result === 'password') {
       await showLoginScreen();
+      startAgain();
       const u0 = currentUser();
       if (isOtherFamilyThanDashboard(u0)) {
         // The dashboard of this device belongs to another family: a normal session, "Log out" ends it
@@ -83,14 +88,10 @@ async function ensureAuthenticated() {
     try {
       await pb.collection(PINN_USERS).authRefresh(); // extends the login at every start
     } catch (e) {
-      if (e && e.status === 0) {
-        // offline: keep working with the stored login
-      } else {
-        pb.authStore.clear();
-      }
+      if (loginRefused(e)) pb.authStore.clear(); // offline or server trouble: keep working with the stored login
     }
   }
-  if (!pb.authStore.isValid) await showLoginScreen();
+  if (!pb.authStore.isValid) { await showLoginScreen(); startAgain(); }
   try { sessionStorage.setItem(SS_SESSION_ALIVE, '1'); } catch (e) { /* ignore */ }
   const u = currentUser();
   if (u && u.mustChangePassword) await showForcePasswordScreen();

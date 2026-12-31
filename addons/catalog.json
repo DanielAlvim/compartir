@@ -4,8 +4,8 @@
   "addons": [
     {
       "id": "alarm",
-      "version": "1.0.1",
-      "tag": "addon-alarm-1.0.1",
+      "version": "1.0.2",
+      "tag": "addon-alarm-1.0.2",
       "minCore": "2.2.0",
       "icon": "⏰",
       "name": {
@@ -54,7 +54,7 @@
         "fi": "Alarm clock with weekdays, name, sound and snooze. Rings while Compartir is open; otherwise a notification comes.",
         "hu": "Alarm clock with weekdays, name, sound and snooze. Rings while Compartir is open; otherwise a notification comes."
       },
-      "sha256": "836e2f3e2e270c96309ff5fc3911272cfd725c5c521f57ec2da375b033f8deb0"
+      "sha256": "8c43444d8df20f8c4ee474f0155ebffa363c47e950a07d87b8cddec032f6a5e9"
     },
     {
       "id": "baby",

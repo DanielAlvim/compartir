@@ -1,6 +1,6 @@
-// Compartir - the SOS button with a pretended location: the alert carries the place, the SMS is prepared with people, place and time,
-// a late or older location is told as such, and without internet the app says so, offers the SMS and tries again.
-// node compartir/testes/sos.js <pocketbase>       Only invented data and numbers. Whether the phone really opens its messages needs a real phone.
+// Compartir - the SOS button with a pretended location: the alert carries the place, no SMS is opened,
+// a late or older location is told as such, and without internet the app says so, offers 112 and tries again.
+// node compartir/testes/sos.js <pocketbase>       Only invented data and numbers.
 'use strict';
 const { start } = require('./servidor'), { open } = require('./navegador');
 const READY = "typeof ntStarted !== 'undefined' && ntStarted === true", pause = ms => new Promise(r => setTimeout(r, ms));
@@ -36,9 +36,7 @@ let n = 0, bad = 0; const ok = (c, t, x) => { n++; if (!c) bad++; console.log((c
       (async () => {
         const p = await load(one, UA.android, LISBON); await press(p); ok(await p.until("sosOpenId!==''", 12000), 'o alerta sai e a janela do SOS abre'); await pause(800);
         const [a] = await alarms(one); ok(a && a.pos && Math.abs(a.pos.lat - 38.71234) < 1e-4 && a.pos.accuracy === 25, 'a família recebe a localização e a precisão', a);
-        const x = await sms(p); ok(x && x.seen && x.h >= 48, 'botão grande para enviar a SMS', x);
-        ok(x && x.href.startsWith('sms:+351912000001,912000003?body=') && x.href.includes('Maria') && x.href.includes('https://maps.google.com/?q=38.71234,-9.14321') && x.href.includes('± 25 m'), 'SMS para a família e contactos de emergência, com nome, mapa, precisão e hora', x);
-        ok(p.navigations.filter(u => u.startsWith('sms:')).length === 1, 'as mensagens do telemóvel abrem sozinhas uma vez', p.navigations);
+        ok(!(await sms(p)) && !p.navigations.some(u => u.startsWith('sms:')), 'não há botão de SMS nem se abrem as mensagens', p.navigations);
         if (process.env.COMPARTIR_FOTO) await p.shot(process.env.COMPARTIR_FOTO + '-enviado.png');
         // a better place arrives later: same alarm, no second one
         await p.send('Emulation.setGeolocationOverride', { ...LISBON, latitude: 38.7125, accuracy: 8 });
@@ -51,7 +49,7 @@ let n = 0, bad = 0; const ok = (c, t, x) => { n++; if (!c) bad++; console.log((c
       })(),
       (async () => {
         const p = await load(two, UA.iphone, null, { width: 300, height: 400 }); await press(p); ok(await p.until("sosOpenId!==''", 12000), 'sem localização, o alerta sai na mesma'); await pause(500);
-        const x = await sms(p); ok(x && x.seen && x.href.startsWith('sms:/open?addresses=+351912000001,912000003&body=') && x.href.includes('A localização não é conhecida'), 'iPhone: SMS pronta e diz que não há localização', x);
+        ok(!(await sms(p)) && !p.navigations.some(u => u.startsWith('sms:')), 'iPhone: sem SMS', p.navigations);
         ok(await p.eval('document.documentElement.scrollWidth<=innerWidth'), 'cabe no ecrã de 300x400');
         const old = Date.now() - 50 * 60000, r = await s.call('POST', '/api/pinn/sos/trigger', { lat: 38.7, lon: -9.1, accuracy: 900, time: old }, two.token);
         const [a] = await alarms(two); ok(r.status === 200 && a.pos && a.pos.time === old, 'uma localização antiga mantém a sua hora', a);
@@ -60,7 +58,7 @@ let n = 0, bad = 0; const ok = (c, t, x) => { n++; if (!c) bad++; console.log((c
         const p = await load(three, UA.android, LISBON);
         const net = off => p.send('Network.emulateNetworkConditions', { offline: off, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
         await net(true); await press(p); ok(await p.until("document.getElementById('sosCard').innerText.includes('O alerta não foi enviado')", 25000), 'sem internet: diz que o alerta não saiu');
-        const x = await sms(p); ok(x && x.href.includes('q=38.71234'), 'sem internet: a SMS com a localização está pronta', x);
+        ok(!(await sms(p)) && !p.navigations.some(u => u.startsWith('sms:')), 'sem internet: também não abre SMS', p.navigations);
         ok(await p.eval("!!document.querySelector('#sosCard a[href=\"tel:112\"]')"), 'sem internet: botão para ligar 112');
         if (process.env.COMPARTIR_FOTO) await p.shot(process.env.COMPARTIR_FOTO + '-sem-internet.png');
         ok(!(await alarms(three)).length, 'nada chegou ao servidor'); await net(false);

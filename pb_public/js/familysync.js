@@ -78,7 +78,9 @@ async function loadFamilyData() {
   fundsStashRescue(); // back up old finance data of this device before the old cache is removed
   const myFamily = (currentUser() && currentUser().family) || '';
   const loadedBefore = areaLoadedAt;
-  await areasLoad(true); // never throws: offline it keeps the state stored on this device
+  await areasLoad(true); // never throws
+  // The app only opens with the state of the server, never with the one kept on the device (changes still waiting there are sent below)
+  if (areaLoadedAt === loadedBefore) throw new Error('Family data not reachable');
   if (!areasActive()) {
     // Neither the server nor a stored state: nothing to show
     throw new Error(areaServer === false ? 'Server without family areas' : 'Family data not reachable');
@@ -86,13 +88,7 @@ async function loadFamilyData() {
   familyRecordId = myFamily;
   adoptOldFamilyCache(myFamily);
   applyFamilyData(composeFamilyState());
-  if (areaLoadedAt === loadedBefore) {
-    // Server not reachable: work with the stored state; changes are queued and sent later
-    setSyncStatus('offline');
-    scheduleSyncRetry();
-  } else {
-    setSyncStatus(areasHavePending() ? 'pending' : 'ok');
-  }
+  setSyncStatus(areasHavePending() ? 'pending' : 'ok');
   if (areasHavePending()) setTimeout(() => areasFlush(), 0);
   setTimeout(() => { shrinkOversizedMemberPhotos().catch(err => console.warn('Shrinking the profile pictures failed', err)); }, 0);
 }

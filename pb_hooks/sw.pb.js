@@ -53,6 +53,7 @@ const STATIC_FILES = ['/manifest.json', '/apple-touch-icon.png', '/favicon-32x32
 // Self-hosted libraries (pb_public/vendor/) and the photos of the Menu (pb_public/img/) - cached at installation
 const VENDOR_FILES = ['/vendor/pinn.css', '/vendor/pocketbase/pocketbase.umd.js',
   '/vendor/fonts.css', '/vendor/fonts/plexsans-latin.woff2', '/vendor/fonts/plexsans-latin-ext.woff2', '/vendor/fonts/plexcond-latin.woff2']
+  .concat(['/img/start.webm'])   // animation of the start screen
   .concat(['tasks', 'lists', 'calendar', 'chat', 'board', 'pantry', 'recipes', 'finance', 'home', 'vehicles', 'health', 'habits', 'family', 'wins', 'library', 'alarm', 'shifts', 'homeassistant', 'sleep'].map(n => '/img/menu/' + n + '.webp'));   // Compartir: nothing comes from outside any more
 const MAX_IMAGES = 400;
 
@@ -82,13 +83,18 @@ async function cacheAppScripts(res) {
       .concat(html.split('href="css/').slice(1).map(part => new URL('css/' + part.split('"')[0], self.location.origin + '/').href));
     if (!urls.length) return;
     const cache = await caches.open(SHELL_CACHE);
+    // The texts are loaded by js/languages.js with its own mark (?v=…) and hold up the page: keep those of the languages used on
+    // this device (Portuguese at first) as well, otherwise the next start waits for the server
+    const mark = (urls.find(u => u.indexOf('/js/languages.js?v=') !== -1) || '').split('?v=')[1];
+    const texts = (await cache.keys()).map(k => new URL(k.url)).filter(u => /^\\/i18n\\/[a-zA-Z-]+[.]i18n[.]js$/.test(u.pathname));
+    if (mark) [...new Set(['/i18n/pt-PT.i18n.js'].concat(texts.map(u => u.pathname)))].forEach(p => urls.push(self.location.origin + p + '?v=' + mark));
     await Promise.all(urls.map(async (u) => {
       if (await cache.match(u)) return;
       const r = await fetch(u, { cache: 'no-store', credentials: 'same-origin' });
       if (r && r.ok) await cache.put(u, r);
     }));
     const keys = await cache.keys();
-    await Promise.all(keys.filter(k => isAppAsset(k.url) && urls.indexOf(k.url) === -1).map(k => cache.delete(k)));
+    await Promise.all(keys.filter(k => (isAppAsset(k.url) || (mark && texts.some(u => u.href === k.url))) && urls.indexOf(k.url) === -1).map(k => cache.delete(k)));
   } catch (e) { /* again on the next load */ }
 }
 
@@ -118,18 +124,21 @@ function withTimeout(promise, ms) {
 // App page: always fresh from the server first, without a connection the most recently loaded version
 async function appShell(req) {
   const cache = await caches.open(SHELL_CACHE);
-  const network = fetch(req.url, { cache: 'no-store', credentials: 'same-origin' }).then(res => {
+  const stored = await cache.match(SHELL_URL);
+  const network = fetch(req.url, { cache: 'no-store', credentials: 'same-origin' }).then(async res => {
     if (!res || !res.ok) throw new Error('HTTP ' + (res ? res.status : 0));
+    // a waiting page of the hosting service is not the app and must never take its place on the device
+    if ((await res.clone().text()).indexOf('PINN_APP_PARTS') === -1) throw new Error('not the app');
     cache.put(SHELL_URL, res.clone()).catch(() => { /* ignore */ });
     cacheAppScripts(res.clone());
     return res;
   });
   network.catch(() => { /* handled below */ });
   try {
-    return await withTimeout(network, 8000);
+    // with the page on the device a server that is asleep holds up the start for 2.5 s at most
+    return await withTimeout(network, stored ? 2500 : 90000);
   } catch (e) {
-    const cached = await cache.match(SHELL_URL);
-    if (cached) return cached;
+    if (stored) return stored;
     try { return await network; } catch (e2) { /* nothing available */ }
     return new Response('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Compartir</title>' +
       '<body style="font-family:system-ui;padding:2rem;text-align:center;color:#006F6E;background:#FFFFFF">' +

@@ -803,7 +803,6 @@ async function famSosSend(retry) {
     if (retry && !famSosRetry) return;   // the window was closed in the meantime
     if (!retry) hwSosVibrate([400, 120, 400]);
     sosNotSent(failed);
-    if (!retry) sosSmsOpen(famSosPos);
     return;
   }
   sosNotSentStop();
@@ -812,7 +811,6 @@ async function famSosSend(retry) {
   sosStarted = true;
   if (id) sosForceId = id;
   await sosCheck();
-  if (!retry) sosSmsOpen(famSosPos);
   famSosFollow(pos, id);
 }
 // The location that arrives after the alert: added to it without a second push message (server: "updated")
@@ -825,32 +823,13 @@ async function famSosFollow(sent, id) {
   }
 }
 
-/* ---------- SMS with the location ----------
-   The app cannot send an SMS by itself: it opens the messages of the phone with people and text filled in, one tap sends it. This works
-   without internet as well. To: the mobile numbers of the family (emergency cards) and the emergency contacts of the own card. */
-function sosSmsNumbers() {
-  const me = famMyMemberId(), own = (famPass(me) || {}).contacts;
-  return [...new Set(members.filter(m => m.id !== me && !famIsPet(m)).map(m => (famPass(m.id) || {}).phone)
-    .concat((Array.isArray(own) ? own : []).map(c => c && c.phone)).map(p => String(p || '').replace(/[^\d+]/g, '')).filter(p => p.length >= 6))];
-}
-function sosSmsHref(pos) {
-  const name = currentMember() ? memberLabelRaw(currentMember()) : currentUser().username;
-  const text = pos ? tk('sos.sms', { name, when: (pos.accuracy ? '± ' + pos.accuracy + ' m, ' : '') + sosClock(pos.time), link: 'https://maps.google.com/?q=' + Number(pos.lat).toFixed(5) + ',' + Number(pos.lon).toFixed(5) }) : tk('sos.smsNoPlace', { name });
-  const to = sosSmsNumbers().join(',');
-  return (isAppleMobile() ? 'sms:/open?addresses=' + to + '&body=' : 'sms:' + to + '?body=') + encodeURIComponent(text);
-}
-function sosSmsPossible() { return isAppleMobile() || isAndroidDevice(); }
-function sosSmsButton(pos) { return sosSmsPossible() ? `<a id="sosSms" class="sos-sms" href="${famAttr(sosSmsHref(pos))}">${tk('sos.smsSend')}</a>` : ''; }
-// Right after the alert; if the browser does not allow it without a tap, the button in the window is there
-function sosSmsOpen(pos) { if (sosSmsPossible()) location.href = sosSmsHref(pos); }
-
-// No connection: says so, offers the SMS and the emergency number, and tries again until it works or the window is closed
+// No connection: says so, offers the emergency number, and tries again until it works or the window is closed
 function sosNotSent(why) {
   const calls = sosEmergencyCalls();
   const card = document.getElementById('sosCard');
   card.classList.remove('ok');
   card.innerHTML = `<div class="sos-head"><div class="min-w-0"><div class="sos-kicker">🆘 SOS</div><div class="sos-title">${tk('sos.notSent')}</div><div class="sos-sub">${escapeHtml(why)}</div></div></div>
-    <div class="sos-body">${sosSmsButton(famSosPos)}<div class="sos-calls${({ 1: ' one', 2: ' two' })[calls.length] || ''}">${calls.join('')}</div><p class="text-sm">${tk('sos.notSentHint')}</p></div>
+    <div class="sos-body"><div class="sos-calls${({ 1: ' one', 2: ' two' })[calls.length] || ''}">${calls.join('')}</div><p class="text-sm">${tk('sos.notSentHint')}</p></div>
     <div class="sos-foot"><button type="button" class="sos-btn-close" data-sosact="close">${tk('common.close')}</button></div>`;
   document.getElementById('sosOverlay').classList.remove('hidden');
   clearTimeout(famSosRetry);
@@ -1091,7 +1070,6 @@ function sosSkeleton(a) {
     <div class="sos-body">
       <div class="sos-loc" id="sosLoc"></div>
       <div class="sos-map-slot"><div id="sosMapHost" class="fam-map-host"></div><div class="sos-map-cap" id="sosMapCap"></div></div>
-      ${mine && a.active ? sosSmsButton(sosCurrent(a)) : ''}
       ${calls}
       <div class="flex flex-wrap gap-2">
         <a id="sosNav" class="fz-mini-btn" href="#" target="_blank" rel="noopener">${tk('family.navigation')}</a>
@@ -1131,8 +1109,6 @@ function sosUpdate(a) {
   }
   const cap = document.getElementById('sosMapCap');
   if (cap) cap.textContent = c ? (c.accuracy ? tk('sos.radiusAccuracy', { m: c.accuracy }) : tk('sos.accuracyUnknown2')) : '';
-  const sms = document.getElementById('sosSms');
-  if (sms) sms.href = sosSmsHref(c);
   const nav = document.getElementById('sosNav');
   if (nav) {
     if (c) {
