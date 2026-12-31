@@ -24,6 +24,19 @@
    ========================================================== */
 const PINN_CHANGELOG = [
   {
+    // Compartir: in Portuguese for everybody, so there is no English text for it (i18n/versionlog.en.js)
+    v: '2.4', date: '31.12.2026', title: 'Menu, calendário e ditado',
+    points: [
+      ['new', 'Menu com 15 botões fixos, sempre à vista. Terminar sessão está no cimo do Menu.'],
+      ['new', 'Calendário mais simples, que cabe nos ecrãs pequenos.'],
+      ['new', 'Ditado também nas Pequenas Vitórias, nos Livros da Biblioteca e no Alarme.'],
+      ['new', 'Compras: “Todas as lojas” junta os produtos de todas as listas.'],
+      ['new', 'Saúde: contactos de emergência de cada pessoa, com botão para ligar.'],
+      ['info', 'Lembretes passa a chamar-se Recados.'],
+      ['info', 'Os perfis e os dados de cada pessoa estão nas Definições. A Despensa e a Família saíram do Menu; os dados continuam guardados.'],
+    ],
+  },
+  {
     v: '2.3.1', date: '31.12.2026', title: 'Arranque com animação, alarme e SOS',
     points: [
       ['new', 'Animação do Compartir ao abrir e ao entrar, em vez de páginas misturadas.'],
