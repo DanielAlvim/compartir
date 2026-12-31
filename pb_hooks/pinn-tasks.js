@@ -927,8 +927,14 @@ function maintNextDue(item, lastDone, todayIso) {
     const manual = isIsoDate(item.next) ? item.next : "";
     const setAt = isIsoDate(item.nextSet) ? item.nextSet : "";
     if (manual && (!lastDone || lastDone < setAt)) return manual;
-    if (lastDone) return isoAddMonths(lastDone, months);
+    if (lastDone) return inSeason(isoAddMonths(lastDone, months), item.season);
     return manual || todayIso;
+}
+// "every month, from March to October" (season: [3, 10]): a date outside goes to the first day of the next season
+function inSeason(iso, season) {
+    if (!Array.isArray(season) || !(season[0] >= 1 && season[0] <= season[1] && season[1] <= 12)) return iso;
+    const y = Number(iso.slice(0, 4)), mo = Number(iso.slice(5, 7));
+    return mo >= season[0] && mo <= season[1] ? iso : (mo < season[0] ? y : y + 1) + "-" + pad2(season[0]) + "-01";
 }
 // At most ONE open task per maintenance; it stays until it is completed
 function processMaintenance(byKey, item, todayIso, col, familyId, members) {
@@ -1151,7 +1157,7 @@ function notifyReward(familyId, actorUserId, body) {
 module.exports = {
     statistics, notifyReward, ensureHistory, wasteInfo, pickupsFor, loadHouseholdData, remindersDue,
     TASKS, ensureSchema, listAll, saveTask, setDone, notifyDoneDelayed, removeTask, familyMembers,
-    deleteHouseholdTasks, deleteTodayHouseholdTask, runCron, runHouseholdNow,
+    deleteHouseholdTasks, deleteTodayHouseholdTask, runCron, runHouseholdNow, maintNextDue,
 };
 
 // Former German export names, kept so that add-ons written before 1.193.0 keep working (see MIGRATION-2.0.md).

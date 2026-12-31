@@ -332,7 +332,7 @@
       "id": "home",
       "version": "2.1.0",
       "tag": "addon-home-2.1.0",
-      "minCore": "2.3.0",
+      "minCore": "2.5.0",
       "icon": "🏡",
       "name": {
         "de": "Zuhause",
@@ -380,7 +380,7 @@
         "fi": "Asunto tai talo – vuokralla, omistuksessa tai vuokrattuna: viat, kulut ja remontit, mittarilukemat ennusteineen, huoltosuunnitelma, puutarha ja kasvit ja avaimet.",
         "hu": "Lakás vagy ház – bérelt, saját vagy kiadott: hibák, költségek és felújítás, mérőállások előrejelzéssel, karbantartási terv, kert és növények és kulcsok."
       },
-      "sha256": "92c61d08000ae2660985f592fb9d2fd3240413a3483ffb5b73879a23cc8d856d",
+      "sha256": "9673dd19fd86425738eab2ffbf1eddfd28ad4edd6e9ae699da482d11606a35eb",
       "former": "zuhause"
     },
     {

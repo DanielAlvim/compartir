@@ -53,3 +53,12 @@ html.dark .hs-wx-tip { background: rgba(59,126,161,0.18); }
 }
 /* Plants: button of a smart home watering action */
 .hs-smart-btn { white-space: nowrap; }
+
+/* Suggested maintenance (2.5): big buttons, they wrap on small screens */
+.hs-plan { padding: 14px 0; border-top: 1px solid rgba(37, 35, 31, 0.1); }
+html.dark .hs-plan { border-color: rgba(255, 255, 255, 0.12); }
+.hs-plan-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.hs-plan-btn { min-height: 44px; padding: 8px 16px; border: 1px solid var(--c-pine); border-radius: 12px; color: var(--c-pine); font-size: 14px; font-weight: 500; }
+.hs-plan-btn.primary { background: var(--c-pine); color: #fff; }
+html.dark .hs-plan-btn:not(.primary) { color: #8FD3CC; border-color: #8FD3CC; }
+#hsPane .fz-due-row .truncate { white-space: normal; overflow-wrap: anywhere; }

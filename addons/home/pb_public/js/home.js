@@ -162,7 +162,9 @@ const HS_GARDEN_MONTHS = {
   12: { s: ['home.gc.cressIndoors'], p: [], e: ['home.gc.kale', 'home.gc.lambsLettuce', 'home.gc.leeks'] },
 };
 
-let hsTab = 'overview';      // 'overview' | 'defects' | 'costs' | 'meters' | 'maintenance' | 'garden'
+// Compartir 2.5: the page only shows the maintenance. Homes, invoices, defects, meters and plants keep their data; true shows their tabs again
+const HS_MORE = false;
+let hsTab = 'maintenance';      // 'overview' | 'defects' | 'costs' | 'meters' | 'maintenance' | 'garden'
 let hsHomeId = '';
 let hsYear = new Date().getFullYear();
 let hsLogFilter = 'all';
@@ -452,7 +454,74 @@ function hsMonthly(m) {
 }
 
 /* ---------- Maintenance plan (family data) ---------- */
-function hsMaintItems() { return Array.isArray(houseMaintenance) ? houseMaintenance : []; }
+// A refused suggestion stays in the list as { id, tpl, refused: true } without a title, so that both people no longer see it
+function hsMaintItems() { return Array.isArray(houseMaintenance) ? houseMaintenance.filter(m => !m.refused) : []; }
+/* ---------- Suggestions for a house with 1 hectare (2.5) ----------
+   [id, icon, months, first days (MM-DD), text, repetition]; season = months in which it is done at all, note goes into the task.
+   Nothing is stored before it is accepted; the entry then has the id w_<id>, so accepting it on two devices gives one entry. */
+const HS_PLAN = [
+  { id: 'p_brush', icon: '🌾', months: 12, from: ['03-01'], title: () => tk('home.plan.brush'), when: () => tk('home.plan.spring'), note: () => tk('home.plan.brushNote') },
+  { id: 'p_grass', icon: '🌱', months: 1, from: ['03-01'], season: [3, 10], title: () => tk('home.plan.grass'), when: () => tk('home.plan.marOct') },
+  { id: 'p_prune', icon: '🌳', months: 12, from: ['01-15'], title: () => tk('home.plan.prune'), when: () => tk('home.plan.winter') },
+  { id: 'p_watering', icon: '💧', months: 12, from: ['04-01'], title: () => tk('home.plan.watering'), when: () => tk('home.plan.spring') },
+  { id: 'p_fences', icon: '🚧', months: 6, from: ['03-15', '09-15'], title: () => tk('home.plan.fences'), when: () => tk('home.plan.half') },
+  { id: 'p_gutters', icon: '🍂', months: 6, from: ['04-15', '10-15'], title: () => tk('home.plan.gutters'), when: () => tk('home.plan.half') },
+  { id: 'p_roof', icon: '🏠', months: 12, from: ['10-01'], title: () => tk('home.plan.roof'), when: () => tk('home.plan.autumn') },
+  { id: 'p_chimney', icon: '🧱', months: 12, from: ['10-15'], title: () => tk('home.plan.chimney'), when: () => tk('home.plan.beforeWinter') },
+  { id: 'p_boiler', icon: '🔥', months: 12, from: ['09-15'], title: () => tk('home.plan.boiler'), when: () => tk('home.plan.year') },
+  { id: 'p_smoke', icon: '🚨', months: 1, from: null, title: () => tk('home.plan.smoke'), when: () => tk('home.plan.month') },
+  { id: 'p_extinguisher', icon: '🧯', months: 12, from: ['02-01'], title: () => tk('home.plan.extinguisher'), when: () => tk('home.plan.year') },
+  { id: 'p_machines', icon: '🚜', months: 12, from: ['02-15'], title: () => tk('home.plan.machines'), when: () => tk('home.plan.year') },
+  { id: 'p_well', icon: '🚰', months: 12, from: ['05-01'], title: () => tk('home.plan.well'), when: () => tk('home.plan.ifAny') },
+  { id: 'p_septic', icon: '🕳️', months: 12, from: ['06-01'], title: () => tk('home.plan.septic'), when: () => tk('home.plan.ifAny') },
+];
+// First due day: the next of its days; every month = the first of the next month; in the season = today
+function hsPlanFirst(p, today = finTodayIso()) {
+  const mo = Number(today.slice(5, 7)), y = Number(today.slice(0, 4));
+  if (!p.from) return vtAddMonths(today.slice(0, 8) + '01', 1, false);
+  if (p.season && mo >= p.season[0] && mo <= p.season[1]) return today;
+  return [y, y + 1].flatMap(yy => p.from.map(d => yy + '-' + d)).filter(d => d >= today).sort()[0];
+}
+function hsPlanPreset(p) {
+  return { icon: p.icon, title: p.title(), months: p.months, lead: 0, active: true, assignedMemberIds: [], rotate: '', tpl: p.id, note: p.note ? p.note() : '', next: hsPlanFirst(p), ...(p.season ? { season: p.season } : {}) };
+}
+function hsPlanAct(act, id) {
+  const p = HS_PLAN.find(x => x.id === id);
+  if (!hsCanEdit() || (!p && act !== 'again')) return;
+  if (act === 'edit') { hsOpenMaintModal(null, false, hsPlanPreset(p)); return; }
+  const rest = houseMaintenance.filter(m => act === 'again' ? !m.refused : m.id !== 'w_' + id);
+  if (act === 'ok') {
+    const d = hsPlanPreset(p);
+    houseMaintenance = [...rest, { ...d, id: 'w_' + id, title: hsMaintUniqueTitle(d.icon, d.title, 'w_' + id), nextSet: finTodayIso() }];
+    finShowToast(tk('home.plan.accepted', { date: vtFmt(d.next) }));
+  } else houseMaintenance = act === 'no' ? [...rest, { id: 'w_' + id, tpl: id, title: '', refused: true, active: false }] : rest;
+  hsMaintChanged();
+}
+function hsPlanHtml() {
+  if (!hsCanEdit()) return '';
+  const known = new Set(houseMaintenance.map(m => m.tpl)), refused = houseMaintenance.filter(m => m.refused).length;
+  const open = HS_PLAN.filter(p => !known.has(p.id));
+  if (!open.length && !refused) return '';
+  const btn = (act, p, label, cls = '') => `<button type="button" class="hs-plan-btn${cls}" data-hsact="plan-${act}" data-id="${p.id}" aria-label="${hsEsc(label + ': ' + p.title())}">${hsEsc(label)}</button>`;
+  return hsCard(`
+    <div class="fz-h">${hsEsc(tk('home.plan.heading'))}</div>
+    ${open.length ? `<p class="text-sm text-ink/60 mb-1">${hsEsc(tk('home.plan.hint'))}</p>` : ''}
+    ${open.map(p => `
+      <div class="hs-plan">
+        <div class="text-base font-medium">${hsEsc(p.icon + ' ' + p.title())}</div>
+        <div class="text-sm text-ink/60">${hsEsc(p.when() + ' · ' + tk('home.plan.first', { date: vtFmt(hsPlanFirst(p)) }))}</div>
+        ${p.note ? `<div class="text-sm text-ink/60">${hsEsc(p.note())}</div>` : ''}
+        <div class="hs-plan-acts">${btn('ok', p, tk('home.plan.accept'), ' primary')}${btn('edit', p, tk('home.plan.change'))}${btn('no', p, tk('home.plan.refuse'))}</div>
+      </div>`).join('')}
+    ${refused ? `<button type="button" class="hs-plan-btn mt-3" data-hsact="plan-again">${hsEsc(tk('home.plan.again', { n: refused }))}</button>` : ''}`);
+}
+// "from March to October": a date outside goes to the first day of the next season (as on the server)
+function hsInSeason(iso, season) {
+  if (!Array.isArray(season)) return iso;
+  const y = Number(iso.slice(0, 4)), mo = Number(iso.slice(5, 7));
+  return mo >= season[0] && mo <= season[1] ? iso : vtIso(mo < season[0] ? y : y + 1, season[0], 1);
+}
+function hsSeasonText(m) { return Array.isArray(m.season) ? tk('home.plan.season', { from: fzMonthName(m.season[0] - 1, 'long'), to: fzMonthName(m.season[1] - 1, 'long') }) : ''; }
 function hsMaintKey(m) { const icon = String(m.icon || '').trim(); return ((icon ? icon + ' ' : '') + String(m.title || '').trim()).slice(0, 300); }
 function hsMaintTasks(m) { const key = hsMaintKey(m); return (typeof taskRecords !== 'undefined' ? taskRecords : []).filter(t => t.household === key); }
 function hsMaintOpen(m) { return hsMaintTasks(m).find(t => !t.done) || null; }
@@ -472,7 +541,7 @@ function hsMaintNext(m) {
   const months = Math.max(1, Number(m.months) || 12);
   const last = hsMaintLastDone(m);
   if (vtIsIso(m.next) && (!last || last < (m.nextSet || ''))) return m.next;
-  if (last) return vtAddMonths(last, months, false);
+  if (last) return hsInSeason(vtAddMonths(last, months, false), m.season);
   return vtIsIso(m.next) ? m.next : finTodayIso();
 }
 function hsMaintEvery(months) {
@@ -500,10 +569,11 @@ function hsMaintUniqueTitle(icon, title, exceptId) {
 // Repair duplicates saved before 1.57: later entries get a number, the server then creates their own task
 function hsMaintFixDuplicates() {
   if (!Array.isArray(houseMaintenance) || houseMaintenance.length < 2) return false;
-  const all = new Set(houseMaintenance.map(m => hsMaintKey(m).toLowerCase()));
+  const all = new Set(hsMaintItems().map(m => hsMaintKey(m).toLowerCase()));
   const seen = new Set();
   let changed = false;
   houseMaintenance = houseMaintenance.map(m => {
+    if (m.refused) return m;
     const k = hsMaintKey(m).toLowerCase();
     if (!seen.has(k)) { seen.add(k); return m; }
     const base = String(m.title || '').replace(/\s*\(\d+\)$/, '').slice(0, 94);
@@ -748,9 +818,11 @@ function renderHouse() {
   hsMaintSyncFromTasks();
   const h = hsCurrent();
   const mods = hsModules(h);
-  const tabs = ['overview', ...HS_MODULES.filter(x => x.tab && mods.includes(x.id)).map(x => x.id)];
-  if (!tabs.includes(hsTab)) hsTab = 'overview';
+  const tabs = HS_MORE ? ['overview', ...HS_MODULES.filter(x => x.tab && mods.includes(x.id)).map(x => x.id)] : ['maintenance'];
+  if (!tabs.includes(hsTab)) hsTab = tabs[0];
   const tabsEl = document.getElementById('hsTabs');
+  if (tabsEl) tabsEl.classList.toggle('hidden', !HS_MORE);
+  if (!HS_MORE) document.getElementById('fundPillHs')?.classList.add('hidden'); // the plan belongs to the family, not to a box
   if (tabsEl && tabsEl.dataset.tabs !== tabs.join(',')) {
     tabsEl.dataset.tabs = tabs.join(',');
     tabsEl.innerHTML = tabs.map(id => {
@@ -1837,7 +1909,7 @@ function hsMaintListHtml(compact, which = 'all') {
     const t = hsMaintDueTone(next);
     const open = hsMaintOpen(m);
     const who = (m.assignedMemberIds || []).map(id => memberById(id)).filter(Boolean).map(memberLabel);
-    const sub = [hsMaintEvery(m.months), who.length ? (m.rotate && who.length > 1 ? '🔄 ' + who.join(', ') : who.join(', ')) : tk('errorLog.all'), vtIsIso(m.last) ? tk('home.lastOn', { date: vtFmt(m.last) }) : ''].filter(Boolean).join(' · ');
+    const sub = [hsMaintEvery(m.months), hsSeasonText(m), who.length ? (m.rotate && who.length > 1 ? '🔄 ' + who.join(', ') : who.join(', ')) : tk('errorLog.all'), vtIsIso(m.last) ? tk('home.lastOn', { date: vtFmt(m.last) }) : ''].filter(Boolean).join(' · ');
     return `
       <div class="fz-due-row${m.active === false ? '' : ' ' + t.tone}" role="button" tabindex="0" data-hsact="maint-edit" data-id="${hsEsc(m.id)}"${m.active === false ? ' style="opacity:.5"' : ''}>
         <span class="fz-due-ic">${hsEsc(m.icon || '🔧')}</span>
@@ -1852,12 +1924,12 @@ function hsMaintListHtml(compact, which = 'all') {
 }
 function hsMaintPageHtml() {
   const h = hsCurrent();
-  const gardenTab = !!h && hsHasModule(h, 'garden');
+  const gardenTab = HS_MORE && !!h && hsHasModule(h, 'garden');
   const list = hsMaintListHtml(false, gardenTab ? 'house' : 'all');
   return hsCard(`
     <div class="fz-h">${tk('home.maintenancePlan')}</div>
     ${list ? `<div class="flex flex-col gap-1.5">${list}</div>` : ('<p class="text-xs text-ink/45">' + tk('home.nothingPlannedYetTap') + '</p>')}
-    <p class="text-[11px] text-ink/45 mt-2">${tk('home.tasksAppearUnderTasks')}</p>`);
+    <p class="text-[11px] text-ink/45 mt-2">${tk('home.tasksAppearUnderTasks')}</p>`) + hsPlanHtml();
 }
 // Card on the household page
 function renderHouseholdMaintenance() {
@@ -2676,12 +2748,12 @@ function hsDeleteReading(id) {
 }
 
 /* ---------- Popup: maintenance ---------- */
-function hsOpenMaintModal(id, garden = false) {
+function hsOpenMaintModal(id, garden = false, preset = null) {
   if (!hsCanEdit()) return;
   const x = id ? hsMaintItems().find(m => m.id === id) : null;
-  const d = x || { icon: '🔧', title: '', months: 12, lead: 0, active: true, assignedMemberIds: [], rotate: '', tpl: '' };
-  const next = x ? hsMaintNext(x) : finTodayIso();
-  hsModalState = { mode: 'maint', id: x ? x.id : null, tpl: d.tpl || '', nextStart: next, oldKey: x ? hsMaintKey(x) : '', garden: !!(garden || (x && x.garden)) };
+  const d = x || preset || { icon: '🔧', title: '', months: 12, lead: 0, active: true, assignedMemberIds: [], rotate: '', tpl: '' };
+  const next = x ? hsMaintNext(x) : (preset ? preset.next : finTodayIso());
+  hsModalState = { mode: 'maint', id: x ? x.id : null, tpl: d.tpl || '', season: d.season || null, nextStart: next, oldKey: x ? hsMaintKey(x) : '', garden: !!(garden || (x && x.garden)) };
   const monthsOpts = [[1, tk('fin.interval.monthly')], [2, tk('home.every2Months')], [3, tk('home.quarterly')], [6, tk('home.halfYearly2')], [12, tk('fin.interval.yearly')], [24, tk('home.every2Years')], [36, tk('home.every3Years')], [60, tk('home.every5Years')]];
   if (!monthsOpts.some(o => o[0] === Number(d.months))) monthsOpts.push([Number(d.months), tk('home.everyNMonthsCap', { n: Number(d.months) })]);
   const html = `
@@ -2694,6 +2766,7 @@ function hsOpenMaintModal(id, garden = false) {
       ${fzSel('hswMonths', tk('home.howOften'), monthsOpts.map(o => [String(o[0]), o[1]]), String(d.months || 12))}
       ${fzIn('hswNext', tk('home.nextDue'), next, { type: 'date' })}
     </div>
+    ${d.season ? `<label class="fz-check"><input type="checkbox" id="hswSeason" checked /> <span>${hsEsc(hsSeasonText(d))}</span></label>` : ''}
     ${fzSel('hswLead', tk('home.createTask'), [['0', tk('home.dueDate')], ['3', tk('pantry.settings.before3')], ['7', tk('home.n1WeekBefore')], ['14', tk('home.n2WeeksBefore')]], String(d.lead || 0))}
     <div class="fz-field"><span class="fz-lbl">${tk('home.whoTakesCare')}</span>${hsMemberChips('hswWho', d.assignedMemberIds || [])}<p class="text-[11px] text-ink/45 mt-1">${tk('home.nobodySelectedTaskEveryone')}</p></div>
     <label class="fz-check" id="hswRotateWrap"><input type="checkbox" id="hswRotate"${d.rotate ? ' checked' : ''} /> <span>${tk('rotation.toggle')} <span class="text-ink/45">${tk('home.whoeverDidLeastRecently')}</span></span></label>
@@ -2722,13 +2795,14 @@ function hsSaveMaint() {
   const who = hsChipVals('#hswWho').filter(id => memberById(id));
   const item = {
     ...(existing || {}),
-    id: existing ? existing.id : 'w' + newRecordId().slice(0, 12),
+    id: existing ? existing.id : (HS_PLAN.some(p => p.id === st.tpl) ? 'w_' + st.tpl : 'w' + newRecordId().slice(0, 12)),
     tpl: st.tpl || '', icon: (fzVal('hswIcon') || '🔧').slice(0, 8), title,
     months: Number(fzVal('hswMonths')) || 12, lead: Number(fzVal('hswLead')) || 0,
     assignedMemberIds: who, rotate: who.length > 1 && fzChecked('hswRotate') ? 'fair' : '',
     note: fzVal('hswNote').slice(0, 300), active: fzChecked('hswActive'),
     remindAt: taskRemindValue('hsw'),
   };
+  if (st.season && fzChecked('hswSeason')) item.season = st.season; else delete item.season;
   if (st.garden) item.garden = true;
   if (!existing || next !== st.nextStart) { item.next = next; item.nextSet = finTodayIso(); }
   const titleChanged = existing && hsMaintKey(existing) !== hsMaintKey(item);
@@ -2742,7 +2816,7 @@ function hsSaveMaint() {
       flushOutbox();
     }
   }
-  houseMaintenance = existing ? hsMaintItems().map(m => m.id === item.id ? item : m) : [...hsMaintItems(), item];
+  houseMaintenance = existing ? houseMaintenance.map(m => m.id === item.id ? item : m) : [...houseMaintenance.filter(m => m.id !== item.id), item];
   hsCloseModal();
   hsMaintChanged();
   // An open task of this entry takes over the reminder time right away
@@ -2756,7 +2830,7 @@ function hsDeleteMaint(id) {
   if (!x || !confirm(tk('home.confirmDeleteMaint', { name: x.title }))) return;
   const open = hsMaintOpen(x);
   if (open) { queueTaskDelete(open.id); rebuildTaskRecords(); try { renderTasks(); } catch (e) { /* ignore */ } flushOutbox(); }
-  houseMaintenance = hsMaintItems().filter(m => m.id !== id);
+  houseMaintenance = houseMaintenance.filter(m => m.id !== id);
   hsCloseModal();
   hsMaintChanged();
 }
@@ -2857,6 +2931,7 @@ document.addEventListener('click', (e) => {
     case 'maint-open': hsOpen('maintenance'); break;
     case 'maint-due': hsMaintDueOpen(id); break;
     case 'maint-act': hsMaintAct(id); break;
+    case 'plan-ok': case 'plan-edit': case 'plan-no': case 'plan-again': hsPlanAct(act.slice(5), id); break;
     case 'maint-new-garden': hsOpenMaintModal(null, true); break;
     case 'mod-toggle': hsToggleModule(id); break;
     case 'key-new': hsOpenKeyModal(null); break;
@@ -2941,7 +3016,7 @@ function hsKzWire(root, close) {
     hsOpen(b.dataset.hskz);
   });
 }
-function hsKzAvailable() { return !isCurrentUserGuest() && isViewAllowed('home'); }
+function hsKzAvailable() { return HS_MORE && !isCurrentUserGuest() && isViewAllowed('home'); }
 // Glyph: 24 x 24, white strokes (css/shortcuts.css of pinn.)
 var HS_SHORTCUTS = [
   { id: 'plants', legacyId: 'pflanzen', group: 'home', c: ['#78C657', '#3A8F2A'], view: 'home', guests: false,
@@ -2953,7 +3028,7 @@ var HS_SHORTCUTS = [
 /* ---------- Search: homes, open defects, meters, maintenance and plants ---------- */
 function hsSearch(words) {
   if (!Array.isArray(words) || !words.length || isCurrentUserGuest() || !finance || !isViewAllowed('home')) return [];
-  const locked = (sub) => typeof mlsHidden === 'function' && mlsHidden(['home', 'home:' + sub]);
+  const locked = (sub) => (!HS_MORE && sub !== 'maintenance') || typeof mlsHidden === 'function' && mlsHidden(['home', 'home:' + sub]);
   const norm = (t) => (typeof gsNorm === 'function' ? gsNorm(t) : String(t || '').toLowerCase());
   const out = [];
   const add = (icon, title, extra, homeId, tab) => {
@@ -2963,7 +3038,7 @@ function hsSearch(words) {
     const h = homeId ? hsHomeById(homeId) : null;
     out.push({ icon, title, sub: [tk('nav.home'), h ? hsName(h) : ''].filter(Boolean).join(' · '), hay, run: () => { if (homeId) hsHomeId = homeId; hsOpen(tab); } });
   };
-  hsHomes().forEach(h => add(hsHeroIcon(h), hsName(h), [h.address, h.landlord && h.landlord.name].filter(Boolean).join(' '), h.id, 'overview'));
+  if (HS_MORE) hsHomes().forEach(h => add(hsHeroIcon(h), hsName(h), [h.address, h.landlord && h.landlord.name].filter(Boolean).join(' '), h.id, 'overview'));
   if (!locked('defects')) hsDefects('').filter(d => d.status !== 'fixed').forEach(d => add('🛠️', d.title, [d.room, d.note].filter(Boolean).join(' '), d.home, 'defects'));
   if (!locked('meters')) hsMeters('').filter(m => m.active !== false).forEach(m => add('📟', hsMeterLabel(m), m.number || '', m.home, 'meters'));
   if (!locked('maintenance')) hsMaintItems().filter(m => m.active !== false).forEach(m => add(m.icon || '🔧', m.title, '', '', 'maintenance'));
