@@ -55,6 +55,7 @@ html.dark .vz-full { background: var(--bg-circles), #242320; }
 .vz-row { display: flex; align-items: center; gap: 10px; min-height: 50px; border-top: 1px solid var(--menu-line); font-size: 17px; }
 .vz-row > .vz-lab { flex: 0 0 78px; }
 .vz-row > b { flex: 1; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+.vz-big > b { font-size: 24px; line-height: 1.25; }
 .vz-row > button { flex-shrink: 0; min-width: 44px; min-height: 44px; font-size: 14px; font-weight: 600; color: var(--c-pine); }
 #vzModal :is(input, select) { flex: 1; min-width: 0; width: 100%; height: 44px; padding: 0 10px; border: 1.5px solid var(--menu-line); border-radius: 10px; font-size: 16px; background: var(--menu-card); }
 #vzModal [aria-invalid] { border-color: var(--menu-red); }
@@ -74,6 +75,6 @@ html.dark :is(.vz-said button, .vz-kind, .vz-row > button) { color: #7CCBC6; }
   .vz-mid { gap: 8px; } .vz-bars { height: 48px; }
   .vz-heard { min-height: 56px; padding: 12px 14px; border-radius: 16px; font-size: 17px; } .vz-hint { font-size: 15px; }
   .vz-done { min-height: 48px; margin-top: 6px; } .vz-link { min-height: 44px; margin-top: 0; }
-  .vz-row { min-height: 44px; font-size: 16px; } .vz-row > .vz-lab { flex-basis: 68px; }
+  .vz-row { min-height: 44px; font-size: 16px; } .vz-row > .vz-lab { flex-basis: 68px; } .vz-big > .vz-lab { flex-basis: 40px; } .vz-big > b { font-size: 19px; }
 }
 @media (max-width: 349.98px) { .vz-top { width: 42px; height: 42px; margin-left: 3px; } }

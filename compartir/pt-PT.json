@@ -150,5 +150,16 @@
   "help.ch.family.quick#wg": "Números e contactos de emergência de todos, com botão para ligar.\nSaúde de cada pessoa: medicamentos, água, sono e glicemia.\nFichas de emergência: tipo sanguíneo, alergias, medicamentos e contactos.\nOs perfis estão nas Definições → Família.",
   "help.ch.family.detail": "Ficha de emergência::Tipo sanguíneo, alergias, medicamentos, convênio, médico e contactos de emergência, disponível também offline.\nLocalização::Partilhe a sua localização uma vez, por um tempo ou de forma contínua e veja todos no mapa. Lugares como “Casa” enviam um aviso quando alguém chega ou sai. A app gratuita “Traccar Client” envia em segundo plano.\nCaminho de casa e SOS::“Estou a ir para casa” mostra a sua localização ao vivo até chegar. O SOS avisa todos de imediato com posição, endereço e números de emergência.\nAnimais::Perfis com horários de refeição, passeios, vacinas e vermífugo com lembrete, peso, veterinário, uma ficha para o cuidador e um cartaz de “desaparecido”.\nEscola e creche::Horário, levar e buscar, trabalhos de casa, cartas aos pais com prazos e dias de fechamento.\nPágina infantil::Tarefas por período do dia, estrelas e recompensas, se quiser com mesada.",
   "help.tour.s5.text": "Reúna receitas, planeie a semana e mande os ingredientes para a lista de compras com um toque.",
-  "help.tour.s5.title": "Comida e compras"
+  "help.tour.s5.title": "Comida e compras",
+  "push.health.apptEve": "Consulta amanhã às {time}",
+  "push.health.apptEveDay": "Consulta amanhã",
+  "push.health.apptSoon": "Consulta hoje às {time}",
+  "say.kind.appointment": "Consulta",
+  "say.kind.med": "Medicamento",
+  "say.f.doctor": "Médico",
+  "say.f.place": "Local",
+  "say.f.med": "Nome",
+  "say.f.dose": "Dose",
+  "say.ex.appointment": "consulta de cardiologia dia 12 às 10 horas",
+  "say.ex.med": "tomar paracetamol às 8 da manhã"
 }

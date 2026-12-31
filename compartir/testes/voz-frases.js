@@ -17,7 +17,16 @@ const T = [   // sentence, page of the microphone ('' = top), what must come out
   ['pagar a renda até dia 8', '', { kind: 'task', title: 'Pagar a renda', date: '2027-01-08' }],
   ['Marca a aula de piano do Leo na quinta às 15 horas e lembra-me de pagar a água na sexta', '', { kind: 'event', title: 'Aula de piano do Leo', date: '2026-12-31', time: '15:00' }, { kind: 'reminder', text: 'Pagar a água', date: '2027-01-01', time: '09:00' }],
   ['Dentista na sexta às 15 horas', '', { kind: 'event', title: 'Dentista', date: '2027-01-01', time: '15:00' }],
-  ['marcar consulta no dentista dia 12 de janeiro às 3 e meia da tarde', '', { kind: 'event', title: 'Consulta no dentista', date: '2027-01-12', time: '15:30' }],
+  ['marcar consulta no dentista dia 12 de janeiro às 3 e meia da tarde', '', { kind: 'appointment', who: 'Dentista', place: '', date: '2027-01-12', time: '15:30' }],
+  // health: own appointments and medicines
+  ['consulta de cardiologia dia 12 às 10 horas', '', { kind: 'appointment', who: 'Cardiologia', date: '2027-01-12', time: '10:00' }], ['consulta de cardiologia dia 12 às 10 horas', 'health', { kind: 'appointment', who: 'Cardiologia' }],
+  ['tenho consulta com a doutora Ana Silva no Hospital de Braga na sexta às 9 horas', 'calendar', { kind: 'appointment', who: 'Doutora Ana Silva', place: 'Hospital de Braga', date: '2027-01-01', time: '09:00' }],
+  ['consulta do Rui na segunda às 9 horas', '', { kind: 'event', title: 'Consulta do Rui' }], ['consulta no veterinário amanhã às 9 horas', '', { kind: 'event' }],
+  ['tomar paracetamol às 8 da manhã', '', { kind: 'med', name: 'Paracetamol', dose: '', times: ['08:00'], days: '1234567' }], ['tomar paracetamol às 8 da manhã', 'health', { kind: 'med', name: 'Paracetamol' }],
+  ['tomar um comprimido de Metformina 500 mg às 8 da manhã e às 8 da noite', '', { kind: 'med', name: 'Metformina', dose: 'um comprimido, 500 mg', times: ['08:00', '20:00'] }],
+  ['paracetamol 500 mg às 8 horas às segundas e quartas', 'health', { kind: 'med', name: 'Paracetamol', dose: '500 mg', times: ['08:00'], days: '13' }], ['tomar meio comprimido de Xarelto ao meio-dia', 'tasks', { kind: 'med', name: 'Xarelto', dose: 'meio comprimido', times: ['12:00'] }],
+  ['tomar Brufen 600 mg de 8 em 8 horas', 'health', { kind: 'med', name: 'Brufen', dose: '600 mg', times: [] }], ['adicionar medicamento Aspirina às 9 horas', '', { kind: 'med', name: 'Aspirina', times: ['09:00'] }],
+  ['tomar banho às 8 horas', '', { kind: 'event' }], ['tomar café com a Maria amanhã às 9 horas', '', { kind: 'event' }], ['lembra-me de tomar o xarope às 8 horas', '', { kind: 'reminder' }], ['medicamentos para a tosse', 'lists', { kind: 'shopping' }], ['glicemia 110 em jejum', 'health', { kind: 'glucose', value: 110, note: 'Em jejum' }],
   ['novo evento jantar com os avós sábado às 8 da noite', '', { kind: 'event', title: 'Jantar com os avós', date: '2027-01-02', time: '20:00' }],
   ['adicionar reunião da escola ao calendário na próxima segunda-feira das 18 às 19h30', 'calendar', { kind: 'event', date: '2027-01-04', time: '18:00', end: '19:30' }],
   ['Reunião às 14h30 amanhã', '', { kind: 'event', title: 'Reunião', date: '2026-12-31', time: '14:30' }],
@@ -87,7 +96,7 @@ const T = [   // sentence, page of the microphone ('' = top), what must come out
 let bad = 0;
 T.forEach(([said, page, ...want]) => {
   let got; try { got = box.vzParse(said, { ...base, page }); } catch (e) { got = String(e.stack); }
-  const ok = Array.isArray(got) && got.length === want.length && want.every((w, i) => Object.keys(w).every(k => got[i][k] === w[k]));
+  const ok = Array.isArray(got) && got.length === want.length && want.every((w, i) => Object.keys(w).every(k => JSON.stringify(got[i][k]) === JSON.stringify(w[k])));
   if (!ok) { bad++; console.log('FALHOU  "' + said + '" [' + page + '] -> ' + JSON.stringify(got)); }
 });
 console.log(`${T.length} frases, ${bad} falhas`); process.exit(bad ? 1 : 0);

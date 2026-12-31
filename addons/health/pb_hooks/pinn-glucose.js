@@ -2,7 +2,7 @@
 // Add-on "health": blood glucose (Compartir 2.3). Not a *.pb.js -> only included via require() (health.pb.js).
 // Collections (API locked for everyone, only the routes in health.pb.js):
 //   glucose_readings  family, profile (the person themself), value (mg/dL, whole number), measured (UTC), note
-//   glucose_shares    family, owner (shares the readings), viewer (may read them)
+//   glucose_shares    family, owner (shares), viewer (may read) - since Compartir 2.5 for the whole health page, see sharedMembers
 // Only the person sees the readings – neither parents nor admins do – until they share them with a profile of the family. Shared means
 // read, never change. The values never appear in a push message, and both collections stay out of the family export (pinn-export.js).
 // Readings and shares go together with the profile or the family (cascadeDelete).
@@ -112,4 +112,11 @@ function share(familyId, userId, body) {
     $app.save(rec);
 }
 
-module.exports = { ensureSchema, clean, list, save, remove, share };
+// Members whose health this profile may read: a share counts for the whole health page (readings, appointments, medicines) since Compartir 2.5
+function sharedMembers(familyId, userId) {
+    if (!findCol(SHARES)) return [];
+    const owners = $app.findRecordsByFilter(SHARES, "family = {:f} && viewer = {:u}", "", 0, 0, { f: familyId, u: userId }).map(s => s.getString("owner"));
+    return others(familyId, userId).filter(r => owners.indexOf(r.id) >= 0 && r.getString("member")).map(r => r.getString("member"));
+}
+
+module.exports = { ensureSchema, clean, list, save, remove, share, sharedMembers };

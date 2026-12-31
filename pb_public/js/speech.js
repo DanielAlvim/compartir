@@ -10,11 +10,12 @@ const VZ_INFO_KEY = 'pinn.voiceInfo';
 const VZ_KINDS = {   // page the kind belongs to, name in the confirmation
   task: { view: 'tasks', label: 'say.kind.task' }, event: { view: 'calendar', label: 'say.kind.event' }, reminder: { view: 'board', label: 'say.kind.reminder' },
   shopping: { view: 'lists', label: 'say.kind.shopping' }, pantry: { view: 'pantry', label: 'say.kind.pantry' }, glucose: { view: 'family', label: 'say.kind.glucose' },
+  appointment: { view: 'family', label: 'say.kind.appointment' }, med: { view: 'family', label: 'say.kind.med' },
   maint: { view: 'home', label: 'say.kind.maint' }, recipe: { view: 'recipes', label: 'say.kind.recipe' }, expense: { view: 'finance', label: 'say.kind.expense' },
   vehicle: { view: 'vehicles', label: 'say.kind.vehicle' }, chat: { view: 'chat', label: 'say.kind.chat' },
   habit: { view: 'habits', label: 'say.kind.habit' }, win: { view: 'wins', label: 'say.kind.win' }, book: { view: 'library', label: 'say.kind.book' }, alarm: { view: 'alarm', label: 'say.kind.alarm' },
 };
-const VZ_EXAMPLES = { tasks: ['say.ex.task', 'say.ex.task2'], calendar: ['say.ex.event', 'say.ex.event2'], lists: ['say.ex.shopping', 'say.ex.shopping2'], board: ['say.ex.reminder'], pantry: ['say.ex.pantry'], health: ['say.ex.glucose'], habits: ['say.ex.habit', 'say.ex.habit2'],
+const VZ_EXAMPLES = { tasks: ['say.ex.task', 'say.ex.task2'], calendar: ['say.ex.event', 'say.ex.event2'], lists: ['say.ex.shopping', 'say.ex.shopping2'], board: ['say.ex.reminder'], pantry: ['say.ex.pantry'], health: ['say.ex.glucose', 'say.ex.appointment', 'say.ex.med'], habits: ['say.ex.habit', 'say.ex.habit2'],
   home: ['say.ex.maint'], recipes: ['say.ex.recipe'], finance: ['say.ex.expense'], vehicles: ['say.ex.vehicle', 'say.ex.vehicle2'], chat: ['say.ex.chat'], wins: ['say.ex.win'], library: ['say.ex.book'], alarm: ['say.ex.alarm'], '': ['say.ex.task2', 'say.ex.shopping', 'say.ex.event'] };
 let vz = null;   // { page, heard, items, rec, run }
 
@@ -24,7 +25,7 @@ function vzCars() { return typeof fzActiveVehicles === 'function' ? fzActiveVehi
 function vzCan(kind) {
   const v = VZ_KINDS[kind].view;
   if (!isViewAllowed(v) || (typeof mlsHidden === 'function' && mlsHidden(v))) return false;
-  return kind === 'glucose' ? typeof hgOpenForm === 'function' : kind === 'habit' ? typeof hbVoice === 'function' : kind === 'win' ? typeof winsVoice === 'function' : kind === 'book' ? typeof libVoice === 'function' : kind === 'alarm' ? typeof alarmVoice === 'function' : kind === 'vehicle' ? vzCars().length > 0 : kind === 'expense' ? !(fundsServer === true && !fundIsReal(activeFund())) : kind === 'maint' ? typeof hsCanEdit === 'function' && hsCanEdit() : true;
+  return kind === 'glucose' ? typeof hgOpenForm === 'function' : kind === 'appointment' || kind === 'med' ? typeof ghVoice === 'function' && !!famMyMemberId() : kind === 'habit' ? typeof hbVoice === 'function' : kind === 'win' ? typeof winsVoice === 'function' : kind === 'book' ? typeof libVoice === 'function' : kind === 'alarm' ? typeof alarmVoice === 'function' : kind === 'vehicle' ? vzCars().length > 0 : kind === 'expense' ? !(fundsServer === true && !fundIsReal(activeFund())) : kind === 'maint' ? typeof hsCanEdit === 'function' && hsCanEdit() : true;
 }
 
 /* ---------- Window ---------- */
@@ -122,6 +123,7 @@ function vzRead(text) {
   }
   const list = items.filter(i => i.kind !== 'open');
   if (!list.length) return vzWrite(vz.heard ? tk('say.notUnderstood', { text: vz.heard }) : tk('say.err.silence'), true);
+  list.forEach(i => { if (i.kind === 'appointment' && !vzCan(i.kind)) Object.assign(i, { kind: 'event', title: [tk('say.kind.appointment'), i.who].join(' ').trim() }); });   // without the page Health
   const off = list.find(i => !vzCan(i.kind));
   if (off) return vzWrite(tk(off.kind === 'vehicle' && isViewAllowed('vehicles') ? 'say.noVehicle' : off.kind === 'expense' && isViewAllowed('finance') ? 'say.noFund' : 'say.notHere', { what: tk(VZ_KINDS[off.kind].label) }), true);
   vz.items = list.map(i => ({ kind: i.kind, fields: vzFields(i) }));
@@ -139,6 +141,10 @@ function vzFields(i) {
     case 'shopping': { const lists = allShoppingLists(); return [f('text', 'say.f.items', 'text', i.text, { need: true })].concat(lists.length > 1 ? [f('list', 'say.f.list', 'choice', activeShoppingListId(), { opts: lists.map(l => [l.id, l.name || '']) })] : []); }
     case 'pantry': return [f('name', 'say.f.item', 'text', i.name, { need: true }), f('qty', 'say.f.qty', 'num', num(i.qty), { need: true }), f('unit', 'say.f.unit', 'text', i.unit)];
     case 'glucose': { const d = new Date(); return [f('value', 'say.f.value', 'num', i.value, { need: true, unit: 'mg/dL' }), f('date', 'say.f.when', 'when', i.date, { need: true, time: i.time || vzPad(d.getHours()) + ':' + vzPad(d.getMinutes()) }), f('note', 'say.f.note', 'text', i.note)]; }
+    case 'appointment': return [f('who', 'say.f.doctor', 'text', i.who, { need: true }), f('place', 'say.f.place', 'text', i.place), when({ need: true, allDay: true }), f('note', 'say.f.note', 'text', '')];
+    // name, dose and hours in large letters: this is what has to be checked
+    case 'med': return [f('name', 'say.f.med', 'text', i.name, { need: true, big: true }), f('dose', 'say.f.dose', 'text', i.dose, { big: true })].concat((i.times.length ? i.times : ['']).map((t, n) => f('t' + n, 'say.f.time', 'time', t, { need: true, big: true })),
+      [f('days', 'say.f.days', 'choice', i.days, { opts: [...new Set(['1234567', '12345', '67', i.days])].map(d => [d, vzDays(d)]) })]);
     case 'maint': return [name(i.title), f('months', 'say.f.every', 'num', i.months, { need: true, unit: tk('say.months') }), date(i.date)];
     case 'habit': return [name(i.title), f('days', 'say.f.days', 'choice', i.days, { opts: [...new Set(['1234567', '12345', '67', i.days])].map(d => [d, vzDays(d)]) })];
     case 'win': return [f('text', 'say.f.text', 'text', i.text, { need: true }), date(i.date)];
@@ -180,7 +186,7 @@ function vzInput(f, n, j) {
 }
 function vzConfirm(msg) {
   const many = vz.items.length > 1, only = many ? null : vz.items[0], opens = only && only.kind === 'recipe', sends = only && only.kind === 'chat';
-  const row = (f, n, j) => `<div class="vz-row"><${f.edit ? `label for="vzf${n}-${j}"` : 'span'} class="vz-lab">${escapeHtml(tk(f.l))}</${f.edit ? 'label' : 'span'}>${f.edit ? vzInput(f, n, j) : `<b>${escapeHtml(vzText4(f))}</b>${f.type === 'fixed' ? '' : `<button type="button" data-vz="edit" data-at="${n}-${j}" aria-label="${escapeHtml(tk('say.change') + ': ' + tk(f.l))}">${escapeHtml(tk('say.change'))}</button>`}`}</div>`;
+  const row = (f, n, j) => `<div class="vz-row${f.big ? ' vz-big' : ''}"><${f.edit ? `label for="vzf${n}-${j}"` : 'span'} class="vz-lab">${escapeHtml(tk(f.l))}</${f.edit ? 'label' : 'span'}>${f.edit ? vzInput(f, n, j) : `<b>${escapeHtml(vzText4(f))}</b>${f.type === 'fixed' ? '' : `<button type="button" data-vz="edit" data-at="${n}-${j}" aria-label="${escapeHtml(tk('say.change') + ': ' + tk(f.l))}">${escapeHtml(tk('say.change'))}</button>`}`}</div>`;
   vzShow(`<h2>${escapeHtml(many ? tk('say.confirm.many', { n: vz.items.length }) : tk('say.confirm.one'))}</h2><p${msg ? ' role="alert" class="vz-bad"' : ''}>${escapeHtml(msg || tk(opens ? 'say.confirm.recipe' : 'say.confirm.notYet'))}</p>
     <div class="vz-said"><span>“${escapeHtml(vz.heard)}”</span><button type="button" data-vz="listen"><span class="vz-ico" aria-hidden="true"></span>${escapeHtml(tk('say.again'))}</button></div>
     ${vz.items.map((it, n) => `<div class="vz-item"><div class="vz-kind">${escapeHtml(tk(VZ_KINDS[it.kind].label))}${many ? `<button type="button" data-vz="drop" data-at="${n}">${escapeHtml(tk('say.drop'))}</button>` : ''}</div>${it.fields.map((f, j) => row(f, n, j)).join('')}</div>`).join('')}
@@ -224,6 +230,8 @@ const VZ_SAVE = {
     setView('family'); famSetTab('health'); hgOpenForm(null); const form = hgForm;
     vzSet('hgValue', v.value); vzSet('hgDate', v.date); vzSet('hgTime', v.time); vzSet('hgNote', v.note); await hgSave(form); return hgForm === form ? 'hgValue' : '';
   },
+  async appointment(v) { await ghVoice('appointment', v); return ''; },
+  async med(v) { await ghVoice('med', Object.assign(v, { times: [...new Set(Object.keys(v).filter(k => /^t\d$/.test(k)).map(k => v[k]))].sort() })); return ''; },
   maint(v) {
     hsOpenMaintModal(null); const s = document.getElementById('hswMonths'), m = String(Math.max(1, Math.round(parseFloat(v.months)) || 12));
     if (![...s.options].some(o => o.value === m)) s.add(new Option(m + ' ' + tk('say.months'), m));

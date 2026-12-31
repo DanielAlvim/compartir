@@ -57,19 +57,20 @@ function hgGo(page, who) {
 /* ---------- Called by js/health.js ---------- */
 function ghGlucoseReset() { hgPage = ''; hgWho = ''; hgForm = null; hgMenu = ''; }
 function ghGlucoseTitle() { return hgPage ? tk('gh.glucose.title') : ''; }
-function ghGlucoseCardHtml() {
+// memberId '' = own card; another person: only what they share, read only
+function ghGlucoseCardHtml(memberId) {
   if (isCurrentUserGuest()) return '';
   hgEnsure();
-  const d = hgNow(), last = d && d.readings[0];
+  const d = hgNow(), p = memberId && d ? d.from.find(x => x.member === memberId) : null;
+  if (memberId && !p) return '';
+  const last = d && (p || d).readings[0];
   return `<div class="fam-card hg-card">
       <h3 class="hg-h">${tk('gh.glucose.title')}</h3>
       ${last ? `<p class="hg-sub">${escapeHtml(hgDay(hgAt(last)))}, ${escapeHtml(hgTime(hgAt(last)))}</p><p class="hg-big">${last.value} <small>mg/dL</small></p>`
         : `<p class="hg-sub hg-gap">${d ? tk('gh.glucose.none') : hgError ? escapeHtml(hgError) : tk('common.loading')}</p>`}
-      <button type="button" class="hg-btn" data-hgact="new">${tk('gh.glucose.enter')}</button>
-      ${last ? `<button type="button" class="hg-btn hg-alt" data-hgact="history">${tk('gh.glucose.viewHistory')}</button>` : ''}
-    </div>
-    ${hgPrivacyHtml()}
-    ${d ? d.from.map(p => `<button type="button" class="fam-card hg-line" data-hgact="history" data-id="${famAttr(p.id)}"><span class="hg-grow">${escapeHtml(tk('gh.glucose.of', { name: hgName(p) }))}</span><span class="hg-go" aria-hidden="true">›</span></button>`).join('') : ''}`;
+      ${p ? '' : `<button type="button" class="hg-btn" data-hgact="new">${tk('gh.glucose.enter')}</button>`}
+      ${last ? `<button type="button" class="hg-btn hg-alt" data-hgact="history" data-id="${p ? famAttr(p.id) : ''}">${tk('gh.glucose.viewHistory')}</button>` : ''}
+    </div>`;
 }
 function ghGlucosePageHtml() {
   if (!hgPage || isCurrentUserGuest()) return '';

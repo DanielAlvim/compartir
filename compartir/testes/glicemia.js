@@ -83,7 +83,7 @@ const id15 = () => Array.from({ length: 15 }, () => 'abcdefghijklmnopqrstuvwxyz0
       if (u === maria) {
         await p.eval(`document.querySelector('[data-hgshare="${ana.record.id}"]').click();0`); await pause(800); await photo(p, name + '-partilhar');
         ok((await get(ana)).json.from.length === 1 && !(await get(rui)).json.from.length, t('partilhar na app: só a pessoa escolhida vê'));
-        const q = await load(ana, { width: 390, height: 844 }); await q.eval("document.querySelector('.hg-line[data-hgact=history]').click();0");
+        const q = await load(ana, { width: 390, height: 844 }); await q.eval("[...document.querySelectorAll('.hp-who button')].find(e=>/Maria/.test(e.textContent)).click();0"); await q.eval("document.querySelector('[data-hgact=history]').click();0");
         ok(await q.eval("document.querySelectorAll('.hg-row').length>3 && !document.querySelector('[data-hgact=menu]') && document.querySelector('.hg-h').textContent.includes('Maria')"), t('quem recebe vê o histórico, sem editar nem eliminar')); await photo(q, name + '-recebida');
         ok(!q.errors.length, t('sem erros de programa (quem recebe)'), q.errors);
       } else ok(await p.eval("document.querySelector('.hg-card').innerText.includes('Mais ninguém')"), t('sem mais contas: explica'));

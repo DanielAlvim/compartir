@@ -30,18 +30,19 @@
    pass is already filled) – nothing that was entered is lost when it is switched off.
 
    Server: pb_hooks/health.pb.js + pinn-health.js, collection "health" (one record per member; until 2.0.0 "gesundheit").
-   Only the person themself sees their data, for children also the adults. GET /api/pinn/health returns
+   Only the person themself sees their data, for children also the adults; appointments and medicines also those they share their health
+   with (read only, glucose_shares, js/glucose.js). GET /api/pinn/health returns
    exactly these members; every save sends the "updated" of the last read – on a conflict (409) the change is
    applied again to the newer server state and sent once more.
 
    Data of a member (data):
      { blocks: { drink, meds, hands, values, vaccines, appointments }, pass,
        drink: { goal, log: { <YYYY-MM-DD>: [{ id, t, kind, ml }] } },
-       meds: { list: [{ id, name, kind: 'med'|'vit'|'other', dose, times: ['08:00'] }], taken: { <date>: ['<id>@<time>'] } },
+       meds: { list: [{ id, name, kind: 'med'|'vit'|'other', dose, times: ['08:00'], days?: '135' }], taken: { <date>: ['<id>@<time>'] } },
        hands: { log: { <date>: n } },
        values: [{ id, date, weight, sys, dia, pulse }],
        vaccines: [{ id, name, date, next }],
-       appointments: [{ id, date, time, who, note }],
+       appointments: [{ id, date, time, who, place, note }],
        sun: { log: { <date>: true }, remind },  sleep: { bed: 'HH:MM', log: { <date>: 1|2|3 }, remind },
        fruit: { goal, log: { <date>: n }, remind },  tick: { log: { <date>: true }, remind },
        checkup: { list: [{ id, kind, name, every (months), last: <date>, added: <date> }], u: true|false, uDone: ['U4', …], remind } }
@@ -74,13 +75,17 @@ function ghTkV(key, params) { const t = tk(key, params); return PINN_REGION.cust
 var GH_AMOUNTS = [150, 200, 250, 330, 500];
 var GH_EVERY = [30, 45, 60, 90, 120, 150, 180, 240]; // drink reminder: minutes between two messages
 var GH_GOALS = [1000, 1250, 1500, 1750, 2000, 2250, 2500, 2750, 3000, 3500];
+// Compartir 2.5: the page has three parts – blood glucose, appointments, medicines. The other blocks (drinking, hand washing, values …), the
+// supply of the medicines and their shortcuts stay hidden; what was entered there is kept. true shows them again.
+var GH_MORE = false;
+function ghBlockOn(d, id) { return GH_MORE ? !!d.blocks[id] : id === 'appointments' || id === 'meds'; }
 var GH_BLOCKS = [
+  { id: 'appointments', icon: '🩺', key: 'gh.block.appointments' },
   { id: 'drink', icon: '💧', key: 'gh.block.drink' },
   { id: 'meds', icon: '💊', key: 'gh.block.meds' },
   { id: 'hands', icon: '🧼', key: 'gh.block.hands' },
   { id: 'values', icon: '⚖️', key: 'gh.block.values' },
   { id: 'vaccines', icon: '💉', key: 'gh.block.vaccines' },
-  { id: 'appointments', icon: '🩺', key: 'gh.block.appointments' },
   { id: 'sun', icon: '🧴', key: 'gh.block.sun' },
   { id: 'sleep', icon: '😴', key: 'gh.block.sleep' },
   { id: 'fruit', icon: '🍎', key: 'gh.block.fruit' },
@@ -119,7 +124,7 @@ function ghNum(n) { try { return Number(n).toLocaleString(sysLocale()); } catch 
 function ghId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
 function ghAttr(v) { return escapeHtml(String(v == null ? '' : v)); }
 function ghCanSee(memberId) { return !!ghState.people[memberId]; }
-function ghCanEdit(memberId) { return ghCanSee(memberId) && !isCurrentUserGuest(); }
+function ghCanEdit(memberId) { return ghCanSee(memberId) && !ghState.people[memberId].shared && !isCurrentUserGuest(); }   // shared = read only
 function ghFmtDate(iso) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(String(iso || ''))) return '';
   try { return new Date(iso + 'T12:00:00').toLocaleDateString(sysLocale(), { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return iso; }
@@ -136,7 +141,7 @@ function ghNorm(raw, child) {
   d.meds = Object.assign({ list: [], taken: {} }, d.meds || {});
   if (!Array.isArray(d.meds.list)) d.meds.list = [];
   if (!d.meds.taken || typeof d.meds.taken !== 'object') d.meds.taken = {};
-  d.meds.remind = Object.assign({ on: false }, d.meds.remind || {});
+  d.meds.remind = Object.assign({ on: true }, d.meds.remind || {});
   d.hands = Object.assign({ log: {} }, d.hands || {});
   if (!d.hands.log || typeof d.hands.log !== 'object') d.hands.log = {};
   d.hands.remind = Object.assign({ on: false, times: ['10:00', '14:00', '18:00'] }, d.hands.remind || {});
@@ -180,10 +185,15 @@ function ghPassOn(memberId, d) {
   return famPassFilled(famPass(memberId));
 }
 function ghDrinkTotal(d, day) { return (d.drink.log[day || ghToday()] || []).reduce((s, x) => s + (Number(x.ml) || 0), 0); }
-function ghMedSlots(d) {
+// days: "135" = Monday, Wednesday, Friday; nothing = every day
+function ghMedOn(med, day) { return !med.days || med.days.includes(String(new Date((day || ghToday()) + 'T12:00:00').getDay() || 7)); }
+function ghDaysText(days) {   // 1 January 2024 was a Monday
+  return !days || days === '1234567' ? tk('gh.meds.everyDay') : [...days].map(n => new Date(2024, 0, Number(n)).toLocaleDateString(sysLocale(), { weekday: 'short' }).slice(0, 3)).join(', ');
+}
+function ghMedSlots(d, day) {
   const out = [];
   d.meds.list.forEach(med => {
-    if (med.prn === true) return; // as-needed medicines have no plan
+    if (med.prn === true || !ghMedOn(med, day)) return; // as-needed medicines have no plan
     const times = (Array.isArray(med.times) && med.times.length) ? med.times.slice().sort() : [''];
     times.forEach(t => out.push({ med, time: t, key: med.id + '@' + t }));
   });
@@ -200,7 +210,7 @@ async function ghLoad() {
     const body = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(ghServerError(body));
     const people = {};
-    (Array.isArray(body.people) ? body.people : []).forEach(p => { if (p && p.member) people[p.member] = { data: p.data || {}, updated: p.updated || '', child: !!p.child }; });
+    (Array.isArray(body.people) ? body.people : []).forEach(p => { if (p && p.member) people[p.member] = { data: p.data || {}, updated: p.updated || '', child: !!p.child, shared: !!p.shared }; });
     ghState.people = people;
     ghState.me = body.me || '';
     if (window.pinnStreak) window.pinnStreak.check();
@@ -212,6 +222,7 @@ async function ghLoad() {
     ghState.loading = false;
     ghState.at = Date.now();
   }
+  ghCalendarRefresh();
   try { ghSyncPantry(); } catch (e) { /* pantry link is optional */ }
   try { ghRunRxTasks(); } catch (e) { /* tasks are optional */ }
   if (currentView === 'family' && famTab === 'health' && !famDetailId) renderFamily();
@@ -267,6 +278,7 @@ function ghChange(memberId, mutate) {
 function ghRefresh() {
   try { if (currentView === 'overview') renderShortcutsTile(); } catch (e) { /* shortcuts not loaded */ }
   ghKzRedraw();
+  ghCalendarRefresh();
   if (currentView === 'family' && famTab === 'health' && !famDetailId) renderFamily();
   // keep the linked pantry entries up to date after every change of a supply
   setTimeout(() => { try { ghSyncPantry(); } catch (e) { /* pantry link is optional */ } }, 0);
@@ -291,83 +303,30 @@ function ghVesselSvg(drink, fill) {
    Since 1.162.0 a calm banner (js/banner.js → pnHealthBandHtml): soft gradient in the colour of the person, a
    heartbeat line, a heart / drop / pill as thin line icons and a quiet water line at the bottom that stands higher the
    more of the daily drinking goal is reached. (1.150.5 – 1.161.x: animated scene with sun, floating things, beating heart.) */
-function ghSceneHtml(level, color) {
-  return pnHealthBandHtml(level, color);
+/* ---------- The page: whose health (one button per person), then that person ---------- */
+// The person shown: the one chosen, otherwise oneself
+function ghShown() {
+  const people = members.filter(m => !famIsPet(m)), by = (id) => people.find(m => m.id === id);
+  return by(ghPersonId) || by(famMyMemberId()) || people[0] || null;
 }
-// Share of the daily drinking goal of one person (0..1), 0 without the drink block
-function ghDrinkLevel(memberId) {
-  if (!ghCanSee(memberId)) return 0;
-  const d = ghData(memberId);
-  if (!d.blocks.drink) return 0;
-  const goal = Number(d.drink.goal) || 2000;
-  return Math.min(1, ghDrinkTotal(d, ghToday()) / goal);
-}
-// Banner on top of the tab "Health": the water shows the average of the family
-function ghListHeroHtml(people) {
-  const today = ghToday();
-  const seen = people.filter(m => ghCanSee(m.id));
-  const drinkers = seen.filter(m => ghData(m.id).blocks.drink);
-  const avg = drinkers.length ? drinkers.reduce((n, m) => n + ghDrinkLevel(m.id), 0) / drinkers.length : 0.35;
-  const reached = drinkers.filter(m => ghDrinkLevel(m.id) >= 1).length;
-  let medsAll = 0, medsDone = 0;
-  seen.forEach(m => {
-    const d = ghData(m.id);
-    if (!d.blocks.meds || !d.meds.list.length) return;
-    const slots = ghMedSlots(d).length;
-    medsAll += slots;
-    medsDone += Math.min((d.meds.taken[today] || []).length, slots);
-  });
-  const chips = [];
-  if (drinkers.length) chips.push(`<span class="vt-chip${reached >= drinkers.length ? '' : ' muted'}">💧 ${reached}/${drinkers.length}</span>`);
-  if (medsAll) chips.push(`<span class="vt-chip${medsDone >= medsAll ? '' : ' muted'}">💊 ${medsDone}/${medsAll}</span>`);
-  return `<div class="fz-hero gh-listhero" style="--fz:var(--c-pine)">
-    ${bwBand('gesundheit', ghSceneHtml(avg), { classic: () => pnClassicHealthHtml(avg) })}
-    <div class="pt-listhero-body"><h3 class="font-head text-xl leading-tight">${tk('gh.title')}</h3>${chips.length ? `<div class="flex items-center gap-1.5 flex-wrap">${chips.join('')}</div>` : ''}</div>
-  </div>`;
-}
-
-/* ---------- Tab "Health" (list of persons) ---------- */
 function ghPaneHtml() {
   ghEnsureLoaded();
   const n = regionEmergencyCall();
   const calls = [`<a class="fz-act-btn fam-sos" href="tel:${escapeHtml(n.rescue)}"><span class="fz-ti">🚑</span>${tk('family.call2', { number: escapeHtml(n.rescue) })}</a>`];
   if (n.police && n.police !== n.rescue) calls.push(`<a class="fz-act-btn" href="tel:${escapeHtml(n.police)}"><span class="fz-ti">🚓</span>${tk('family.call3', { number: escapeHtml(n.police) })}</a>`);
-  const today = ghToday();
-  const rows = members.filter(m => !famIsPet(m)).map(m => {
-    let sub;
-    if (ghCanSee(m.id)) {
-      const d = ghData(m.id);
-      const parts = [];
-      if (d.blocks.drink) parts.push('💧 ' + ghTkV('gh.drink.ofGoal', { ml: ghMlN(ghDrinkTotal(d, today)), goal: ghMlN(d.drink.goal) }));
-      if (d.blocks.meds && d.meds.list.length) {
-        const slots = ghMedSlots(d);
-        const taken = (d.meds.taken[today] || []).length;
-        parts.push('💊 ' + Math.min(taken, slots.length) + '/' + slots.length);
-      }
-      if (ghPassOn(m.id, d)) parts.push('🆘');
-      sub = parts.join(' · ') || tk('gh.openHealth');
-    } else {
-      sub = famPassFilled(famPass(m.id)) ? tk('family.emergencyCard2') : tk('family.noEmergencyCardYet');
-    }
-    return `<button type="button" class="fam-pass-row" data-ghopen="${famAttr(m.id)}" style="--fam:${famAttr(famColor(m))}">
-      <span class="fam-ava sm">${famAvatarInner(m)}</span>
-      <span class="min-w-0 flex-1 text-left">
-        <span class="block text-sm font-medium truncate">${escapeHtml(memberLabel(m))}</span>
-        <span class="block text-[11px] text-ink/55 truncate">${escapeHtml(sub)}</span>
-      </span>
-      <span class="text-ink/30 text-lg leading-none">›</span>
-    </button>`;
-  }).join('');
+  const people = members.filter(m => !famIsPet(m)), shown = ghShown();
+  const who = people.length > 1 ? `<div class="hp-who" role="group" aria-label="${ghAttr(tk('gh.who'))}">${people.map(m =>
+    `<button type="button" data-ghopen="${famAttr(m.id)}" aria-pressed="${m === shown}" style="--who:${famAttr(famColor(m))}">${escapeHtml(memberShortName(m))}</button>`).join('')}</div>` : '';
   return `
-    ${ghGlucoseCardHtml()}
-    ${ghListHeroHtml(members.filter(m => !famIsPet(m)))}
+    ${ghReturn ? `<button type="button" class="hg-back" data-ghact="back">‹ ${escapeHtml(ghReturn.label || tk('gh.title'))}</button>` : ''}
+    ${who}
+    ${famMyMemberId() ? '' : ghGlucoseCardHtml()}
+    ${shown ? ghPersonHtml(shown) : ''}
     <div class="fam-card">
       <div class="fz-h">${tk('family.emergency2')}</div>
       <div class="flex gap-2">${calls.join('')}</div>
     </div>
     ${famContactsCardHtml()}
-    ${rows ? `<div class="fam-card"><div class="fz-h">${tk('gh.title')}</div><div class="flex flex-col">${rows}</div></div>` : ''}
-    ${ghState.error && ghState.loaded ? `<p class="text-xs text-red-600 text-center">${escapeHtml(ghState.error)}</p>` : ''}
     ${paCall('pets.emergencyHtml') || ''}
     <p class="text-[11px] text-ink/40 text-center">${tk('gh.privacyNote')}</p>`;
 }
@@ -398,7 +357,7 @@ async function ghOpenMeds(memberId, back) {
   }
   if (ghPersonId !== memberId) return true;
   const d = ghData(memberId);
-  if (d && d.blocks && !d.blocks.meds && ghCanEdit(memberId)) ghChange(memberId, (x) => { x.blocks.meds = true; });
+  if (d && !ghBlockOn(d, 'meds') && ghCanEdit(memberId)) ghChange(memberId, (x) => { x.blocks.meds = true; });
   else renderFamily();
   const card = document.querySelector('[data-ghact="med-new"]');
   const box = card ? card.closest('.hp-card') : null;
@@ -406,28 +365,18 @@ async function ghOpenMeds(memberId, back) {
   return true;
 }
 function ghPersonHtml(m) {
-  ghEnsureLoaded();
-  const see = ghCanSee(m.id);
-  const edit = ghCanEdit(m.id);
-  const d = ghData(m.id);
-  const own = ghState.me && ghState.me === m.id;
-  const note = !see ? (ghState.loaded ? tk('gh.onlyPass') : tk('common.loading'))
-    : (own ? tk('gh.visibleOwn') : tk('gh.visibleAdults'));
-  const blocks = see ? GH_BLOCKS.filter(b => d.blocks[b.id]).map(b => ghBlockHtml(b.id, m, d, edit)).join('') : '';
+  if (isCurrentUserGuest()) return ghPassBlockHtml(m, null, false, false);
+  const own = m.id === famMyMemberId(), see = ghCanSee(m.id), edit = ghCanEdit(m.id), d = ghData(m.id);
+  const glucose = ghGlucoseCardHtml(own ? '' : m.id);
+  const state = see ? '' : ghState.error || (ghState.loaded ? (own ? '' : tk('gh.notShared', { name: memberShortName(m) })) : tk('common.loading'));
   return `
-    <button type="button" class="self-start text-sm text-ink/55 hover:text-pine -mb-1" data-ghact="back">‹ ${ghReturn && ghReturn.label ? escapeHtml(ghReturn.label) : tk('gh.title')}</button>
-    <div class="fz-hero" style="--fz:${famAttr(famColor(m))}">
-      ${bwBand(bwKey('gesundheit', m.id), ghSceneHtml(ghDrinkLevel(m.id), famColor(m)), { classic: () => pnClassicHealthHtml(ghDrinkLevel(m.id), famColor(m)) })}
-      <div class="fam-hero-ava"><span class="fam-ava big" style="--fam:${famAttr(famColor(m))}">${famAvatarInner(m)}</span></div>
-      <div class="fam-hero-body">
-        <div class="font-head text-xl">${escapeHtml(memberLabel(m))}</div>
-        <div class="text-xs text-ink/50 mt-0.5">${escapeHtml(note)}</div>
-      </div>
-    </div>
-    ${ghState.error && see ? `<p class="text-xs text-red-600">${escapeHtml(ghState.error)}</p>` : ''}
-    ${blocks}
-    ${ghPassBlockHtml(m, d, see, edit)}
-    ${see && edit ? ghBlockChooserHtml(d) : ''}`;
+    ${glucose}
+    ${state ? `<div class="fam-card hg-card" id="ghNotShared"><p class="hg-sub">${escapeHtml(state)}</p></div>` : ''}
+    ${see && ghState.error ? `<p class="hg-err" role="alert">${escapeHtml(ghState.error)}</p>` : ''}
+    ${see ? GH_BLOCKS.filter(b => ghBlockOn(d, b.id)).map(b => ghBlockHtml(b.id, m, d, edit)).join('') : ''}
+    ${own ? hgPrivacyHtml() : ''}
+    ${ghPassBlockHtml(m, d, see && edit, edit)}
+    ${GH_MORE && see && edit ? ghBlockChooserHtml(d) : ''}`;
 }
 function ghCard(icon, title, body, extra) {
   return `<div class="fam-card hp-card"><div class="hp-head"><div class="fz-h" style="margin-bottom:0">${icon} ${title}</div>${extra || ''}</div>${body}</div>`;
@@ -755,16 +704,14 @@ function ghMedsHtml(m, d, edit) {
   const taken = d.meds.taken[today] || [];
   const slots = ghMedSlots(d);
   const mem = `data-member="${famAttr(m.id)}"`;
+  const pen = (med) => (edit ? `<button type="button" class="hp-pen" data-ghact="med-edit" ${mem} data-id="${famAttr(med.id)}">${tk('common.edit')}</button>` : '');
+  const name = (med, more) => `<span class="hg-grow"><b>${escapeHtml(med.name)}</b><span class="hg-sub">${escapeHtml([med.dose, more].filter(Boolean).join(' · '))}</span></span>`;
   const rows = slots.map(s => {
     const on = taken.includes(s.key);
-    return `<div class="hp-row">
-      <label class="hp-tick"><input type="checkbox" data-ghchange="med-taken" ${mem} data-key="${famAttr(s.key)}"${on ? ' checked' : ''}${edit ? '' : ' disabled'} />
-        <span class="hp-time">${escapeHtml(s.time || tk('gh.meds.anyTime'))}</span>
-        <span class="min-w-0 flex-1 ${on ? 'line-through text-ink/40' : ''}">${ghMedIcon(s.med)} ${escapeHtml(s.med.name)}${s.med.dose ? `<span class="text-ink/50"> · ${escapeHtml(s.med.dose)}</span>` : ''}</span>
-      </label>
-      ${edit ? `<button type="button" class="hp-edit" data-ghact="med-edit" ${mem} data-id="${famAttr(s.med.id)}" aria-label="${ghAttr(tk('common.edit'))}">✏️</button>` : ''}
-    </div>`;
-  }).join('');
+    return `<div class="hp-row hp-med"><span class="hp-at">${escapeHtml(s.time || tk('gh.meds.anyTime'))}</span>${name(s.med, s.med.days ? ghDaysText(s.med.days) : '')}
+      <button type="button" class="hp-take" data-ghact="med-taken" ${mem} data-key="${famAttr(s.key)}" aria-pressed="${on}" aria-label="${ghAttr(tk('gh.meds.taken') + ': ' + s.med.name + ' ' + s.time)}"${edit ? '' : ' disabled'}>${on ? '✓ ' : ''}${tk('gh.meds.taken')}</button>${pen(s.med)}</div>`;
+  }).join('') + d.meds.list.filter(x => !x.prn && !ghMedOn(x)).map(x =>
+    `<div class="hp-row hp-med"><span class="hp-at">${escapeHtml(tk('gh.meds.notToday'))}</span>${name(x, [ghDaysText(x.days), (x.times || []).join(', ')].filter(Boolean).join(' · '))}${pen(x)}</div>`).join('');
   // As-needed medicines (house pharmacy): no fixed plan, only listed with their supply
   const prn = d.meds.list.filter(x => x.prn === true);
   const prnRows = prn.map(med => {
@@ -790,14 +737,17 @@ function ghMedsHtml(m, d, edit) {
   let body = rows ? `<div class="hp-list">${rows}</div>` : (prnRows || stockRows ? '' : `<p class="text-sm text-ink/50">${tk('gh.meds.empty')}</p>`);
   if (prnRows) body += `<div class="text-[11px] uppercase tracking-wide text-ink/40 mt-3">${tk('gh.meds.prnList')}</div><div class="hp-list">${prnRows}</div>`;
   if (stockRows) body += `<div class="text-[11px] uppercase tracking-wide text-ink/40 mt-3">${tk('gh.stock.title')}</div><div class="hp-list">${stockRows}</div>`;
-  const rem = ghRemindHtml('meds', m, d.meds.remind, edit);
-  const add = edit ? `<button type="button" class="fz-mini-btn" data-ghact="med-new" ${mem}>+ ${tk('gh.add')}</button>` : '';
-  return ghCard('💊', tk('gh.block.meds'), body + rem, add);
+  // what the emergency card says already is shown, not copied
+  const card = (Array.isArray((famPass(m.id) || {}).meds) ? famPass(m.id).meds : []).filter(x => x && x.name).map(x => [x.name, x.dose].filter(Boolean).join(' ')).join(', ');
+  if (card) body += `<p class="hg-sub hg-gap">${escapeHtml(tk('gh.meds.onCard', { list: card }))}</p>`;
+  const rem = d.meds.list.length ? ghRemindHtml('meds', m, d.meds.remind, edit) : '';
+  const add = edit ? `<button type="button" class="hg-btn hg-alt" data-ghact="med-new" ${mem}>${tk('gh.meds.new')}</button>` : '';
+  return `<div class="fam-card hg-card hp-card"><h3 class="hg-h">${tk('gh.block.meds')}</h3>${body}${add}${rem}</div>`;
 }
 function ghMedForm(memberId, medId) {
   const d = ghData(memberId);
   const med = d.meds.list.find(x => x.id === medId) || { name: '', kind: 'med', dose: '', times: ['08:00'] };
-  const times = (med.times || []).concat(['', '', '']).slice(0, 4);
+  const times = (med.times || []).concat(['', '', '', '']).slice(0, Math.max(4, (med.times || []).length)), days = med.days || '1234567';
   const on = ghStockOn(med);
   const info = on ? ghStockInfo(med) : null;
   const s = on ? med.stock : { qty: 0, unit: 'Tablette', per: 1, pack: 0, rx: false, lead: 0, min: 0, exp: '', pantry: false, warn: true };
@@ -805,20 +755,21 @@ function ghMedForm(memberId, medId) {
   const unitOpts = GH_STOCK_UNITS.concat(s.unit && !GH_STOCK_UNITS.includes(s.unit) ? [s.unit] : []);
   famOpenModal(`
     <h3 class="font-head text-lg mb-3">${tk(medId ? 'gh.meds.edit' : 'gh.meds.new')}</h3>
-    <div class="mb-3 flex flex-wrap gap-2">
+    <div class="mb-3 flex flex-wrap gap-2${GH_MORE ? '' : ' hidden'}">
       ${skAiOn() ? `<button type="button" id="hpMedScan" class="fz-mini-btn">📷 ${tk('gh.stock.scan')}</button><input id="hpMedFile" type="file" accept="image/*" capture="environment" class="hidden" />` : ''}
       <button type="button" id="hpMedCode" class="fz-mini-btn">▦ ${tk('gh.stock.barcode')}</button><input id="hpMedCodeFile" type="file" accept="image/*" capture="environment" class="hidden" />
       <input id="hpStockPzn" type="hidden" value="${ghAttr(on && s.pzn ? s.pzn : '')}" />
       <p id="hpMedScanInfo" class="hidden text-xs w-full"></p>
     </div>
     <label class="hp-lbl">${tk('gh.meds.name')}<input id="hpMedName" type="text" maxlength="80" value="${ghAttr(med.name)}" class="hp-in" /></label>
-    <label class="hp-lbl">${tk('gh.meds.kind')}<select id="hpMedKind" class="hp-in">
+    <label class="hp-lbl${GH_MORE ? '' : ' hidden'}">${tk('gh.meds.kind')}<select id="hpMedKind" class="hp-in">
       ${[['med', 'gh.meds.kindMed'], ['vit', 'gh.meds.kindVit'], ['other', 'gh.meds.kindOther']].map(k => `<option value="${k[0]}"${med.kind === k[0] ? ' selected' : ''}>${tk(k[1])}</option>`).join('')}
     </select></label>
     <label class="hp-lbl">${tk('gh.meds.dose')}<input id="hpMedDose" type="text" maxlength="60" value="${ghAttr(med.dose)}" class="hp-in" /></label>
-    <label class="fz-check mb-2"><input id="hpMedPrn" type="checkbox"${med.prn ? ' checked' : ''} /><span>${tk('gh.meds.prn')}</span></label>
-    <div class="hp-lbl" id="hpMedTimesWrap"${med.prn ? ' style="display:none"' : ''}>${tk('gh.meds.times')}<div class="grid grid-cols-4 gap-2">${times.map((t, i) => `<input type="time" class="hp-in hp-med-time" data-i="${i}" value="${ghAttr(t)}" />`).join('')}</div></div>
-    <details class="hp-stock mt-2"${on ? ' open' : ''}>
+    <label class="fz-check mb-2${GH_MORE ? '' : ' hidden'}"><input id="hpMedPrn" type="checkbox"${med.prn ? ' checked' : ''} /><span>${tk('gh.meds.prn')}</span></label>
+    <div class="hp-lbl" id="hpMedTimesWrap"${med.prn ? ' style="display:none"' : ''}>${tk('gh.meds.times')}<div class="grid grid-cols-2 gap-2">${times.map((t, i) => `<input type="time" class="hp-in hp-med-time" data-i="${i}" value="${ghAttr(t)}" aria-label="${ghAttr(tk('gh.time') + ' ' + (i + 1))}" />`).join('')}</div>
+      <div class="mt-2" id="hpMedDaysL">${tk('gh.meds.days')}</div><div class="hp-days" role="group" aria-labelledby="hpMedDaysL">${[1, 2, 3, 4, 5, 6, 7].map(n => `<label><input type="checkbox" class="hp-med-day" value="${n}"${days.includes(n) ? ' checked' : ''} /><span>${escapeHtml(ghDaysText(String(n)))}</span></label>`).join('')}</div></div>
+    <details class="hp-stock mt-2${GH_MORE ? '' : ' hidden'}"${on ? ' open' : ''}>
       <summary class="text-sm font-medium cursor-pointer">📦 ${tk('gh.stock.title')}</summary>
       <label class="fz-check mt-2"><input id="hpStockOn" type="checkbox"${on ? ' checked' : ''} /><span>${tk('gh.stock.track')}</span></label>
       <div class="grid grid-cols-2 gap-2 mt-2">
@@ -906,6 +857,10 @@ function ghFormNum(id) {
   const v = el ? parseFloat(String(el.value || '').replace(',', '.')) : NaN;
   return isFinite(v) && v >= 0 ? ghRound(v) : 0;
 }
+function ghPutMed(memberId, med) {
+  if (med.days === '1234567') delete med.days;
+  ghChange(memberId, (d) => { if (!d.meds.list.some(x => x.id === med.id)) d.meds.list.push(med); });
+}
 function ghSaveMed() {
   const name = document.getElementById('hpMedName').value.trim().slice(0, 80);
   if (!name) { document.getElementById('hpMedName').focus(); return; }
@@ -914,6 +869,7 @@ function ghSaveMed() {
   const prn = document.getElementById('hpMedPrn').checked;
   const times = prn ? [] : Array.from(document.querySelectorAll('.hp-med-time')).map(i => i.value).filter(v => /^\d{2}:\d{2}$/.test(v));
   const uniq = Array.from(new Set(times)).sort();
+  const picked = Array.from(document.querySelectorAll('.hp-med-day:checked')).map(i => i.value).join('');
   const stockOn = document.getElementById('hpStockOn').checked;
   const pzn = String((document.getElementById('hpStockPzn') || {}).value || '').replace(/\D/g, '').slice(0, 14);
   let stock = null;
@@ -927,12 +883,12 @@ function ghSaveMed() {
     };
     if (pzn) stock.pzn = pzn;
   }
-  const st = ghModal;
+  const st = ghModal, id = st.id || ghId();
   famCloseModal();
   ghChange(st.memberId, (d) => {
-    const id = st.id || ghId();
     const old = d.meds.list.find(x => x.id === id);
     const med = { id, name, kind: ['med', 'vit', 'other'].includes(kind) ? kind : 'med', dose, times: uniq };
+    if (picked && picked !== '1234567') med.days = picked;
     if (prn) med.prn = true;
     if (stock) {
       if (old && old.stock) { if (old.stock.pantryId) stock.pantryId = old.stock.pantryId; if (old.stock.synced !== undefined) stock.synced = old.stock.synced; if (old.stock.taskAt && stock.qty <= ghStockInfo(old).left + 0.004) stock.taskAt = old.stock.taskAt; }
@@ -1324,40 +1280,71 @@ function ghSaveVaccine() {
 
 /* ---------- Block: doctor's appointments ---------- */
 function ghAppointmentsHtml(m, d, edit) {
-  const today = ghToday();
-  const upcoming = d.appointments.filter(a => (a.date || '') >= today).sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')));
-  const past = d.appointments.length - upcoming.length;
-  const rows = upcoming.map(a => `<div class="hp-row">
-      <span class="hp-time">${escapeHtml(ghFmtDate(a.date))}${a.time ? '<br>' + escapeHtml(a.time) : ''}</span>
-      <span class="flex-1 text-sm"><b>${escapeHtml(a.who)}</b>${a.note ? `<span class="block text-[11px] text-ink/50">${escapeHtml(a.note)}</span>` : ''}</span>
-      ${edit ? `<button type="button" class="hp-x" data-ghact="appt-del" data-member="${famAttr(m.id)}" data-id="${famAttr(a.id)}" aria-label="${ghAttr(tk('common.delete'))}">×</button>` : ''}
-    </div>`).join('');
-  const body = (rows ? `<div class="hp-list">${rows}</div>` : `<p class="text-sm text-ink/50">${tk('gh.appointments.empty')}</p>`)
-    + (past ? `<p class="text-[11px] text-ink/40 mt-1">${tk('gh.appointments.past', { n: past })}</p>` : '');
-  const add = edit ? `<button type="button" class="fz-mini-btn" data-ghact="appt-new" data-member="${famAttr(m.id)}">+ ${tk('gh.add')}</button>` : '';
-  return ghCard('🩺', tk('gh.block.appointments'), body, add);
+  const today = ghToday(), at = (a) => a.date + (a.time || ''), all = d.appointments.slice().sort((a, b) => at(a).localeCompare(at(b)));
+  const row = (a) => `<div class="hp-row hp-med"><span class="hg-grow"><b>${escapeHtml(a.who)}</b><span class="hg-sub">${escapeHtml(ghFmtDate(a.date) + (a.time ? ', ' + a.time : ''))}</span>${
+    [a.place, a.note].filter(Boolean).map(t => `<span class="hg-sub">${escapeHtml(t)}</span>`).join('')}</span>${
+    edit ? `<button type="button" class="hp-pen" data-ghact="appt-edit" data-member="${famAttr(m.id)}" data-id="${famAttr(a.id)}">${tk('common.edit')}</button>` : ''}</div>`;
+  const next = all.filter(a => a.date >= today), past = all.filter(a => a.date < today).reverse();
+  return `<div class="fam-card hg-card hp-card"><h3 class="hg-h">${tk('gh.block.appointments')}</h3>
+    ${next.length ? `<div class="hp-list">${next.map(row).join('')}</div>` : `<p class="hg-sub hg-gap">${tk('gh.appointments.empty')}</p>`}
+    ${edit ? `<button type="button" class="hg-btn hg-alt" data-ghact="appt-new" data-member="${famAttr(m.id)}">${tk('gh.appointments.new')}</button>` : ''}
+    ${past.length ? `<details class="hp-past"><summary>${tk('gh.appointments.past', { n: past.length })}</summary><div class="hp-list">${past.map(row).join('')}</div></details>` : ''}</div>`;
 }
-function ghAppointmentForm(memberId) {
-  ghModal = { type: 'appt', memberId, id: '' };
+function ghAppointmentForm(memberId, id) {
+  const a = ghData(memberId).appointments.find(x => x.id === id) || { who: '', place: '', date: ghToday(), time: '', note: '' }, doctor = (famPass(memberId) || {}).doctor;
+  ghModal = { type: 'appt', memberId, id: id || '' };
   famOpenModal(`
-    <h3 class="font-head text-lg mb-3">${tk('gh.appointments.new')}</h3>
-    <label class="hp-lbl">${tk('gh.appointments.who')}<input id="hpApWho" type="text" maxlength="80" class="hp-in" /></label>
-    <div class="grid grid-cols-2 gap-2">
-      <label class="hp-lbl">${tk('gh.date')}<input id="hpApDate" type="date" value="${ghToday()}" class="hp-in" /></label>
-      <label class="hp-lbl">${tk('gh.time')}<input id="hpApTime" type="time" class="hp-in" /></label>
+    <h3 class="font-head text-lg mb-3">${tk(id ? 'gh.appointments.edit' : 'gh.appointments.new')}</h3>
+    <label class="hp-lbl">${tk('gh.appointments.who')}<input id="hpApWho" type="text" maxlength="80" value="${ghAttr(a.who)}" class="hp-in"${doctor ? ' list="hpApDoctors"' : ''} /></label>
+    ${doctor ? `<datalist id="hpApDoctors"><option value="${ghAttr(doctor)}"></option></datalist>` : ''}
+    <label class="hp-lbl">${tk('gh.appointments.place')}<input id="hpApPlace" type="text" maxlength="120" value="${ghAttr(a.place)}" class="hp-in" /></label>
+    <div class="hg-two">
+      <label class="hp-lbl hp-half">${tk('gh.date')}<input id="hpApDate" type="date" value="${ghAttr(a.date)}" class="hp-in" /></label>
+      <label class="hp-lbl hp-half">${tk('gh.time')}<input id="hpApTime" type="time" value="${ghAttr(a.time)}" class="hp-in" /></label>
     </div>
-    <label class="hp-lbl">${tk('gh.note')}<input id="hpApNote" type="text" maxlength="200" class="hp-in" /></label>
-    ${ghModalButtons(false)}`);
+    <label class="hp-lbl">${tk('gh.appointments.notes')}<input id="hpApNote" type="text" maxlength="200" value="${ghAttr(a.note)}" class="hp-in" /></label>
+    <p class="hg-sub">${tk('gh.appointments.hint')}</p>
+    ${ghModalButtons(!!id)}`);
+}
+function ghPutAppointment(memberId, a) {
+  ghChange(memberId, (d) => { d.appointments = d.appointments.filter(x => x.id !== a.id).concat(a).slice(-200); });
 }
 function ghSaveAppointment() {
-  const who = document.getElementById('hpApWho').value.trim().slice(0, 80);
-  const date = document.getElementById('hpApDate').value;
+  const val = (id) => document.getElementById(id).value.trim(), who = val('hpApWho'), date = val('hpApDate');
   if (!who) { document.getElementById('hpApWho').focus(); return; }
   if (!date) { document.getElementById('hpApDate').focus(); return; }
-  const a = { id: ghId(), who, date, time: document.getElementById('hpApTime').value || '', note: document.getElementById('hpApNote').value.trim().slice(0, 200) };
-  const st = ghModal;
+  const st = ghModal, a = { id: st.id || ghId(), who, place: val('hpApPlace'), date, time: val('hpApTime'), note: val('hpApNote') };
   famCloseModal();
-  ghChange(st.memberId, (d) => { d.appointments.push(a); d.appointments = d.appointments.slice(-200); });
+  ghPutAppointment(st.memberId, a);
+}
+
+/* ---------- Calendar: the appointments of everybody whose health the profile may see (read only, changed on this page) ---------- */
+function ghCalendarEvents() {
+  if (isCurrentUserGuest() || (typeof mlsHidden === 'function' && mlsHidden(['family', 'family:health']))) return [];
+  ghEnsureLoaded();
+  return Object.keys(ghState.people).flatMap(id => {
+    const m = memberById(id);
+    return !m ? [] : ghData(id).appointments.map(a => ({
+      id: 'gh-' + a.id, date: a.date, time: a.time || '', endTime: null, title: tk('gh.appointments.event', { who: a.who }), memberId: null, location: a.place || '',
+      description: (a.note ? a.note + '\n\n' : '') + buildAssignLine([memberLabelRaw(m)]), fullDayFiller: false, pinnHref: '', pinnCalName: '', isRecurring: false,
+      pinnHoliday: 'addon', pinnColor: famColor(m), pinnBadge: tk('gh.title'),
+    }));
+  });
+}
+function ghCalendarRefresh() {
+  try { rebuildEvents(); if (currentView === 'calendar') renderCalendar(); } catch (e) { /* app not ready */ }
+}
+
+/* ---------- Adding by voice (js/speech.js, after the person has confirmed): own appointments and medicines ---------- */
+async function ghVoice(kind, v) {
+  const id = await ghMineReady();
+  if (!id) throw new Error(ghState.error || tk('common.actionFailed'));
+  const before = ghState.people[id].data;
+  ghOpenPerson(id);
+  if (kind === 'med') ghPutMed(id, { id: ghId(), name: v.name.slice(0, 80), kind: 'med', dose: v.dose.slice(0, 60), times: v.times, days: v.days });
+  else ghPutAppointment(id, { id: ghId(), who: v.who.slice(0, 80), place: v.place.slice(0, 120), date: v.date, time: v.time, note: v.note.slice(0, 200) });
+  await ghSaveChain[id];
+  if (ghState.error) { ghState.people[id].data = before; throw new Error(ghState.error); }   // still in the window, can be sent again
 }
 
 /* ---------- Reminder settings of the blocks since 1.153.1 ---------- */
@@ -1665,6 +1652,11 @@ async function ghOpenFromLink(kind, memberId) {
         break;
       }
       case 'med-new': ghMedForm(mid, ''); break;
+      case 'med-taken': {
+        const day = ghToday(), key = act.dataset.key, on = act.getAttribute('aria-pressed') !== 'true';
+        ghChange(mid, (d) => { d.meds.taken[day] = (d.meds.taken[day] || []).filter(k => k !== key).concat(on ? key : []); });
+        break;
+      }
       case 'med-edit': ghMedForm(mid, id); break;
       case 'med-restock': ghRestock(mid, id); break;
       case 'med-take': ghTakePrn(mid, id); break;
@@ -1697,7 +1689,7 @@ async function ghOpenFromLink(kind, memberId) {
       case 'vaccine-new': ghVaccineForm(mid); break;
       case 'vaccine-del': ghChange(mid, (d) => { d.vaccines = d.vaccines.filter(x => x.id !== id); }); break;
       case 'appt-new': ghAppointmentForm(mid); break;
-      case 'appt-del': ghChange(mid, (d) => { d.appointments = d.appointments.filter(x => x.id !== id); }); break;
+      case 'appt-edit': ghAppointmentForm(mid, id); break;
       case 'pass-open':
         famDetailId = mid; renderFamily();
         { const sc = document.getElementById('famScroll'); if (sc) sc.scrollTop = 0; }
@@ -1718,7 +1710,11 @@ async function ghOpenFromLink(kind, memberId) {
         else if (ghModal.type === 'checkup') ghSaveCheckup();
         break;
       case 'modal-del':
-        if (ghModal && ghModal.type === 'med' && ghModal.id && confirm(tk('gh.meds.deleteConfirm'))) {
+        if (ghModal && ghModal.type === 'appt' && ghModal.id && confirm(tk('gh.appointments.deleteConfirm'))) {
+          const st = ghModal;
+          famCloseModal();
+          ghChange(st.memberId, (d) => { d.appointments = d.appointments.filter(x => x.id !== st.id); });
+        } else if (ghModal && ghModal.type === 'med' && ghModal.id && confirm(tk('gh.meds.deleteConfirm'))) {
           const st = ghModal;
           famCloseModal();
           ghChange(st.memberId, (d) => {
@@ -1736,15 +1732,6 @@ async function ghOpenFromLink(kind, memberId) {
     if (el.dataset.ghchange === 'goal') {
       const goal = Number(el.value) || 2000;
       ghChange(mid, (d) => { d.drink.goal = goal; });
-    } else if (el.dataset.ghchange === 'med-taken') {
-      const key = el.dataset.key;
-      const on = el.checked;
-      const day = ghToday();
-      ghChange(mid, (d) => {
-        const list = (d.meds.taken[day] || []).filter(k => k !== key);
-        if (on) list.push(key);
-        d.meds.taken[day] = list;
-      });
     } else if (el.dataset.ghchange === 'day-done') {
       const kind = el.dataset.kind;
       const on = el.checked;
@@ -2041,10 +2028,10 @@ function ghSearch(words) {
       const n = norm(hay);
       if (title && words.every(w => n.includes(w))) out.push({ icon, title, sub: tk('gh.title') + ' · ' + who, hay, run: () => ghOpenPerson(mid) });
     };
-    if (d.blocks.meds) d.meds.list.forEach(x => add('💊', x.name + (x.dose ? ' ' + x.dose : ''), ''));
-    if (d.blocks.vaccines) d.vaccines.forEach(x => add('💉', x.name, ''));
-    if (d.blocks.appointments) d.appointments.forEach(x => add('🩺', x.who || x.note, x.note));
-    if (d.blocks.checkup) d.checkup.list.forEach(x => add('📋', ghCheckupName(x), ''));
+    if (ghBlockOn(d, 'meds')) d.meds.list.forEach(x => add('💊', x.name + (x.dose ? ' ' + x.dose : ''), ''));
+    if (ghBlockOn(d, 'vaccines')) d.vaccines.forEach(x => add('💉', x.name, ''));
+    if (ghBlockOn(d, 'appointments')) d.appointments.forEach(x => add('🩺', x.who || x.note, [x.place, x.note].filter(Boolean).join(' ')));
+    if (ghBlockOn(d, 'checkup')) d.checkup.list.forEach(x => add('📋', ghCheckupName(x), ''));
   });
   return out.slice(0, 8);
 }
@@ -2097,14 +2084,13 @@ function ghStreakSources() {
   if (!me || !ghState.people[me]) return [];
   const d = ghData(me);
   const out = [];
-  if (d.blocks.drink) {
+  if (ghBlockOn(d, 'drink')) {
     out.push({ id: 'drink', area: 'drink', icon: '💧', label: tk('sr.a.drink'), lookback: GH_KEEP_DAYS - 2, mine: true,
       met: (day) => ghDrinkTotal(d, day) >= (Number(d.drink.goal) || 2000) });
   }
-  const slots = ghMedSlots(d);
-  if (d.blocks.meds && slots.length) {
+  if (ghBlockOn(d, 'meds') && d.meds.list.some(x => !x.prn)) {
     out.push({ id: 'meds', area: 'meds', icon: '💊', label: tk('sr.a.meds'), lookback: GH_KEEP_DAYS - 2, mine: true,
-      met: (day) => { const t = d.meds.taken[day] || []; return slots.every(s => t.includes(s.key)); } });
+      met: (day) => { const t = d.meds.taken[day] || []; return ghMedSlots(d, day).every(s => t.includes(s.key)); } });
   }
   return out;
 }
@@ -2116,18 +2102,19 @@ function ghStreakSources() {
     link: ghLink,
     search: ghSearch,
     taskAction: (task) => ghTaskAction(task),
-    shortcuts: GH_SHORTCUTS,
+    shortcuts: GH_SHORTCUTS.filter(s => GH_MORE || s.id === 'meds'),
     exportLabels: { health: () => tk('gh.title'), gesundheit: () => tk('gh.title') },
     provides: {
       // tab "Health" of the family page (without the add-on pinn. shows the emergency numbers and passes there)
-      'family.pane.health': () => ghGlucosePageHtml() || ((ghPersonId && memberById(ghPersonId)) ? ghPersonHtml(memberById(ghPersonId)) : ghPaneHtml()),
+      'family.pane.health': () => ghGlucosePageHtml() || ghPaneHtml(),
       'health.reset': () => { ghPersonId = null; ghReturn = null; ghGlucoseReset(); },
       'family.shown.health': () => ghGlucoseShown(),
       'health.pageTitle': () => ghGlucoseTitle(),
       'health.openPerson': (memberId) => ghOpenPerson(memberId),
       'health.openMeds': (memberId, back) => ghOpenMeds(memberId, back),
       // the way back to another add-on only holds while the family page stays open
-      'view.changed': (view) => { if (view !== 'family') ghReturn = null; },
+      'view.changed': (view) => { if (view !== 'family') ghReturn = null; if (view === 'calendar') ghEnsureLoaded(); },
+      'calendar.events': () => ghCalendarEvents(),
       'health.travelMeds': () => ghTravelMeds(),
       'streak.sources': () => ghStreakSources(),
     },

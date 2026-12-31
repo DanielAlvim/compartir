@@ -194,3 +194,31 @@ html.dark .hg-seg { background: #17242A; }
 html.dark .hg-seg [aria-pressed="true"] { background: #34454A; color: #EDEAE2; }
 html.dark :is(.hg-alt, .hg-plain, .hg-back, .hg-line svg) { color: #7CC8C2; }
 html.dark :is(.hg-del, .hg-err) { color: #FFB4AB; }
+
+/* Whose health, appointments and medicines (Compartir 2.5) */
+.hp-lbl.hidden, .fz-check.hidden { display: none; }
+.hp-who { display: flex; flex-wrap: wrap; gap: 8px; }
+.hp-who button { flex: 1 1 88px; min-width: 0; min-height: 48px; padding: 4px 8px; border-radius: 12px; border: 2px solid var(--who); font-weight: 600; font-size: 1rem; overflow-wrap: anywhere; background: #fff; color: #25231F; }
+.hp-who [aria-pressed="true"] { background: var(--c-pine); border-color: var(--c-pine); color: #fff; }
+.hp-med { flex-wrap: wrap; min-height: 56px; }
+.hp-med b { font-size: 1rem; }
+.hp-at { flex-shrink: 0; min-width: 3em; font-weight: 600; font-size: 1.0625rem; font-variant-numeric: tabular-nums; }
+.hp-med .hg-grow { flex-basis: 5.5rem; }
+.hp-take { min-height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid currentColor; font-weight: 600; font-size: 0.875rem; color: var(--c-pine); }
+.hp-take[aria-pressed="true"] { background: var(--c-pine); border-color: var(--c-pine); color: #fff; }
+.hp-take:disabled { opacity: 0.75; }
+.hp-pen { min-width: 44px; min-height: 44px; font-weight: 600; font-size: 0.875rem; color: var(--c-pine); }
+.hp-card .hg-btn { margin-top: 10px; }
+.hp-past { margin-top: 10px; }
+.hp-past summary { min-height: 44px; display: flex; align-items: center; font-size: 0.875rem; font-weight: 600; cursor: pointer; color: #51646A; }
+.hp-half { flex: 1 1 7rem; min-width: 0; }
+.hp-days { display: grid; grid-template-columns: repeat(auto-fit, minmax(44px, 1fr)); gap: 6px; margin-top: 4px; }
+.hp-days label { position: relative; }
+.hp-days input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.hp-days span { display: grid; place-items: center; min-height: 44px; border-radius: 10px; border: 1px solid #7F9195; font-size: 0.875rem; font-weight: 600; }
+.hp-days :checked + span { background: var(--c-pine); border-color: var(--c-pine); color: #fff; }
+.hp-days :focus-visible + span { outline: 2px solid var(--c-pine); outline-offset: 2px; }
+html.dark .hp-who button { background: #17242A; color: #EDEAE2; }
+html.dark .hp-who [aria-pressed="true"] { background: var(--c-pine); color: #fff; }
+html.dark :is(.hp-take:not([aria-pressed="true"]), .hp-pen) { color: #7CC8C2; }
+html.dark .hp-past summary { color: #A9B8BB; }

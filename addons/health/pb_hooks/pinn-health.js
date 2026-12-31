@@ -133,6 +133,15 @@ function list(e) {
         const rec = recordOf(familyId, id);
         return { member: id, child: isChild(ctx.members.find(m => m.id === id), ctx.passes), data: rec ? parse(rec.getString("data")) : {}, updated: rec ? rec.getString("updated") : "" };
     });
+    // who shares their health with this profile (pinn-glucose.js): appointments and medicines, read only - save() does not know them
+    if (!require(`${__hooks}/pinn-users.js`).isGuest(e)) {
+        require(`${__hooks}/pinn-glucose.js`).sharedMembers(familyId, e.auth.id).forEach(id => {
+            const member = ctx.members.find(m => m.id === id);
+            if (!member || ids.indexOf(id) >= 0) return;
+            const rec = recordOf(familyId, id), d = rec ? parse(rec.getString("data")) : {}, meds = d.meds || {};
+            people.push({ member: id, child: isChild(member, ctx.passes), shared: true, data: { meds: { list: meds.list || [], taken: meds.taken || {} }, appointments: d.appointments || [] }, updated: rec ? rec.getString("updated") : "" });
+        });
+    }
     return { people, me: e.auth.getString("member") };
 }
 // The answer in the form of version 1.x (former address /api/pinn/gesundheit, an app with the script of 1.x in its cache)
@@ -189,6 +198,7 @@ const DRINK_EVERY = [30, 45, 60, 90, 120, 150, 180, 240];
 const UV_MIN = 3;                          // same as GH_UV_MIN in js/health.js
 const TICK_MONTHS = [4, 5, 6, 7, 8, 9, 10];
 const CHECKUP_AT = 10 * 60;                // check-up reminders at 10:00
+const APPT_EVE = 18 * 60, APPT_BEFORE = 120;   // appointments: the evening before, two hours before
 const STOCK_AT = 10 * 60;                  // medication supply warnings at 10:00 (since 1.161.0)
 const CHECKUP_KINDS = ["dentist", "general", "eyes", "skin", "gyn"];
 // German children's examinations, window in days after birth (same as GH_U_EXAMS in js/health.js)
@@ -231,7 +241,8 @@ function remindSettings(data) {
     const every = Number(dr.every);
     const out = {
         drink: { on: dr.on === true, every: DRINK_EVERY.indexOf(every) >= 0 ? every : 120, from: toMin(dr.from) !== null ? toMin(dr.from) : 480, to: toMin(dr.to) !== null ? toMin(dr.to) : 1200 },
-        meds: { on: !!(d.meds && d.meds.remind && d.meds.remind.on === true) },
+        meds: { on: !!(d.meds && !(d.meds.remind && d.meds.remind.on === false)) },   // on by itself since 2.2.0
+        appointments: { on: Array.isArray(d.appointments) && d.appointments.length > 0 },
         hands: { on: false, times: [] },
     };
     const hr = (d.hands && d.hands.remind) || {};
@@ -318,6 +329,7 @@ function dueReminders(rec, data, rs, w, lang, extra) {
         const byTime = {};
         data.meds.list.forEach(med => {
             if (!med || !med.id || !Array.isArray(med.times)) return;
+            if (med.days && String(med.days).indexOf(String((dayNum(today) + 3) % 7 + 1)) < 0) return;   // "135" = Monday, Wednesday, Friday; 1 January 1970 was a Thursday
             med.times.forEach(tm => {
                 const m = toMin(tm);
                 if (m === null || w.min < m || w.min >= m + MED_WINDOW_MIN) return;
@@ -335,6 +347,20 @@ function dueReminders(rec, data, rs, w, lang, extra) {
             });
         });
     }
+
+    // appointments: the evening before at 18:00 and two hours before
+    if (rs.appointments.on) data.appointments.forEach(a => {
+        if (!a || !a.id || !a.who) return;
+        const at = toMin(a.time), eve = dayNum(a.date) === dayNum(today) + 1 && w.min >= APPT_EVE && w.min - APPT_EVE < GRACE_MIN;
+        const soon = a.date === today && at !== null && w.min >= at - APPT_BEFORE && w.min < at - APPT_BEFORE + GRACE_MIN;
+        if (!eve && !soon) return;
+        out.push({
+            key: "a|" + rec.id + "|" + a.id + "|" + a.date + "|" + a.time + "|" + (eve ? "e" : "s"), kind: "appointments", skip: false,
+            title: text(lang, eve ? (at === null ? "push.health.apptEveDay" : "push.health.apptEve") : "push.health.apptSoon", { time: String(a.time || "") }),
+            text: [a.who, a.place].filter(Boolean).map(x => String(x).slice(0, 120)).join(" · "),
+            url: "/?health=appointments&person=" + person, tag: "health-appt-" + String(a.id),
+        });
+    });
 
     if (rs.hands.on) {
         const n = Number(data.hands && data.hands.log && data.hands.log[today]) || 0;
@@ -474,7 +500,7 @@ function runCron() {
     recs.forEach(rec => {
         const data = parse(rec.getString("data"));
         const rs = remindSettings(data);
-        if (!rs.drink.on && !rs.meds.on && !rs.hands.on && !rs.sun.on && !rs.sleep.on && !rs.fruit.on && !rs.tick.on && !rs.checkup.on && !rs.stock.on) return;
+        if (!rs.drink.on && !rs.meds.on && !rs.appointments.on && !rs.hands.on && !rs.sun.on && !rs.sleep.on && !rs.fruit.on && !rs.tick.on && !rs.checkup.on && !rs.stock.on) return;
         const familyId = rec.getString("family");
         let own = [];
         try { own = $app.findRecordsByFilter("profiles", "family = {:f} && member = {:m}", "", 5, 0, { f: familyId, m: rec.getString("member") }); } catch (e) { own = []; }
