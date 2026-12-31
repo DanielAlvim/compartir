@@ -192,6 +192,7 @@ function save(e, body) {
 // ---------------------------------------------------------------------------------------------
 // Push reminders
 // ---------------------------------------------------------------------------------------------
+const MORE = false;            // same as GH_MORE in js/health.js
 const GRACE_MIN = 12;          // a due reminder is still sent up to 12 minutes late (the schedule runs every 5 minutes)
 const MED_WINDOW_MIN = 90;     // medication: made up for up to 90 minutes after the planned time (e.g. after a restart)
 const DRINK_EVERY = [30, 45, 60, 90, 120, 150, 180, 240];
@@ -261,6 +262,8 @@ function remindSettings(data) {
     out.checkup = { on: rem("checkup").on === true };
     // since 1.161.0: medication supply - on as soon as one medicine tracks its supply with warnings (switch per medicine)
     out.stock = { on: !!(d.meds && Array.isArray(d.meds.list) && d.meds.list.some(m => m && m.stock && m.stock.on === true && m.stock.warn !== false)) };
+    // hidden on the page since 2.2.0 (GH_MORE in js/health.js): no notices that nobody can switch off; the settings stay saved
+    if (!MORE) ["drink", "hands", "sun", "sleep", "fruit", "tick", "checkup", "stock"].forEach(k => { out[k].on = false; });
     return out;
 }
 

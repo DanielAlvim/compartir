@@ -142,6 +142,7 @@ function ghNorm(raw, child) {
   if (!Array.isArray(d.meds.list)) d.meds.list = [];
   if (!d.meds.taken || typeof d.meds.taken !== 'object') d.meds.taken = {};
   d.meds.remind = Object.assign({ on: true }, d.meds.remind || {});
+  if (!d.meds.list.length) d.meds.remind.on = true;   // off was the default until 2.2.0 and got saved; without a medicine nobody chose it
   d.hands = Object.assign({ log: {} }, d.hands || {});
   if (!d.hands.log || typeof d.hands.log !== 'object') d.hands.log = {};
   d.hands.remind = Object.assign({ on: false, times: ['10:00', '14:00', '18:00'] }, d.hands.remind || {});
@@ -1026,7 +1027,7 @@ async function ghScanBarcode(file, body) {
    Once for each running-low phase of a prescription medicine a task is created (due 3 days before it runs out, at the
    earliest today) for the person; restocking starts the next phase (ghRestock / ghSaveMed clear stock.taskAt). */
 function ghRunRxTasks() {
-  if (typeof queueTaskSave !== 'function' || typeof fzTaskId !== 'function' || !familyRecordId || isCurrentUserGuest()) return;
+  if (!GH_MORE || typeof queueTaskSave !== 'function' || typeof fzTaskId !== 'function' || !familyRecordId || isCurrentUserGuest()) return;
   let created = 0;
   Object.keys(ghState.people).forEach(mid => {
     if (!ghCanEdit(mid)) return;

@@ -18,6 +18,9 @@ ok(!due({ meds: { ...med().meds, taken: { '2027-01-04': ['x@08:00'] } } }, '2027
 const appt = { appointments: [{ id: 'c', who: 'Cardiologia', date: '2027-01-05', time: '10:00' }] };
 ok(due(appt, '2027-01-04', 18).length === 1 && due(appt, '2027-01-05', 8).length === 1 && !due(appt, '2027-01-05', 9).length && !due(appt, '2027-01-03', 18).length, 'consulta: aviso na véspera às 18:00 e duas horas antes');
 ok(due({ appointments: [{ ...appt.appointments[0], time: '' }] }, '2027-01-04', 18).length === 1 && !due({ appointments: [{ ...appt.appointments[0], time: '' }] }, '2027-01-05', 8).length, 'consulta sem hora: só na véspera');
+// what the page no longer shows must not send notices nobody can switch off
+const old = { drink: { remind: { on: true } }, hands: { remind: { on: true, times: ['10:00'] } }, sleep: { bed: '10:30', remind: { on: true } }, fruit: { remind: { on: true, times: ['10:00'] } }, checkup: { remind: { on: true } }, ...med({ times: ['10:00'], stock: { on: true, qty: 0, per: 1 } }) };
+ok(due(old, '2027-01-04', 10).join().startsWith('m|') && due(old, '2027-01-04', 10).length === 1, 'o que saiu do ecrã não avisa; o medicamento sim', due(old, '2027-01-04', 10));
 delete global.$app;
 
 (async () => {
@@ -43,6 +46,8 @@ delete global.$app;
     const pane = p => p.eval('famPane.innerText'), who = (p, name) => p.eval(`[...document.querySelectorAll('.hp-who button')].find(e=>e.textContent==='${name}').click();0`);
     const fits = p => p.eval("document.documentElement.scrollWidth<=innerWidth&&famScroll.scrollWidth<=famScroll.clientWidth&&[...famPane.querySelectorAll('.hp-who button,.hp-take,.hp-pen,.hg-btn')].every(e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.height>=43&&e.scrollWidth<=e.clientWidth+1})");
 
+    // data as 2.4 left it: the reminder is off because that was the default, there was no medicine yet
+    await s.call('POST', '/api/pinn/health', { member: me.maria, data: { drink: { goal: 2000, log: {} }, meds: { list: [], taken: {}, remind: { on: false } } }, expected: (await health(maria)).people.find(x => x.member === me.maria).updated }, maria.token);
     const p = await load(maria, { width: 390, height: 844 });
     ok(await p.eval("[...document.querySelectorAll('.hp-who button')].map(e=>e.textContent+e.getAttribute('aria-pressed')).join()") === 'Mariatrue,Ruifalse', 'no topo escolhe-se a pessoa; abre na própria');
     ok(await p.eval("[...famPane.querySelectorAll('.hg-h')].map(e=>e.textContent).join()") === 'Glicemia,Consultas,Medicamentos', 'três partes: Glicemia, Consultas, Medicamentos'); await shot(p, 'vazia');
