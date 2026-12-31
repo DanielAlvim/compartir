@@ -1,6 +1,6 @@
 {
   "id": "vehicles",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "minCore": "2.3.0",
   "former": {
     "id": "fahrzeuge"

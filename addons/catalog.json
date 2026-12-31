@@ -988,8 +988,8 @@
     },
     {
       "id": "vehicles",
-      "version": "2.0.1",
-      "tag": "addon-vehicles-2.0.1",
+      "version": "2.0.2",
+      "tag": "addon-vehicles-2.0.2",
       "minCore": "2.3.0",
       "icon": "🚗",
       "name": {
@@ -1038,7 +1038,7 @@
         "fi": "Autot, moottoripyörät, matkailuautot, perävaunut ja polkupyörät: tankkaus ja lataus, korjaamo, renkaat, katsastus ja huolto, kulutase, laskurit ja automaattiset tehtävät.",
         "hu": "Autók, motorok, lakóautók, utánfutók és kerékpárok: tankolás és töltés, szerviz, gumik, műszaki vizsga és karbantartás, költségmérleg, kalkulátorok és automatikus feladatok."
       },
-      "sha256": "51e9042c0152ea4fc750c629fd97c34d5ad0a48ee2e23bc771367f24bd56c0de",
+      "sha256": "143ef5452927abd7a4d7fb506b2095de70d16bf9e5951478e9d04bb3d946dd81",
       "former": "fahrzeuge"
     },
     {
