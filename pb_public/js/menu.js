@@ -111,9 +111,9 @@ function menuOnView() {
 }
 function menuTitle() {
   const v = currentView === 'household' ? 'tasks' : currentView;
-  const health = v === 'family' && famTab === 'health' && !famDetailId;
+  const health = v === 'family' && famTab === 'health', tab = v === 'family' && !health && document.querySelector('.fam-tab-btn[data-famtab="' + famTab + '"]');
   document.getElementById('familySection').classList.toggle('is-health', health);
-  document.getElementById('pageTitle').textContent = health ? paCall('health.pageTitle') || tk('nav.health') : v === 'settings' ? tk('nav.settings') : (menuTab(v) || {}).label || '';
+  document.getElementById('pageTitle').textContent = health ? paCall('health.pageTitle') || tk('nav.health') : tab ? tab.textContent : v === 'settings' ? tk('nav.settings') : (menuTab(v) || {}).label || '';
 }
 
 document.getElementById('menuGrid').addEventListener('click', (e) => {

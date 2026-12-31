@@ -46,3 +46,13 @@ O nome técnico `com.compartir.familia` não pode mudar depois do primeiro envio
 
 ## 7. Cópias de segurança
 O servidor faz uma por dia. `oracle\TRAZER_COPIA.bat` guarda a mais recente neste PC, em `D:\16. Compartir\copias`. Faz isto todas as semanas.
+
+## 8. Manter acordado o servidor gratuito do Render
+O Render adormece ao fim de 15 minutos sem visitas. Uma visita de 10 em 10 minutos evita-o. Não precisa de chaves nem de palavras-passe.
+1. Crie uma conta gratuita em [cron-job.org](https://cron-job.org) e carregue em **Create cronjob**.
+2. **Title**: `Compartir`. **URL**: `https://O-SEU-SERVIDOR/api/health` (o endereço que usa na app, com `/api/health` no fim).
+3. **Execution schedule**: *Every 10 minutes*.
+4. Em **Notify me when**, ligue o aviso para quando a visita falha e para quando a tarefa é desligada.
+5. Carregue em **Test run**: tem de dar `200 OK`. Depois, **Create**.
+
+O Render dá 750 horas grátis por mês à conta toda, e um mês tem no máximo 744. Chega para **um** servidor sempre ligado: com dois, os dois param antes do fim do mês. Não escreva o endereço da família neste repositório, que é público.

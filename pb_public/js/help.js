@@ -20,7 +20,7 @@ const HLP_CHAPTERS = [
   { id: 'pantry', view: 'pantry', icon: '🥫', title: 'nav.pantry', quick: 'help.ch.pantry.quick', detail: 'help.ch.pantry.detail' },
   { id: 'lists', view: 'lists', icon: '📝', title: 'nav.lists', quick: 'help.ch.lists.quick', detail: 'help.ch.lists.detail' },
   { id: 'tasks', view: 'tasks', icon: '✅', title: 'nav.tasks', quick: 'help.ch.tasks.quick', detail: 'help.ch.tasks.detail' },
-  { id: 'family', view: 'family', icon: 'fam', title: 'nav.family', quick: 'help.ch.family.quick', detail: 'help.ch.family.detail' },
+  { id: 'family', view: 'family', icon: '🩺', title: 'nav.health', quick: 'help.ch.family.quick', detail: 'help.ch.family.detail' },
   { id: 'finance', view: 'finance', icon: '💶', title: 'nav.finance', quick: 'help.ch.finance.quick', detail: 'help.ch.finance.detail' },
   { id: 'search', view: null, icon: '🔍', title: 'help.ch.search.title', quick: 'help.ch.search.quick', detail: 'help.ch.search.detail' },
   // since 1.186.0: what add-ons are and where to switch them on

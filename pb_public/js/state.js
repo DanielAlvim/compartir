@@ -42,7 +42,7 @@ const ALL_MENU_TABS = [
   { id: 'pantry', icon: '🥫', key: 'nav.pantry', get label() { return tk(this.key); } },
   { id: 'lists', icon: '📝', key: 'nav.lists', get label() { return tk(this.key); } },
   { id: 'tasks', icon: '✅', key: 'nav.tasks', get label() { return tk(this.key); } },
-  { id: 'family', get icon() { return PINN_I18N.famIcon(); }, key: 'nav.family', get label() { return tk(this.key); } },
+  { id: 'family', icon: '🩺', key: 'nav.health', get label() { return tk(this.key); } },
   { id: 'finance', icon: '💶', key: 'nav.finance', get label() { return tk(this.key); } },
   // 'haus' (Home) is the add-on "home" since 1.179.0 – js/extensions.js adds the menus of add-ons here
 ];

@@ -365,6 +365,7 @@ function ghPaneHtml() {
       <div class="fz-h">${tk('family.emergency2')}</div>
       <div class="flex gap-2">${calls.join('')}</div>
     </div>
+    ${famContactsCardHtml()}
     ${rows ? `<div class="fam-card"><div class="fz-h">${tk('gh.title')}</div><div class="flex flex-col">${rows}</div></div>` : ''}
     ${ghState.error && ghState.loaded ? `<p class="text-xs text-red-600 text-center">${escapeHtml(ghState.error)}</p>` : ''}
     ${paCall('pets.emergencyHtml') || ''}
@@ -836,8 +837,8 @@ function ghMedForm(memberId, medId) {
       </div>
       <label class="hp-lbl mt-2">${tk('gh.stock.exp')}<input id="hpStockExp" type="date" value="${ghAttr(ghIsoOk(s.exp) ? s.exp : '')}" class="hp-in" /></label>
       <label class="fz-check"><input id="hpStockWarn" type="checkbox"${s.warn === false ? '' : ' checked'} /><span>🔔 ${tk('gh.stock.warn')}</span></label>
-      <label class="fz-check mt-1"><input id="hpStockPantry" type="checkbox"${s.pantry ? ' checked' : ''} /><span>🧺 ${tk('gh.stock.pantry')}</span></label>
-      <p class="text-[11px] text-ink/50 mt-1">${tk('gh.stock.pantryNote')}</p>
+      <label class="fz-check mt-1${ghPantryOff() ? ' hidden' : ''}"><input id="hpStockPantry" type="checkbox"${s.pantry ? ' checked' : ''} /><span>🧺 ${tk('gh.stock.pantry')}</span></label>
+      <p class="text-[11px] text-ink/50 mt-1${ghPantryOff() ? ' hidden' : ''}">${tk('gh.stock.pantryNote')}</p>
     </details>
     ${ghModalButtons(!!medId)}`, (body) => {
       const prnEl = body.querySelector('#hpMedPrn');
@@ -1175,8 +1176,10 @@ function ghOpenRxDone(taskId, mid, medId) {
    prescription the pantry gets a minimum amount (lead time x use per day), so the shopping list fills itself; with
    prescription there is no minimum (it cannot be bought without one) - the warning comes as a push message instead. */
 let ghSyncBusy = false;
+// The Pantry is hidden since Compartir 2.4.0: the link stays stored and rests
+function ghPantryOff() { return typeof PANTRY_ON !== 'undefined' && !PANTRY_ON; }
 function ghSyncPantry() {
-  if (ghSyncBusy || typeof pantryItems === 'undefined' || !ghState.loaded) return;
+  if (ghPantryOff() || ghSyncBusy || typeof pantryItems === 'undefined' || !ghState.loaded) return;
   ghSyncBusy = true;
   try {
     let pantryChanged = false;
@@ -1696,7 +1699,7 @@ async function ghOpenFromLink(kind, memberId) {
       case 'appt-new': ghAppointmentForm(mid); break;
       case 'appt-del': ghChange(mid, (d) => { d.appointments = d.appointments.filter(x => x.id !== id); }); break;
       case 'pass-open':
-        famDetailId = mid; famDetailMode = 'pass'; famPassFrom = 'health'; renderFamily();
+        famDetailId = mid; renderFamily();
         { const sc = document.getElementById('famScroll'); if (sc) sc.scrollTop = 0; }
         break;
       case 'pass-edit': famDetailId = null; famOpenEdit(mid); break;
@@ -2121,6 +2124,7 @@ function ghStreakSources() {
       'health.reset': () => { ghPersonId = null; ghReturn = null; ghGlucoseReset(); },
       'family.shown.health': () => ghGlucoseShown(),
       'health.pageTitle': () => ghGlucoseTitle(),
+      'health.openPerson': (memberId) => ghOpenPerson(memberId),
       'health.openMeds': (memberId, back) => ghOpenMeds(memberId, back),
       // the way back to another add-on only holds while the family page stays open
       'view.changed': (view) => { if (view !== 'family') ghReturn = null; },

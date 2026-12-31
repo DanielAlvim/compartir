@@ -45,7 +45,7 @@
 <script src="js/storagemove.js?v=2.3.1-05544000"></script>
 <script src="js/idlemode.js?v=2.3.1-75fc5f42"></script>
 <script src="js/textcore.js?v=2.3.1-1e5b1d8f"></script>
-<script src="js/languages.js?v=2.3.1-0bfbd472"></script>
+<script src="js/languages.js?v=2.3.1-f97a2fae"></script>
 <script src="js/region.js?v=2.3.1-3a654c46"></script>
 <script src="vendor/pocketbase/pocketbase.umd.js"></script>
 <!-- If the file sits somewhere else on the NAS or has another name: try further places -->
@@ -144,7 +144,7 @@
 </script>
 <link rel="stylesheet" href="vendor/fonts.css">
 <link rel="stylesheet" href="css/base.css?v=2.3.1-c6a4f145">
-<link rel="stylesheet" href="css/mobile.css?v=2.3.1-b98ca1cb">
+<link rel="stylesheet" href="css/mobile.css?v=2.3.1-16a65d09">
 <link rel="stylesheet" href="css/settings.css?v=2.3.1-b22a2c67">
 <link rel="stylesheet" href="css/sidebar.css?v=2.3.1-a94e6799">
 <link rel="stylesheet" href="css/finance.css?v=2.3.1-7d2c7eca">
@@ -152,7 +152,7 @@
 <link rel="stylesheet" href="css/cooking.css?v=2.3.1-2526363e">
 <link rel="stylesheet" href="css/contracts.css?v=2.3.1-561a560f">
 <link rel="stylesheet" href="css/vehicles.css?v=2.3.1-b2cec9af">
-<link rel="stylesheet" href="css/emergency.css?v=2.3.1-673c40ba">
+<link rel="stylesheet" href="css/emergency.css?v=2.3.1-0f60d28b">
 <link rel="stylesheet" href="css/notices.css?v=2.3.1-4710524d">
 <link rel="stylesheet" href="css/family.css?v=2.3.1-960a46b1">
 <link rel="stylesheet" href="css/shortcuts.css?v=2.3.1-d5bf8ca2">
@@ -552,7 +552,7 @@
                 <button data-tk="recipe.public" type="button" data-source="public" class="recipe-source-btn px-3 py-1 rounded-full transition">🌍 Public</button>
               </div>
               <div id="recipeControls" class="hidden items-center gap-2 shrink-0">
-                <button data-tk-attr="title:recipe.whatCanICookTitle;aria-label:recipe.whatCanICook" id="openRecipeCookBtn" type="button" class="page-tool" aria-label="What can I cook?" title="What can I cook? (matched against the pantry)">🍳</button>
+                <button data-tk-attr="title:recipe.whatCanICookTitle;aria-label:recipe.whatCanICook" id="openRecipeCookBtn" type="button" class="page-tool hidden" aria-label="What can I cook?" title="What can I cook? (matched against the pantry)">🍳</button>
                 <button data-tk-attr="title:recipe.catsTools;aria-label:recipe.catsTools" id="openRecipeSettingsBtn" type="button" class="page-tool" aria-label="Categories &amp; kitchen appliances" title="Categories &amp; kitchen appliances">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7"></path><path d="M4 10V3"></path><path d="M12 21v-9"></path><path d="M12 8V3"></path><path d="M20 21v-5"></path><path d="M20 12V3"></path><path d="M1 14h6"></path><path d="M9 8h6"></path><path d="M17 16h6"></path></svg>
                 </button>
@@ -990,7 +990,6 @@
         </div>
         <!-- Switch: overview / school & daycare / pets / location / health (with the emergency passes) -->
         <div data-tk-attr="aria-label:family.familyArea" id="famTabs" class="flex items-center gap-1 bg-ink/5 rounded-full p-1 text-xs mt-3 w-full sm:w-fit overflow-x-auto" role="tablist" aria-label="Family area">
-          <button data-tk="common.overview" type="button" data-famtab="overview" class="fam-tab-btn flex-1 sm:flex-none px-2.5 sm:px-4 py-1.5 rounded-full transition" role="tab">Overview</button>
           <button data-tk="school.title" type="button" data-addon-only="school" data-famtab="school" class="fam-tab-btn flex-1 sm:flex-none px-2.5 sm:px-4 py-1.5 rounded-full transition" role="tab">School &amp; daycare</button>
           <button data-tk="pet.pets4" type="button" data-addon-only="pets" data-famtab="pets" class="fam-tab-btn flex-1 sm:flex-none px-2.5 sm:px-4 py-1.5 rounded-full transition" role="tab">Pets</button>
           <button data-tk="family.location3" type="button" data-addon-only="location" data-famtab="location" class="fam-tab-btn flex-1 sm:flex-none px-2.5 sm:px-4 py-1.5 rounded-full transition" role="tab">Location</button>
@@ -1724,8 +1723,9 @@
         </label>
         <p data-tk="account.push.updatesHint" class="text-[11px] text-ink/40 -mt-2">Only for admins who may install updates: one message per new version. The bell shows the update every day until it is installed.</p>
         </div>
-        <h4 data-set-part="pantry" data-tk="nav.pantry" class="text-xs uppercase tracking-wide text-ink/40 mt-2 -mb-1">Pantry</h4>
-        <label data-set-part="pantry" class="flex items-center gap-3 cursor-pointer w-fit">
+        <div class="hidden"><!-- the Pantry is hidden since 2.4.0 -->
+        <h4 data-tk="nav.pantry" class="text-xs uppercase tracking-wide text-ink/40 mt-2 -mb-1">Pantry</h4>
+        <label class="flex items-center gap-3 cursor-pointer w-fit">
           <span class="relative inline-block w-11 h-6 shrink-0">
             <input id="pushOptPantry" type="checkbox" class="push-opt peer sr-only" />
             <span class="absolute inset-0 rounded-full bg-ink/20 peer-checked:bg-pine transition"></span>
@@ -1733,7 +1733,8 @@
           </span>
           <span data-tk="account.push.pantryExpiry" class="text-sm">Pantry expiring (best-before date)</span>
         </label>
-        <p data-set-part="pantry" data-tk="account.push.pantryHint" class="text-[11px] text-ink/40 -mt-2">One combined message in the morning when pantry items are about to expire – how many days before is set on the pantry page (slider icon).</p>
+        <p data-tk="account.push.pantryHint" class="text-[11px] text-ink/40 -mt-2">One combined message in the morning when pantry items are about to expire – how many days before is set on the pantry page (slider icon).</p>
+        </div>
         <h4 data-set-part="waste" data-tk="account.push.wasteTitle" class="text-xs uppercase tracking-wide text-ink/40 mt-2 -mb-1">Bin collection</h4>
         <div data-set-part="waste" class="flex flex-wrap items-center gap-3">
           <label class="flex items-center gap-3 cursor-pointer w-fit">
@@ -4535,7 +4536,7 @@
       <button data-tk-attr="aria-label:meal.clear" type="button" id="clearMealRecipeBtn" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-ink/30 hover:text-ink/60 text-sm leading-none" aria-label="Clear selection">×</button>
       <div id="mealRecipeSuggestions" class="hidden absolute z-10 left-0 right-0 mt-1 max-h-56 overflow-y-auto bg-white rounded-lg border border-ink/15 shadow-lg"></div>
     </div>
-    <button type="button" id="mealPantrySuggestBtn" class="-mt-1 mb-3 text-xs text-pine hover:underline">🥫 <span data-tk="qdone.ppButton">Suggest a week from the pantry</span></button>
+    <button type="button" id="mealPantrySuggestBtn" class="hidden -mt-1 mb-3 text-xs text-pine hover:underline">🥫 <span data-tk="qdone.ppButton">Suggest a week from the pantry</span></button>
     <label data-tk="meal.ownTitle" class="block text-xs uppercase tracking-wide text-ink/40 mb-1">Or custom title (if no recipe fits)</label>
     <input data-tk-attr="placeholder:meal.ownTitlePlaceholder" id="mealFreeTitle" class="w-full rounded-lg border border-ink/15 px-3 py-2 text-sm mb-5" placeholder="e.g. leftovers from yesterday" />
 
@@ -4974,7 +4975,7 @@ const APP_VERSION = '2.3.1';
 <script src="js/keyboard.js?v=2.3.1-bd3c77b5"></script>
 <script src="js/tabarrows.js?v=2.3.1-817041f6"></script>
 <script src="js/loginscreen.js?v=2.3.1-b1b4ebb5"></script>
-<script src="js/dashboard.js?v=2.3.1-8a328e9a"></script>
+<script src="js/dashboard.js?v=2.3.1-b2c04f82"></script>
 <script src="js/dashboardbackground.js?v=2.3.1-1420d5f9"></script>
 <script src="js/profilepicker.js?v=2.3.1-164c346b"></script>
 <script src="js/pinentry.js?v=2.3.1-db615b69"></script>
@@ -4987,7 +4988,7 @@ const APP_VERSION = '2.3.1';
 <script src="js/login.js?v=2.3.1-925c06d9"></script>
 <script src="js/account.js?v=2.3.1-236e1ed7"></script>
 <script src="js/profiles.js?v=2.3.1-7a3db580"></script>
-<script src="js/state.js?v=2.3.1-133ff6c0"></script>
+<script src="js/state.js?v=2.3.1-7e87ec1e"></script>
 <script src="js/uistate.js?v=2.3.1-a3b30fae"></script>
 <script src="js/recipeimages.js?v=2.3.1-bf3bf629"></script>
 <script src="js/merge.js?v=2.3.1-3923ffe7"></script>
@@ -4996,7 +4997,7 @@ const APP_VERSION = '2.3.1';
 <script src="js/langsettings.js?v=2.3.1-2452686f"></script>
 <script src="js/standardnames.js?v=2.3.1-cd160820"></script>
 <script src="js/overview.js?v=2.3.1-ed13dab5"></script>
-<script src="js/familytile.js?v=2.3.1-9c7d0961"></script>
+<script src="js/familytile.js?v=2.3.1-d4c0c04e"></script>
 <script src="js/birthdayparty.js?v=2.3.1-8208c588"></script>
 <script src="js/weathertile.js?v=2.3.1-54e17c2a"></script>
 <script src="js/birthdays.js?v=2.3.1-ff66a93e"></script>
@@ -5025,7 +5026,7 @@ const APP_VERSION = '2.3.1';
 <script src="js/recipeamounts.js?v=2.3.1-3b83178f"></script>
 <script src="js/shopping.js?v=2.3.1-5e72c51d"></script>
 <script src="js/shoppinglists.js?v=2.3.1-b905951b"></script>
-<script src="js/receipts.js?v=2.3.1-e5f7ed8a"></script>
+<script src="js/receipts.js?v=2.3.1-56e10d2c"></script>
 <script src="js/recipeplus.js?v=2.3.1-3928c7eb"></script>
 <script src="js/cookmode.js?v=2.3.1-6dd38b3b"></script>
 <script src="js/shoppinginput.js?v=2.3.1-d84eb2f8"></script>
@@ -5046,18 +5047,18 @@ const APP_VERSION = '2.3.1';
 <script src="js/backups.js?v=2.3.1-d7f6ac9e"></script>
 <script src="js/devices.js?v=2.3.1-c0de7d68"></script>
 <script src="js/unlock.js?v=2.3.1-f811b59f"></script>
-<script src="js/menulock.js?v=2.3.1-e361d974"></script>
+<script src="js/menulock.js?v=2.3.1-73061aed"></script>
 <script src="js/errorlog.js?v=2.3.1-3be905dc"></script>
 <script src="js/versionlog.js?v=2.3.1-39114e3d"></script>
-<script src="js/settings.js?v=2.3.1-c719685b"></script>
+<script src="js/settings.js?v=2.3.1-0b59950e"></script>
 <script src="js/autodark.js?v=2.3.1-f49de889"></script>
 <script src="js/winterlook.js?v=2.3.1-f64d94b7"></script>
 <script src="js/calendaraccount.js?v=2.3.1-883a1057"></script>
 <script src="js/finance.js?v=2.3.1-f7e8f37c"></script>
 <script src="js/bankimport.js?v=2.3.1-114b4a95"></script>
 <script src="js/funds.js?v=2.3.1-4bb67bf2"></script>
-<script src="js/pantry.js?v=2.3.1-68b58175"></script>
-<script src="js/pantry2.js?v=2.3.1-df1ad3f4"></script>
+<script src="js/pantry.js?v=2.3.1-b9d8f5db"></script>
+<script src="js/pantry2.js?v=2.3.1-83661fc0"></script>
 <script src="js/savings.js?v=2.3.1-bba2f9dc"></script>
 <script src="js/contracts.js?v=2.3.1-fd77fa48"></script>
 <script src="js/formwindow.js?v=2.3.1-a3057202"></script>
@@ -5066,18 +5067,18 @@ const APP_VERSION = '2.3.1';
 <script src="js/startscreen.js?v=2.3.1-5b2ec5e4"></script>
 <script src="js/appstart.js?v=2.3.1-11f7572c"></script>
 <script src="js/lists.js?v=2.3.1-86d9a164"></script>
-<script src="js/family.js?v=2.3.1-34273292"></script>
+<script src="js/family.js?v=2.3.1-db6bc3b7"></script>
 <script src="js/timezone.js?v=2.3.1-9c47078f"></script>
-<script src="js/shortcuts.js?v=2.3.1-852adb0c"></script>
+<script src="js/shortcuts.js?v=2.3.1-1ae1a1e3"></script>
 <script src="js/quickwindows.js?v=2.3.1-4f7dc0eb"></script>
-<script src="js/menu.js?v=2.3.1-79350753"></script>
+<script src="js/menu.js?v=2.3.1-cdde95ae"></script>
 <script src="js/speechparse.js?v=2.3.1-b3a15470"></script>
-<script src="js/speech.js?v=2.3.1-8e96ae6b"></script>
+<script src="js/speech.js?v=2.3.1-578da0b0"></script>
 <script src="js/streaks.js?v=2.3.1-860a2349"></script>
 <script src="js/returnkey.js?v=2.3.1-3ec39968"></script>
-<script src="js/settingsmenu.js?v=2.3.1-26800146"></script>
+<script src="js/settingsmenu.js?v=2.3.1-9c3b9fa9"></script>
 <script src="js/notices.js?v=2.3.1-de34e9fd"></script>
-<script src="js/help.js?v=2.3.1-c066a72e"></script>
+<script src="js/help.js?v=2.3.1-8af10108"></script>
 <script src="js/extensions.js?v=2.3.1-ed854c2c"></script>
 <script src="js/extensionapi.js?v=2.3.1-88f1d954"></script>
 <script src="js/extensioncard.js?v=2.3.1-f829ec6e"></script>

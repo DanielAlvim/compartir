@@ -452,8 +452,9 @@
         </label>
         <p data-tk="account.push.updatesHint" class="text-[11px] text-ink/40 -mt-2">Only for admins who may install updates: one message per new version. The bell shows the update every day until it is installed.</p>
         </div>
-        <h4 data-set-part="pantry" data-tk="nav.pantry" class="text-xs uppercase tracking-wide text-ink/40 mt-2 -mb-1">Pantry</h4>
-        <label data-set-part="pantry" class="flex items-center gap-3 cursor-pointer w-fit">
+        <div class="hidden"><!-- the Pantry is hidden since 2.4.0 -->
+        <h4 data-tk="nav.pantry" class="text-xs uppercase tracking-wide text-ink/40 mt-2 -mb-1">Pantry</h4>
+        <label class="flex items-center gap-3 cursor-pointer w-fit">
           <span class="relative inline-block w-11 h-6 shrink-0">
             <input id="pushOptPantry" type="checkbox" class="push-opt peer sr-only" />
             <span class="absolute inset-0 rounded-full bg-ink/20 peer-checked:bg-pine transition"></span>
@@ -461,7 +462,8 @@
           </span>
           <span data-tk="account.push.pantryExpiry" class="text-sm">Pantry expiring (best-before date)</span>
         </label>
-        <p data-set-part="pantry" data-tk="account.push.pantryHint" class="text-[11px] text-ink/40 -mt-2">One combined message in the morning when pantry items are about to expire – how many days before is set on the pantry page (slider icon).</p>
+        <p data-tk="account.push.pantryHint" class="text-[11px] text-ink/40 -mt-2">One combined message in the morning when pantry items are about to expire – how many days before is set on the pantry page (slider icon).</p>
+        </div>
         <h4 data-set-part="waste" data-tk="account.push.wasteTitle" class="text-xs uppercase tracking-wide text-ink/40 mt-2 -mb-1">Bin collection</h4>
         <div data-set-part="waste" class="flex flex-wrap items-center gap-3">
           <label class="flex items-center gap-3 cursor-pointer w-fit">

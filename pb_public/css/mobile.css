@@ -371,6 +371,7 @@ body.mobile-mode #memberChipsTasks { margin-top: 8px; }
 .page-filters > :first-child { margin-top: 0; }
 .page-tool { flex-shrink: 0; display: flex; align-items: center; justify-content: center; gap: 6px; min-width: 44px; min-height: 44px; padding: 4px 10px; border: 1px solid #D9E0E1; border-radius: 10px; background: #fff; color: #51646A; font-weight: 600; font-size: 0.875rem; line-height: 1.2; }
 .page-tool svg { flex-shrink: 0; }
+.page-tool.hidden { display: none; }
 .page-tool.is-wide { flex: 0 1 auto; }
 body.mobile-mode .page-tool.is-wide { flex: 1 1 0; min-width: 0; }
 .recipe-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }

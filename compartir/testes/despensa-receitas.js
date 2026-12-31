@@ -1,5 +1,4 @@
-// Compartir - the Despensa and Receitas pages on two phones: search beside "Filtrar", what runs out or expires on top, one plain row per article and
-// recipe, "+ Artigo" and "+ Receita" at the bottom right, and nothing already saved changes by looking at it.
+// Compartir - the Receitas page on two phones: search beside "Filtrar", one plain row per recipe, "+ Receita" at the bottom right, and nothing already saved changes by looking at it.
 // node compartir/testes/despensa-receitas.js <pocketbase>       Only invented data. COMPARTIR_FOTOS=<folder> also saves pictures.
 'use strict';
 const path = require('path'), { start } = require('./servidor'), { open } = require('./navegador');
@@ -29,28 +28,11 @@ let n = 0, bad = 0; const ok = (c, t, x) => { n++; if (!c) bad++; console.log((c
       if(document.documentElement.scrollWidth>innerWidth)out.push('página larga');return out})()`);
 
     const m = await load(390, 844);
-    // ---- Despensa
-    await go(m, 'pantry');
-    ok(/vazia/.test(await m.eval("document.getElementById('pantryEmpty').innerText")), 'despensa vazia: diz que está vazia'); await click(m, '#pantryEmpty button');
-    ok(await sees(m, '#pantryItemModal'), 'o botão do meio abre um artigo novo'); await m.eval("document.getElementById('pantryItemModal').classList.add('hidden');0");
+    // The Pantry page is hidden since 2.4.0 (sem-despensa.js); its items stay
     await m.eval(`(async()=>{const d=n=>{const x=new Date();x.setDate(x.getDate()+n);return isoDate(x)},L=pantryLocations[0].id,L2=pantryLocations[1].id,C=pantryCategories.map(c=>c.id);
       pantryItems=[['Leite',1,'pacote',C[1],L2,'',d(1)],['Arroz',0.5,'kg',C[0],L,1,''],['Atum em lata',6,'latas',C[0],L,'',d(200)],['Azeite virgem extra da avó',2,'garrafas',C[0],L,'',''],['Massa',3,'pacotes',C[2],L2,'','']].map(([name,qty,unit,category,location,minQty,bestBefore],i)=>({id:'p'+i,name,qty,unit,category,location,minQty,bestBefore,note:'',stores:[],barcodes:[],updatedAt:Date.now()}));pantryCommit();renderPantry();
       const r=(id,title,cat,min,x)=>({id,title,categories:[cat],ingredients:['200 g de batata'],steps:['Cozer'],prepTime:min,cookTime:0,servings:4,tools:[],image:null,...x});window.__cats=activeCategories();
       recipes=[r('r1','Bacalhau à Brás',__cats[0],40),r('r2','Caldo verde',__cats[1],35),r('r3','Arroz de pato à moda da minha avó',__cats[0],90),r('r4','Mousse de chocolate',__cats[1],20,{image:'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'})];persistState();await flushOutbox()})()`); await pause(600);
-    const heads = await m.eval("[...document.querySelectorAll('#pantryList .task-group')].map(e=>e.textContent).join('|')");
-    ok(/^A acabar ou a vencer · 2\|/.test(heads) && (await names(m, '#pantryList')).startsWith('Leite,Arroz,'), 'primeiro o que acaba ou vence, depois os outros por grupos', [heads, await names(m, '#pantryList')]);
-    ok(await m.eval("document.querySelectorAll('#pantryList .item-row').length") === 5, 'cada artigo aparece uma só vez');
-    const late = await m.eval("[...document.querySelectorAll('#pantryList .is-late')].map(e=>e.textContent).join('|')"); ok(/amanhã/i.test(late) && /Abaixo do mínimo/.test(late), 'diz porquê', late);
-    ok(!(await sees(m, '#pantryFilters')), 'os filtros estão fechados'); await shot(m, 'despensa');
-    await click(m, '[data-id=p4] .pantry-plus'); ok(await m.eval("Number(pantryItems.find(p=>p.id==='p4').qty)") === 4, 'o + junta um'); await click(m, '[data-id=p4] .pantry-minus'); ok(await m.eval("Number(pantryItems.find(p=>p.id==='p4').qty)") === 3, 'o − tira um');
-    await click(m, '[data-id=p4] .pantry-open'); ok(await sees(m, '#pantryItemModal'), 'tocar no nome abre o artigo'); await m.eval("document.getElementById('pantryItemModal').classList.add('hidden');0");
-    await click(m, '#pantryFilterBtn'); ok(await sees(m, '#pantryLowToggle') && await sees(m, '#pantryLocationFilter'), 'Filtrar abre os filtros'); await click(m, '#pantryLowToggle');
-    ok(await names(m, '#pantryList') === 'Arroz' && await m.eval("document.getElementById('pantryFilterBtn').textContent") === 'Filtrar (1)', 'A acabar: só o arroz, e o botão diz (1)', await names(m, '#pantryList')); await shot(m, 'despensa-filtro');
-    await click(m, '#pantryFilterBtn'); ok(!(await sees(m, '#pantryFilters')) && (await names(m, '#pantryList')).split(',').length === 5, 'fechar volta a mostrar tudo');
-    await click(m, '#pantryFilterBtn'); for (const g of ['location', 'alpha', 'expiry', 'category']) { await click(m, `[data-pgroup=${g}]`); ok(await m.eval("document.querySelectorAll('#pantryList .item-row').length") === 5, 'ordenar por ' + g + ' mostra os 5 artigos'); } await click(m, '#pantryFilterBtn');
-    await m.eval("(e=>{e.value='atum';e.dispatchEvent(new Event('input'))})(document.getElementById('pantrySearchInput'));0"); ok(await names(m, '#pantryList') === 'Atum em lata', 'procurar'); await m.eval("(e=>{e.value='';e.dispatchEvent(new Event('input'))})(document.getElementById('pantrySearchInput'));0");
-    await click(m, '#openPantryItemBtn'); ok(await sees(m, '#pantryItemModal'), '+ Artigo abre um artigo novo'); await m.eval("document.getElementById('pantryItemModal').classList.add('hidden');0");
-    await click(m, '#openPantryCookBtn'); ok(await sees(m, '#pantryCookModal'), 'O que cozinhar? continua a abrir'); await m.eval('closePantryCook();0');
 
     // ---- Receitas
     await go(m, 'recipes');
@@ -69,11 +51,11 @@ let n = 0, bad = 0; const ok = (c, t, x) => { n++; if (!c) bad++; console.log((c
 
     // ---- the tiny phone, light and dark: also what the server kept
     await m.eval('flushOutbox()'); const t = await load(300, 400); ok(await t.until("pantryItems.length===5&&recipes.length===4", 9000), 'noutro telemóvel estão os mesmos 5 artigos e 4 receitas');
-    for (const [p, w] of [[m, '390x844'], [t, '300x400']]) for (const [v, sec, scroll, btn] of [['pantry', '#pantrySection', '#pantrySection .task-scroll', '#pantryFilterBtn'], ['recipes', '#recipeSection', '#recipeListContainer', '#recipeFilterBtn']]) {
+    for (const [p, w] of [[m, '390x844'], [t, '300x400']]) for (const [v, sec, scroll, btn] of [['recipes', '#recipeSection', '#recipeListContainer', '#recipeFilterBtn']]) {
       await go(p, v); let x = await layout(p, sec, scroll); ok(!x.length, `${v} ${w}: tudo cabe, nada tapado`, x); if (p === t) await shot(p, v + '-pequeno');
       await click(p, btn); x = await layout(p, sec, scroll); ok(!x.length, `${v} ${w}: com os filtros abertos também`, x); if (p === t) await shot(p, v + '-pequeno-filtro'); await click(p, btn);
     }
-    await m.eval("document.documentElement.classList.add('dark');0"); for (const v of ['pantry', 'recipes']) { await go(m, v); await shot(m, v + '-escuro'); }
+    await m.eval("document.documentElement.classList.add('dark');0"); for (const v of ['recipes']) { await go(m, v); await shot(m, v + '-escuro'); }
     const e = [await m.eval('__errs'), await t.eval('__errs')].flat(); ok(!e.length, 'sem erros na página', e);
   } catch (e) { ok(false, 'erro no teste', String(e && e.stack || e)); } finally { await b.close(); await s.stop(); }
   console.log(`\n${n - bad}/${n}`); process.exit(bad ? 1 : 0);

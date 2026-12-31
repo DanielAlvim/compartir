@@ -28,7 +28,7 @@
 var MLS_KEY = 'pinn.menuLock';
 var MLS_VIEWS = [
   ['calendar', 'nav.calendar'],
-  ['tasks', 'nav.tasks'], ['family', 'nav.family'], ['recipes', 'nav.recipes'], ['pantry', 'nav.pantry'],
+  ['tasks', 'nav.tasks'], ['family', 'nav.health'], ['recipes', 'nav.recipes'],
   ['lists', 'nav.lists'], ['finance', 'nav.finance'],
   // 'home' (Home) comes from the add-on "home" since 1.179.0 (until 2.0.2 the view "haus"; its areas through lockSubs)
 ];

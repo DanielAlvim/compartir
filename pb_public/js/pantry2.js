@@ -71,6 +71,7 @@ function pantryMergeBestBefore(p, iso) {
 // After saving: have the server check the own family right away (only if needed)
 let pantryCheckTimer = 0;
 function pantryScheduleExpiryCheck() {
+  if (!PANTRY_ON) return;
   if (!pantryItems.some(pantryIsExpiring)) return;
   clearTimeout(pantryCheckTimer);
   pantryCheckTimer = setTimeout(() => {
@@ -1043,7 +1044,7 @@ function renderRecipeCookSlider() {
   const wrap = document.getElementById('recipeCookSliderWrap');
   const slider = document.getElementById('recipeCookSlider');
   if (!wrap || !slider) return;
-  if (currentView !== 'recipes' || recipeListSource !== 'own' || recipeIsFiltered() || !recipes.length
+  if (!PANTRY_ON || currentView !== 'recipes' || recipeListSource !== 'own' || recipeIsFiltered() || !recipes.length
       || !pantryItems.some(p => (pantryNum(p.qty) || 0) > 0)) {
     wrap.classList.add('hidden');
     return;

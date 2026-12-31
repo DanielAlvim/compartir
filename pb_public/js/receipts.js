@@ -440,6 +440,7 @@ function kbOpenItems(listSel, r) {
 }
 // Fills shop/pantry suggestions of all rows that were not set by hand
 function kbAutoMatch(r) {
+  const stock = PANTRY_ON ? pantryItems : [];
   const cands = kbOpenItems(r.listSel, r);
   const taken = new Set(r.items.filter(x => x.manual && x.shopId).map(x => x.shopId));
   const pairs = [];
@@ -448,7 +449,7 @@ function kbAutoMatch(r) {
     x.shopId = ''; x.pantryId = ''; x.sure = false;
     const rule = kbRule(x.raw);
     if (rule) {
-      if (rule.p && pantryItems.some(p => p.id === rule.p) && !rule.xp) x.pantryId = rule.p;
+      if (rule.p && stock.some(p => p.id === rule.p) && !rule.xp) x.pantryId = rule.p;
       if (rule.s && !rule.x) {
         const it = cands.find(c => kbKey(c.name) === rule.s && !taken.has(c.id));
         if (it) { x.shopId = it.id; taken.add(it.id); }
@@ -458,7 +459,7 @@ function kbAutoMatch(r) {
     }
     cands.forEach(c => { const s = kbScore(x.raw, c.name); if (s >= KB_MAYBE) pairs.push({ n, id: c.id, s }); });
     let bestP = null, bestPs = 0;
-    pantryItems.forEach(p => { const s = kbScore(x.raw, p.name); if (s > bestPs) { bestPs = s; bestP = p; } });
+    stock.forEach(p => { const s = kbScore(x.raw, p.name); if (s > bestPs) { bestPs = s; bestP = p; } });
     if (bestP && bestPs >= KB_SURE) x.pantryId = bestP.id;
     x.pScore = bestPs;
   });
@@ -508,7 +509,7 @@ function kbGuessCategory(store) {
 function kbCanBook() {
   return !isCurrentUserGuest() && typeof finance !== 'undefined' && !!finance && typeof finQueueSave === 'function' && isViewAllowed('finance');
 }
-function kbPantryDefault() { try { return localStorage.getItem(KB_PANTRY_KEY) !== '0'; } catch (e) { return true; } }
+function kbPantryDefault() { if (!PANTRY_ON) return false; try { return localStorage.getItem(KB_PANTRY_KEY) !== '0'; } catch (e) { return true; } }
 
 /* ---------- Opening a PDF ---------- */
 function kbPick(listId) {
@@ -606,7 +607,7 @@ function kbRenderReview() {
     <div class="kb-opts mb-2">
       <label class="kb-opt"><input type="checkbox" data-kbo="optShop" ${r.optShop ? 'checked' : ''}/> <span>${escapeHtml(tk('kb.optShop'))}</span></label>
       ${r.optShop ? `<select data-kbo="listSel" class="ml-6 mb-1 rounded-lg border border-ink/15 px-2 py-1 text-xs bg-white">${lists.map(o => `<option value="${escapeHtml(o[0])}"${o[0] === r.listSel ? ' selected' : ''}>${escapeHtml(o[1])}</option>`).join('')}</select>` : ''}
-      <label class="kb-opt"><input type="checkbox" data-kbo="optPantry" ${r.optPantry ? 'checked' : ''}/> <span>${escapeHtml(tk('kb.optPantry'))}</span></label>
+      ${PANTRY_ON ? `<label class="kb-opt"><input type="checkbox" data-kbo="optPantry" ${r.optPantry ? 'checked' : ''}/> <span>${escapeHtml(tk('kb.optPantry'))}</span></label>` : ''}
       ${r.booked ? `<div class="kb-opt text-pine">✓ ${escapeHtml(tk('kb.booked'))}</div>` : (kbCanBook() ? `<label class="kb-opt"><input type="checkbox" data-kbo="optFin" ${r.optFin ? 'checked' : ''}/> <span>${escapeHtml(tk('kb.optFin', { amount: fmtEur(r.total) }))}</span></label>
       ${r.optFin ? `<div class="ml-6 flex gap-2 mb-1">
         <select data-kbo="category" class="flex-1 min-w-0 rounded-lg border border-ink/15 px-2 py-1 text-xs bg-white">${cats.map(c => `<option value="${escapeHtml(c.id)}"${c.id === r.category ? ' selected' : ''}>${escapeHtml((c.icon || '') + ' ' + i18nT(c.label))}</option>`).join('')}</select>

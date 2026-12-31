@@ -114,7 +114,9 @@ function vzRead(text) {
   vz.heard = String(text || '').trim();
   const items = vzParse(vz.heard, { page: vz.page, members: members.flatMap(m => [...new Set([m.name, memberShortName(m)])].map(name => ({ id: m.id, name }))), vehicles: vzCars() });
   if (items.length === 1 && items[0].kind === 'open') {   // only opens a page, there is nothing to confirm
-    const v = items[0].view; vzClose();
+    const v = items[0].view;
+    if (v !== 'health' && !isViewAllowed(v)) return vzWrite(tk('say.notUnderstood', { text: vz.heard }), true);
+    vzClose();
     if (v === 'health') { setView('family'); if (currentView === 'family') famSetTab('health'); } else setView(v);
     return;
   }

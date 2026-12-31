@@ -140,6 +140,7 @@ function renderSettingsMemberList() {
       <div class="flex-1 min-w-0">
         <div class="text-sm font-medium truncate">${escapeHtml(m.name)}</div>
         <div class="text-xs text-ink/40 truncate">${escapeHtml(i18nT(m.role) || '–')} · ${escapeHtml(tk(m.displayMode === 'role' ? 'settings.members.showsRole' : 'settings.members.showsName'))} ${profileText}${!admin && memberIsChild(m) ? ' · ' + escapeHtml((memberKidsOnly(m) ? memberKidsOnlyLabel(m) : tk('settings.members.childLock'))) : ''}</div>
+        ${famCanEdit() ? `<button type="button" class="pass-settings-member text-xs text-pine underline py-2" data-id="${m.id}">🆘 ${escapeHtml(tk('settings.members.card'))}</button>` : ''}
         ${admin && !(wgHidesKids() && !memberIsChild(m)) ? memberTypeHtml(m, profile) : ''}
       </div>
       ${canEditMember(m) ? `<button class="edit-settings-member text-ink/30 hover:text-pine text-xs shrink-0" data-id="${m.id}">${escapeHtml(tk('common.edit'))}</button>` : ''}
@@ -148,6 +149,7 @@ function renderSettingsMemberList() {
     list.appendChild(row);
   });
   list.querySelectorAll('.edit-settings-member').forEach(btn => btn.addEventListener('click', () => openMemberModal(btn.dataset.id)));
+  list.querySelectorAll('.pass-settings-member').forEach(btn => btn.addEventListener('click', () => famOpenEdit(btn.dataset.id)));
   list.querySelectorAll('.del-settings-member').forEach(btn => btn.addEventListener('click', () => removeMemberWithProfile(btn.dataset.id)));
   list.querySelectorAll('[data-member-type]').forEach(btn => btn.addEventListener('click', () => {
     if (btn.disabled) return;

@@ -143,7 +143,7 @@ function pantryNeedText(p) {
 }
 // Shopping entry -> pantry item (via pantryId or, for self-entered ones, via the name)
 function pantryItemForShopping(it) {
-  if (!it) return null;
+  if (!it || !PANTRY_ON) return null;
   if (it.pantryId) { const p = pantryItems.find(x => x.id === it.pantryId); if (p) return p; }
   const key = pantryNameKey(it.name);
   return key ? pantryItems.find(x => pantryNameKey(x.name) === key) || null : null;
@@ -151,6 +151,7 @@ function pantryItemForShopping(it) {
 
 // Reconcile pantry -> shopping lists (only local changes trigger this)
 function syncPantryToShopping() {
+  if (!PANTRY_ON) return false;
   let changed = false;
   let list = shoppingItems.slice();
   pantryItems.forEach(p => {

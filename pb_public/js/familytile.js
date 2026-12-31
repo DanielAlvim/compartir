@@ -344,8 +344,8 @@ function ofsSheetHtml(m) {
     if (!isMe) act('thanks', '💛', tk('famTile.thanks'));
   }
   if (isViewAllowed('family')) {
-    act('profile', '👤', tk('famTile.profile'));
-    act('pass', '🩺', tk('family.emergencyCard2'));
+    act('profile', '🩺', tk('nav.health'));
+    act('pass', '🆘', tk('family.emergencyCard2'));
   }
   if (acts.length) out.push(`<div class="ofs-acts">${acts.join('')}</div>`);
 

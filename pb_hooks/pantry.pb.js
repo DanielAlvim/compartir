@@ -8,15 +8,7 @@
 //                                                      (the app calls this after saving;
 //                                                      only between 9 a.m. and 9 p.m., nothing is sent twice)
 //
-// Schedule: hourly (minute 41) - the actual check of all families only runs once a day from 9 a.m.
-
-cronAdd("pinnPantry", "41 * * * *", () => {
-    try {
-        require(`${__hooks}/pinn-pantry.js`).runReminders({});
-    } catch (err) {
-        console.log("[Pantry] Schedule error: " + err.message);
-    }
-});
+// The Pantry is hidden since Compartir 2.4.0: the hourly reminder of what expires no longer runs. The items stay stored.
 
 ["/api/pinn/pantry/barcode", "/api/pinn/vorrat/barcode"].forEach((path) => routerAdd("GET", path, (e) => {
     const srvMsg = require(`${__hooks}/pinn-messages.js`).msg;

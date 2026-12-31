@@ -78,7 +78,6 @@ const SETM_GROUPS = [
     ]],
     ['setm.s.household', [
       ['account.push.wasteTitle', SETM_PUSH, Object.assign({ part: 'waste' }, SETM_PUSH_OPT)],
-      ['setm.e.pushPantry', SETM_PUSH, Object.assign({ part: 'pantry' }, SETM_PUSH_OPT)],
     ]],
     ['setm.s.outlook', [
       ['settings.outlook.title', '#settingsOutlookAccordion'],

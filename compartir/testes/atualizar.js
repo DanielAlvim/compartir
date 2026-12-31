@@ -50,7 +50,7 @@ let n = 0, bad = 0; const ok = (c, t, x) => { n++; if (!c) bad++; console.log((c
     // a family with a dashboard device has to set a PIN first: that invented device goes, now that it was compared
     for (const x of await rows({ name: 'dashboard_devices' })) await s.call('DELETE', '/api/collections/dashboard_devices/records/' + x.id, undefined, su);
     p = await page(); const is = await p.eval(area); ok(is === was, 'a app nova mostra os mesmos artigos, receitas, compras e pessoas', [was, is]);
-    const v = await p.eval("(async()=>{const o=[];for(const x of ['overview','calendar','tasks','lists','recipes','pantry','board','chat','home','vehicles','finance','family','settings']){setView(x);await new Promise(r=>setTimeout(r,350));if(currentView!==x)o.push(x+'→'+currentView)}return JSON.stringify([o,__errs])})()"); ok(v === '[[],[]]', 'as páginas abrem com esses dados, sem erros', v);
+    const v = await p.eval("(async()=>{const o=[];for(const x of ['overview','calendar','tasks','lists','recipes','board','chat','home','vehicles','finance','family','settings']){setView(x);await new Promise(r=>setTimeout(r,350));if(currentView!==x)o.push(x+'→'+currentView)}return JSON.stringify([o,__errs])})()"); ok(v === '[[],[]]', 'as páginas abrem com esses dados, sem erros', v);
   } catch (e) { ok(false, 'erro no teste', String(e && e.stack || e)); } finally { await b.close(); await s.stop(); }
   console.log(`${n} verificações, ${bad} falhas`); process.exit(bad ? 1 : 0);
 })();
