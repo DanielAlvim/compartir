@@ -19,7 +19,7 @@ const VZ_NOUNS = { task: 'tarefas?', event: 'eventos?|compromissos?', reminder: 
   alarm: 'alarmes?|despertador', win: '(?:pequenas? )?vitorias?', book: 'livros?' };
 // … or behind it: "leite e ovos às compras"
 const VZ_ENDS = { shopping: '(?:as|a|na|nas|para a|para as) (?:(?:minha|nossa) )?(?:lista(?: d[eo]s? (?:compras|supermercado))?|compras)', pantry: '(?:a|na|para a) despensa', event: '(?:no|ao|na|a) (?:calendario|agenda)',
-  reminder: '(?:aos|nos) lembretes', task: '(?:as|nas) tarefas', expense: '(?:as|nas) (?:financas|despesas)' };
+  reminder: '(?:aos|nos) (?:lembretes|recados)', task: '(?:as|nas) tarefas', expense: '(?:as|nas) (?:financas|despesas)' };
 const VZ_PAGES = { tasks: 'tarefas', lists: 'compras|lista de compras', calendar: 'calendario|agenda', board: 'lembretes|recados', chat: 'chat|mensagens|conversas', pantry: 'despensa', recipes: 'receitas', finance: 'financas|dinheiro',
   home: 'casa', vehicles: 'veiculos|viaturas|carros', health: 'saude|glicemia', family: 'familia', settings: 'definicoes', overview: 'menu|inicio', habits: 'habitos', wins: 'pequenas vitorias|vitorias', library: 'biblioteca', alarm: 'alarmes?' };
 const VZ_KIND_OF_PAGE = { tasks: 'task', household: 'task', lists: 'shopping', calendar: 'event', board: 'reminder', chat: 'chat', pantry: 'pantry', recipes: 'recipe', finance: 'expense', home: 'maint', vehicles: 'vehicle', health: 'glucose', habits: 'habit', wins: 'win', library: 'book', alarm: 'alarm' };

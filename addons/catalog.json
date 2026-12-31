@@ -112,8 +112,8 @@
     },
     {
       "id": "board",
-      "version": "2.0.1",
-      "tag": "addon-board-2.0.1",
+      "version": "2.0.2",
+      "tag": "addon-board-2.0.2",
       "minCore": "2.3.0",
       "icon": "📌",
       "name": {
@@ -122,8 +122,8 @@
         "fr": "Tableau",
         "es": "Tablón",
         "it": "Bacheca",
-        "pt": "Lembretes",
-        "pt-PT": "Lembretes",
+        "pt": "Recados",
+        "pt-PT": "Recados",
         "zh": "留言板",
         "ja": "掲示板",
         "ko": "게시판",
@@ -162,13 +162,13 @@
         "fi": "Lappuja, listoja, kuvia, kyselyjä, kiitoslappuja ja laskureita koko perheelle – muistutuksin, arkistolla ja yleiskatsauksen ruudulla.",
         "hu": "Cetlik, listák, fotók, szavazások, köszönőcetlik és visszaszámlálók az egész családnak – emlékeztetőkkel, archívummal és csempével az áttekintésben."
       },
-      "sha256": "1b9afa01eb40c31b318aee543e023d5791f52167f6e9f69d1f53bdbdd71bc7c2",
+      "sha256": "e8793d0548804bf06fa5c089ea2131faf544f73f70350f28eae7221391d30da9",
       "former": "pinnwand"
     },
     {
       "id": "chat",
-      "version": "2.0.2",
-      "tag": "addon-chat-2.0.2",
+      "version": "2.0.3",
+      "tag": "addon-chat-2.0.3",
       "minCore": "2.3.0",
       "icon": "💬",
       "name": {
@@ -217,7 +217,7 @@
         "fi": "Perheen chat päästä päähän -salauksella: ryhmät, kuvat ja videot, ääniviestit, sijainnit, kyselyt ja ”keskustele chatissa”.",
         "hu": "Végpontok közötti titkosítású családi csevegés: csoportok, fotók és videók, hangüzenetek, helyek, szavazások és „beszéljük meg a csevegésben”."
       },
-      "sha256": "d113c8b2208c248a32db9beaf0a7f839f4530c2bbf84e39b35baba477d63c7c0"
+      "sha256": "57828a66ac1722972340735d9cae4f92f8633bfee64eece510fc3bc82c7d0123"
     },
     {
       "id": "habits",

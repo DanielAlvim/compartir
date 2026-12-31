@@ -1,6 +1,6 @@
 {
   "id": "chat",
-  "version": "2.0.2",
+  "version": "2.0.3",
   "minCore": "2.3.0",
   "former": {
     "collections": [
@@ -254,7 +254,7 @@
     },
     {
       "path": "pb_public/i18n/chat.pt-PT.js",
-      "sha256": "9b9c17232cb912f751686727574b0eeba7b0b33d2df8946fcf06e405f64e1e18"
+      "sha256": "e93ff1a98434928cf0614169d881918d17bf7e87effba8e1c849ad1291cd8ffb"
     },
     {
       "path": "pb_public/i18n/chat.pt.js",

@@ -81,6 +81,7 @@ const T = [   // sentence, page of the microphone ('' = top), what must come out
   ['adicionar lavar o carro', 'tasks', { kind: 'task', title: 'Lavar o carro' }], ['adicionar lavar o carro', '', { kind: 'task', title: 'Lavar o carro' }], ['fazer a cama', 'tasks', { kind: 'task', title: 'Fazer a cama' }], ['adicionar jantar com os avós amanhã às 20 horas', '', { kind: 'event', title: 'Jantar com os avós', time: '20:00' }],
   ['Lidl 5', 'finance', { kind: 'expense', title: 'Lidl', amount: 5 }], ['Lidl 5,50 ontem', 'finance', { kind: 'expense', title: 'Lidl', amount: 5.5, date: '2026-12-29' }], ['Lidl cinco', 'finance', { kind: 'expense', title: 'Lidl', amount: 5 }], ['12 e 30 no café', 'finance', { kind: 'expense', title: 'Café', amount: 12.3 }],
   ['gastei 5 no café', '', { kind: 'expense', title: 'Café', amount: 5 }], ['um café', 'finance', { kind: 'expense', amount: null }], ['pôr creme de segunda a sexta', 'habits', { kind: 'habit', title: 'Pôr creme', days: '12345' }],
+  ['novo recado a chave está na mesa', '', { kind: 'reminder', text: 'A chave está na mesa' }], ['adicionar pagar a luz aos recados', '', { kind: 'reminder', text: 'Pagar a luz' }], ['abre os recados', '', { kind: 'open', view: 'board' }], ['abre os lembretes', '', { kind: 'open', view: 'board' }],
   ['a relva da coisa', ''], ['', ''], ['hum', ''], ['adicionar', ''], ['nova tarefa', ''], ['abrir o frigorífico', '', { kind: 'task', title: 'Abrir o frigorífico' }],
 ];
 let bad = 0;
