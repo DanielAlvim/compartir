@@ -167,7 +167,7 @@
 <link rel="stylesheet" href="css/symbolcolors.css?v=2.3.1-ac2516c9">
 <link rel="stylesheet" href="css/banner.css?v=2.3.1-ad52ffd9">
 <link rel="stylesheet" href="css/tabarrows.css?v=2.3.1-e0d00fc9">
-<link rel="stylesheet" href="css/menu.css?v=2.3.1-21b4a037">
+<link rel="stylesheet" href="css/menu.css?v=2.3.1-844df3b4">
 <link rel="stylesheet" href="css/startscreen.css?v=2.3.1-6ad34a18">
 <link rel="stylesheet" href="css/speech.css?v=2.3.1-c3c8f6b1">
 <link rel="stylesheet" href="css/streaks.css?v=2.3.1-0eb7df54">
@@ -446,14 +446,14 @@
   </div>
 
   <!-- Main split layout -->
-  <!-- The Menu: start page with the family, the temperature and one button per page (js/menu.js, css/menu.css).
+  <!-- The Menu: start page with the family, the temperature and 15 fixed buttons (js/menu.js, css/menu.css).
        Pages of add-ons put their button into #menuGrid themselves (paMountNav, js/extensions.js) -->
   <main id="menuView" class="menu-view">
     <div class="menu-top">
       <div id="menuMembers" class="menu-members"></div>
       <button id="menuWeather" type="button" class="menu-weather hidden"></button>
     </div>
-    <div id="menuGrid" class="menu-grid">
+    <div class="menu-room"><div id="menuGrid" class="menu-grid">
       <button id="menuSosBtn" type="button" class="menu-tile menu-sos"><span id="menuSosPic" class="menu-pic" aria-hidden="true"></span><span id="menuSosLabel" class="nav-label">SOS</span></button>
       <button type="button" data-view="tasks" class="nav-item menu-tile"><span class="nav-label" data-tk="nav.tasks">Tasks</span></button>
       <button type="button" data-view="lists" class="nav-item menu-tile"><span class="nav-label" data-tk="nav.lists">Shopping</span></button>
@@ -465,7 +465,7 @@
       <button type="button" data-view="family" class="nav-item menu-tile"><span class="nav-label" data-tk="nav.family">Family</span></button>
       <!-- place of "Home": add-ons that go "before": "home" come in here -->
       <span data-nav-slot="home" class="hidden" aria-hidden="true"></span>
-    </div>
+    </div></div>
   </main>
 
   <div id="mainGrid" class="flex-1 min-h-0 grid grid-cols-1 transition-[grid-template-columns] duration-300 ease-in-out">
@@ -5068,7 +5068,7 @@ const APP_VERSION = '2.3.1';
 <script src="js/timezone.js?v=2.3.1-9c47078f"></script>
 <script src="js/shortcuts.js?v=2.3.1-852adb0c"></script>
 <script src="js/quickwindows.js?v=2.3.1-4f7dc0eb"></script>
-<script src="js/menu.js?v=2.3.1-9d4f0eee"></script>
+<script src="js/menu.js?v=2.3.1-add8882f"></script>
 <script src="js/speechparse.js?v=2.3.1-c9583fc5"></script>
 <script src="js/speech.js?v=2.3.1-c9905479"></script>
 <script src="js/streaks.js?v=2.3.1-860a2349"></script>

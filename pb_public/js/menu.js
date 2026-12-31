@@ -3,12 +3,11 @@
    - One button per page: the core pages stand in the markup, pages of add-ons come in through paMountNav (js/extensions.js).
      Photo pb_public/img/menu/<id>.webp (Unsplash licence) and icon (Microsoft Fluent System Icons, MIT); a page without a photo
      shows its own symbol large.
-   - Order: most used first, counted per profile on this device; the count is read once per start, so nothing moves while the app is
-     open. SOS always stays first.
+   - Fixed: these 15 buttons in this order and no others (since 2.4.0); they always fit without scrolling (css/menu.css).
+     Pages without a button keep working (search, links, messages), nothing of them is deleted.
    - Numbers: open tasks that are due, contract deadlines; add-ons bring their own number (pinnAddon.badge).
    Classic script, no build step; shares the global scope with the other files. */
-const MENU_ORDER = ['tasks', 'lists', 'calendar', 'chat', 'board', 'pantry', 'recipes', 'finance', 'home', 'vehicles', 'health', 'habits', 'family', 'wins', 'library', 'alarm', 'shifts', 'homeassistant', 'sleep'];   // pages with a photo
-const MENU_USE_KEY = 'pinn.menuUse';   // { "<profile>": { "<page>": taps } }
+const MENU_ORDER = ['calendar', 'tasks', 'health', 'lists', 'library', 'habits', 'finance', 'wins', 'home', 'vehicles', 'alarm', 'chat', 'board', 'recipes', 'sos'];
 const MENU_ICONS = {
   habits: '<path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.6 1.1 6.45L12 17.45 6.2 20.5l1.1-6.45-4.7-4.6 6.5-.95z"/>',
   tasks: '<path d="M3 6.25C3 4.45 4.46 3 6.25 3h11.5C19.55 3 21 4.46 21 6.25v11.5c0 1.8-1.46 3.25-3.25 3.25H6.25A3.25 3.25 0 0 1 3 17.75zm9.5 3c0 .41.34.75.75.75h3.5a.75.75 0 0 0 0-1.5h-3.5a.75.75 0 0 0-.75.75m.75 4.75a.75.75 0 1 0 0 1.5h3.5a.75.75 0 1 0 0-1.5zm-2.47-5.22a.75.75 0 1 0-1.06-1.06L8.25 9.19l-.47-.47a.75.75 0 0 0-1.06 1.06l1 1c.3.3.77.3 1.06 0zm0 4.44a.75.75 0 0 0-1.06 0l-1.47 1.47-.47-.47a.75.75 0 0 0-1.06 1.06l1 1c.3.3.77.3 1.06 0l2-2c.3-.3.3-.77 0-1.06"/>',
@@ -25,9 +24,8 @@ const MENU_ICONS = {
   family: '<path d="M14.75 10c.97 0 1.75.78 1.75 1.75v4.75a4.5 4.5 0 0 1-9 0v-4.75c0-.97.79-1.75 1.75-1.75zm-7.62 0q-.54.64-.62 1.53v4.97q0 1.29.52 2.36Q6.55 19 6 19a4 4 0 0 1-4-4v-3.25c0-.92.7-1.67 1.6-1.74l.15-.01zm9.74 0h3.38c.97 0 1.75.78 1.75 1.75V15a4 4 0 0 1-5.03 3.87q.45-.95.53-2.06v-5.06q-.02-1.02-.63-1.75M12 3a3 3 0 1 1 0 6 3 3 0 0 1 0-6m6.5 1a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5m-13 0a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5"/>',
   sos: '<path d="m10.43 19.92 3.56-1.5a2 2 0 0 1-3.56 1.5M15.86 2.1a11.7 11.7 0 0 1 4.68 4.4A11.7 11.7 0 0 1 22 12.72a.75.75 0 0 1-1.5-.04q.07-3.15-1.26-5.46a10 10 0 0 0-4.1-3.82.75.75 0 1 1 .72-1.32M6.71 6.52a5.8 5.8 0 0 1 7.6 2.74l.1.21 1.29 2.9 1.7 1.46q.13.11.26.33l.06.11c.28.63 0 1.37-.64 1.65L6.76 20.49A1.25 1.25 0 0 1 5 19.35V17l-1.24-2.79a5.8 5.8 0 0 1 2.95-7.7m8.91-.83q1.46.8 2.32 2.3t.82 3.14a.75.75 0 1 1-1.5-.03q.04-1.22-.62-2.37a4.4 4.4 0 0 0-1.73-1.72.75.75 0 0 1 .71-1.32"/>'
 };
-let menuUseStart = null;               // counts as they were when the app opened
 
-function menuId(btn) { return btn.dataset.menu || btn.dataset.view; }
+function menuId(btn) { return btn.dataset.menu || btn.dataset.view || 'sos'; }
 function menuTab(id) { return ALL_MENU_TABS.find(t => t.id === id); }
 function menuSvg(id) { return `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${MENU_ICONS[id]}</svg>`; }
 // Icon of a page: ours, otherwise the symbol of the add-on
@@ -38,24 +36,10 @@ function menuIconHtml(id) {
 }
 
 /* ---------- Order ---------- */
-function menuUseRead() {
-  try { return JSON.parse(localStorage.getItem(MENU_USE_KEY)) || {}; } catch (e) { return {}; }
-}
-function menuCount(id) {
-  const all = menuUseRead(), uid = (currentUser() || {}).id;
-  if (!uid) return;
-  const mine = all[uid] || (all[uid] = {});
-  mine[id] = (mine[id] || 0) + 1;
-  try { localStorage.setItem(MENU_USE_KEY, JSON.stringify(all)); } catch (e) { /* storage full: the order stays */ }
-}
 function menuSort() {
-  const uid = (currentUser() || {}).id;
-  if (!uid) return;
-  if (!menuUseStart) menuUseStart = menuUseRead();
-  const use = menuUseStart[uid] || {}, grid = document.getElementById('menuGrid');
-  const place = b => { const i = MENU_ORDER.indexOf(menuId(b)); return i < 0 ? MENU_ORDER.length : i; };
-  const now = [...grid.querySelectorAll('.menu-tile:not(.menu-sos)')];
-  const want = now.slice().sort((a, b) => (use[menuId(b)] || 0) - (use[menuId(a)] || 0) || place(a) - place(b));
+  const grid = document.getElementById('menuGrid'), now = [...grid.querySelectorAll('.menu-tile')];
+  now.forEach(b => b.classList.toggle('menu-off', !MENU_ORDER.includes(menuId(b))));
+  const want = now.slice().sort((a, b) => MENU_ORDER.indexOf(menuId(a)) - MENU_ORDER.indexOf(menuId(b)));
   if (want.some((b, i) => b !== now[i])) want.forEach(b => grid.appendChild(b));
 }
 
@@ -63,9 +47,9 @@ function menuSort() {
 // Buttons came or went, rights or texts changed
 function menuRefresh() {
   document.querySelectorAll('#menuGrid .menu-tile:not(.menu-sos)').forEach(b => {
-    if (b.querySelector('.menu-pic')) return;
     const id = menuId(b);
-    b.insertAdjacentHTML('afterbegin', `<span class="menu-pic" aria-hidden="true">${MENU_ORDER.includes(id) ? `<img src="img/menu/${id}.webp" width="360" height="240" alt="">` : menuIconHtml(id)}</span>`
+    if (!MENU_ORDER.includes(id) || b.querySelector('.menu-pic')) return;
+    b.insertAdjacentHTML('afterbegin', `<span class="menu-pic" aria-hidden="true"><img src="img/menu/${id}.webp" width="360" height="240" alt=""></span>`
       + `<span class="menu-ico" aria-hidden="true" data-keep-emoji>${menuIconHtml(id)}</span>`);
   });
   document.querySelector('[data-menu="health"]').classList.toggle('hidden', !isViewAllowed('family'));
@@ -136,7 +120,6 @@ document.getElementById('menuGrid').addEventListener('click', (e) => {
   const b = e.target.closest('.menu-tile');
   if (!b) return;
   if (b.id === 'menuSosBtn') { famSosPress(); return; }
-  menuCount(menuId(b));
   if (b.dataset.menu === 'health') { setView('family'); famSetTab('health'); }
 }, true);
 document.getElementById('menuMembers').addEventListener('click', (e) => {
