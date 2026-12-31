@@ -70,15 +70,10 @@ function menuTasksDue() {
   const today = isoDate(new Date());
   return deriveTasks().filter(t => !t.done && t.dueDate && t.dueDate <= today).length;
 }
-function menuContractsDue() {
-  if (!finance || !isViewAllowed('finance') || (typeof mlsHidden === 'function' && mlsHidden(['finance', 'finance:contracts']))) return 0;
-  return vtDueList(finTodayIso()).length;
-}
 // Numbers, members, temperature: called whenever data changes
 function menuRender() {
   if (currentView !== 'overview' || !familyRecordId) return;
   menuBadge('tasks', menuTasksDue());
-  menuBadge('finance', menuContractsDue());
   document.getElementById('menuMembers').innerHTML = isCurrentUserGuest() ? '' : members.map(m => `
     <button type="button" class="menu-member${sosActiveFor(m.id) ? ' is-sos' : ''}" data-mid="${escapeHtml(m.id)}">
       <span class="menu-ava" style="border-color:${memberBorderColor(m)}">${memberAvatarInnerHTML(m)}</span><span class="menu-name">${escapeHtml(memberLabel(m))}</span>

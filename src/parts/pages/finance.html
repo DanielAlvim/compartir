@@ -6,21 +6,21 @@
             <button id="fundPillFin" type="button" class="fund-sub hidden" aria-label="Switch fund" data-tk-attr="aria-label:fin.switchFund"></button>
           </div>
           <div class="flex items-center gap-2 shrink-0">
-            <button id="openFinanceSettingsBtn" type="button" class="w-9 h-9 rounded-lg border border-ink/15 text-ink/60 hover:text-pine hover:border-pine transition grid place-items-center" aria-label="Budget &amp; categories" title="Budget &amp; categories" data-tk-attr="aria-label:fin.settings.title;title:fin.settings.title">
+            <button id="openFinanceSettingsBtn" type="button" class="hidden w-9 h-9 rounded-lg border border-ink/15 text-ink/60 hover:text-pine hover:border-pine transition grid place-items-center" aria-label="Budget &amp; categories" title="Budget &amp; categories" data-tk-attr="aria-label:fin.settings.title;title:fin.settings.title">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7"></path><path d="M4 10V3"></path><path d="M12 21v-9"></path><path d="M12 8V3"></path><path d="M20 21v-5"></path><path d="M20 12V3"></path><path d="M1 14h6"></path><path d="M9 8h6"></path><path d="M17 16h6"></path></svg>
             </button>
-            <button data-tk="fin.add.entry" id="openExpenseModalBtn" type="button" class="px-3 py-1.5 rounded-lg bg-pine text-white text-xs font-medium hover:bg-pine/90 transition whitespace-nowrap">+ Transaction</button>
+            <button data-tk="fin.add.expense" id="openExpenseModalBtn" type="button" class="px-3 py-1.5 rounded-lg bg-pine text-white text-xs font-medium hover:bg-pine/90 transition whitespace-nowrap">+ Expense</button>
           </div>
         </div>
-        <!-- Switch: expenses / savings / pocket money / contracts -->
-        <div class="flex items-center gap-1 bg-ink/5 rounded-full p-1 text-xs mt-3 w-full sm:w-fit" role="tablist" aria-label="Finance section" data-tk-attr="aria-label:fin.financeSection">
+        <!-- Switch: expenses / savings / pocket money / contracts (hidden since 2.5, the page only shows the expenses) -->
+        <div class="hidden" role="tablist" aria-label="Finance section" data-tk-attr="aria-label:fin.financeSection">
           <button data-tk="fin.expenses" type="button" data-fintab="expenses" class="fin-tab-btn flex-1 sm:flex-none px-4 py-1.5 rounded-full transition" role="tab">Expenses</button>
           <button data-tk="fin.savings" type="button" data-fintab="savings" class="fin-tab-btn flex-1 sm:flex-none px-4 py-1.5 rounded-full transition" role="tab">Savings</button>
           <button data-tk="depot.pocketMoney" type="button" id="finTabAllowanceBtn" data-fintab="allowance" class="fin-tab-btn flex-1 sm:flex-none px-4 py-1.5 rounded-full transition" role="tab">Pocket money</button>
           <button data-tk="contract.contracts" type="button" data-fintab="contracts" class="fin-tab-btn flex-1 sm:flex-none px-4 py-1.5 rounded-full transition" role="tab">Contracts</button>
         </div>
         <div id="finPeriodBar" class="flex items-center gap-2 mt-3 flex-wrap">
-          <div class="inline-flex rounded-lg border border-ink/15 p-0.5 shrink-0">
+          <div class="hidden">
             <button data-tk="cal.week" type="button" data-period="week" class="fin-period-btn px-3 py-1 rounded-md text-xs text-ink/60 transition">Week</button>
             <button data-tk="cal.month" type="button" data-period="month" class="fin-period-btn px-3 py-1 rounded-md text-xs text-ink/60 transition">Month</button>
             <button data-tk="cal.year" type="button" data-period="year" class="fin-period-btn px-3 py-1 rounded-md text-xs text-ink/60 transition">Year</button>
@@ -61,8 +61,6 @@
       <div id="financeScroll" class="flex-1 min-h-0 overflow-y-auto px-4 sm:px-6 py-4">
         <div id="finPaneExpenses" class="max-w-3xl mx-auto flex flex-col gap-4">
           <div id="finBudgetCard"></div>
-          <div id="finSplitCard"></div>
-          <div id="finTrendCard"></div>
           <div id="finExpenseListCard" class="scroll-mt-4"></div>
         </div>
         <div id="finPaneSavings" class="hidden max-w-3xl mx-auto flex flex-col gap-4"></div>

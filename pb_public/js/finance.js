@@ -67,13 +67,12 @@ let expenses = [];        // display: server state + own changes not yet sent
 let expensesLoaded = false;
 let finPeriod = 'month';  // 'week' | 'month' | 'year'
 let finOffset = 0;
-let finDetailOpen = false;
+let finBudgetEdit = false;
 let finCategoryFilter = null;
 let finFlushing = false;
 let finRetryTimer = null;
 let finQueueMemory = null;
 let finToastTimer = null;
-const LS_FIN_TAB = 'pinn.finance.tab';
 // An expense of the server or of the device cache -> the app's model (English since 2.0.0; until then the fund was
 // called "kasse" – a device cache of that time is still read, add-ons get a hidden getter "kasse")
 function finExpenseModel(x) {
@@ -85,7 +84,8 @@ function finExpenseModel(x) {
   return PINN_API_KEYS.formerGetters(out);
 }
 // the tab of the last visit (until 2.0.0 "ausgaben", "sparen" … – still read)
-let finTab = (() => { try { const t = PINN_VOCAB.value('finTab', localStorage.getItem(LS_FIN_TAB) || ''); return ['expenses', 'savings', 'allowance', 'contracts'].includes(t) ? t : 'expenses'; } catch (e) { return 'expenses'; } })();
+// Compartir 2.5: the page only shows the expenses. Savings, pocket money and contracts keep their data, without a screen of their own
+let finTab = 'expenses';
 const FIN_SAVINGS_CATEGORY = 'savings';   // category IDs English since 2.0.0 (stage F2b, pinn-vocab.js finCategory)
 const FIN_KIDS_CATEGORY = 'children';
 const finEurFmt = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' });
@@ -264,37 +264,16 @@ function finBudgetIncomeIn(startIso, endIso) {
   });
   return Math.round(inc * 100) / 100;
 }
-// Household budget of a period: income + adjustment. budget = null if nothing is left.
-function finBudgetInfo(period, range) {
-  const adjM = Number(finance.budgetAdjust) || 0;
-  let income, adjust;
-  if (period === 'week') {
-    // Week: proportional share of the month in which most of the week lies (Thursday)
-    const thu = new Date(range.start); thu.setDate(thu.getDate() + 3);
-    const mStart = new Date(thu.getFullYear(), thu.getMonth(), 1);
-    const mEnd = new Date(thu.getFullYear(), thu.getMonth() + 1, 0);
-    income = finBudgetIncomeIn(isoDate(mStart), isoDate(mEnd)) * 12 / 52;
-    adjust = adjM * 12 / 52;
-  } else if (period === 'year') {
-    income = finBudgetIncomeIn(range.startIso, range.endIso);
-    adjust = adjM * 12;
-  } else {
-    income = finBudgetIncomeIn(range.startIso, range.endIso);
-    adjust = adjM;
-  }
-  income = Math.round(income * 100) / 100;
-  adjust = Math.round(adjust * 100) / 100;
-  const total = Math.round((income + adjust) * 100) / 100;
-  return { budget: total > 0 ? total : null, income, adjust };
+// Household budget: one amount a month (finance.budgetAdjust; until 2.4 the income was added on top). Week and year: its share.
+function finBudgetInfo(period) {
+  const month = Number(finance.budgetAdjust) || 0;
+  const adjust = Math.round(month * (period === 'week' ? 12 / 52 : period === 'year' ? 12 : 1) * 100) / 100;
+  return { budget: adjust > 0 ? adjust : null, income: 0, adjust };
 }
 // Budget of the current month (for hints when booking and when shopping)
 function finCurrentMonthBudget() {
   const range = finPeriodRange('month', 0);
   return { range, budget: finBudgetInfo('month', range).budget };
-}
-function finBudgetFormula(info) {
-  if (!info.adjust) return tk('fin.budget.fromIncome');
-  return tk('fin.budget.incomeAdjusted', { income: fmtEur0(info.income), sign: info.adjust > 0 ? '+' : '−', adjust: fmtEur0(Math.abs(info.adjust)) });
 }
 function finPeriodWord(period) { return period === 'week' ? tk('fin.period.week') : period === 'year' ? tk('fin.period.year') : tk('fin.period.month'); }
 
@@ -650,7 +629,7 @@ function finEmptyKind() {
   if (isCurrentUserGuest() || !currentUser()) return '';
   if (finTab !== 'expenses' && finTab !== 'savings') return '';
   if (fundsServer === true) {
-    if (!fundIsReal(activeFund())) return 'fund';
+    if (!activeFund()) return 'loading';
     if (finTab === 'savings' && finance && !finDepots().length && !(Array.isArray(finance.savingsGoals) && finance.savingsGoals.length)) return 'depot';
     return '';
   }
@@ -750,330 +729,62 @@ document.getElementById('financeScroll').addEventListener('click', (ev) => {
 
 function renderFinance() {
   try { if (vtAutoLink()) Promise.resolve(persistState()).then(vtScheduleServerCheck).catch(() => { /* sent later */ }); } catch (e) { /* ignore */ }
-  const section = document.getElementById('financeSection');
-  if (!section) return;
-  // Expenses and savings: the family group is not a fund -> switch to the first real fund
-  if ((finTab === 'expenses' || finTab === 'savings') && fundsActiveMode() && !fundIsReal(activeFund())) {
-    const s = fundDefault();
-    if (s && s.id !== activeFundId) { fundsSetActive(s.id); return; }
-  }
+  if (!document.getElementById('financeSection')) return;
   renderFundPills();
-  // Shared flat without pocket money: tab hidden
-  if (finTab === 'allowance' && !wgShowAllowanceTab()) finTab = 'expenses';
-  const allowanceTab = document.getElementById('finTabAllowanceBtn');
-  if (allowanceTab) allowanceTab.classList.toggle('hidden', !wgShowAllowanceTab());
-  document.querySelectorAll('.fin-tab-btn').forEach(b => {
-    const on = b.dataset.fintab === finTab;
-    b.classList.toggle('active', on);
-    b.setAttribute('aria-selected', on ? 'true' : 'false');
-  });
-  // Locked area (js/menulock.js, since 1.168.0): lock card instead of the tab
-  const finLocked = typeof mlsSubLocked === 'function' && mlsSubLocked('finance', finTab);
-  let lockEl = document.getElementById('finPaneLocked');
-  if (!lockEl && finLocked) {
-    const first = document.getElementById('finPaneExpenses');
-    lockEl = document.createElement('div');
-    lockEl.id = 'finPaneLocked';
-    lockEl.className = 'max-w-3xl mx-auto';
-    first.parentNode.insertBefore(lockEl, first);
-  }
-  if (lockEl) lockEl.classList.toggle('hidden', !finLocked);
-  if (finLocked) {
-    lockEl.innerHTML = mlsLockedPaneHtml('finance', finTab);
-    ['finPaneExpenses', 'finPaneSavings', 'finPaneAllowance', 'finPaneContracts', 'finPeriodBar', 'finContractBar', 'openExpenseModalBtn', 'openFinanceSettingsBtn']
-      .forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
+  const budgetEl = document.getElementById('finBudgetCard'), listEl = document.getElementById('finExpenseListCard');
+  const locked = typeof mlsSubLocked === 'function' && mlsSubLocked('finance', finTab), emptyKind = finEmptyKind();
+  document.getElementById('finPeriodBar').classList.toggle('hidden', locked || !!emptyKind);
+  document.getElementById('openExpenseModalBtn').classList.toggle('hidden', locked || !!emptyKind);
+  if (locked || emptyKind) {
+    budgetEl.innerHTML = locked ? mlsLockedPaneHtml('finance', finTab) : finEmptyStateHtml(emptyKind);
+    listEl.innerHTML = '';
     return;
   }
-  document.getElementById('openFinanceSettingsBtn').classList.remove('hidden');
-  document.getElementById('finPaneExpenses').classList.toggle('hidden', finTab !== 'expenses');
-  document.getElementById('finPaneSavings').classList.toggle('hidden', finTab !== 'savings');
-  document.getElementById('finPaneAllowance').classList.toggle('hidden', finTab !== 'allowance');
-  document.getElementById('finPaneContracts').classList.toggle('hidden', finTab !== 'contracts');
-  document.getElementById('finPeriodBar').classList.toggle('hidden', finTab !== 'expenses');
-  document.getElementById('finContractBar').classList.toggle('hidden', finTab !== 'contracts');
-  document.getElementById('openExpenseModalBtn').textContent = finTab === 'savings' ? tk('fin.add.deposit') : finTab === 'allowance' ? tk('fin.add.pocket') : finTab === 'contracts' ? tk('fin.add.contract') : tk('fin.add.entry');
-  const finSettingsBtn = document.getElementById('openFinanceSettingsBtn');
-  const finSettingsTitle = finTab === 'contracts' ? tk('fin.settings.contractCats') : tk('fin.settings.title');
-  finSettingsBtn.title = finSettingsTitle;
-  finSettingsBtn.setAttribute('aria-label', finSettingsTitle);
-  const emptyKind = finEmptyKind();
-  document.getElementById('finPeriodBar').classList.toggle('hidden', finTab !== 'expenses' || !!emptyKind);
-  document.getElementById('openExpenseModalBtn').classList.toggle('hidden', !!emptyKind);
-  finSettingsBtn.classList.toggle('hidden', !!emptyKind && emptyKind !== 'depot');
-  if (finTab === 'expenses' && emptyKind) {
-    document.getElementById('finBudgetCard').innerHTML = finEmptyStateHtml(emptyKind);
-    ['finSplitCard', 'finTrendCard', 'finExpenseListCard'].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = ''; });
-    return;
-  }
-  if (finTab === 'savings') { renderSavings(); return; }
-  if (finTab === 'allowance') { renderAllowances(); return; }
-  if (finTab === 'contracts') { renderContracts(); return; }
   loadFinDocs(); // in the background: receipts attached to expenses (📎 in the list)
-  document.querySelectorAll('.fin-period-btn').forEach(b => b.classList.toggle('active', b.dataset.period === finPeriod));
   const range = finPeriodRange(finPeriod, finOffset);
   document.getElementById('finPeriodLabel').textContent = range.label;
   document.getElementById('finTodayBtn').classList.toggle('invisible', finOffset === 0);
   const stats = finStats(range);
-  renderFinanceBudgetCard(range, stats);
-  renderFundSplitCard();
-  renderFinanceTrend();
+  if (!finBudgetEdit || !document.getElementById('finBudgetValue')) renderFinanceBudgetCard(range, stats); // never throw away what is being typed
   renderFinanceList(range, stats);
 }
 
-function finBarSegment(pct, color, text, extraClass = '') {
-  if (pct <= 0) return '';
-  const label = pct >= 16 ? escapeHtml(text) : '';
-  return `<div class="${extraClass}" style="width:${pct}%;background:${color}">${label}</div>`;
-}
-
+// The month: one amount, what is spent, what is left
 function renderFinanceBudgetCard(range, stats) {
   const el = document.getElementById('finBudgetCard');
-  const bInfo = finBudgetInfo(finPeriod, range);
-  const budget = bInfo.budget;
-  const bForm = finBudgetFormula(bInfo);
-  const total = stats.total;
-  const today = new Date(); today.setHours(0, 0, 0, 0);
-  const isCurrent = today >= range.start && today <= range.end;
-  const isFuture = range.start > today;
-  const daysElapsed = isCurrent ? Math.round((today - range.start) / 86400000) + 1 : (isFuture ? 0 : range.days);
-  const daysLeft = isCurrent ? range.days - daysElapsed + 1 : 0;
-
-  let headRight = '', barHtml = '', infoLine = '';
-  if (budget) {
-    const rest = Math.round((budget - total) * 100) / 100;
-    if (rest >= 0) {
-      const redPct = total > 0 ? Math.max(total / budget * 100, 1.5) : 0;
-      barHtml = `<div class="fin-bar">${finBarSegment(redPct, FIN_RED, fmtEur0(total))}${finBarSegment(100 - redPct, FIN_GREEN, fmtEur0(rest))}</div>`;
-      headRight = `<div class="text-right"><div class="text-[11px] uppercase tracking-wide text-ink/40">${escapeHtml(tk('fin.budget.available'))}</div><div class="font-head text-2xl" style="color:${FIN_GREEN}">${fmtEur(rest)}</div></div>`;
-    } else {
-      const budgetPct = budget / total * 100;
-      barHtml = `<div class="fin-bar">${finBarSegment(budgetPct, FIN_RED, fmtEur0(budget))}${finBarSegment(100 - budgetPct, '', '+' + fmtEur0(-rest), 'fin-over')}<span class="fin-bar-marker" style="left:${budgetPct}%"></span></div>`;
-      headRight = `<div class="text-right"><div class="text-[11px] uppercase tracking-wide text-ink/40">${escapeHtml(tk('fin.budget.overTitle'))}</div><div class="font-head text-2xl" style="color:${FIN_RED}">${fmtEur(-rest)}</div></div>`;
-    }
-    const pctUsed = Math.round(total / budget * 100);
-    const bText = escapeHtml(tk('fin.budget.label', { amount: fmtEur(budget), formula: bForm }));
-    if (isCurrent && rest > 0) {
-      infoLine = `${bText} · ${escapeHtml(tk('fin.budget.pctUsed', { pct: pctUsed }))} · ${escapeHtml(tk('fin.budget.daysLeft', { n: daysLeft }))} · ${tk('fin.budget.perDay', { amount: '<b>' + escapeHtml(fmtEur(rest / daysLeft)) + '</b>' })}`;
-    } else if (isCurrent) {
-      infoLine = `${bText} · ${escapeHtml(tk('fin.budget.pctUsed', { pct: pctUsed }))}`;
-    } else if (isFuture) {
-      infoLine = `${bText} · ${escapeHtml(tk('fin.budget.plannedFromRec'))}`;
-    } else {
-      infoLine = rest >= 0 ? `${bText} · ${escapeHtml(tk('fin.budget.kept'))} · ${escapeHtml(tk('fin.budget.pctUsed', { pct: pctUsed }))}` : `${bText} · ${escapeHtml(tk('fin.budget.exceededBy', { amount: fmtEur(-rest) }))}`;
-    }
-  } else {
-    if (total > 0) {
-      barHtml = `<div class="fin-bar">${stats.byCat.map(c => finBarSegment(c.total / total * 100, c.cat.color, c.cat.icon)).join('')}</div>`;
-    } else {
-      barHtml = `<div class="fin-bar"></div>`;
-    }
-    headRight = `<button type="button" id="finSetBudgetBtn" class="shrink-0 px-3 py-1.5 rounded-lg border border-ink/15 text-xs text-ink/60 hover:text-pine hover:border-pine transition">${escapeHtml(tk('fin.budget.adjust'))}</button>`;
-    infoLine = (bInfo.income > 0 || bInfo.adjust)
-      ? escapeHtml(tk('fin.budget.noneLeft', { formula: bForm }))
-      : escapeHtml(tk('fin.budget.noIncome'));
-  }
-
-  let detailHtml = '';
-  if (finDetailOpen) detailHtml = finDetailHtml(range, stats, budget, { isCurrent, daysElapsed });
-
+  const budget = finBudgetInfo(finPeriod).budget, total = stats.total;
+  const rest = Math.round(((budget || 0) - total) * 100) / 100;
+  const btn = 'px-4 py-2 rounded-lg text-sm font-medium transition';
+  const sum = (label, value, color) => `<div><div class="text-xs text-ink/50">${escapeHtml(label)}</div><div class="font-head text-2xl"${color ? ` style="color:${color}"` : ''}>${escapeHtml(fmtEur(value))}</div></div>`;
   el.innerHTML = `
     <div class="rounded-2xl bg-white border border-ink/10 shadow-sm p-4 sm:p-5">
-      <div class="flex items-start justify-between gap-3 mb-3">
-        <div>
-          <div class="text-[11px] uppercase tracking-wide text-ink/40">${escapeHtml(stats.future ? tk('fin.stat.planned') : tk('fin.stat.spent'))}</div>
-          <div class="font-head text-2xl" style="color:${total > 0 ? FIN_RED : 'inherit'}">${fmtEur(total)}</div>
-          ${!stats.future && stats.plannedOut > 0 ? `<div class="text-xs mt-0.5 text-ink/50">${escapeHtml(tk('fin.stat.stillPlanned', { amount: fmtEur(stats.plannedOut) }))}</div>` : ''}
-          ${stats.income > 0 ? `<div class="text-xs mt-0.5"><span style="color:${FIN_GREEN}">${escapeHtml(tk('fin.stat.incomePlus', { amount: fmtEur(stats.income) }))}</span> <span class="text-ink/45">· ${escapeHtml(tk('fin.stat.balance'))} <b style="color:${stats.balance >= 0 ? FIN_GREEN : FIN_RED}">${stats.balance >= 0 ? '+' : '−'} ${fmtEur(Math.abs(stats.balance))}</b></span></div>` : ''}
-        </div>
-        ${headRight}
-      </div>
-      <button type="button" id="finBarToggle" class="w-full text-left select-none" aria-expanded="${finDetailOpen}">
-        ${barHtml}
-        <div class="flex items-center justify-between gap-2 mt-2">
-          <span class="text-xs text-ink/50 min-w-0">${infoLine}</span>
-          <span class="shrink-0 text-xs text-pine">${escapeHtml(finDetailOpen ? tk('fin.stat.less') : tk('fin.stat.details'))}</span>
-        </div>
-      </button>
-      ${detailHtml}
-    </div>
-  `;
-
-  document.getElementById('finBarToggle').addEventListener('click', () => { finDetailOpen = !finDetailOpen; renderFinance(); });
-  const setBtn = document.getElementById('finSetBudgetBtn');
-  if (setBtn) setBtn.addEventListener('click', () => openFinanceSettings(true));
-  el.querySelectorAll('.fin-cat-row').forEach(row => {
-    row.addEventListener('click', () => {
-      finCategoryFilter = finCategoryFilter === row.dataset.cat ? null : row.dataset.cat;
-      renderFinance();
-      if (finCategoryFilter) document.getElementById('finExpenseListCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
+      <h3 class="font-head text-base mb-2">${escapeHtml(tk('fin.money.budget'))}</h3>
+      ${finBudgetEdit ? `
+      <form id="finBudgetForm" class="mb-4">
+        <label class="block text-sm text-ink/60 mb-1.5" for="finBudgetValue">${escapeHtml(tk('fin.money.budgetHint'))}</label>
+        <div class="flex items-center gap-2 mb-3"><input id="finBudgetValue" type="text" inputmode="decimal" autocomplete="off" placeholder="${escapeHtml(curZero())}" value="${escapeHtml(budget ? euroInputValue(budget) : '')}" class="flex-1 min-w-0 rounded-lg border border-ink/15 px-3 py-2 text-base bg-white" /><span>${escapeHtml(curSym())}</span></div>
+        <p id="finBudgetError" class="hidden text-sm text-red-500 mb-3" role="alert">${escapeHtml(tk('fin.money.badAmount'))}</p>
+        <div class="flex gap-2 justify-end"><button type="button" id="finBudgetCancel" class="${btn} border border-ink/15 text-ink/60">${escapeHtml(tk('common.cancel'))}</button><button type="submit" class="${btn} bg-pine text-white">${escapeHtml(tk('common.save'))}</button></div>
+      </form>` : budget ? `
+      <div class="flex items-center justify-between gap-3 mb-3"><span class="font-head text-2xl">${escapeHtml(fmtEur(budget))}</span><button type="button" id="finSetBudgetBtn" class="${btn} border border-ink/15 text-pine">${escapeHtml(tk('common.edit'))}</button></div>` : `
+      <p class="text-sm text-ink/60 mb-3">${escapeHtml(tk('fin.money.noBudget'))}</p>
+      <button type="button" id="finSetBudgetBtn" class="${btn} border border-pine text-pine w-full mb-4">${escapeHtml(tk('fin.money.setBudget'))}</button>`}
+      ${budget ? `<div class="fin-bar mb-3" style="height:14px" aria-hidden="true"><div style="width:${Math.min(100, total / budget * 100)}%;background:${rest < 0 ? FIN_RED : FIN_GREEN}"></div></div>` : ''}
+      <div class="mo-sums">${sum(tk('fin.money.spent'), total)}${budget ? (rest < 0 ? sum(tk('fin.money.over'), -rest, FIN_RED) : sum(tk('fin.money.left'), rest, FIN_GREEN)) : ''}</div>
+    </div>`;
+  const edit = (on) => { finBudgetEdit = on; renderFinanceBudgetCard(range, finStats(range)); };
+  const set = document.getElementById('finSetBudgetBtn'), form = document.getElementById('finBudgetForm');
+  if (set) set.addEventListener('click', () => { edit(true); document.getElementById('finBudgetValue').focus(); });
+  if (!form) return;
+  document.getElementById('finBudgetCancel').addEventListener('click', () => edit(false));
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const raw = document.getElementById('finBudgetValue').value.trim(), v = raw ? parseEuro(raw) : 0; // empty = no budget
+    if (!isFinite(v) || v < 0 || v > 1000000) { document.getElementById('finBudgetError').classList.remove('hidden'); return; }
+    finance.budgetAdjust = v;
+    persistState();
+    edit(false);
   });
-}
-
-function finDetailHtml(range, stats, budget, { isCurrent, daysElapsed }) {
-  const total = stats.total;
-  const count = stats.expenseCount;
-  const tiles = [];
-  const perDayBase = isCurrent ? daysElapsed : range.days;
-  tiles.push([escapeHtml(tk('fin.stat.avgPerDay')), perDayBase > 0 ? fmtEur(total / perDayBase) : '–', '']);
-  if (isCurrent && daysElapsed >= 2 && total > 0) {
-    const forecast = total / daysElapsed * range.days;
-    const note = budget ? (forecast > budget ? `<span style="color:${FIN_RED}">${escapeHtml(tk('fin.stat.overBudget'))}</span>` : `<span style="color:${FIN_GREEN}">${escapeHtml(tk('fin.stat.inBudget'))}</span>`) : escapeHtml(tk('fin.stat.untilEnd'));
-    tiles.push([escapeHtml(tk('fin.stat.forecast')), fmtEur0(forecast), note]);
-  } else {
-    const biggest = stats.entries.filter(e => !finIsIncome(e)).sort((a, b) => b.amount - a.amount)[0];
-    tiles.push([escapeHtml(tk('fin.stat.biggest')), biggest ? fmtEur(biggest.amount) : '–', biggest ? escapeHtml(finEntryTitle(biggest)) : '']);
-  }
-  const prev = finStats(finPeriodRange(finPeriod, finOffset - 1));
-  if (prev.total > 0) {
-    const diff = (total - prev.total) / prev.total * 100;
-    const up = diff > 0;
-    tiles.push([escapeHtml(finPeriod === 'week' ? tk('fin.stat.vsPrevWeek') : finPeriod === 'year' ? tk('fin.stat.vsPrevYear') : tk('fin.stat.vsPrevMonth')), `<span style="color:${up ? FIN_RED : FIN_GREEN}">${up ? '▲' : '▼'} ${Math.abs(Math.round(diff))} %</span>`, escapeHtml(tk('fin.stat.before', { amount: fmtEur0(prev.total) }))]);
-  } else {
-    tiles.push([escapeHtml(finPeriod === 'week' ? tk('fin.stat.prevWeek') : finPeriod === 'year' ? tk('fin.stat.prevYear') : tk('fin.stat.prevMonth')), '–', escapeHtml(tk('fin.stat.noData'))]);
-  }
-  tiles.push([escapeHtml(tk('fin.expenses')), String(count), count ? 'Ø ' + fmtEur(total / count) : '']);
-  if (stats.income > 0) {
-    tiles.push([escapeHtml(tk('fin.income')), `<span style="color:${FIN_GREEN}">+ ${fmtEur(stats.income)}</span>`, escapeHtml(tk('fin.entriesN', { n: stats.byIncomeCat.reduce((s, c) => s + c.count, 0) }))]);
-    tiles.push([escapeHtml(tk('fin.stat.balance')), `<span style="color:${stats.balance >= 0 ? FIN_GREEN : FIN_RED}">${stats.balance >= 0 ? '+' : '−'} ${fmtEur(Math.abs(stats.balance))}</span>`, escapeHtml(tk('fin.stat.balanceFormula'))]);
-  }
-
-  const tilesHtml = tiles.map(([k, v, s]) => `
-    <div class="rounded-xl bg-ink/5 px-3 py-2.5 min-w-0">
-      <div class="text-[10px] uppercase tracking-wide text-ink/40 truncate">${k}</div>
-      <div class="text-base font-semibold leading-tight mt-0.5">${v}</div>
-      ${s ? `<div class="text-[11px] text-ink/50 truncate">${s}</div>` : ''}
-    </div>`).join('');
-
-  let catHtml = '';
-  if (stats.byCat.length) {
-    const stack = `<div class="flex h-2.5 rounded-full overflow-hidden mb-3 bg-ink/5">${stats.byCat.map(c => `<div style="width:${c.total / total * 100}%;background:${c.cat.color}"></div>`).join('')}</div>`;
-    const rows = stats.byCat.map(c => {
-      const share = Math.round(c.total / total * 100);
-      const catBudget = finBudgetFor(c.cat.budget, finPeriod);
-      let sub = '', mini = '';
-      if (catBudget) {
-        const rest = catBudget - c.total;
-        const redPct = Math.min(100, c.total / catBudget * 100);
-        mini = `<div class="flex h-1.5 rounded-full overflow-hidden mt-1.5 bg-ink/5"><div style="width:${redPct}%;background:${FIN_RED}"></div><div style="width:${100 - redPct}%;background:${FIN_GREEN}"></div></div>`;
-        sub = rest >= 0 ? escapeHtml(tk('fin.cat.leftOf', { amount: fmtEur(rest), budget: fmtEur0(catBudget) })) : `<span style="color:${FIN_RED}">${escapeHtml(tk('fin.cat.overOf', { amount: fmtEur(-rest), budget: fmtEur0(catBudget) }))}</span>`;
-      } else {
-        mini = `<div class="flex h-1.5 rounded-full overflow-hidden mt-1.5 bg-ink/5"><div style="width:${share}%;background:${c.cat.color}"></div></div>`;
-        sub = escapeHtml(tk('fin.entriesN', { n: c.count }));
-      }
-      const active = finCategoryFilter === c.cat.id;
-      return `
-        <button type="button" class="fin-cat-row w-full text-left flex items-center gap-3 rounded-xl px-2 py-2 transition ${active ? 'bg-pine/10 ring-1 ring-pine/40' : 'hover:bg-ink/5'}" data-cat="${escapeHtml(c.cat.id)}">
-          <span class="shrink-0 w-9 h-9 rounded-full grid place-items-center text-lg" style="background:${c.cat.color}22">${escapeHtml(c.cat.icon || '')}</span>
-          <span class="flex-1 min-w-0">
-            <span class="flex items-baseline justify-between gap-2">
-              <span class="text-sm font-medium truncate">${escapeHtml(i18nT(c.cat.label))}</span>
-              <span class="text-sm font-semibold shrink-0">${fmtEur(c.total)}</span>
-            </span>
-            ${mini}
-            <span class="flex justify-between gap-2 text-[11px] text-ink/45 mt-1"><span class="truncate">${sub}</span><span class="shrink-0">${share} %</span></span>
-          </span>
-        </button>`;
-    }).join('');
-    catHtml = `<h4 class="text-xs uppercase tracking-wide text-ink/40 mt-5 mb-2">${escapeHtml(tk('fin.byCategory'))}</h4>${stack}<div class="flex flex-col gap-0.5">${rows}</div>`;
-  }
-
-  let incomeHtml = '';
-  if (stats.byIncomeCat.length) {
-    const rows = stats.byIncomeCat.map(c => {
-      const share = Math.round(c.total / stats.income * 100);
-      const active = finCategoryFilter === c.cat.id;
-      return `
-        <button type="button" class="fin-cat-row w-full text-left flex items-center gap-3 rounded-xl px-2 py-2 transition ${active ? 'bg-pine/10 ring-1 ring-pine/40' : 'hover:bg-ink/5'}" data-cat="${escapeHtml(c.cat.id)}">
-          <span class="shrink-0 w-9 h-9 rounded-full grid place-items-center text-lg" style="background:${c.cat.color}22">${escapeHtml(c.cat.icon || '')}</span>
-          <span class="flex-1 min-w-0">
-            <span class="flex items-baseline justify-between gap-2">
-              <span class="text-sm font-medium truncate">${escapeHtml(i18nT(c.cat.label))}</span>
-              <span class="text-sm font-semibold shrink-0" style="color:${FIN_GREEN}">+ ${fmtEur(c.total)}</span>
-            </span>
-            <div class="flex h-1.5 rounded-full overflow-hidden mt-1.5 bg-ink/5"><div style="width:${share}%;background:${FIN_GREEN}"></div></div>
-            <span class="flex justify-between gap-2 text-[11px] text-ink/45 mt-1"><span class="truncate">${escapeHtml(tk('fin.entriesN', { n: c.count }))}</span><span class="shrink-0">${share} %</span></span>
-          </span>
-        </button>`;
-    }).join('');
-    incomeHtml = `<h4 class="text-xs uppercase tracking-wide text-ink/40 mt-5 mb-2">${escapeHtml(tk('fin.income'))}</h4><div class="flex flex-col gap-0.5">${rows}</div>`;
-  }
-
-  let memberHtml = '';
-  if (stats.byMember.length) {
-    memberHtml = `<h4 class="text-xs uppercase tracking-wide text-ink/40 mt-5 mb-2">${escapeHtml(tk('fin.paidBy'))}</h4><div class="flex flex-wrap gap-2">${stats.byMember.map(b => `
-      <span class="inline-flex items-center gap-2 pl-1 pr-3 py-1 rounded-full bg-ink/5 text-xs">
-        <span class="w-6 h-6 rounded-full overflow-hidden border-2 shrink-0" style="border-color:${memberBorderColor(b.member)}">${memberAvatarInnerHTML(b.member)}</span>
-        <span>${escapeHtml(memberLabel(b.member))}</span><b>${fmtEur(b.total)}</b>
-      </span>`).join('')}</div>`;
-  }
-
-  return `
-    <div class="mt-4 pt-4 border-t border-ink/10 fade-in">
-      <div class="grid grid-cols-2 ${tiles.length > 4 ? 'sm:grid-cols-3' : 'sm:grid-cols-4'} gap-2">${tilesHtml}</div>
-      ${catHtml || (incomeHtml ? '' : '<p class="text-sm text-ink/40 italic mt-4">' + escapeHtml(tk('fin.noExpensesInPeriod')) + '</p>')}
-      ${incomeHtml}
-      ${memberHtml}
-    </div>`;
-}
-
-function renderFinanceTrend() {
-  const el = document.getElementById('finTrendCard');
-  const n = finPeriod === 'week' ? 8 : finPeriod === 'year' ? 5 : 12;
-  let endOff = Math.min(0, finOffset + Math.floor((n - 1) / 3));
-  if (endOff < finOffset) endOff = finOffset;
-  const cols = [];
-  for (let off = endOff - n + 1; off <= endOff; off++) {
-    const range = finPeriodRange(finPeriod, off);
-    const stats = finStats(range);
-    const budget = finBudgetInfo(finPeriod, range).budget;
-    cols.push({ off, range, total: stats.total, budget });
-  }
-  const maxVal = Math.max(1, ...cols.map(c => Math.max(c.total, c.budget || 0)));
-  const todayIsoT = finTodayIso();
-  cols.forEach(c => { c.future = c.range.startIso > todayIsoT; });
-  const withData = cols.filter(c => c.total > 0 && !c.future);
-  const avg = withData.length ? withData.reduce((s, c) => s + c.total, 0) / withData.length : 0;
-  const H = 128;
-  const bars = cols.map(c => {
-    const redH = c.total / maxVal * H;
-    const greenH = (c.budget && c.total < c.budget) ? (c.budget - c.total) / maxVal * H : 0;
-    const overLine = (c.budget && c.total > c.budget) ? `<span class="fin-trend-budgetline" style="bottom:${c.budget / maxVal * H}px"></span>` : '';
-    // The sum above a bar is shown for the selected bar only (side by side the numbers were unreadable)
-    const selected = c.off === finOffset;
-    let label = c.range.short;
-    // Always reserve the year row so all bars stand at the same height
-    if (finPeriod === 'month') label += `<span class="block text-[9px] leading-tight text-ink/35">${(c.range.start.getMonth() === 0 || c.off === endOff - n + 1) ? c.range.start.getFullYear() : '&nbsp;'}</span>`;
-    return `
-      <button type="button" class="fin-trend-col flex-1 min-w-0 flex flex-col items-center gap-1 select-none${c.future ? ' fin-trend-future' : ''}" data-off="${c.off}" title="${escapeHtml(c.range.label + ': ' + fmtEur(c.total) + (c.future ? ' (' + tk('fin.plannedLower') + ')' : ''))}">
-        <span class="text-[10px] ${selected ? 'font-semibold text-ink' : 'text-ink/45'} whitespace-nowrap leading-none h-3" style="display:block;height:12px">${selected && c.total > 0 ? curPlain0(c.total) : ''}</span>
-        <span class="fin-trend-track ${selected ? 'selected' : ''}" style="height:${H}px">
-          <span class="fin-trend-stack">
-            <span style="height:${greenH}px;background:${FIN_GREEN};opacity:${selected ? 1 : 0.55}"></span>
-            <span style="height:${redH}px;background:${FIN_RED};opacity:${selected ? 1 : 0.7}"></span>
-          </span>
-          ${overLine}
-        </span>
-        <span class="text-[10px] leading-tight text-center ${selected ? 'font-semibold text-pine' : 'text-ink/45'}">${label}</span>
-      </button>`;
-  }).join('');
-
-  el.innerHTML = `
-    <div class="rounded-2xl bg-white border border-ink/10 shadow-sm p-4 sm:p-5">
-      <div class="flex items-baseline justify-between gap-3 mb-3">
-        <h3 class="font-head text-base">${escapeHtml(tk('fin.trend.title'))}</h3>
-        <span class="text-xs text-ink/45">${avg ? escapeHtml(finPeriod === 'week' ? tk('fin.trend.avgWeek', { amount: fmtEur0(avg) }) : finPeriod === 'year' ? tk('fin.trend.avgYear', { amount: fmtEur0(avg) }) : tk('fin.trend.avgMonth', { amount: fmtEur0(avg) })) : ''}</span>
-      </div>
-      <div class="flex items-start gap-1 sm:gap-2">${bars}</div>
-      <div class="flex items-center gap-4 mt-3 text-[11px] text-ink/50">
-        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm" style="background:${FIN_RED}"></span>${escapeHtml(tk('fin.expenses'))}</span>
-        ${cols.some(c => c.budget) ? `<span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm" style="background:${FIN_GREEN}"></span>${escapeHtml(tk('fin.trend.rest'))}</span>` : ''}
-      </div>
-    </div>`;
-  el.querySelectorAll('.fin-trend-col').forEach(btn => btn.addEventListener('click', () => {
-    finOffset = Number(btn.dataset.off);
-    renderFinance();
-  }));
 }
 
 function finEntryTitle(e) {
@@ -1096,63 +807,30 @@ function finDayLabel(iso) {
 
 function renderFinanceList(range, stats) {
   const el = document.getElementById('finExpenseListCard');
-  let entries = stats.future ? stats.entries.slice() : stats.entries.concat(stats.planned);
-  const filterCat = finCategoryFilter ? finCategory(finCategoryFilter) : null;
-  if (filterCat) entries = entries.filter(e => finCategory(e.category).id === filterCat.id);
+  const entries = stats.future ? stats.entries.slice() : stats.entries.concat(stats.planned);
   entries.sort((a, b) => (a.date === b.date ? String(b.created || '').localeCompare(String(a.created || '')) : (a.date < b.date ? 1 : -1)));
   const pendingCount = finQueueRead().length;
-
-  const groups = [];
-  entries.forEach(e => {
-    let g = groups[groups.length - 1];
-    if (!g || g.date !== e.date) { g = { date: e.date, items: [], out: 0, in: 0 }; groups.push(g); }
-    g.items.push(e);
-    const amt = Number(e.amount) || 0;
-    if (amt < 0) g.in += -amt; else g.out += amt;
-  });
-
-  const listHtml = groups.map(g => `
-    <div class="mt-3 first:mt-0">
-      <div class="flex items-baseline justify-between text-[11px] uppercase tracking-wide text-ink/40 px-1 mb-1">
-        <span>${escapeHtml(finDayLabel(g.date))}</span><span>${g.out > 0 ? fmtEur(g.out) : ''}${g.out > 0 && g.in > 0 ? ' · ' : ''}${g.in > 0 ? `<span style="color:${FIN_GREEN}">+ ${fmtEur(g.in)}</span>` : ''}</span>
-      </div>
-      ${g.items.map(e => {
-        const cat = finCategory(e.category);
-        const member = e.paidBy ? fundPartById(e.paidBy) : null;
-        const subParts = [];
-        if (e.title && e.store) subParts.push(escapeHtml(e.store));
-        subParts.push(escapeHtml(i18nT(cat.label)));
-        if (e.items && e.items.length) subParts.push(tk('fin.itemsN', { n: e.items.length }));
-        const linkLabel = finLinkLabel(e.link);
-        if (linkLabel) subParts.push(escapeHtml(linkLabel));
-        if (member) subParts.push(escapeHtml(memberLabel(member)));
-        const kSplit = fundSplitLabel(e);
-        if (kSplit) subParts.push(kSplit);
-        if (e.planned) subParts.unshift(('<span class="fin-plan-chip">' + tk('fin.plannedLower') + '</span>'));
-        return `
-          <button type="button" class="fin-entry w-full flex items-center gap-3 px-1 py-2 rounded-xl hover:bg-ink/5 transition text-left${e.planned ? ' fin-planned' : ''}" data-id="${escapeHtml(e.id)}" data-rec="${escapeHtml(e.recurringId || '')}">
-            <span class="shrink-0 w-10 h-10 rounded-full grid place-items-center text-lg" style="background:${cat.color}22">${escapeHtml(cat.icon || '')}</span>
-            <span class="flex-1 min-w-0">
-              <span class="block text-sm font-medium truncate">${e.recurringId ? (e.contract && vtContract(e.contract) ? '📄 ' : '🔁 ') : ''}${escapeHtml(finEntryTitle(e))}${!e.recurringId && finDocsFor('expense:' + e.id).length ? ' <span class="text-xs text-ink/45" title="' + escapeHtml(tk('fin.hasReceipt')) + '">📎</span>' : ''}</span>
-              <span class="block text-xs text-ink/45 truncate">${subParts.join(' · ')}</span>
-            </span>
-            <span class="shrink-0 text-sm font-semibold"${finIsIncome(e) ? ` style="color:${FIN_GREEN}"` : ''}>${e.pending ? '<span title="' + escapeHtml(tk('fin.notSynced')) + '">⏳</span> ' : ''}${finIsIncome(e) ? '+ ' + fmtEur(-e.amount) : fmtEur(e.amount)}</span>
-          </button>`;
-      }).join('')}
-    </div>`).join('');
-
+  const row = (e) => {
+    const member = e.paidBy ? fundPartById(e.paidBy) : null, title = finEntryTitle(e);
+    const sub = [finDayLabel(e.date), e.title && e.store && e.store !== e.title ? e.store : '', member ? memberLabel(member) : '', e.note || ''].filter(Boolean);
+    return `
+      <button type="button" class="fin-entry w-full flex items-center gap-3 px-1 py-2.5 border-t border-ink/10 hover:bg-ink/5 transition text-left${e.planned ? ' fin-planned' : ''}" data-id="${escapeHtml(e.id)}" data-rec="${escapeHtml(e.recurringId || '')}">
+        <span class="flex-1 min-w-0">
+          <span class="block text-base font-medium" style="overflow-wrap:anywhere">${escapeHtml(title)}${!e.recurringId && finDocsFor('expense:' + e.id).length ? ' <span title="' + escapeHtml(tk('fin.hasReceipt')) + '">📎</span>' : ''}</span>
+          <span class="block text-sm text-ink/60 truncate">${e.planned ? '<span class="fin-plan-chip">' + escapeHtml(tk('fin.plannedLower')) + '</span> ' : ''}${escapeHtml(sub.join(' · '))}</span>
+        </span>
+        <span class="shrink-0 text-right">
+          <span class="block text-base font-semibold"${finIsIncome(e) ? ` style="color:${FIN_GREEN}"` : ''}>${e.pending ? '<span title="' + escapeHtml(tk('fin.notSynced')) + '">⏳</span> ' : ''}${finIsIncome(e) ? '+ ' + fmtEur(-e.amount) : fmtEur(e.amount)}</span>
+          <span class="block text-sm text-pine">${escapeHtml(tk('common.edit'))}</span>
+        </span>
+      </button>`;
+  };
   el.innerHTML = `
     <div class="rounded-2xl bg-white border border-ink/10 shadow-sm p-4 sm:p-5">
-      <div class="flex items-center justify-between gap-3 mb-3">
-        <h3 class="font-head text-base">${escapeHtml(tk('fin.entries'))} <span class="text-xs text-ink/40 font-sans">${entries.length || ''}</span></h3>
-        ${filterCat ? `<button type="button" id="finClearFilterBtn" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs bg-pine/10 text-pine">${escapeHtml(filterCat.icon + ' ' + i18nT(filterCat.label))} <span class="text-sm leading-none">×</span></button>` : ''}
-      </div>
+      <h3 class="font-head text-base mb-3">${escapeHtml(tk('fin.money.list'))}</h3>
       ${pendingCount ? `<p class="text-xs text-mustard mb-2">⏳ ${escapeHtml(tk('fin.pendingN', { n: pendingCount }))}</p>` : ''}
-      ${entries.length ? listHtml : `<p class="text-sm text-ink/40 italic">${escapeHtml(filterCat ? tk('fin.noEntriesInCat') : tk('fin.noEntriesInPeriod'))}</p>`}
+      ${entries.length ? entries.map(row).join('') : `<p class="text-sm text-ink/60">${escapeHtml(tk('fin.money.none'))}</p>`}
     </div>`;
-
-  const clearBtn = document.getElementById('finClearFilterBtn');
-  if (clearBtn) clearBtn.addEventListener('click', () => { finCategoryFilter = null; renderFinance(); });
   el.querySelectorAll('.fin-entry').forEach(btn => btn.addEventListener('click', () => {
     if (btn.dataset.rec) {
       const r = finance.recurring.find(x => x.id === btn.dataset.rec);
@@ -1340,7 +1018,7 @@ function openExpenseModal({ expense = null, recurring = null, asRecurring = fals
   // the recurring entry continues from the next date (not for settlements)
   document.getElementById('expenseRepeatWrap').classList.toggle('hidden', !!expense && (expense.category === FIN_SETTLE_CATEGORY || !!expense.recurringId));
   updateExpenseSignUi();
-  document.getElementById('expenseStoreBlock').classList.toggle('hidden', isRec);
+  document.getElementById('expenseModal').classList.toggle('fin-plain', !isRec);
   updateExpenseRecurringUi();
 
   const items = expenseModalExtra.items;
@@ -1479,9 +1157,9 @@ function updateExpenseRecurringUi() {
   const isRec = !!editingRecurringId || (!!interval && !editingExpenseId);
   if (expenseModalMode && !expenseModalMode.recurring && !expenseModalMode.existing) updateExpenseSignUi();
   document.getElementById('expenseDateLabel').textContent = isRec ? tk('fin.firstEntryOn') : tk('fin.date');
-  document.getElementById('expenseStoreBlock').classList.toggle('hidden', isRec);
+  document.getElementById('expenseStoreBlock').classList.toggle('hidden', isRec || !document.getElementById('expenseStoreInput').value);
   const docsWrap = document.getElementById('expenseDocsWrap');
-  if (docsWrap) docsWrap.classList.toggle('hidden', isRec || isCurrentUserGuest());
+  if (docsWrap) docsWrap.classList.toggle('hidden', isRec || !finExpenseHasDocs());
   const info = document.getElementById('expenseRecurringInfo');
   const dateVal = document.getElementById('expenseDateInput').value;
   if (converting) {
@@ -1771,7 +1449,7 @@ async function saveExpenseFromModal() {
   if (category === FIN_SAVINGS_CATEGORY) finShowToast(isIncome ? tk('fin.saved.withdrawn', { amount: fmtEur(-amount) }) : tk('fin.saved.deposited', { amount: fmtEur(amount) }));
   else if (existing) finShowToast(isIncome ? tk('fin.saved.income') : tk('fin.saved.expense'));
   else if (isIncome) finShowToast(tk('fin.saved.incomeUnder', { amount: fmtEur(-amount), cat: i18nT(finCategory(category).label) }));
-  else finShowToast(tk('fin.saved.expenseUnder', { amount: fmtEur(amount), cat: i18nT(finCategory(category).label) }) + finBudgetToastSuffix(date));
+  else finShowToast(tk('fin.saved.expense') + finBudgetToastSuffix(date));
 }
 function deleteFromExpenseModal() {
   if (editingRecurringId) {

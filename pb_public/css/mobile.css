@@ -243,6 +243,7 @@ body.child-lock #settingsGithubAccordion { display: none; }
 .doc-vis-btn.active { background: var(--c-pine); color: #fff; }
 /* Cash boxes (finance areas) */
 .fund-sub { display: flex; align-items: center; gap: 5px; max-width: 100%; margin-top: 1px; padding: 1px 0; font-size: 12px; line-height: 1.3; color: rgba(37,35,31,0.66); transition: color .15s; }
+.fund-sub.hidden { display: none; }
 .fund-sub:hover { color: var(--c-pine); }
 /* Finances without a cash box / without a depot: large notice box */
 .fin-empty { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 56px 24px; border-radius: 22px; border: 2px dashed rgba(37,35,31,0.15); background: rgba(255,255,255,0.75); min-height: 52vh; justify-content: center; }

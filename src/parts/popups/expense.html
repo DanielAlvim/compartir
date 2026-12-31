@@ -5,16 +5,16 @@
     <h3 data-tk="fin.title.new.expense" id="expenseModalTitle" class="font-head text-lg mb-3 pr-6">New expense</h3>
 
     <div id="expenseAmountField" class="fin-amount-field flex items-center gap-2 rounded-xl border border-ink/15 pl-2 pr-4 py-2.5 mb-1.5">
-      <button id="expenseSignBtn" type="button" class="shrink-0 w-10 h-10 rounded-lg border border-ink/15 text-xl font-semibold text-ink/60 hover:border-pine hover:text-pine transition grid place-items-center select-none" aria-label="Set or remove minus (minus = income)" title="Minus = income" data-tk-attr="aria-label:fin.setRemoveMinusMinus;title:fin.minusIncome">±</button>
+      <button data-more id="expenseSignBtn" type="button" class="shrink-0 w-10 h-10 rounded-lg border border-ink/15 text-xl font-semibold text-ink/60 hover:border-pine hover:text-pine transition grid place-items-center select-none" aria-label="Set or remove minus (minus = income)" title="Minus = income" data-tk-attr="aria-label:fin.setRemoveMinusMinus;title:fin.minusIncome">±</button>
       <input id="expenseAmountInput" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" data-cur-zero class="flex-1 min-w-0 bg-transparent border-0 p-0 text-3xl font-semibold tracking-tight" />
       <span class="cur-sym text-2xl text-ink/40">€</span>
     </div>
-    <p data-tk="fin.hint.expense" id="expenseKindHint" class="text-xs text-ink/45 mb-4">A minus in front of the amount books income.</p>
+    <p data-tk="fin.hint.expense" data-more id="expenseKindHint" class="text-xs text-ink/45 mb-4">A minus in front of the amount books income.</p>
 
-    <label data-tk="account.manage.category" class="block text-xs uppercase tracking-wide text-ink/40 mb-2">Category</label>
-    <div id="expenseCategoryPicker" class="grid grid-cols-4 gap-1.5 mb-4"></div>
+    <label data-more data-tk="account.manage.category" class="block text-xs uppercase tracking-wide text-ink/40 mb-2">Category</label>
+    <div data-more id="expenseCategoryPicker" class="grid grid-cols-4 gap-1.5 mb-4"></div>
 
-    <div id="expenseLinkWrap" class="hidden mb-4">
+    <div data-more id="expenseLinkWrap" class="hidden mb-4">
       <div id="expenseDepotWrap" class="hidden mb-3">
         <label data-tk="depot.mainName" class="block text-xs uppercase tracking-wide text-ink/40 mb-1" for="expenseDepotSelect">Depot</label>
         <select id="expenseDepotSelect" class="w-full rounded-lg border border-ink/15 px-2.5 py-2 text-sm bg-white"></select>
@@ -23,15 +23,15 @@
       <select id="expenseLinkSelect" class="w-full rounded-lg border border-ink/15 px-2.5 py-2 text-sm bg-white"></select>
     </div>
 
-    <label data-tk="fin.csv.description" class="block text-xs uppercase tracking-wide text-ink/40 mb-1" for="expenseTitleInput">Description</label>
-    <input id="expenseTitleInput" type="text" autocomplete="off" maxlength="200" placeholder="e.g. weekly shopping" class="w-full rounded-lg border border-ink/15 px-3 py-2 text-base mb-3"  data-tk-attr="placeholder:fin.eGWeeklyShopping"/>
+    <label data-tk="fin.money.what" class="block text-xs uppercase tracking-wide text-ink/40 mb-1" for="expenseTitleInput">Where or what</label>
+    <input id="expenseTitleInput" type="text" autocomplete="off" maxlength="200" placeholder="e.g. Lidl" class="w-full rounded-lg border border-ink/15 px-3 py-2 text-base mb-3"  data-tk-attr="placeholder:fin.money.whatPh"/>
 
     <div class="grid grid-cols-2 gap-3 mb-3">
       <div class="min-w-0">
         <label data-tk="fin.csv.date" id="expenseDateLabel" class="block text-xs uppercase tracking-wide text-ink/40 mb-1" for="expenseDateInput">Date</label>
         <input id="expenseDateInput" type="date" class="w-full rounded-lg border border-ink/15 px-2.5 py-2 text-sm" />
       </div>
-      <div class="fin-paidby-wrap min-w-0">
+      <div data-more class="fin-paidby-wrap min-w-0">
         <label data-tk="fin.csv.paidBy" class="block text-xs uppercase tracking-wide text-ink/40 mb-1" for="expensePaidBySelect">Paid by</label>
         <select id="expensePaidBySelect" class="w-full rounded-lg border border-ink/15 px-2.5 py-2 text-sm bg-white"></select>
       </div>
@@ -39,7 +39,7 @@
     <p id="expenseRecurringInfo" class="hidden text-xs text-pine mb-3"></p>
 
     <!-- Kassen: split between (only in Kassen with "Ausgaben aufteilen") -->
-    <div id="expenseSplitWrap" class="hidden mb-3 rounded-xl border border-ink/10 bg-ink/[0.03] px-3 py-2.5">
+    <div data-more id="expenseSplitWrap" class="hidden mb-3 rounded-xl border border-ink/10 bg-ink/[0.03] px-3 py-2.5">
       <span data-tk="shop.complete.splitAmong" class="block text-xs uppercase tracking-wide text-ink/40 mb-1.5">⚖️ Split among</span>
       <div id="expenseSplitPicker" class="flex flex-wrap gap-1.5"></div>
       <p id="expenseSplitHint" class="text-[11px] text-ink/45 mt-1.5"></p>
@@ -68,7 +68,7 @@
       <div id="expenseDocsList" class="flex flex-col gap-1.5"></div>
     </div>
 
-    <div id="expenseRepeatWrap" class="mb-4">
+    <div data-more id="expenseRepeatWrap" class="mb-4">
       <label data-tk="event.repeat" class="block text-xs uppercase tracking-wide text-ink/40 mb-1" for="expenseRepeatSelect">Repeat</label>
       <select id="expenseRepeatSelect" class="w-full rounded-lg border border-ink/15 px-2.5 py-2 text-sm bg-white">
         <option data-tk="fin.oneOff" value="">One-off</option>

@@ -1763,12 +1763,7 @@ function updateFinBudgetInfo() {
   const parsed = raw ? parseEuro(raw) : 0;
   const adj = isFinite(parsed) ? parsed : 0;
   const info = document.getElementById('finBudgetInfo');
-  const range = finPeriodRange('month', 0);
-  const income = finBudgetIncomeIn(range.startIso, range.endIso);
-  const total = Math.round((income + adj) * 100) / 100;
-  let text = tk('fin.settings.incomeOf', { period: range.longShort, amount: fmtEur(income) });
-  if (adj) text += ` ${adj > 0 ? '+' : '−'} ${fmtEur(Math.abs(adj))}`;
-  text += total > 0 ? ' = ' + tk('fin.settings.budgetIs', { amount: fmtEur(total) }) : ' ' + tk('fin.settings.noBudget');
+  let text = adj > 0 ? tk('fin.settings.budgetIs', { amount: fmtEur(adj) }) : tk('fin.settings.noBudget');
   if (raw && !isFinite(parsed)) text = tk('fin.settings.invalidAdjust');
   info.textContent = text;
   info.style.color = adj < 0 ? FIN_RED : '';

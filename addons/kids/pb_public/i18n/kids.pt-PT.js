@@ -9,7 +9,7 @@ window.PINN_I18N && window.PINN_I18N.addKeys("pt-PT", {
   "kid.chooseImage": "Escolher imagem",
   "kid.continues": "Continua em {next}.",
   "kid.continuesTomorrowMorning": "Continua amanhã de manhã.",
-  "kid.decideWhatCanHad": "Defina o que dá para ter com quantas estrelas. Quando o seu filho pede algo, recebe uma notificação e confirma na página infantil ou em Finanças → Mesada. Recompensas em mesada vão para o saldo e são lançadas como despesa em “Crianças”.",
+  "kid.decideWhatCanHad": "Defina o que dá para ter com quantas estrelas. Quando o seu filho pede algo, recebe uma notificação e confirma na página infantil ou no Dinheiro → Mesada. Recompensas em mesada vão para o saldo e são lançadas como despesa em “Crianças”.",
   "kid.dueMorning": "Isto vence hoje de manhã ☀️",
   "kid.eGBrushTeeth": "ex.: escovar os dentes",
   "kid.eachTaskOnlyAppears": "Cada tarefa só aparece no seu período do dia – por exemplo, nada de pijama de manhã, nada de pequeno-almoço à noite. “O dia todo” aparece sempre. À meia-noite o dia recomeça.",

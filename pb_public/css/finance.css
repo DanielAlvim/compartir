@@ -121,3 +121,8 @@ html.dark .fin-amount-field { background-color: #2E2C28; }
 html.dark .fin-amount-field input { background-color: transparent !important; border-color: transparent !important; }
 #finToast { transform: translateX(-50%); }
 /* Switch expenses / savings / pocket money (like lunch/dinner for meals) */
+
+/* Dinheiro (2.5): an expense is amount, what, date and note – the other fields keep their value, unseen. Recurring entries show all */
+#expenseModal.fin-plain [data-more], #expenseModal.fin-plain #expenseCategoryPickerNewCat { display: none; }
+.mo-sums { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.mo-sums > div { flex: 1 1 100px; min-width: 0; }

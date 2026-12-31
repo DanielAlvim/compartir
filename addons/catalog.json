@@ -330,8 +330,8 @@
     },
     {
       "id": "home",
-      "version": "2.0.1",
-      "tag": "addon-home-2.0.1",
+      "version": "2.1.0",
+      "tag": "addon-home-2.1.0",
       "minCore": "2.3.0",
       "icon": "🏡",
       "name": {
@@ -380,7 +380,7 @@
         "fi": "Asunto tai talo – vuokralla, omistuksessa tai vuokrattuna: viat, kulut ja remontit, mittarilukemat ennusteineen, huoltosuunnitelma, puutarha ja kasvit ja avaimet.",
         "hu": "Lakás vagy ház – bérelt, saját vagy kiadott: hibák, költségek és felújítás, mérőállások előrejelzéssel, karbantartási terv, kert és növények és kulcsok."
       },
-      "sha256": "01b2f6951df127830a9c76d4c33ced9fd01e76021ed71ca121af0b3868acb51a",
+      "sha256": "92c61d08000ae2660985f592fb9d2fd3240413a3483ffb5b73879a23cc8d856d",
       "former": "zuhause"
     },
     {
@@ -439,8 +439,8 @@
     },
     {
       "id": "kids",
-      "version": "2.0.0",
-      "tag": "addon-kids-2.0.0",
+      "version": "2.0.1",
+      "tag": "addon-kids-2.0.1",
       "minCore": "2.0.4",
       "icon": "⭐",
       "name": {
@@ -472,8 +472,8 @@
         "fr": "Une page de tâches colorée pour les enfants – selon le moment de la journée, avec sons et confettis. Et des étoiles à gagner et à échanger contre des récompenses. L’argent de poche reste dans Finances.",
         "es": "Una página de tareas colorida para niños: según la hora del día, con sonido y confeti. Además, estrellas para reunir y canjear por premios. La paga sigue en Finanzas.",
         "it": "Una pagina di compiti colorata per bambini – secondo il momento della giornata, con suoni e coriandoli. In più stelle da raccogliere e scambiare con premi. La paghetta resta in Finanze.",
-        "pt": "Uma página de tarefas colorida para crianças – conforme a hora do dia, com som e confetes. E ainda estrelas para juntar e trocar por recompensas. A mesada fica em Finanças.",
-        "pt-PT": "Uma página de tarefas colorida para crianças – conforme a hora do dia, com som e confetes. E ainda estrelas para juntar e trocar por recompensas. A mesada fica em Finanças.",
+        "pt": "Uma página de tarefas colorida para crianças – conforme a hora do dia, com som e confetes. E ainda estrelas para juntar e trocar por recompensas. A mesada fica no Dinheiro.",
+        "pt-PT": "Uma página de tarefas colorida para crianças – conforme a hora do dia, com som e confetes. E ainda estrelas para juntar e trocar por recompensas. A mesada fica no Dinheiro.",
         "zh": "为孩子准备的彩色任务页面——按时段显示，带声音和彩纸。还能收集星星并兑换奖励。零花钱仍在“财务”中。",
         "ja": "子ども向けのカラフルなタスクページ ― 時間帯ごとに表示、音と紙吹雪つき。スターを集めてごほうびと交換できます。お小遣いは「家計」に残ります。",
         "ko": "아이를 위한 알록달록한 할 일 페이지 – 시간대별로, 소리와 색종이 효과와 함께. 별을 모아 보상으로 바꿀 수도 있어요. 용돈은 ‘가계’에 그대로 있습니다.",
@@ -489,7 +489,7 @@
         "fi": "Värikäs tehtäväsivu lapsille – vuorokaudenajan mukaan, äänillä ja konfeteilla. Lisäksi tähtiä kerättäväksi ja vaihdettavaksi palkintoihin. Taskuraha pysyy Taloudessa.",
         "hu": "Színes feladatoldal gyerekeknek – napszak szerint, hanggal és konfettivel. Emellett gyűjthető csillagok, amelyeket jutalmakra lehet beváltani. A zsebpénz a Pénzügyekben marad."
       },
-      "sha256": "ae2891ca40a94a15bf9ac2d1b9d9556956217f941642836331ae4ef309c4fbab",
+      "sha256": "3e593a1bc8e201831e1f8d9e3e350682ca5f70e4456bf643d9ef2d820bd292be",
       "former": "kinder"
     },
     {
@@ -823,8 +823,8 @@
     },
     {
       "id": "school",
-      "version": "2.0.0",
-      "tag": "addon-school-2.0.0",
+      "version": "2.0.1",
+      "tag": "addon-school-2.0.1",
       "minCore": "2.0.4",
       "icon": "🎒",
       "name": {
@@ -873,7 +873,7 @@
         "fi": "Lukujärjestys, hoito- ja vientiajat, läksyt, tehtävälliset vanhempainkirjeet ja sulkupäivät jokaiselle lapselle – kalenterin, lasten sivun ja tekoälykuvan kera.",
         "hu": "Órarend, felügyeleti és hozási idők, házi feladatok, feladattal járó szülői levelek és zárvatartási napok minden gyereknek – naptárral, gyerekoldallal és MI-fotóval."
       },
-      "sha256": "b9dbc6d3d280215aab3adf9a0ff6b80044cdd8a76ce4b98038c103e94f17e6c0",
+      "sha256": "0e82bd1ae12e577b1859df494fc28b3a7d02a3d3e6adae83695d19f9a25a2325",
       "former": "schule"
     },
     {
@@ -1038,7 +1038,7 @@
         "fi": "Autot, moottoripyörät, matkailuautot, perävaunut ja polkupyörät: tankkaus ja lataus, korjaamo, renkaat, katsastus ja huolto, kulutase, laskurit ja automaattiset tehtävät.",
         "hu": "Autók, motorok, lakóautók, utánfutók és kerékpárok: tankolás és töltés, szerviz, gumik, műszaki vizsga és karbantartás, költségmérleg, kalkulátorok és automatikus feladatok."
       },
-      "sha256": "ebed0f534319d7e8dec79ed7ac85d3bff619b7b3b176673ea380c36a575e193e",
+      "sha256": "51e9042c0152ea4fc750c629fd97c34d5ad0a48ee2e23bc771367f24bd56c0de",
       "former": "fahrzeuge"
     },
     {

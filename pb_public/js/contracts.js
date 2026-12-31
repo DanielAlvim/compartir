@@ -738,11 +738,13 @@ setInterval(() => {
 
 /* ---------- Receipts on an expense ---------- */
 let expenseDocPending = []; // for new expenses: files that are uploaded after saving
+// Receipts of before stay reachable; new expenses are only amount, what, date and note
+function finExpenseHasDocs() { return !isCurrentUserGuest() && !!editingExpenseId && finDocsFor('expense:' + editingExpenseId).length > 0; }
 function finExpenseDocsSetup(expense, isRec) {
   expenseDocPending = [];
   const wrap = document.getElementById('expenseDocsWrap');
   if (!wrap) return;
-  wrap.classList.toggle('hidden', !!isRec || isCurrentUserGuest());
+  wrap.classList.toggle('hidden', !!isRec || !finExpenseHasDocs());
   renderExpenseDocs();
   if (expense && !isCurrentUserGuest()) {
     loadFinDocs();

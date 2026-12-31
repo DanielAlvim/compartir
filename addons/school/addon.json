@@ -1,6 +1,6 @@
 {
   "id": "school",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "minCore": "2.0.4",
   "former": {
     "id": "schule"
@@ -134,7 +134,7 @@
     },
     {
       "path": "pb_public/i18n/school.pt-PT.js",
-      "sha256": "2d0a2f114a4c6176a04645d8b51eb9b8263a0c02ffcddb3d14b8321634ea2092"
+      "sha256": "15c4b9dc6b2266ab5302d79349edf8224ffba31d907b37c4e9511f9b0f39dede"
     },
     {
       "path": "pb_public/i18n/school.pt.js",

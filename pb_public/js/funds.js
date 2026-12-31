@@ -109,7 +109,13 @@ function fundIsReal(k) { return !!k && k.kind !== 'family'; }
 function fundsReal() { return funds.filter(fundIsReal); }
 function fundsRealSorted() { return fundsSorted().filter(fundIsReal); }
 function fundFamily() { return funds.find(k => k.kind === 'family') || null; }
-function fundDefault() { return fundsRealSorted()[0] || null; }
+// The box used without asking: one shared by more than one person, else the family group (the server creates it, everyone belongs
+// to it). A group that already holds vehicles or a home stays the box while the shared one has none – they would vanish from the page.
+function fundDefault() {
+  const shared = fundsRealSorted().find(k => k.all || (k.members || []).length > 1), fam = fundFamily();
+  if (shared && fam && fundsFinanceHasContent(fundWorkingData(fam)) && !fundsFinanceHasContent(fundWorkingData(shared))) return fam;
+  return shared || fam || fundsRealSorted()[0] || null;
+}
 function fundDefaultId() {
   const s = fundDefault(); if (s) return s.id;
   const f = fundFamily(); if (f) return f.id;
@@ -454,7 +460,8 @@ async function fundsLoad(force) {
     const items = fundsPendingRead();
     Object.keys(items).forEach(id => { if (!fundById(id)) delete items[id]; });
     fundsPendingWrite(items);
-    if (!fundById(activeFundId)) activeFundId = fundDefaultId();
+    const cur = activeFund();
+    if (!cur || (!fundIsReal(cur) && !fundsFinanceHasContent(fundWorkingData(cur)))) activeFundId = fundDefaultId();
     fundsCacheWrite();
     const act = activeFund();
     const changed = first || !act || act.id !== beforeId || act.updated !== beforeUpdated;
@@ -517,10 +524,10 @@ function renderFundPills() {
     const show = !isCurrentUserGuest() && !!currentUser();
     b.classList.toggle('hidden', !show);
     if (!show) return;
-    const noReal = id === 'fundPillFin' && finIsFundTab() && !fundIsReal(k);
-    const kk = noReal ? null : k;
+    if (id === 'fundPillFin' && k && !(fundsReal().length > 1 || (fundsReal().length && !fundIsReal(k)))) { b.classList.add('hidden'); return; }
+    const kk = k;
     b.style.setProperty('--k', kk ? (kk.color || '#2F4B41') : '#9A9A92');
-    const label = kk ? fundDisplayName(kk) : (fundsLastError ? tk('fund.error.title') : (noReal && fundsActiveMode()) ? tk('fund.empty.title') : tk('fund.funds'));
+    const label = kk ? fundDisplayName(kk) : (fundsLastError ? tk('fund.error.title') : tk('fund.funds'));
     b.innerHTML = `<span class="fund-sub-dot"></span><span class="truncate">${escapeHtml(label)}</span><span class="text-ink/35 shrink-0">${escapeHtml(tk('fund.switch'))}</span><svg class="shrink-0" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>`;
     b.title = kk ? tk('fund.switchOrCreate', { info: fundDescribe(kk) }) : tk('fund.funds');
   });
@@ -535,7 +542,7 @@ function openFundsModal() {
 function closeFundsModal() { document.getElementById('fundsModal').classList.add('hidden'); }
 function renderFundsModal() {
   const wrap = document.getElementById('fundsList');
-  wrap.innerHTML = fundsSorted().filter(k => !(k.kind === 'family' && finIsFundTab())).map(k => {
+  wrap.innerHTML = fundsSorted().map(k => {
     const ids = fundUserIds(k);
     const avs = ids.slice(0, 5).map(uid => fundProfileAvatar(uid, 22)).join('');
     const more = ids.length > 5 ? `<span class="text-[11px] text-ink/40 ml-1 self-center">+${ids.length - 5}</span>` : '';

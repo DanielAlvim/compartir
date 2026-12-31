@@ -25,7 +25,7 @@ function vzCars() { return typeof fzActiveVehicles === 'function' ? fzActiveVehi
 function vzCan(kind) {
   const v = VZ_KINDS[kind].view;
   if (!isViewAllowed(v) || (typeof mlsHidden === 'function' && mlsHidden(v))) return false;
-  return kind === 'glucose' ? typeof hgOpenForm === 'function' : kind === 'appointment' || kind === 'med' ? typeof ghVoice === 'function' && !!famMyMemberId() : kind === 'habit' ? typeof hbVoice === 'function' : kind === 'win' ? typeof winsVoice === 'function' : kind === 'book' ? typeof libVoice === 'function' : kind === 'alarm' ? typeof alarmVoice === 'function' : kind === 'vehicle' ? vzCars().length > 0 : kind === 'expense' ? !(fundsServer === true && !fundIsReal(activeFund())) : kind === 'maint' ? typeof hsCanEdit === 'function' && hsCanEdit() : true;
+  return kind === 'glucose' ? typeof hgOpenForm === 'function' : kind === 'appointment' || kind === 'med' ? typeof ghVoice === 'function' && !!famMyMemberId() : kind === 'habit' ? typeof hbVoice === 'function' : kind === 'win' ? typeof winsVoice === 'function' : kind === 'book' ? typeof libVoice === 'function' : kind === 'alarm' ? typeof alarmVoice === 'function' : kind === 'vehicle' ? vzCars().length > 0 : kind === 'expense' ? !(fundsServer === true && !activeFund()) : kind === 'maint' ? typeof hsCanEdit === 'function' && hsCanEdit() : true;
 }
 
 /* ---------- Window ---------- */
@@ -151,7 +151,7 @@ function vzFields(i) {
     case 'book': return [name(i.title)];
     case 'alarm': return [f('time', 'say.f.time', 'time', i.time, { need: true }), i.days ? f('days', 'say.f.days', 'choice', i.days, { opts: [...new Set(['1234567', '12345', '67', i.days])].map(d => [d, vzDays(d)]) }) : date(i.date), f('title', 'say.f.title', 'text', i.title)];
     case 'recipe': return [name(i.title)];
-    case 'expense': return [f('title', 'say.f.title', 'text', i.title), f('amount', i.income ? 'say.f.income' : 'say.f.amount', 'num', num(i.amount), { need: true, unit: curSym(), income: i.income }), f('cat', 'say.f.cat', 'choice', i.income ? finDefaultIncomeCategory() || finDefaultExpenseCategory() : finDefaultExpenseCategory(), { opts: finActiveCategories().map(c => [c.id, i18nT(c.label)]) }), date(i.date)];
+    case 'expense': return [f('title', 'say.f.title', 'text', i.title), f('amount', i.income ? 'say.f.income' : 'say.f.amount', 'num', num(i.amount), { need: true, unit: curSym(), income: i.income }), date(i.date)];
     case 'vehicle': {
       const cars = vzCars(), out = [f('vehicle', 'say.f.vehicle', 'choice', i.vehicle || cars[0].id, { opts: cars.map(c => [c.id, c.name]) }), f('type', 'say.f.type', 'choice', i.type, { opts: ['refuel', 'km', 'service', 'repair'].map(t => [t, tk('say.type.' + t)]) })];
       if (i.desc) out.push(f('desc', 'say.f.text', 'text', i.desc));
@@ -245,7 +245,7 @@ const VZ_SAVE = {
   recipe(v) { setView('recipes'); openRecipeModal(null); setRecipeInputMode('structured'); vzSet('rTitle', v.title); return ''; },
   expense(v, fields) {
     const income = fields.some(f => f.income) && !/^-/.test(v.amount);
-    openExpenseModal({ preset: { title: v.title, category: v.cat, amountText: (income ? '-' : '') + v.amount } }); vzSet('expenseDateInput', v.date); saveExpenseFromModal(); return 'expenseModal';
+    openExpenseModal({ preset: { title: v.title, amountText: (income ? '-' : '') + v.amount } }); vzSet('expenseDateInput', v.date); saveExpenseFromModal(); return 'expenseModal';
   },
   vehicle(v) {
     const car = fzVehicle(v.vehicle), type = v.type === 'refuel' && !fzCanFuel(car) ? 'charge' : v.type;

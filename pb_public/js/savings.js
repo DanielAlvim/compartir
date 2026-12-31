@@ -159,10 +159,6 @@ function finSignedEur(v) {
 function finSetTab(tab) {
   if (typeof tab === 'string') tab = PINN_VOCAB.value('finTab', tab); // names of the tabs until 2.0.0 ("ausgaben" …)
   if (!['expenses', 'savings', 'allowance', 'contracts'].includes(tab)) return;
-  if (tab === 'allowance' && !wgShowAllowanceTab()) tab = 'expenses';
-  if (tab === 'savings' && finTab === 'savings') finSavingsDepot = null; // „Sparen“ tapped again = back to the overall overview
-  finTab = tab;
-  try { localStorage.setItem(LS_FIN_TAB, tab); } catch (e) { /* ignore */ }
   const sc = document.getElementById('financeScroll');
   if (sc) sc.scrollTop = 0;
   renderFinance();

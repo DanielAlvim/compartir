@@ -45,7 +45,7 @@
 <script src="js/storagemove.js?v=2.4.0-05544000"></script>
 <script src="js/idlemode.js?v=2.4.0-75fc5f42"></script>
 <script src="js/textcore.js?v=2.4.0-1e5b1d8f"></script>
-<script src="js/languages.js?v=2.4.0-dc197a22"></script>
+<script src="js/languages.js?v=2.4.0-45451377"></script>
 <script src="js/region.js?v=2.4.0-3a654c46"></script>
 <script src="vendor/pocketbase/pocketbase.umd.js"></script>
 <!-- If the file sits somewhere else on the NAS or has another name: try further places -->
@@ -144,10 +144,10 @@
 </script>
 <link rel="stylesheet" href="vendor/fonts.css">
 <link rel="stylesheet" href="css/base.css?v=2.4.0-c6a4f145">
-<link rel="stylesheet" href="css/mobile.css?v=2.4.0-16a65d09">
+<link rel="stylesheet" href="css/mobile.css?v=2.4.0-3feb5ca2">
 <link rel="stylesheet" href="css/settings.css?v=2.4.0-b22a2c67">
 <link rel="stylesheet" href="css/sidebar.css?v=2.4.0-a94e6799">
-<link rel="stylesheet" href="css/finance.css?v=2.4.0-7d2c7eca">
+<link rel="stylesheet" href="css/finance.css?v=2.4.0-edd3b0d8">
 <link rel="stylesheet" href="css/lists.css?v=2.4.0-0b0f672c">
 <link rel="stylesheet" href="css/cooking.css?v=2.4.0-2526363e">
 <link rel="stylesheet" href="css/contracts.css?v=2.4.0-561a560f">
@@ -912,21 +912,21 @@
             <button id="fundPillFin" type="button" class="fund-sub hidden" aria-label="Switch fund" data-tk-attr="aria-label:fin.switchFund"></button>
           </div>
           <div class="flex items-center gap-2 shrink-0">
-            <button id="openFinanceSettingsBtn" type="button" class="w-9 h-9 rounded-lg border border-ink/15 text-ink/60 hover:text-pine hover:border-pine transition grid place-items-center" aria-label="Budget &amp; categories" title="Budget &amp; categories" data-tk-attr="aria-label:fin.settings.title;title:fin.settings.title">
+            <button id="openFinanceSettingsBtn" type="button" class="hidden w-9 h-9 rounded-lg border border-ink/15 text-ink/60 hover:text-pine hover:border-pine transition grid place-items-center" aria-label="Budget &amp; categories" title="Budget &amp; categories" data-tk-attr="aria-label:fin.settings.title;title:fin.settings.title">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7"></path><path d="M4 10V3"></path><path d="M12 21v-9"></path><path d="M12 8V3"></path><path d="M20 21v-5"></path><path d="M20 12V3"></path><path d="M1 14h6"></path><path d="M9 8h6"></path><path d="M17 16h6"></path></svg>
             </button>
-            <button data-tk="fin.add.entry" id="openExpenseModalBtn" type="button" class="px-3 py-1.5 rounded-lg bg-pine text-white text-xs font-medium hover:bg-pine/90 transition whitespace-nowrap">+ Transaction</button>
+            <button data-tk="fin.add.expense" id="openExpenseModalBtn" type="button" class="px-3 py-1.5 rounded-lg bg-pine text-white text-xs font-medium hover:bg-pine/90 transition whitespace-nowrap">+ Expense</button>
           </div>
         </div>
-        <!-- Switch: expenses / savings / pocket money / contracts -->
-        <div class="flex items-center gap-1 bg-ink/5 rounded-full p-1 text-xs mt-3 w-full sm:w-fit" role="tablist" aria-label="Finance section" data-tk-attr="aria-label:fin.financeSection">
+        <!-- Switch: expenses / savings / pocket money / contracts (hidden since 2.5, the page only shows the expenses) -->
+        <div class="hidden" role="tablist" aria-label="Finance section" data-tk-attr="aria-label:fin.financeSection">
           <button data-tk="fin.expenses" type="button" data-fintab="expenses" class="fin-tab-btn flex-1 sm:flex-none px-4 py-1.5 rounded-full transition" role="tab">Expenses</button>
           <button data-tk="fin.savings" type="button" data-fintab="savings" class="fin-tab-btn flex-1 sm:flex-none px-4 py-1.5 rounded-full transition" role="tab">Savings</button>
           <button data-tk="depot.pocketMoney" type="button" id="finTabAllowanceBtn" data-fintab="allowance" class="fin-tab-btn flex-1 sm:flex-none px-4 py-1.5 rounded-full transition" role="tab">Pocket money</button>
           <button data-tk="contract.contracts" type="button" data-fintab="contracts" class="fin-tab-btn flex-1 sm:flex-none px-4 py-1.5 rounded-full transition" role="tab">Contracts</button>
         </div>
         <div id="finPeriodBar" class="flex items-center gap-2 mt-3 flex-wrap">
-          <div class="inline-flex rounded-lg border border-ink/15 p-0.5 shrink-0">
+          <div class="hidden">
             <button data-tk="cal.week" type="button" data-period="week" class="fin-period-btn px-3 py-1 rounded-md text-xs text-ink/60 transition">Week</button>
             <button data-tk="cal.month" type="button" data-period="month" class="fin-period-btn px-3 py-1 rounded-md text-xs text-ink/60 transition">Month</button>
             <button data-tk="cal.year" type="button" data-period="year" class="fin-period-btn px-3 py-1 rounded-md text-xs text-ink/60 transition">Year</button>
@@ -967,8 +967,6 @@
       <div id="financeScroll" class="flex-1 min-h-0 overflow-y-auto px-4 sm:px-6 py-4">
         <div id="finPaneExpenses" class="max-w-3xl mx-auto flex flex-col gap-4">
           <div id="finBudgetCard"></div>
-          <div id="finSplitCard"></div>
-          <div id="finTrendCard"></div>
           <div id="finExpenseListCard" class="scroll-mt-4"></div>
         </div>
         <div id="finPaneSavings" class="hidden max-w-3xl mx-auto flex flex-col gap-4"></div>
@@ -2805,16 +2803,16 @@
     <h3 data-tk="fin.title.new.expense" id="expenseModalTitle" class="font-head text-lg mb-3 pr-6">New expense</h3>
 
     <div id="expenseAmountField" class="fin-amount-field flex items-center gap-2 rounded-xl border border-ink/15 pl-2 pr-4 py-2.5 mb-1.5">
-      <button id="expenseSignBtn" type="button" class="shrink-0 w-10 h-10 rounded-lg border border-ink/15 text-xl font-semibold text-ink/60 hover:border-pine hover:text-pine transition grid place-items-center select-none" aria-label="Set or remove minus (minus = income)" title="Minus = income" data-tk-attr="aria-label:fin.setRemoveMinusMinus;title:fin.minusIncome">±</button>
+      <button data-more id="expenseSignBtn" type="button" class="shrink-0 w-10 h-10 rounded-lg border border-ink/15 text-xl font-semibold text-ink/60 hover:border-pine hover:text-pine transition grid place-items-center select-none" aria-label="Set or remove minus (minus = income)" title="Minus = income" data-tk-attr="aria-label:fin.setRemoveMinusMinus;title:fin.minusIncome">±</button>
       <input id="expenseAmountInput" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" data-cur-zero class="flex-1 min-w-0 bg-transparent border-0 p-0 text-3xl font-semibold tracking-tight" />
       <span class="cur-sym text-2xl text-ink/40">€</span>
     </div>
-    <p data-tk="fin.hint.expense" id="expenseKindHint" class="text-xs text-ink/45 mb-4">A minus in front of the amount books income.</p>
+    <p data-tk="fin.hint.expense" data-more id="expenseKindHint" class="text-xs text-ink/45 mb-4">A minus in front of the amount books income.</p>
 
-    <label data-tk="account.manage.category" class="block text-xs uppercase tracking-wide text-ink/40 mb-2">Category</label>
-    <div id="expenseCategoryPicker" class="grid grid-cols-4 gap-1.5 mb-4"></div>
+    <label data-more data-tk="account.manage.category" class="block text-xs uppercase tracking-wide text-ink/40 mb-2">Category</label>
+    <div data-more id="expenseCategoryPicker" class="grid grid-cols-4 gap-1.5 mb-4"></div>
 
-    <div id="expenseLinkWrap" class="hidden mb-4">
+    <div data-more id="expenseLinkWrap" class="hidden mb-4">
       <div id="expenseDepotWrap" class="hidden mb-3">
         <label data-tk="depot.mainName" class="block text-xs uppercase tracking-wide text-ink/40 mb-1" for="expenseDepotSelect">Depot</label>
         <select id="expenseDepotSelect" class="w-full rounded-lg border border-ink/15 px-2.5 py-2 text-sm bg-white"></select>
@@ -2823,15 +2821,15 @@
       <select id="expenseLinkSelect" class="w-full rounded-lg border border-ink/15 px-2.5 py-2 text-sm bg-white"></select>
     </div>
 
-    <label data-tk="fin.csv.description" class="block text-xs uppercase tracking-wide text-ink/40 mb-1" for="expenseTitleInput">Description</label>
-    <input id="expenseTitleInput" type="text" autocomplete="off" maxlength="200" placeholder="e.g. weekly shopping" class="w-full rounded-lg border border-ink/15 px-3 py-2 text-base mb-3"  data-tk-attr="placeholder:fin.eGWeeklyShopping"/>
+    <label data-tk="fin.money.what" class="block text-xs uppercase tracking-wide text-ink/40 mb-1" for="expenseTitleInput">Where or what</label>
+    <input id="expenseTitleInput" type="text" autocomplete="off" maxlength="200" placeholder="e.g. Lidl" class="w-full rounded-lg border border-ink/15 px-3 py-2 text-base mb-3"  data-tk-attr="placeholder:fin.money.whatPh"/>
 
     <div class="grid grid-cols-2 gap-3 mb-3">
       <div class="min-w-0">
         <label data-tk="fin.csv.date" id="expenseDateLabel" class="block text-xs uppercase tracking-wide text-ink/40 mb-1" for="expenseDateInput">Date</label>
         <input id="expenseDateInput" type="date" class="w-full rounded-lg border border-ink/15 px-2.5 py-2 text-sm" />
       </div>
-      <div class="fin-paidby-wrap min-w-0">
+      <div data-more class="fin-paidby-wrap min-w-0">
         <label data-tk="fin.csv.paidBy" class="block text-xs uppercase tracking-wide text-ink/40 mb-1" for="expensePaidBySelect">Paid by</label>
         <select id="expensePaidBySelect" class="w-full rounded-lg border border-ink/15 px-2.5 py-2 text-sm bg-white"></select>
       </div>
@@ -2839,7 +2837,7 @@
     <p id="expenseRecurringInfo" class="hidden text-xs text-pine mb-3"></p>
 
     <!-- Kassen: split between (only in Kassen with "Ausgaben aufteilen") -->
-    <div id="expenseSplitWrap" class="hidden mb-3 rounded-xl border border-ink/10 bg-ink/[0.03] px-3 py-2.5">
+    <div data-more id="expenseSplitWrap" class="hidden mb-3 rounded-xl border border-ink/10 bg-ink/[0.03] px-3 py-2.5">
       <span data-tk="shop.complete.splitAmong" class="block text-xs uppercase tracking-wide text-ink/40 mb-1.5">⚖️ Split among</span>
       <div id="expenseSplitPicker" class="flex flex-wrap gap-1.5"></div>
       <p id="expenseSplitHint" class="text-[11px] text-ink/45 mt-1.5"></p>
@@ -2868,7 +2866,7 @@
       <div id="expenseDocsList" class="flex flex-col gap-1.5"></div>
     </div>
 
-    <div id="expenseRepeatWrap" class="mb-4">
+    <div data-more id="expenseRepeatWrap" class="mb-4">
       <label data-tk="event.repeat" class="block text-xs uppercase tracking-wide text-ink/40 mb-1" for="expenseRepeatSelect">Repeat</label>
       <select id="expenseRepeatSelect" class="w-full rounded-lg border border-ink/15 px-2.5 py-2 text-sm bg-white">
         <option data-tk="fin.oneOff" value="">One-off</option>
@@ -5054,13 +5052,13 @@ const APP_VERSION = '2.4.0';
 <script src="js/autodark.js?v=2.4.0-f49de889"></script>
 <script src="js/winterlook.js?v=2.4.0-f64d94b7"></script>
 <script src="js/calendaraccount.js?v=2.4.0-883a1057"></script>
-<script src="js/finance.js?v=2.4.0-f7e8f37c"></script>
-<script src="js/bankimport.js?v=2.4.0-114b4a95"></script>
-<script src="js/funds.js?v=2.4.0-4bb67bf2"></script>
+<script src="js/finance.js?v=2.4.0-4c3c6c87"></script>
+<script src="js/bankimport.js?v=2.4.0-47e75f02"></script>
+<script src="js/funds.js?v=2.4.0-40cce5bb"></script>
 <script src="js/pantry.js?v=2.4.0-b9d8f5db"></script>
-<script src="js/pantry2.js?v=2.4.0-83661fc0"></script>
-<script src="js/savings.js?v=2.4.0-bba2f9dc"></script>
-<script src="js/contracts.js?v=2.4.0-fd77fa48"></script>
+<script src="js/pantry2.js?v=2.4.0-19561506"></script>
+<script src="js/savings.js?v=2.4.0-0b863683"></script>
+<script src="js/contracts.js?v=2.4.0-b8dc7da7"></script>
 <script src="js/formwindow.js?v=2.4.0-a3057202"></script>
 <script src="js/pdfreader.js?v=2.4.0-51bffcbe"></script>
 <script src="js/resume.js?v=2.4.0-7730c9b7"></script>
@@ -5071,9 +5069,9 @@ const APP_VERSION = '2.4.0';
 <script src="js/timezone.js?v=2.4.0-9c47078f"></script>
 <script src="js/shortcuts.js?v=2.4.0-1ae1a1e3"></script>
 <script src="js/quickwindows.js?v=2.4.0-4f7dc0eb"></script>
-<script src="js/menu.js?v=2.4.0-cdde95ae"></script>
+<script src="js/menu.js?v=2.4.0-5f39705d"></script>
 <script src="js/speechparse.js?v=2.4.0-bd326ef4"></script>
-<script src="js/speech.js?v=2.4.0-2e811c53"></script>
+<script src="js/speech.js?v=2.4.0-90b734f6"></script>
 <script src="js/streaks.js?v=2.4.0-860a2349"></script>
 <script src="js/returnkey.js?v=2.4.0-3ec39968"></script>
 <script src="js/settingsmenu.js?v=2.4.0-9c3b9fa9"></script>

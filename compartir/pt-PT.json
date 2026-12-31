@@ -1,7 +1,7 @@
 {
   "help.ch.vehicles.quick": "Toque em “+ Veículo”: carro, moto, trator, corta-relva, bicicleta …\nRegiste abastecimentos ou recargas, oficina e pneus.\nInspeção e revisão viram tarefas com lembrete.\nConsumo e custos totais à vista.",
   "help.ch.vehicles.detail": "Tipos::Carros, motos, autocaravanas, reboques, tratores, corta-relvas, trotinetes e bicicletas. Nos tratores e corta-relvas contam-se horas de uso em vez de quilómetros, e a matrícula não é obrigatória.\nRegisto::Abastecimentos e carregamentos com consumo, oficina, pneus e outros custos.\nPrazos::Inspeção, revisão e troca de pneus criam tarefas com aviso e botão direto.\nCustos::Custos totais, saldo de custos e calculadoras num relance.",
-  "help.ch.home.detail": "Três modos::Alugamos, somos donos ou alugamos para outros; cada um mostra os dados certos: renda ou preço de compra, caução, financiamento com saldo devedor e juros, receita de renda.\nCustos::Custos fixos por mês; contratos atribuídos mostram custos e prazos de aviso. Renda e custos podem ser lançados em Finanças.\nDefeitos::Fotos, urgência, prazo de reparo e uma carta de aviso pronta para o proprietário.\nContadores::Indique a leitura à mão ou fotografe o contador: a IA lê. O Compartir projeta o consumo anual e mostra uma provável cobrança extra ou crédito.\nReforma e projetos::Orçamento, subsídios, faturas e mão de obra para o imposto.\nPlano de manutenção::Toque em “+ Nova manutenção”, diga o que há a fazer e de quanto em quanto tempo. As tarefas aparecem em “Tarefas” a tempo, com um responsável ou à vez.\nJardim e plantas::Plano de rega, adubação e corte; a chuva conta como rega. Mais as chaves, com quem tem qual.",
+  "help.ch.home.detail": "Três modos::Alugamos, somos donos ou alugamos para outros; cada um mostra os dados certos: renda ou preço de compra, caução, financiamento com saldo devedor e juros, receita de renda.\nCustos::Custos fixos por mês; contratos atribuídos mostram custos e prazos de aviso. Renda e custos podem ser lançados no Dinheiro.\nDefeitos::Fotos, urgência, prazo de reparo e uma carta de aviso pronta para o proprietário.\nContadores::Indique a leitura à mão ou fotografe o contador: a IA lê. O Compartir projeta o consumo anual e mostra uma provável cobrança extra ou crédito.\nReforma e projetos::Orçamento, subsídios, faturas e mão de obra para o imposto.\nPlano de manutenção::Toque em “+ Nova manutenção”, diga o que há a fazer e de quanto em quanto tempo. As tarefas aparecem em “Tarefas” a tempo, com um responsável ou à vez.\nJardim e plantas::Plano de rega, adubação e corte; a chuva conta como rega. Mais as chaves, com quem tem qual.",
   "help.ch.tasks.quick": "Toque em “+ Tarefa”, escreva o que há a fazer, para quem e para quando.\nHoras, lembrete e notas estão em Mais opções.\nToque no círculo para marcar como concluída; os outros são avisados.\nEditar e Eliminar estão em cada tarefa; Filtrar mostra só as de uma pessoa.\nCasa: divisões, limpezas e contentores.",
   "help.ch.tasks.detail": "Tarefas::Título, para quem e para quando; horas, lembrete e notas estão em Mais opções. Quando alguém conclui uma tarefa, os outros recebem um aviso (Definições → Notificações). As tarefas criadas offline são enviadas automaticamente mais tarde.\nCasa::Divisões com limpezas em intervalos fixos, com um responsável ou à vez, e contentores com o seu ritmo de recolha. Na véspera de uma recolha é criada uma tarefa.\nTarefas automáticas::Inspeção, troca de pneus, manutenção ou cuidado das plantas aparecem como tarefas, muitas vezes com um botão direto.\nCasa inteligente::Uma tarefa pode ligar um aparelho através dos Atalhos da Apple ou do Home Assistant – ver Definições → Casa e tecnologia.\nSequências e medalhas::Conclua todas as tarefas do dia vários dias seguidos e ganha medalhas – após 3, 7, 30, 100, 200 e 300 dias, após um ano e depois a cada 100 dias. Com complementos também contam a meta de hidratação, os medicamentos e as rotinas das crianças. Ligue e desligue em Definições → Aparência.\nNotificações::Para atribuições, tarefas feitas pelas crianças e no resumo do dia – definir em Definições → Notificações.",
   "tasks.dueOn": "Para quando",
@@ -27,7 +27,7 @@
   "account.push.subtitle": "Push neste aparelho, avisos, Recados",
   "push.board.reminder": "Aviso de um recado",
   "search.type.board": "Recados",
-  "account.guestMenus.hint": "As áreas marcadas ficam visíveis para contas de convidado. Finanças e definições ficam sempre bloqueadas para convidados.",
+  "account.guestMenus.hint": "As áreas marcadas ficam visíveis para contas de convidado. O Dinheiro e as definições ficam sempre bloqueados para convidados.",
   "shop.mode.directDesc": "Os ingredientes agora vão só para a loja principal. O planeamento de refeições desaparece das listas enquanto não tiver entradas próprias.",
   "bell.act.board": "{name} publicou {title} em Recados",
   "bell.act.boardN": {
@@ -161,5 +161,23 @@
   "say.f.med": "Nome",
   "say.f.dose": "Dose",
   "say.ex.appointment": "consulta de cardiologia dia 12 às 10 horas",
-  "say.ex.med": "tomar paracetamol às 8 da manhã"
+  "say.ex.med": "tomar paracetamol às 8 da manhã",
+  "nav.finance": "Dinheiro",
+  "say.kind.expense": "Despesa",
+  "shortcut.app.finance": "Dinheiro",
+  "shortcut.group.finance": "Dinheiro",
+  "say.noFund": "O Dinheiro ainda não está pronto. Tente daqui a pouco.",
+  "fin.add.expense": "+ Despesa",
+  "fin.money.budget": "Orçamento do mês",
+  "fin.money.budgetHint": "Quanto se pode gastar por mês?",
+  "fin.money.noBudget": "Ainda não há orçamento. Pode registar despesas na mesma.",
+  "fin.money.setBudget": "Definir orçamento",
+  "fin.money.spent": "Já gasto",
+  "fin.money.left": "Ainda pode gastar",
+  "fin.money.over": "Gasto a mais",
+  "fin.money.list": "Despesas do mês",
+  "fin.money.none": "Não há despesas neste mês.",
+  "fin.money.what": "Onde ou em quê",
+  "fin.money.whatPh": "ex.: Lidl",
+  "fin.money.badAmount": "Escreva um valor, por exemplo 400."
 }
