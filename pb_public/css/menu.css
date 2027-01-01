@@ -88,7 +88,6 @@ body.mobile-mode .menu-view::-webkit-scrollbar { display: none; }
 .menu-sos { grid-column: span 2; background: var(--menu-red); border-color: var(--menu-red); color: #fff; }
 .menu-sos .menu-pic { background: none; color: inherit; font-weight: 600; }
 .menu-sos > .nav-label { grid-column: 1 / -1; text-align: center; font-size: 16px; }
-.menu-sos.counting { outline: 3px solid var(--menu-red); outline-offset: 2px; }
 .menu-sos:disabled { opacity: 0.6; }
 html.dark .home-door, html.dark .menu-ico, html.dark .menu-pic { color: #7CCBC6; }
 html.dark .menu-tile { color: #EEF3F3; }

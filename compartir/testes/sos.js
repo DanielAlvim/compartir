@@ -1,5 +1,5 @@
 // Compartir - the SOS button with a pretended location: the alert carries the place, no SMS is opened,
-// the other member gets the notification and the alert, 3 seconds to cancel, a late or older location is told as such, and without internet the app says so, offers 112 and tries again.
+// the other member gets the notification and the alert, only after the question is answered with yes, a late or older location is told as such, and without internet the app says so, offers 112 and tries again.
 // node compartir/testes/sos.js <pocketbase>       Only invented data and numbers.
 'use strict';
 const { start } = require('./servidor'), { open } = require('./navegador');
@@ -28,15 +28,16 @@ let n = 0, bad = 0; const ok = (c, t, x) => { n++; if (!c) bad++; console.log((c
       await p.eval("(()=>{const me=famMyMemberId(),rui=members.find(m=>m.id!==me);emergencyPasses={[rui.id]:{phone:'+351 912 000 001'},[me]:{phone:'912 000 002',contacts:[{name:'Avó',phone:'912 000 003'}]}};})()");
       p.navigations.length = 0; return p;
     };
-    const press = p => p.eval("menuSosBtn.click();0"), alarms = async (a) => ((await s.call('GET', '/api/pinn/sos', undefined, a.token)).json || {}).sos || [];
+    const ask = p => p.eval("menuSosBtn.click();0"), press = async p => { await ask(p); await p.eval("sosAskYes.click();0"); }, alarms = async (a) => ((await s.call('GET', '/api/pinn/sos', undefined, a.token)).json || {}).sos || [];
     const sms = p => p.eval("(()=>{const e=document.getElementById('sosSms');if(!e)return null;const r=e.getBoundingClientRect();return {href:decodeURIComponent(e.getAttribute('href')),h:r.height,seen:r.width>0&&r.left>=0&&r.right<=innerWidth}})()");
     const LISBON = { latitude: 38.71234, longitude: -9.14321, accuracy: 25 };
     const [one, two, three, four] = [await family('Um'), await family('Dois'), await family('Tres'), await family('Quatro')];
     await Promise.all([
       (async () => {
-        const p = await load(one, UA.android, LISBON), rui = await load(one.rui, UA.android); await press(p); const at = Date.now();
-        ok(await p.eval("menuSosPic.textContent==='3'&&menuSosLabel.textContent==='Cancelar'"), 'a contagem começa em 3 e o botão diz Cancelar', await p.eval('menuSosPic.textContent+menuSosLabel.textContent')); await pause(1800);
-        if (Date.now() - at < 2900) ok(!(await alarms(one)).length, 'antes dos 3 segundos nada foi enviado');
+        const p = await load(one, UA.android, LISBON), rui = await load(one.rui, UA.android); await ask(p); await pause(600);
+        const q = await p.eval("fzModal2.checkVisibility()&&fzModal2Body.innerText"); ok(/Confirma enviar o SOS\?/.test(q) && /localização/.test(q) && await p.eval("getComputedStyle(document.querySelector('.sos-siren')).animationName") === 'sosAsk', 'pergunta se confirma o envio, com a sirene animada', q);
+        if (process.env.COMPARTIR_FOTO) await p.shot(process.env.COMPARTIR_FOTO + '-pergunta.png');
+        ok(!(await alarms(one)).length, 'antes do sim nada foi enviado'); await p.eval("sosAskYes.click();0");
         ok(await p.until("sosOpenId!==''", 12000), 'o alerta sai e a janela do SOS abre'); await pause(800);
         const [a] = await alarms(one); ok(a && a.pos && Math.abs(a.pos.lat - 38.71234) < 1e-4 && a.pos.accuracy === 25, 'a família recebe a localização e a precisão', a);
         ok(!(await sms(p)) && !p.navigations.some(u => u.startsWith('sms:')), 'não há botão de SMS nem se abrem as mensagens', p.navigations);
@@ -72,8 +73,8 @@ let n = 0, bad = 0; const ok = (c, t, x) => { n++; if (!c) bad++; console.log((c
         ok(await p.until("sosOpenId!==''", 8000), 'e a janela passa a "enviado"');
       })(),
       (async () => {
-        const p = await load(four, UA.android, LISBON); await press(p); await pause(1200); await press(p); await pause(4500);
-        ok(!(await alarms(four)).length && !p.navigations.some(u => u.startsWith('sms:')) && await p.eval('famSosWatch===null'), 'cancelar: não há alerta, nem SMS, e a localização é desligada');
+        const p = await load(four, UA.android, LISBON); await ask(p); await pause(1200); await p.eval("sosAskNo.click();0"); await pause(600); const off = await p.eval('famSosWatch===null'); await ask(p); await pause(600); await p.eval("fzModal2Close.click();0"); await pause(4000);
+        ok(!(await alarms(four)).length && !p.navigations.some(u => u.startsWith('sms:')) && off && await p.eval("famSosWatch===null&&fzModal2.classList.contains('hidden')"), 'Não ou fechar: não há alerta, nem SMS, e a localização é desligada');
       })(),
     ]);
   } finally { await b.close(); await s.stop(); }

@@ -149,6 +149,7 @@ function ztStep() {
 function ztSync() {
   ztTimer = 0;
   try { ztDialogs(); } catch (e) { /* keyboard help only */ }
+  try { menuDoorLabel(); } catch (e) { /* Menu not built yet */ }
   if (ztReturning) return; // goes on in the popstate
   try {
     const want = ztLevels();
@@ -194,6 +195,8 @@ function ztOnView(name) {
 }
 // a change somewhere inside a page (e.g. the settings opened a card): count the levels anew
 function ztRefresh() { ztLater(); }
+
+ztAddLevels({ depth: () => (menuBackButton() ? 1 : 0), step: () => menuBackButton().click() }); // pages with a "Back" button of their own (js/menu.js)
 
 window.pinnBack = Object.freeze({ isOn: () => ztActive(), refresh: ztRefresh });
 

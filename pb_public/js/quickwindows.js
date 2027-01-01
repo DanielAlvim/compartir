@@ -203,8 +203,6 @@ async function kzSheetOpen(id) {
   ov.classList.remove('hidden');
 }
 function kzSheetClose() {
-  // A running SOS countdown is cancelled with the window (nothing is sent by accident)
-  try { if (typeof famSosUntil !== 'undefined' && famSosUntil) famSosPress(); } catch (e) { /* ignore */ }
   clearTimeout(kzSheetTimer);
   const ov = document.getElementById('kzSheetOverlay');
   if (ov) ov.classList.add('hidden');
@@ -230,7 +228,7 @@ function kzSheetAct(act, el) {
     case 'expsave': kzExpenseSave(kzSheetApp === 'income' || el.dataset.income === '1'); return;
     case 'newexp': kzSheetClose(); openExpenseModal(); return;
     case 'newinc': kzSheetClose(); openExpenseModal({ preset: { amountText: '-' } }); return;
-    case 'sos': famSosPress(); return;
+    case 'sos': kzSheetClose(); famSosPress(); return;
   }
   kzSheetRender();
 }

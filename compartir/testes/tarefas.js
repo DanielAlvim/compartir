@@ -1,4 +1,4 @@
-// Compartir - the Tarefas page on two phones: groups, Editar in sight on every task (Eliminar only in the form), priority and colour, done tasks that stay, filter by person, a new task that only asks
+// Compartir - the Tarefas page on two phones: groups, Editar in sight on every task (Eliminar only in the form), priority and colour, "Feita" that deletes with Anular, filter by person, a new task that only asks
 // for the essentials, and "X concluiu uma tarefa" on the phones of the others (app closed), once and never on one's own.
 // node compartir/testes/tarefas.js <pocketbase>       Only invented data. COMPARTIR_FOTOS=<folder> also saves pictures.
 'use strict';
@@ -44,10 +44,10 @@ let n = 0, bad = 0; const ok = (c, t, x) => { n++; if (!c) bad++; console.log((c
     const r = await load(300, 400, 'Rui');
     ok(await r.until(`!!(${row('Pagar a renda')})`, 8000), 'o Rui vê as tarefas no telemóvel dele');
     // every task: both buttons in sight, labelled, big enough, inside the screen
-    const buttons = `(()=>{const bad=[];document.querySelectorAll('.task-row').forEach(e=>['edit-task','task-toggle-done'].forEach(c=>{const x=e.querySelector('.'+c),q=x.getBoundingClientRect();if(!x.checkVisibility()||q.width<44||q.height<44||q.left<0||q.right>innerWidth)bad.push(c+Math.round(q.width)+'x'+Math.round(q.height))}));const f=document.querySelector('.edit-task'),b=document.getElementById('openTaskModalBtn').getBoundingClientRect();return {bad,t:f.textContent+(document.querySelector('.del-task')?',Eliminar':''),fab:b.right<=innerWidth&&b.bottom<=innerHeight,wide:document.documentElement.scrollWidth>innerWidth}})()`;
+    const buttons = `(()=>{const bad=[];document.querySelectorAll('.task-row').forEach(e=>['edit-task','task-toggle-done'].forEach(c=>{const x=e.querySelector('.'+c),q=x.getBoundingClientRect();if(!x.checkVisibility()||q.width<44||q.height<44||q.left<0||q.right>innerWidth)bad.push(c+Math.round(q.width)+'x'+Math.round(q.height))}));const f=document.querySelector('.edit-task'),b=document.getElementById('openTaskModalBtn').getBoundingClientRect();return {bad,t:f.getAttribute('aria-label').split(':')[0]+(document.querySelector('.del-task')?',Eliminar':''),fab:b.right<=innerWidth&&b.bottom<=innerHeight,wide:document.documentElement.scrollWidth>innerWidth}})()`;
     for (const [p, w] of [[m, '390x844'], [r, '300x400']]) { const x = await p.eval(buttons); ok(!x.bad.length && x.t === 'Editar' && x.fab && !x.wide, 'só Editar à vista em cada tarefa, com 44 de altura, sem sair do ecrã (' + w + ')', x); }
     // at the end of the list the last task is not under "+ Tarefa"
-    ok(await r.eval("(()=>{const l=document.querySelector('#taskSection .task-scroll');l.scrollTop=1e6;return [...document.querySelectorAll('.edit-task')].pop().getBoundingClientRect().bottom<=document.getElementById('openTaskModalBtn').getBoundingClientRect().top})()"), 'a última tarefa não fica tapada pelo botão + Tarefa'); await r.eval("document.querySelector('.task-scroll').scrollTop=0;0");
+    ok(await r.eval("(()=>{const l=document.querySelector('#taskSection .task-scroll');l.scrollTop=1e6;return [...document.querySelectorAll('.edit-task')].pop().getBoundingClientRect().bottom<=innerHeight&&document.getElementById('openTaskModalBtn').getBoundingClientRect().bottom<=l.getBoundingClientRect().top+1})()"), 'o botão + Tarefa está em cima e nada tapa a última tarefa'); await r.eval("document.querySelector('.task-scroll').scrollTop=0;0");
     await shot(m, 'tarefas-lista'); await shot(r, 'tarefas-pequeno');
     // edit
     await m.eval(`(${row('Cortar a relva')}).querySelector('.edit-task').click();0`); await pause(300);
@@ -74,9 +74,12 @@ let n = 0, bad = 0; const ok = (c, t, x) => { n++; if (!c) bad++; console.log((c
     const tick = async (p, t) => { wakes.length = 0; if (!await p.until(`!!(${row(t)})`, 5000)) console.log('        ', await p.eval("JSON.stringify([currentView,isMobile(),taskRecordsLoaded,taskRecords.length,document.getElementById('taskList').innerText.slice(0,300),[...activeMemberFilter]])")); await p.eval(`(${row(t)}).querySelector('.task-toggle-done').click();0`); await pause(500); };
     // sent 10 seconds after the tick; one more second shows that no second message follows
     const arrived = async () => { for (let i = 0; i < 140 && !wakes.length; i++) await pause(100); await pause(1000); };
-    await tick(m, 'Cortar a relva'); await m.eval(`(${row('Cortar a relva')}).querySelector('.task-toggle-done').click();0`); await pause(13000);
-    ok(!wakes.length, 'desmarcar logo a seguir: ninguém é avisado', wakes);
+    const undo = p => p.eval("document.querySelector('#undoToast button').click();0");
+    await tick(m, 'Cortar a relva'); ok(await m.eval(`!(${row('Cortar a relva')})&&/“Cortar a relva” eliminada/.test(document.getElementById('undoToast').innerText)`), 'Feita: a tarefa sai logo da lista e há Anular', await m.eval("document.getElementById('undoToast').innerText")); await shot(m, 'tarefas-feita');
+    await undo(m); ok(await m.until(`!!(${row('Cortar a relva')})`, 3000), 'Anular: a tarefa volta'); await pause(17000);
+    ok(!wakes.length && await m.eval(`!!(${row('Cortar a relva')})`), 'anular logo a seguir: ninguém é avisado e a tarefa não é eliminada', wakes);
     await tick(m, 'Cortar a relva'); await arrived();
+    const list = async () => ((await s.call('GET', '/api/collections/tasks/records?perPage=200', undefined, su)).json.items || []).map(x => x.title);
     const note = await take('Rui');
     ok(note && note.title === 'Maria concluiu uma tarefa ✅' && note.text === 'Cortar a relva', 'o Rui recebe: Maria concluiu uma tarefa, Cortar a relva', note);
     ok(wakes.join() === '/Rui', 'uma vez só; a Maria não se avisa a si própria e a criança só é avisada das tarefas dela', wakes);
@@ -88,7 +91,8 @@ let n = 0, bad = 0; const ok = (c, t, x) => { n++; if (!c) bad++; console.log((c
     await tick(m, 'Regar as plantas da varanda e do quintal da avó'); await arrived();
     ok(wakes.filter(u => u === '/Rui').length === 1 && !wakes.includes('/Maria'), 'a tarefa de uma criança dá um só aviso', wakes);
     await tick(m, 'Pagar a renda'); await pause(13000); ok(!wakes.length, 'quem desligar o aviso nas Definições não o recebe', wakes);
-    ok((await m.eval(groups)).endsWith('Concluídas'), 'as concluídas ficam em baixo, no seu grupo'); await shot(m, 'tarefas-fim');
+    await pause(5500); const left = await list(); ok(left.join() === 'Levar o lixo', 'as feitas foram eliminadas de vez no servidor, também as do Rui', left);
+    ok(!/Conclu/.test(await m.eval(groups)) && await m.eval("document.querySelectorAll('.task-row').length") === 1, 'não há grupo de concluídas'); await shot(m, 'tarefas-fim');
     if (process.env.COMPARTIR_FOTOS) { await m.eval("document.documentElement.classList.add('dark');0"); await shot(m, 'tarefas-escuro'); }
     // priority and colour: on their own, and a change of the title keeps them
     await m.eval(`(${row('Levar o lixo')}).querySelector('.edit-task').click();0`); await pause(200);
@@ -104,12 +108,12 @@ let n = 0, bad = 0; const ok = (c, t, x) => { n++; if (!c) bad++; console.log((c
     ok(yellow(await look(m)), 'mudar só outra coisa mantém a cor e a prioridade', await look(m));
     await r.eval('loadTaskRecords();0');
     ok(await r.until(`(e=>e&&/255, 242, 204/.test(getComputedStyle(e.querySelector('.task-card')||e).backgroundColor))(${row('Levar o lixo')})`, 9000), 'o Rui vê a mesma cor no telemóvel dele', await look(r));
-    // done tasks stay, also after a restart and the cleaning job of the server; reopening makes no second task
-    const count = async () => ((await s.call('GET', '/api/collections/tasks/records?perPage=200', undefined, await s.superuser())).json.items || []).length, had = await count();
-    await s.restart(); await pause(1500); await m.send('Page.reload'); await m.until("typeof ntStarted!=='undefined'&&ntStarted===true", 40000); await pause(2500); await m.eval("setView('tasks');0"); await pause(500);
-    ok(await m.eval(`(e=>!!e&&/line-through/.test(getComputedStyle(e.querySelector('.task-title')).textDecorationLine))(${row('Cortar a relva')})`), 'depois de reiniciar, a concluída continua riscada na lista');
-    await m.eval(`(${row('Cortar a relva')}).querySelector('.task-toggle-done').click();0`); await pause(1500);
-    ok(await m.eval(`(e=>!!e&&!/line-through/.test(getComputedStyle(e.querySelector('.task-title')).textDecorationLine))(${row('Cortar a relva')})`) && await count() === had, 'desmarcar reabre a mesma tarefa, sem criar outra', [had, await count()]);
+    // ticked and the app closed right away: deleted at the next start. Tasks that were done before 2.7 stay stored, just out of sight
+    await s.call('POST', '/api/pinn/tasks/save', { id: 'antigaconcluida', new: true, title: 'Antiga', dueDate: '2026-01-01' }, who.Maria.token); await s.call('POST', '/api/pinn/tasks/done', { id: 'antigaconcluida', done: true }, who.Maria.token);
+    await tick(m, 'Levar o lixo'); await pause(1500); await m.send('Page.navigate', { url: s.base + '/icon-192.png' }); await s.restart(); await pause(15000);
+    await m.send('Page.navigate', { url: s.base + '/' }); await m.until("typeof ntStarted!=='undefined'&&ntStarted===true", 40000); await pause(3000); await m.eval("setView('tasks');0"); await pause(500);
+    const end = ((await s.call('GET', '/api/collections/tasks/records?perPage=200', undefined, await s.superuser())).json.items || []).map(x => x.title);
+    ok(end.join() === 'Antiga' && await m.eval("!document.querySelector('.task-row')"), 'fechar a app não deixa nada por eliminar; as concluídas antigas ficam guardadas e escondidas', end);
     const errors = [...m.errors, ...r.errors]; ok(!errors.length, 'sem erros na consola', errors);
   } finally { await b.close(); await s.stop(); service.close(); }
   console.log(`\n${n} verificações, ${bad} falhas`); process.exit(bad ? 1 : 0);

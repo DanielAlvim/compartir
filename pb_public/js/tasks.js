@@ -2,7 +2,7 @@
    Part of the app code that used to be a single block in index.html. Classic script, no build step:
    it is loaded right after the inline script of index.html and before the other files in js/
    (the load order is listed at the bottom of index.html and in pinn-setup.sh).
-   Contents: the task list (renderTasks – groups overdue / today / later / done, filter by person, missed count, smart-home start buttons, shopping and input
+   Contents: the task list (renderTasks – groups overdue / today / later, filter by person, missed count, smart-home start buttons, shopping and input
    tasks), checking off (toggleTaskDone – queue, planned shopping → Finance, celebration animation, "On check-off"
    smart-home action), the "all tasks done" celebration and the task popup (openTaskModal, openEditTaskModal, saving –
    also offline). Two old variants for the Apple tasks calendar are kept commented out.
@@ -10,9 +10,61 @@
    only runs on DOMContentLoaded, after all files in js/ have loaded – so it is safe that they live here. */
 
 const TASK_PRIO = { high: '▲', medium: '●', low: '▼' };   // priority: only shown, never changes the order
-let taskDoneShown = 30;   // done tasks on the page; "older ones" shows 30 more
+const TASK_PEN = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></svg>';
+const TASK_TICK = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+/* ---------- "Feita" (since 2.7.0) ----------
+   The task leaves the page at once and is deleted for good a little later: the server tells the family only 10 seconds after the tick, and
+   "Undo" needs the task until then. What is still waiting is remembered on this device, so closing the app loses nothing.
+   Household tasks, planned shopping and tasks with an input of their own belong to other pages and stay stored, just not shown. */
+const TASK_GONE_KEY = 'compartir_tasks_gone', TASK_GONE_MS = 15000;
+function taskGoneRead() { try { return JSON.parse(localStorage.getItem(TASK_GONE_KEY)) || {}; } catch (e) { return {}; } }
+function taskGoneWrite(o) { try { localStorage.setItem(TASK_GONE_KEY, JSON.stringify(o)); } catch (e) { /* storage full: the task stays done and hidden */ } }
+function taskGoneSweep() {
+  if (!taskRecordsLoaded) return;
+  const wait = taskGoneRead(), now = Date.now(), due = [];
+  Object.keys(wait).forEach(id => {
+    if (now - wait[id] < TASK_GONE_MS) return;
+    const rec = taskRecords.find(t => t.id === id);
+    if (rec && rec.done) due.push(id);
+    else if (!rec && now - wait[id] < 30 * 864e5) return;   // may belong to the other profile of this device
+    delete wait[id];
+  });
+  if (!due.length) return;
+  taskGoneWrite(wait);
+  due.forEach(queueTaskDelete);
+  rebuildTaskRecords();
+  flushOutbox();
+}
+function taskFinish(task) {
+  const act = taskActionFor(task), plain = !act && !task.household && !childLockActive() && !shoppingPlanForTask(task.id);
+  toggleTaskDone(task);
+  if (act) return;   // its own window ticks it off
+  if (plain) { taskGoneWrite({ ...taskGoneRead(), [task.id]: Date.now() }); setTimeout(taskGoneSweep, TASK_GONE_MS + 500); }
+  undoToast(tk(plain ? 'tasks.goneToast' : 'tasks.doneToast', { title: i18nT(task.title) }), () => {
+    const wait = taskGoneRead(); delete wait[task.id]; taskGoneWrite(wait);
+    if (taskRecords.some(t => t.id === task.id)) toggleTaskDone({ ...task, done: true });
+  });
+}
+// A bar at the bottom with "Undo"; the next one replaces it (also used by the shopping list)
+let undoTimer = null;
+function undoToast(text, undo) {
+  let bar = document.getElementById('undoToast');
+  if (!bar) {
+    document.body.insertAdjacentHTML('beforeend', '<div id="undoToast" role="status"><span></span><button type="button"></button></div>');
+    bar = document.getElementById('undoToast');
+  }
+  const close = () => { clearTimeout(undoTimer); bar.hidden = true; };
+  bar.firstChild.textContent = text;
+  bar.lastChild.textContent = tk('common.undo');
+  bar.lastChild.onclick = () => { close(); undo(); };
+  bar.hidden = false;
+  clearTimeout(undoTimer);
+  undoTimer = setTimeout(close, 7000);
+}
 
 function renderTasks() {
+  taskGoneSweep();
   try { menuRender(); } catch (e) { /* Menu not built yet */ }
   try { ntRefresh(); } catch (e) { /* Bell not ready yet */ }
   updateAppBadge();
@@ -21,13 +73,11 @@ function renderTasks() {
   list.innerHTML = '';
 
   const taskItems = deriveTasks();
-  // Sort tasks that were just checked off with their new state already, before the server confirms.
+  // Tasks that were just checked off count with their new state already, before the server confirms.
   taskItems.forEach(t => {
     if (taskDoneOverrides.has(t.id)) t.done = taskDoneOverrides.get(t.id);
   });
-  const sorted = [...taskItems].sort((a, b) => {
-    if (!!a.done !== !!b.done) return a.done ? 1 : -1; // open ones first
-    if (a.done) return String(b.doneAt).localeCompare(String(a.doneAt)); // done ones stay for good: the latest on top
+  const sorted = taskItems.filter(t => !t.done).sort((a, b) => {
     const ad = a.dueDate ? a.dueDate + 'T' + (a.fromTime || '23:59') : '9999';
     const bd = b.dueDate ? b.dueDate + 'T' + (b.fromTime || '23:59') : '9999';
     return ad.localeCompare(bd);
@@ -52,10 +102,10 @@ function renderTasks() {
   empty.classList.toggle('hidden', shown.length > 0);
   taskFilterButton();
 
-  const today = isoDate(new Date()), boxes = {}, doneCount = shown.filter(t => t.done).length;
-  shown.slice(0, shown.length - Math.max(0, doneCount - taskDoneShown)).forEach(task => {
-    const late = !task.done && !!task.dueDate && task.dueDate < today;
-    const group = task.done ? 'done' : late ? 'overdue' : task.dueDate === today ? 'today' : 'later';
+  const today = isoDate(new Date()), boxes = {};
+  shown.forEach(task => {
+    const late = !!task.dueDate && task.dueDate < today;
+    const group = late ? 'overdue' : task.dueDate === today ? 'today' : 'later';
     if (!boxes[group]) {
       list.insertAdjacentHTML('beforeend', `<h3 class="task-group${late ? ' is-late' : ''}">${escapeHtml(group === 'today' ? tk('common.today') : tk('tasks.group.' + group))}</h3><div class="task-box"></div>`);
       boxes[group] = list.lastElementChild;
@@ -66,8 +116,8 @@ function renderTasks() {
     const missCount = task.missed || 0;
     const displayTitle = i18nT(task.title);
     // Smart home: start buttons of the linked cleaning task or bin
-    const smartStart = task.done ? [] : smartStartActionsForTask(task);
-    const smartAuto = task.done ? null : smartAutoForTask(task);
+    const smartStart = smartStartActionsForTask(task);
+    const smartAuto = smartAutoForTask(task);
     // Task with its own input (e.g. reading the meters): tapping opens the input
     const taskAct = taskActionFor(task);
 
@@ -75,34 +125,34 @@ function renderTasks() {
     const taskPlan = shoppingPlanForTask(task.id);
     const opensShopping = !taskAct && !!(taskPlan && taskPlan.listIds.some(id => getShoppingList(id)) && isViewAllowed('lists'));
     const card = document.createElement('div');
-    card.className = 'task-row' + (opensShopping || taskAct ? ' task-card-shopping' : '') + (task.done ? ' task-is-done' : '') + (pastelOf(task.color) ? ' has-pastel' : '');
+    card.className = 'task-row' + (opensShopping || taskAct ? ' task-card-shopping' : '') + (pastelOf(task.color) ? ' has-pastel' : '');
     if (pastelOf(task.color)) card.style.background = task.color;
-    const when = [taskDayLabel(task.dueDate), task.hasTimeWindow ? tk('cal.timeRange', { from: task.fromTime, to: task.toTime }) : ''].filter(Boolean).join(', ');
+    const when = [group === 'today' ? '' : taskDayLabel(task.dueDate), task.hasTimeWindow ? tk('cal.timeRange', { from: task.fromTime, to: task.toTime }) : ''].filter(Boolean).join(', ');
+    const who = assignees.length > 1 && assignees.length === members.length ? tk('tasks.everyone') : assignees.map(memberLabel).join(', ');
+    const info = [TASK_PRIO[task.priority] ? escapeHtml(tk('tasks.prioOf', { p: tk('tasks.prio.' + task.priority) })) : '', when ? `<span class="${late ? 'is-late' : ''}">${escapeHtml(when)}</span>` : '', escapeHtml(who)].filter(Boolean);
     card.innerHTML = `
-      <button type="button" class="task-toggle-done" data-id="${task.id}" aria-pressed="${!!task.done}" aria-label="${escapeHtml(tk(task.done ? 'tasks.reopen' : 'tasks.markDone') + ': ' + displayTitle)}"></button>
+      <i class="task-bar${task.priority === 'high' ? ' is-high' : ''}" aria-hidden="true"></i>
       <div class="task-main">
         <div class="task-title">${escapeHtml(displayTitle)}</div>
-        ${TASK_PRIO[task.priority] ? `<div class="task-sub task-prio is-${task.priority}"><span aria-hidden="true">${TASK_PRIO[task.priority]}</span> ${escapeHtml(tk('tasks.prioOf', { p: tk('tasks.prio.' + task.priority) }))}</div>` : ''}
-        ${when ? `<div class="task-sub${late ? ' is-late' : ''}">${escapeHtml(when)}</div>` : ''}
+        ${info.length ? `<div class="task-sub">${info.join(' · ')}</div>` : ''}
         ${notesDisplay ? `<div class="task-sub whitespace-pre-line">${escapeHtml(localizeNotes(notesDisplay))}</div>` : ''}
         ${shoppingPlanBadgeHtml(task)}
         ${smartAuto ? `<div class="task-sub">${escapeHtml(tk('tasks.autoStarts', { icon: smartAuto.device.icon, action: smartAuto.action.label, time: smartAuto.time }))}</div>` : ''}
         ${taskAct ? `<div class="flex flex-wrap gap-1.5 mt-2"><button type="button" class="task-act-btn sh-run">${escapeHtml(taskAct.label)}</button></div>` : ''}
         ${smartStart.length ? `<div class="flex flex-wrap gap-1.5 mt-2">${smartStart.map(x => `<button type="button" class="smart-run-btn sh-run" data-action="${escapeHtml(x.action.id)}">▶ ${escapeHtml(x.device.icon)} ${escapeHtml(x.action.label)}</button>`).join('')}</div>` : ''}
-        ${task.remindAt && !task.done ? `<div class="task-sub">${escapeHtml(tk('tasks.remindAt', { time: task.remindAt }))}</div>` : ''}
+        ${task.remindAt ? `<div class="task-sub">${escapeHtml(tk('tasks.remindAt', { time: task.remindAt }))}</div>` : ''}
         ${missCount > 0 ? `<div class="task-sub">${escapeHtml(tk('tasks.missed', { n: missCount }))}</div>` : ''}
         ${task.pending && outboxBlocked ? `<div class="task-sub">${PENDING_MARK}${escapeHtml(tk('tasks.pendingSync'))}</div>` : ''}
       </div>
-      <div class="task-who">${assignees.length > 1 && assignees.length === members.length ? escapeHtml(tk('tasks.everyone')) : assignees.map(m => `<span><i style="background:${escapeHtml(m.color || '#9A9A92')}"></i>${escapeHtml(memberLabel(m))}</span>`).join('')}</div>
       <div class="task-btns">
-        ${(!task.pending && typeof paCanShare === 'function' && paCanShare()) ? `<button type="button" class="chat-task" data-id="${task.id}" aria-label="${escapeHtml(tk('chat.discuss'))}" title="${escapeHtml(tk('chat.discuss'))}">💬</button>` : ''}
-        <button type="button" class="edit-task" data-id="${task.id}" aria-label="${escapeHtml(tk('common.edit') + ': ' + displayTitle)}">${escapeHtml(tk('common.edit'))}</button>
+        <button type="button" class="edit-task" data-id="${task.id}" aria-label="${escapeHtml(tk('common.edit') + ': ' + displayTitle)}">${TASK_PEN}</button>
+        <button type="button" class="task-toggle-done" data-id="${task.id}" aria-label="${escapeHtml(tk('tasks.markDone') + ': ' + displayTitle)}">${TASK_TICK}<span>${escapeHtml(tk('tasks.doneOne'))}</span></button>
       </div>
     `;
     if (pendingTaskToggles.has(task.id)) {
       card.querySelectorAll('button').forEach(b => { b.disabled = true; });
     }
-    card.querySelector('.task-toggle-done').addEventListener('click', () => toggleTaskDone(task));
+    card.querySelector('.task-toggle-done').addEventListener('click', () => taskFinish(task));
     card.querySelectorAll('.smart-run-btn').forEach(btn => btn.addEventListener('click', (e) => {
       e.stopPropagation();
       const hit = smartStart.find(x => x.action.id === btn.dataset.action);
@@ -121,14 +171,8 @@ function renderTasks() {
       });
     }
     card.querySelector('.edit-task').addEventListener('click', () => openEditTaskModal(task));
-    const chatTaskBtn = card.querySelector('.chat-task');
-    if (chatTaskBtn) chatTaskBtn.addEventListener('click', () => paShare({ k: 'task', id: task.id, ti: displayTitle }));
     boxes[group].appendChild(card);
   });
-  if (doneCount > taskDoneShown) {
-    list.insertAdjacentHTML('beforeend', `<button type="button" class="task-older">${escapeHtml(tk('tasks.olderDone', { n: doneCount - taskDoneShown }))}</button>`);
-    list.lastElementChild.addEventListener('click', () => { taskDoneShown += 30; renderTasks(); });
-  }
 }
 // Only by hand, from the form of the task, and only after the question (since 2.6.0)
 document.getElementById('taskDeleteBtn').addEventListener('click', async () => {
@@ -367,7 +411,6 @@ document.getElementById('taskTitleInput').addEventListener('input', () => { cons
 
 function openTaskModal() {
   editingTaskId = null;
-  document.getElementById('taskDoneBtn').classList.add('hidden');
   setTaskShoppingMode(false);
   document.getElementById('taskModalTitle').textContent = tk('tasks.new');
   document.getElementById('saveTask').textContent = tk('common.save');
@@ -418,7 +461,6 @@ function openEditTaskModal(task) {
     return;
   }
   editingTaskId = a.id;
-  document.getElementById('taskDoneBtn').classList.toggle('hidden', !!a.done);
   document.getElementById('taskModalTitle').textContent = tk('tasks.edit');
   document.getElementById('saveTask').textContent = tk('common.saveChanges');
   document.getElementById('taskTitleInput').value = a.title;
@@ -445,13 +487,6 @@ function openEditTaskModal(task) {
   document.getElementById('taskModal').classList.remove('hidden');
   armModalSnapshot('taskModal');
 }
-
-document.getElementById('taskDoneBtn').addEventListener('click', async () => {
-  const t = taskRecords.find(x => x.id === editingTaskId);
-  if (!t || t.done) return;
-  closeTaskModal();
-  await toggleTaskDone(t);
-});
 
 document.getElementById('saveTask').addEventListener('click', async () => {
   const title = document.getElementById('taskTitleInput').value.trim();

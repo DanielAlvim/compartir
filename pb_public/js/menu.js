@@ -87,14 +87,13 @@ function menuRender() {
   }
   menuSosPaint();
 }
-// The SOS button: the same countdown as on the family page (js/family.js famSosPress), a second tap cancels
+// The SOS button: asks first, like the one on the family page (js/family.js famSosPress)
 function menuSosPaint() {
   const b = document.getElementById('menuSosBtn');
-  b.classList.toggle('counting', !!famSosUntil);
   b.disabled = famSosSending;
   b.setAttribute('aria-label', 'SOS – ' + famSosLabel());
-  document.getElementById('menuSosPic').innerHTML = famSosUntil ? String(Math.max(1, Math.ceil((famSosUntil - Date.now()) / 1000))) : menuSvg('sos');
-  document.getElementById('menuSosLabel').textContent = famSosUntil ? tk('common.cancel') : 'SOS';
+  document.getElementById('menuSosPic').innerHTML = menuSvg('sos');
+  document.getElementById('menuSosLabel').textContent = 'SOS';
 }
 
 /* ---------- Header: on the Menu the name of the family, elsewhere the door and the title of the page ---------- */
@@ -109,7 +108,23 @@ function menuTitle() {
   const v = currentView === 'household' ? 'tasks' : currentView;
   const health = v === 'family' && famTab === 'health', tab = v === 'family' && !health && document.querySelector('.fam-tab-btn[data-famtab="' + famTab + '"]');
   document.getElementById('familySection').classList.toggle('is-health', health);
+  menuDoorLabel();
   document.getElementById('pageTitle').textContent = health ? paCall('health.pageTitle') || tk('nav.health') : tab ? tab.textContent : v === 'settings' ? tk('nav.settings') : (menuTab(v) || {}).label || '';
+}
+
+/* ---------- The door (since 2.7.0): one step back. In a window or a level inside a page to the level before, on a page that belongs to
+   another page to that one, otherwise to the Menu. The levels are the ones of the back button of the phone (js/returnkey.js). ---------- */
+const MENU_PARENTS = { wins: 'mental', diary: 'mental' };
+// "Back" buttons that pages draw themselves: one in sight = one level
+const MENU_BACKS = '#recipeDetailBackBtn, #fzScroll [data-fzact="back"], .chat-back, #famScroll :is([data-hgact="back"], [data-ghact="back"], [data-famact="back"])';
+function menuBackButton() { return [...document.querySelectorAll(MENU_BACKS)].find(b => b.getClientRects().length) || null; }
+function menuDoor() {
+  if (ztPopups().length || ztInside()) ztStep();
+  else setView(MENU_PARENTS[currentView] || 'overview');
+}
+function menuDoorLabel() {
+  const text = tk(ztPopups().length || ztInside() || MENU_PARENTS[currentView] ? 'cal.back' : 'nav.overview'), door = document.getElementById('homeDoorBtn'), t = door.querySelector('.hd-t');
+  if (t.textContent !== text) { t.textContent = text; door.setAttribute('aria-label', text); }
 }
 
 document.getElementById('menuGrid').addEventListener('click', (e) => {

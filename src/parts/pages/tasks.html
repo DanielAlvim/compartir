@@ -8,6 +8,7 @@
             <button data-tk="tasks.tabTasks" type="button" class="ls-tab" data-task-kind="tasks" role="tab">✅ Tasks</button>
             <button data-tk="tasks.tabHousehold" type="button" class="ls-tab" data-task-kind="household" role="tab">🧹 Household</button>
           </div>
+          <button id="openTaskModalBtn" type="button" class="task-new" data-tk-attr="aria-label:tasks.add" aria-label="Add task"><span aria-hidden="true">+</span> <span data-tk="search.type.task">Task</span></button>
           <button data-tk="shop.filter.button" id="taskFilterBtn" type="button" class="task-filter-btn" aria-expanded="false" aria-controls="memberChipsTasks">Filter</button>
         </div>
         <div id="memberChipsTasks" class="hidden flex items-center gap-2 flex-wrap mt-3"></div>
@@ -17,5 +18,4 @@
         <div id="taskList"></div>
         <p data-tk="tasks.empty" id="emptyTasks" class="text-sm text-ink/60 mt-2">No tasks yet – add one.</p>
       </div>
-      <button id="openTaskModalBtn" type="button" class="task-fab" data-tk-attr="aria-label:tasks.add" aria-label="Add task"><span aria-hidden="true">+</span> <span data-tk="search.type.task">Task</span></button>
     </section>

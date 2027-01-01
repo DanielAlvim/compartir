@@ -295,8 +295,9 @@ html.dark .pw-msg-bubble { background: rgba(255,255,255,0.06); }
 html.dark .pw-actions { border-top-color: rgba(255,255,255,0.08); }
 .pw-act { padding: 0.4rem 0.75rem; border-radius: 10px; border: 1px solid rgba(37,35,31,0.14); font-size: 0.78rem; color: rgba(37,35,31,0.7); transition: all .15s; }
 .pw-act:hover { border-color: var(--c-pine); color: var(--c-pine); }
-.pw-act.danger { border-color: rgba(210,59,47,0.35); color: #C0392B; }
-.pw-act.danger:hover { background: rgba(210,59,47,0.08); }
+.pw-actions .pw-act { flex: 1 1 8rem; min-height: 46px; font-size: 0.95rem; font-weight: 600; }
+.pw-act.danger, html.dark .pw-act.danger { background: #C4281F; border-color: #C4281F; color: #fff; }
+.pw-act.danger:hover { background: #A81F18; color: #fff; }
 html.dark .pw-act { border-color: rgba(255,255,255,0.15); color: rgba(237,234,226,0.8); }
 .pw-add-item { display: flex; gap: 0.4rem; margin-top: 0.4rem; }
 .pw-add-item input { flex: 1; min-width: 0; background: rgba(255,255,255,0.6); border: 1px solid rgba(0,0,0,0.1); border-radius: 8px; padding: 0.35rem 0.55rem; font-size: 16px; color: inherit; }

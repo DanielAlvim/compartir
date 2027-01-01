@@ -1126,13 +1126,9 @@ function renderPinboardDetail() {
   const archived = pwIsArchived(n);
   const acts = [];
   if (pwCanEdit(n)) acts.push(('<button type="button" class="pw-act" data-pw-act="edit">' + tk('home.edit') + '</button>'));
-  if (typeof paCanShare === 'function' && paCanShare()) acts.push('<button type="button" class="pw-act" data-pw-act="chat">💬 ' + escapeHtml(tk('chat.discuss')) + '</button>');
-  if (!archived) acts.push(`<button type="button" class="pw-act" data-pw-act="pin">${n.pinned ? tk('board.unpin') : tk('board.pin2')}</button>`);
   if (n.type === 'poll' && pwCanEdit(n) && !archived) acts.push(`<button type="button" class="pw-act" data-pw-act="close">${n.closed ? tk('board.reopen') : tk('board.endPoll')}</button>`);
   if (n.type === 'list' && !archived && (n.items || []).some(i => i.done)) acts.push(('<button type="button" class="pw-act" data-pw-act="cleanup">' + tk('board.removeCompleted') + '</button>'));
-  acts.push(archived
-    ? ('<button type="button" class="pw-act" data-pw-act="unarchive">' + tk('board.pinAgain') + '</button>')
-    : ('<button type="button" class="pw-act" data-pw-act="archive">' + tk('board.takeDown') + '</button>'));
+  if (archived) acts.push('<button type="button" class="pw-act" data-pw-act="unarchive">' + tk('board.pinAgain') + '</button>');
   if (pwCanEdit(n)) acts.push(('<button type="button" class="pw-act danger" data-pw-act="delete">' + tk('board.delete2') + '</button>'));
   document.getElementById('pinboardDetailActions').innerHTML = acts.join('');
   // Count this note as seen while it is open
@@ -1236,12 +1232,6 @@ function pwOpenNote(id) {
   openPinboardDetail(id);
   return true;
 }
-// Short title of a note for a chat reference
-function pwChatTitle(n) {
-  const t = String(n.title || n.text || '').replace(/\s+/g, ' ').trim();
-  return t || pwSummary(n);
-}
-
 /* ---------- Maintenance after start ---------- */
 function pwMaintenance() {
   if (pwMaintenanceDone || !familyRecordId) return;
@@ -1603,11 +1593,8 @@ function pwSaveOrder(id, order) {
     if (!b || !n) return;
     const act = b.dataset.pwAct;
     if (act === 'edit') { closePinboardDetail(); openPinboardEditor(n.id); }
-    else if (act === 'chat') paShare({ k: 'pin', id: n.id, ti: pwChatTitle(n) }, closePinboardDetail);
-    else if (act === 'pin') pwUpdate(n.id, x => { x.pinned = !x.pinned; });
     else if (act === 'close') pwUpdate(n.id, x => { x.closed = !x.closed; });
     else if (act === 'cleanup') pwUpdate(n.id, x => { x.items = (x.items || []).filter(i => !i.done); });
-    else if (act === 'archive') { pwSetArchived(n.id, true); closePinboardDetail(); }
     else if (act === 'unarchive') pwSetArchived(n.id, false);
     else if (act === 'delete') pwDeleteNote(n.id);
   });

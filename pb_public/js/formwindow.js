@@ -78,6 +78,7 @@ function fzOpenModal2(html, onReady) {
   armModalSnapshot('fzModal2');
 }
 function fzCloseModal2() {
+  if (document.getElementById('sosAskYes') && !famSosSending) famSosLocateStop(); // the SOS question was closed without an alarm
   document.getElementById('fzModal2').classList.add('hidden');
   document.getElementById('fzModal2Body').innerHTML = '';
 }

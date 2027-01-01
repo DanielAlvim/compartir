@@ -51,11 +51,13 @@ const ORDER = "[...document.querySelectorAll('#menuGrid .menu-tile')].filter(b=>
       ok(!(await p.eval("document.querySelector('#sidebar,#menuBar,.nb-bar')")), t('sem menu lateral nem barra em baixo'));
       for (const v of list.slice(0, -1)) {
         const e = p.errors.length; await click(p, `#menuGrid [data-menu="${v}"],#menuGrid [data-view="${v}"]`); await pause(300);
-        const at = await p.eval("({v:currentView,t:pageTitle.textContent,door:homeDoorBtn.offsetWidth>0&&!menuLogoutBtn.offsetWidth,over:document.documentElement.scrollWidth>innerWidth})");
-        ok(at.v !== 'overview' && at.t && at.door && !at.over && p.errors.length === e, t('abre ' + v), [at, p.errors.slice(e)]);
+        const at = await p.eval("({v:currentView,t:pageTitle.textContent,say:homeDoorBtn.querySelector('.hd-t').textContent,door:homeDoorBtn.offsetWidth>0&&!menuLogoutBtn.offsetWidth,over:document.documentElement.scrollWidth>innerWidth})");
+        ok(at.v !== 'overview' && at.t && at.door && at.say === 'Menu' && !at.over && p.errors.length === e, t('abre ' + v), [at, p.errors.slice(e)]);
         await click(p, '#homeDoorBtn'); await pause(120);
         if (await p.eval('currentView') !== 'overview') ok(false, t('a porta volta ao Menu a partir de ' + v));
       }
+      // one level at a time: page inside a page, and a level inside a page
+      for (const v of ['diary', 'wins']) { await p.eval(`setView('${v}');0`); await pause(300); const say = await p.eval("homeDoorBtn.querySelector('.hd-t').textContent"); await click(p, '#homeDoorBtn'); await pause(250); const up = await p.eval('currentView'); await click(p, '#homeDoorBtn'); await pause(250); ok(say === 'Voltar' && up === 'mental' && await p.eval('currentView') === 'overview', t(v + ': a porta volta à Saúde Mental e depois ao Menu'), [say, up]); }
       // month
       await click(p, '#menuGrid [data-view="calendar"]'); await pause(600);
       ok(await p.eval("calendarMode==='month'&&document.querySelectorAll('.month-cell').length>27&&!!document.querySelector('.month-cell[data-day=\"'+isoDate(new Date())+'\"]')"), t('o Calendário abre em Mês, no mês atual'));
@@ -75,9 +77,9 @@ const ORDER = "[...document.querySelectorAll('#menuGrid .menu-tile')].filter(b=>
       await p.eval('history.back();0'); await pause(500);
       ok(await p.eval('currentView') === 'overview', 'o botão Voltar do telemóvel volta ao Menu', await p.eval('currentView'));
       await click(p, '#menuSosBtn'); await pause(300);
-      ok(await p.eval("menuSosBtn.classList.contains('counting')&&menuSosPic.textContent==='3'"), 'SOS: um toque começa a contagem', await p.eval('menuSosPic.textContent'));
-      await click(p, '#menuSosBtn'); await pause(3500);
-      ok(await p.eval("!menuSosBtn.classList.contains('counting')&&!sosActiveFor(currentUser().id)"), 'SOS: um segundo toque cancela e nada é enviado');
+      ok(await p.eval("!!document.getElementById('sosAskYes')&&fzModal2.checkVisibility()"), 'SOS: um toque pergunta se confirma');
+      await click(p, '#sosAskNo'); await pause(1500);
+      ok(await p.eval("fzModal2.classList.contains('hidden')&&!sosActiveFor(currentUser().id)"), 'SOS: Não fecha a pergunta e nada é enviado');
       for (let i = 0; i < 3; i++) { await click(p, '#menuGrid [data-view="recipes"]'); await pause(100); await click(p, '#homeDoorBtn'); await pause(100); }
       await go(p); ok((await p.eval(ORDER)).join() === FIXED.join(), 'a ordem nunca muda, mesmo com páginas mais usadas', await p.eval(ORDER));
       // log out: moves, stands still on request, asks first

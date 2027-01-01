@@ -319,7 +319,7 @@ html.dark .border-ink\/25, html.dark .border-ink\/30 {
 }
 /* A selected/done circle (filled with the accent colour) gets a light border in dark mode,
    so it stands out from the dark background instead of almost disappearing. */
-html.dark .task-toggle-done.bg-pine, html.dark .shopping-item-row .bg-pine {
+html.dark .shopping-item-row .bg-pine {
   box-shadow: 0 0 0 1px rgba(255,255,255,0.5);
 }
 html.dark .text-ink, html.dark h1, html.dark h2, html.dark h3, html.dark h4, html.dark label {
@@ -371,7 +371,5 @@ html.dark .border-ink\/10, html.dark .border-ink\/15 { border-color: rgba(255,25
 html.dark .empty-state { border-color: rgba(255,255,255,0.2); }
 html.dark .empty-state b { color: #EDEAE2; }
 
-/* Compartir: the round tick and the small text buttons can be hit with a finger or an unsteady mouse - the area grows, the look stays */
-.task-toggle-done { position: relative; }
-.task-toggle-done::after { content: ''; position: absolute; inset: -12px; }
+/* Compartir: the small text buttons can be hit with a finger or an unsteady mouse - the area grows, the look stays */
 .pa-tile-open, .fund-sub { min-height: 24px; min-width: 24px; }

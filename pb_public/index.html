@@ -45,7 +45,7 @@
 <script src="js/storagemove.js?v=2.6.0-05544000"></script>
 <script src="js/idlemode.js?v=2.6.0-75fc5f42"></script>
 <script src="js/textcore.js?v=2.6.0-1e5b1d8f"></script>
-<script src="js/languages.js?v=2.6.0-e5d55d0e"></script>
+<script src="js/languages.js?v=2.6.0-aa3b6334"></script>
 <script src="js/region.js?v=2.6.0-3a654c46"></script>
 <script src="vendor/pocketbase/pocketbase.umd.js"></script>
 <!-- If the file sits somewhere else on the NAS or has another name: try further places -->
@@ -143,8 +143,8 @@
   });
 </script>
 <link rel="stylesheet" href="vendor/fonts.css">
-<link rel="stylesheet" href="css/base.css?v=2.6.0-c6a4f145">
-<link rel="stylesheet" href="css/mobile.css?v=2.6.0-fd1b250c">
+<link rel="stylesheet" href="css/base.css?v=2.6.0-3ad0aeb1">
+<link rel="stylesheet" href="css/mobile.css?v=2.6.0-e40086fa">
 <link rel="stylesheet" href="css/settings.css?v=2.6.0-b22a2c67">
 <link rel="stylesheet" href="css/sidebar.css?v=2.6.0-a94e6799">
 <link rel="stylesheet" href="css/finance.css?v=2.6.0-edd3b0d8">
@@ -152,7 +152,7 @@
 <link rel="stylesheet" href="css/cooking.css?v=2.6.0-2526363e">
 <link rel="stylesheet" href="css/contracts.css?v=2.6.0-561a560f">
 <link rel="stylesheet" href="css/vehicles.css?v=2.6.0-b2cec9af">
-<link rel="stylesheet" href="css/emergency.css?v=2.6.0-0f60d28b">
+<link rel="stylesheet" href="css/emergency.css?v=2.6.0-4fabc981">
 <link rel="stylesheet" href="css/notices.css?v=2.6.0-4710524d">
 <link rel="stylesheet" href="css/family.css?v=2.6.0-960a46b1">
 <link rel="stylesheet" href="css/shortcuts.css?v=2.6.0-d5bf8ca2">
@@ -167,7 +167,7 @@
 <link rel="stylesheet" href="css/symbolcolors.css?v=2.6.0-ac2516c9">
 <link rel="stylesheet" href="css/banner.css?v=2.6.0-ad52ffd9">
 <link rel="stylesheet" href="css/tabarrows.css?v=2.6.0-e0d00fc9">
-<link rel="stylesheet" href="css/menu.css?v=2.6.0-1c2cb77d">
+<link rel="stylesheet" href="css/menu.css?v=2.6.0-41aa46cd">
 <link rel="stylesheet" href="css/pastel.css?v=2.6.0-adba92ca">
 <link rel="stylesheet" href="css/diary.css?v=2.6.0-4ee61b0c">
 <link rel="stylesheet" href="css/startscreen.css?v=2.6.0-6ad34a18">
@@ -176,7 +176,7 @@
 <link rel="stylesheet" href="css/settingsmenu.css?v=2.6.0-d42c9ab7">
 <link rel="stylesheet" href="css/calendarlanes.css?v=2.6.0-51b1e0f3">
 <link rel="stylesheet" href="css/timewheel.css?v=2.6.0-e4bf7d79">
-<link rel="stylesheet" href="css/darkcolors.css?v=2.6.0-aa1e9b98">
+<link rel="stylesheet" href="css/darkcolors.css?v=2.6.0-742776cd">
 <link rel="stylesheet" href="css/winterlook.css?v=2.6.0-75342eb9">
 </head>
 <body class="font-sans text-ink antialiased">
@@ -426,8 +426,8 @@
       <!-- Family name: a long name is cut with "…" -->
       <h1 class="nt-famname font-head"><span data-tk="app.family">Family</span> <span id="lastNameDisplay"></span></h1>
     </div>
-    <button id="homeDoorBtn" type="button" class="home-door" aria-label="Menu" data-tk-attr="aria-label:nav.overview">
-      <span class="hd" aria-hidden="true"><i class="hd-leaf"><svg viewBox="0 0 20 29"><path class="hd-panel" d="M3 3.5h12v9.5H3zM3 16h12v9.5H3z"/><path class="hd-edge" d="M3 13V3.5h12M3 25.5V16h12"/><circle class="hd-knob" cx="17.4" cy="15" r="1.3"/></svg></i></span><span class="hd-t" data-tk="nav.overview">Menu</span>
+    <button id="homeDoorBtn" type="button" class="home-door" aria-label="Menu">
+      <span class="hd" aria-hidden="true"><i class="hd-leaf"><svg viewBox="0 0 20 29"><path class="hd-panel" d="M3 3.5h12v9.5H3zM3 16h12v9.5H3z"/><path class="hd-edge" d="M3 13V3.5h12M3 25.5V16h12"/><circle class="hd-knob" cx="17.4" cy="15" r="1.3"/></svg></i></span><span class="hd-t">Menu</span>
     </button>
     <button id="vzBtn" type="button" class="vz-top" aria-label="Add by voice" title="Add by voice" data-tk-attr="aria-label:say.add;title:say.add"></button>
     <h1 id="pageTitle" class="page-title font-head"></h1>
@@ -652,6 +652,7 @@
             <button data-tk="tasks.tabTasks" type="button" class="ls-tab" data-task-kind="tasks" role="tab">✅ Tasks</button>
             <button data-tk="tasks.tabHousehold" type="button" class="ls-tab" data-task-kind="household" role="tab">🧹 Household</button>
           </div>
+          <button id="openTaskModalBtn" type="button" class="task-new" data-tk-attr="aria-label:tasks.add" aria-label="Add task"><span aria-hidden="true">+</span> <span data-tk="search.type.task">Task</span></button>
           <button data-tk="shop.filter.button" id="taskFilterBtn" type="button" class="task-filter-btn" aria-expanded="false" aria-controls="memberChipsTasks">Filter</button>
         </div>
         <div id="memberChipsTasks" class="hidden flex items-center gap-2 flex-wrap mt-3"></div>
@@ -661,7 +662,6 @@
         <div id="taskList"></div>
         <p data-tk="tasks.empty" id="emptyTasks" class="text-sm text-ink/60 mt-2">No tasks yet – add one.</p>
       </div>
-      <button id="openTaskModalBtn" type="button" class="task-fab" data-tk-attr="aria-label:tasks.add" aria-label="Add task"><span aria-hidden="true">+</span> <span data-tk="search.type.task">Task</span></button>
     </section>
 
     <!-- Overview tile (phone): next appointments and tasks that are due -->
@@ -4605,7 +4605,6 @@
     <p id="taskFormStatus" class="text-xs text-ink/40 mb-2"></p>
     <div class="flex flex-wrap justify-end gap-2">
       <button id="taskDeleteBtn" type="button" class="hidden px-3 py-2 rounded-lg border border-red-300 text-sm text-red-600" data-tk="common.delete">Delete</button>
-      <button id="taskDoneBtn" type="button" class="hidden mr-auto px-3 py-2 rounded-lg border border-pine/30 text-sm text-pine hover:bg-pine/5" data-tk="tasks.doneBtn">✓ Done</button>
       <button data-tk="common.cancel" id="cancelTask" class="px-3 py-2 rounded-lg text-sm text-ink/60 hover:text-ink">Cancel</button>
       <button id="saveTask" class="px-4 py-2 rounded-lg bg-pine text-white text-sm font-medium hover:bg-pine/90">Save</button>
     </div>
@@ -5029,10 +5028,10 @@ const APP_VERSION = '2.6.0';
 <script src="js/taskdata.js?v=2.6.0-0a8e1da2"></script>
 <script src="js/household.js?v=2.6.0-4cc7b429"></script>
 <script src="js/rotation.js?v=2.6.0-ff03d8b7"></script>
-<script src="js/tasks.js?v=2.6.0-95f81902"></script>
+<script src="js/tasks.js?v=2.6.0-4a0d47f2"></script>
 <script src="js/smarthome.js?v=2.6.0-5048c28a"></script>
 <script src="js/events.js?v=2.6.0-830414c0"></script>
-<script src="js/views.js?v=2.6.0-839e31a8"></script>
+<script src="js/views.js?v=2.6.0-8fc4933f"></script>
 <script src="js/versioncheck.js?v=2.6.0-9affcb30"></script>
 <script src="js/backups.js?v=2.6.0-d7f6ac9e"></script>
 <script src="js/devices.js?v=2.6.0-c0de7d68"></script>
@@ -5051,21 +5050,21 @@ const APP_VERSION = '2.6.0';
 <script src="js/pantry2.js?v=2.6.0-8de5fd41"></script>
 <script src="js/savings.js?v=2.6.0-0b863683"></script>
 <script src="js/contracts.js?v=2.6.0-b8dc7da7"></script>
-<script src="js/formwindow.js?v=2.6.0-a3057202"></script>
+<script src="js/formwindow.js?v=2.6.0-db933362"></script>
 <script src="js/pdfreader.js?v=2.6.0-51bffcbe"></script>
 <script src="js/resume.js?v=2.6.0-eb0de067"></script>
 <script src="js/startscreen.js?v=2.6.0-5b2ec5e4"></script>
 <script src="js/appstart.js?v=2.6.0-11f7572c"></script>
 <script src="js/lists.js?v=2.6.0-c75f8621"></script>
-<script src="js/family.js?v=2.6.0-db6bc3b7"></script>
+<script src="js/family.js?v=2.6.0-0d97b6a6"></script>
 <script src="js/timezone.js?v=2.6.0-9c47078f"></script>
 <script src="js/shortcuts.js?v=2.6.0-1ae1a1e3"></script>
-<script src="js/quickwindows.js?v=2.6.0-4f7dc0eb"></script>
-<script src="js/menu.js?v=2.6.0-a414e861"></script>
+<script src="js/quickwindows.js?v=2.6.0-b92cbaae"></script>
+<script src="js/menu.js?v=2.6.0-8aa0411d"></script>
 <script src="js/speechparse.js?v=2.6.0-bb8b2e3b"></script>
 <script src="js/speech.js?v=2.6.0-90b734f6"></script>
 <script src="js/streaks.js?v=2.6.0-860a2349"></script>
-<script src="js/returnkey.js?v=2.6.0-3ec39968"></script>
+<script src="js/returnkey.js?v=2.6.0-605a94ba"></script>
 <script src="js/pictures.js?v=2.6.0-506375f9"></script>
 <script src="js/shopimages.js?v=2.6.0-ff549627"></script>
 <script src="js/diary.js?v=2.6.0-a4846dbd"></script>

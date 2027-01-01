@@ -266,7 +266,7 @@ function setView(view) {
   renderTasks();
 }
 document.querySelectorAll('.nav-item').forEach(btn => btn.addEventListener('click', () => setView(btn.dataset.view)));
-document.getElementById('homeDoorBtn').addEventListener('click', () => setView('overview'));
+document.getElementById('homeDoorBtn').addEventListener('click', () => menuDoor());
 document.querySelectorAll('.task-kind-tabs .ls-tab').forEach(btn => btn.addEventListener('click', () => {
   if (btn.dataset.taskKind !== currentView) setView(btn.dataset.taskKind);
 }));

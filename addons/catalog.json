@@ -112,8 +112,8 @@
     },
     {
       "id": "board",
-      "version": "2.0.2",
-      "tag": "addon-board-2.0.2",
+      "version": "2.1.0",
+      "tag": "addon-board-2.1.0",
       "minCore": "2.3.0",
       "icon": "📌",
       "name": {
@@ -162,7 +162,7 @@
         "fi": "Lappuja, listoja, kuvia, kyselyjä, kiitoslappuja ja laskureita koko perheelle – muistutuksin, arkistolla ja yleiskatsauksen ruudulla.",
         "hu": "Cetlik, listák, fotók, szavazások, köszönőcetlik és visszaszámlálók az egész családnak – emlékeztetőkkel, archívummal és csempével az áttekintésben."
       },
-      "sha256": "e8793d0548804bf06fa5c089ea2131faf544f73f70350f28eae7221391d30da9",
+      "sha256": "42c32b81ce4a6ff6ad0c947b6930ebace8fc02d4eb294a640722dc68e9cf40ff",
       "former": "pinnwand"
     },
     {

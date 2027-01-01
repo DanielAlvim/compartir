@@ -701,14 +701,12 @@ function famClearPass() {
 
 /* ---------- SOS button ----------
    On Family → Location (add-on), on Family → Overview (without the add-on) and in the quick window of the shortcut "SOS":
-   3 second countdown (tap again to cancel), then the same alarm as from the way-home popup or "Traccar Client" – push to the
+   A question first (since 2.7.0), then the same alarm as from the way-home popup or "Traccar Client" – push to the
    whole family, always. Below the button add-ons may put something of their own (provides "sos.below", e.g. emergency
    numbers from the contacts – since 1.175.0): sosBelowHtml(where) / sosBelowWire(root, where), where = "family" | "shortcut". */
-var FAM_SOS_SEC = 3;
-var famSosUntil = 0, famSosTimer = null, famSosSending = false;
+var famSosSending = false;
 function famSosLabel() {
   if (famSosSending) return tk('sos.sendingAlarm');
-  if (famSosUntil) return tk('sos.countdown', { n: Math.max(1, Math.ceil((famSosUntil - Date.now()) / 1000)) });
   return tk('sos.alertFamilyNow');
 }
 function famSosPaint() {
@@ -716,32 +714,21 @@ function famSosPaint() {
   const b = document.getElementById('famSosBtn');
   if (!b) return;
   b.textContent = famSosLabel();
-  b.classList.toggle('counting', !!famSosUntil);
   b.disabled = famSosSending;
 }
+// Asks first; the alarm goes out with "Yes". The location is looked for while the question is open.
 function famSosPress() {
   if (famSosSending) return;
-  if (famSosUntil) {
-    famSosUntil = 0; clearInterval(famSosTimer); famSosTimer = null;
-    famSosLocateStop(); hwSosVibrate(60); famSosPaint(); finShowToast(tk('sos.cancelled'));
-    return;
-  }
-  famSosUntil = Date.now() + FAM_SOS_SEC * 1000;
-  famSosLocate();
   hwSosVibrate(200);
-  famSosPaint();
-  clearInterval(famSosTimer);
-  famSosTimer = setInterval(() => {
-    if (!famSosUntil) return;
-    if (Date.now() >= famSosUntil) {
-      clearInterval(famSosTimer); famSosTimer = null; famSosUntil = 0;
-      famSosSend();
-      return;
-    }
-    famSosPaint();
-  }, 200);
+  famSosLocate();
+  fzOpenModal2(`<div class="sos-ask"><span class="sos-siren" aria-hidden="true"><svg viewBox="0 0 24 24" width="54" height="54" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17v-5a6 6 0 0 1 12 0v5M4 20h16v-3H4z"/><path class="sos-rays" d="M12 2v1.5M3.5 6l1.3 1M20.5 6l-1.3 1"/></svg></span>
+    <h3 class="font-head">${escapeHtml(tk('sos.askQ'))}</h3><p>${escapeHtml(tk('sos.askText'))}</p>
+    <button type="button" class="sos-yes" id="sosAskYes">${escapeHtml(tk('sos.askYes'))}</button><button type="button" class="sos-no" id="sosAskNo">${escapeHtml(tk('sos.askNo'))}</button></div>`, (body) => {
+    body.querySelector('#sosAskNo').onclick = fzCloseModal2;
+    body.querySelector('#sosAskYes').onclick = () => { famSosSend(); fzCloseModal2(); };
+  });
 }
-/* Location for the call for help: asked for as soon as the button is pressed (the countdown gives the phone time to find it). The last known
+/* Location for the call for help: asked for as soon as the button is pressed (the question gives the phone time to find it). The last known
    place of the phone is there at once and keeps its own time; a newer or more precise one replaces it. */
 var famSosPos = null, famSosWatch = null, famSosWatchEnd = null, famSosRetry = null;
 function famSosLocate() {
@@ -830,7 +817,7 @@ function sosNotSentStop() {
 
 // The button itself (id famSosBtn: the countdown paints it) and the place below it for add-ons
 function sosButtonHtml(where, act) {
-  return `<button type="button" id="famSosBtn" class="fam-sos-btn${famSosUntil ? ' counting' : ''}" ${act || 'data-famact="sos"'}>${escapeHtml(famSosLabel())}</button>${sosBelowHtml(where)}`;
+  return `<button type="button" id="famSosBtn" class="fam-sos-btn" ${act || 'data-famact="sos"'}>${escapeHtml(famSosLabel())}</button>${sosBelowHtml(where)}`;
 }
 function sosBelowHtml(where) {
   const parts = typeof paCallAll === 'function' ? paCallAll('sos.below', where).filter(x => typeof x === 'string' && x) : [];

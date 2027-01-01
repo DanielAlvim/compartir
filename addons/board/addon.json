@@ -1,6 +1,6 @@
 {
   "id": "board",
-  "version": "2.0.2",
+  "version": "2.1.0",
   "minCore": "2.3.0",
   "former": {
     "id": "pinnwand",
@@ -113,7 +113,7 @@
     },
     {
       "path": "pb_public/css/board.css",
-      "sha256": "42bab181371d0092dec24009031c69b8ea97d7dc992ae2445ddf06aee7a81c90"
+      "sha256": "d4f04e455c930b0ef7af4947a16a1a3cf45a0fa5f25b78d775a2ff57fa00fd83"
     },
     {
       "path": "pb_public/i18n/board.cs.js",
@@ -201,7 +201,7 @@
     },
     {
       "path": "pb_public/js/board.js",
-      "sha256": "c2b756abeb4803646443f08f1cb2d1ccc07eeeb9d420006c5daded4b73a54c7d"
+      "sha256": "e18c086d048fef2e47a7d7969ba93d74472e4dca417ebb10dc84867f13e6739a"
     },
     {
       "path": "pb_public/js/boardpage.js",
