@@ -60,7 +60,7 @@ function dyLeave() { dyVoiceStop(true); dyKeepDraft(); }
 function dyMental() {
   const card = (go, cls, art, name, text) => `<button type="button" class="dy-card ${cls}" data-dy-go="${go}"><span class="dy-art" aria-hidden="true">${art}</span><span class="dy-card-t"><b>${escapeHtml(tk(name))}</b><span>${escapeHtml(tk(text))}</span></span><span class="dy-go" aria-hidden="true">›</span></button>`;
   dyRoot().innerHTML = `<div class="dy-page"><nav class="dy-crumb" aria-label="${escapeHtml(tk('mental.path'))}"><button type="button" data-dy-go="overview">${escapeHtml(tk('mental.library'))}</button><span aria-hidden="true">/</span><span aria-current="page">${escapeHtml(tk('nav.mental'))}</span></nav>
-    ${card('wins', 'is-wins', '🏆', 'mental.wins', 'mental.winsText')}${card('diary', 'is-diary', '📔<i>✏️</i>', 'diary.title', 'diary.cardText')}</div>`;
+    ${card('wins', '', '🏆', 'mental.wins', 'mental.winsText')}${card('diary', 'is-diary', '📔<i>✏️</i>', 'diary.title', 'diary.cardText')}</div>`;
 }
 
 /* ---------- The entry ---------- */

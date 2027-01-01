@@ -51,4 +51,8 @@ async function open() {
   const close = async () => { try { await send('Browser.close'); } catch (e) { proc.kill(); } await new Promise(r => setTimeout(r, 800)); try { fs.rmSync(dir, { recursive: true, force: true, maxRetries: 8, retryDelay: 300 }); } catch (e) { console.log('Pasta temporária por apagar: ' + dir); } };
   return { page, close, grant, worker };
 }
-module.exports = { open };
+// Page expression: what is painted purple inside an element (computed colours), as a list
+const purple = root => `(()=>{const out=[];[${root},...${root}.querySelectorAll('*')].filter(e=>e.checkVisibility()).forEach(e=>{const c=getComputedStyle(e);
+  ['color','backgroundColor','backgroundImage','borderTopColor','fill','stroke','boxShadow'].forEach(k=>{for(const m of c[k].matchAll(/(rgba?|color)\\((?:srgb )?([^)]*)\\)/g)){let [r,g,b,a=1]=m[2].split(/[ ,\/]+/).map(Number);if(m[1]==='color'){r*=255;g*=255;b*=255}
+  const hi=Math.max(r,g,b),d=hi-Math.min(r,g,b);if(a&&d>12&&hi===b&&r>g+6)out.push((e.id||e.className.baseVal||e.className||e.tagName)+' '+k+' '+m[0])}})});return [...new Set(out)]})()`;
+module.exports = { open, purple };

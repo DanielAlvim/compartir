@@ -2,7 +2,7 @@
 // failures and repeats, still there after a restart and on another device; the products are never touched.
 // node compartir/testes/compras-imagens.js <pocketbase>       Only invented data. COMPARTIR_FOTO=<path> keeps pictures.
 'use strict';
-const { start } = require('./servidor'), { open } = require('./navegador');
+const { start } = require('./servidor'), { open, purple } = require('./navegador');
 const pause = ms => new Promise(r => setTimeout(r, ms));
 let n = 0, bad = 0; const ok = (c, t, x) => { n++; if (!c) bad++; console.log((c ? 'ok      ' : 'FALHOU  ') + t + (c || x === undefined ? '' : ' -> ' + JSON.stringify(x).slice(0, 700))); };
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64');
@@ -32,7 +32,7 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
     const FILE = "new Promise(r=>{const c=document.createElement('canvas');c.width=2000;c.height=1000;const x=c.getContext('2d');x.fillStyle='#3b7';x.fillRect(0,0,2000,1000);c.toBlob(b=>r(new File([b],'captura.png',{type:'image/png'})),'image/png')})";
     await p.eval("openShoppingList('store-aldi');0"); ok(await strip() === '' && await p.eval("/Anexar imagem/.test(shoppingImages.innerText)"), 'a lista do Aldi não mostra a do Lidl e tem Anexar imagem');
     await p.eval(`(async()=>siPreview(await ${FILE}))()`); await p.until("!!document.getElementById('siSend')", 5000);
-    ok(await p.eval("siList.value==='store-aldi'&&/Lista de destino/i.test(fzModal2Body.innerText)&&document.querySelector('.si-big').naturalWidth===1600&&/Publicar/.test(siSend.textContent)"), 'pré-visualização, lista de destino e Publicar'); if (process.env.COMPARTIR_FOTO) await p.shot(process.env.COMPARTIR_FOTO + '-imagem-prever.png');
+    ok(await p.eval("siList.value==='store-aldi'&&/Lista de destino/i.test(fzModal2Body.innerText)&&document.querySelector('.si-big').naturalWidth===1600&&/Publicar/.test(siSend.textContent)"), 'pré-visualização, lista de destino e Publicar'); const lilac = await p.eval(purple('fzModal2Body')); ok(!lilac.length, 'sem roxo ao anexar', lilac); if (process.env.COMPARTIR_FOTO) await p.shot(process.env.COMPARTIR_FOTO + '-imagem-prever.png');
     await p.eval("siCancel.click();0"); await pause(200); ok((await list('Ana')).length === 1, 'Cancelar não publica');
     await p.eval(`(async()=>siPreview(await ${FILE}))()`); await p.until("!!document.getElementById('siSend')", 5000); await p.eval("__f=apiFetch;apiFetch=async()=>{throw new TypeError('offline')};siSend.click();0"); await pause(200);
     ok(await p.eval("/Sem ligação/.test(siErr.textContent)&&!siSend.disabled&&shoppingItems.length===1"), 'sem ligação: explica, deixa tentar e os produtos continuam'); await p.eval("apiFetch=__f;siSend.click();siSend.click();0"); await p.until("document.getElementById('fzModal2').classList.contains('hidden')", 8000); await pause(300);

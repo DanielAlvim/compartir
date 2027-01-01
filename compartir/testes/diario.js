@@ -2,7 +2,7 @@
 // on screen: writing with accents, drafts per account, sharing only by the button, dictation (an invented voice), history and sizes.
 // node compartir/testes/diario.js <pocketbase>       Only invented data. COMPARTIR_FOTO=<path> keeps pictures.
 'use strict';
-const { start } = require('./servidor'), { open } = require('./navegador');
+const { start } = require('./servidor'), { open, purple } = require('./navegador');
 const pause = ms => new Promise(r => setTimeout(r, ms));
 let n = 0, bad = 0; const ok = (c, t, x) => { n++; if (!c) bad++; console.log((c ? 'ok      ' : 'FALHOU  ') + t + (c || x === undefined ? '' : ' -> ' + JSON.stringify(x).slice(0, 700))); };
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64');
@@ -105,6 +105,7 @@ const VOICE = `window.__rec=[];window.webkitSpeechRecognition=window.SpeechRecog
         await q.eval(`document.documentElement.style.fontSize='${big ? '150%' : ''}';setView('${view}');${prep};0`); await pause(300);
         const g = await q.eval("(()=>{const W=innerWidth,out=[...mentalView.querySelectorAll('*')].filter(e=>e.checkVisibility()&&!e.closest('svg')&&(r=>r.width&&(r.left<-1||r.right>W+1))(e.getBoundingClientRect())).map(e=>e.className||e.tagName),small=[...mentalView.querySelectorAll('button')].filter(e=>e.checkVisibility()&&e.getBoundingClientRect().height<43).map(e=>e.className||e.innerText),last=[...mentalView.querySelectorAll('button')].filter(e=>!e.disabled).pop();last.scrollIntoView({block:'center'});const r=last.getBoundingClientRect(),hit=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return {wide:document.documentElement.scrollWidth-W,out:out.slice(0,5),small:small.slice(0,5),reach:!!hit&&last.contains(hit)}})()");
         ok(g.wide <= 0 && !g.out.length && !g.small.length && g.reach, `${name}${big ? ', texto grande' : ''}: ${view} ${prep.slice(9, 16)} cabe e chega-se ao último botão`, g);
+        const lilac = await q.eval(purple('mentalView')); ok(!lilac.length, `sem roxo: ${view} ${cfg.width}`, lilac);
         if (!big) await q.eval('mentalView.scrollTop=0;0').then(() => shot(q, `${view}${prep ? '-' + prep.slice(9, 13).replace(/\W/g, '') : ''}-${cfg.width}`));
       }
       ok(!q.errors.length, name + ': sem erros', q.errors);
