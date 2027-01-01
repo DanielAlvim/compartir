@@ -5,7 +5,7 @@
 const fs = require('fs'), path = require('path');
 const { start } = require('./servidor'), { open } = require('./navegador');
 const [, , PB, AXE, OUT] = process.argv, ONLY = process.env.COMPARTIR_SO || '';   // COMPARTIR_SO=velocidade | minuto | paginas
-const VIEWS = ['overview', 'calendar', 'tasks', 'lists', 'recipes', 'household', 'finance', 'family', 'settings', 'board', 'chat', 'habits', 'wins', 'alarm', 'library', 'home', 'vehicles'];
+const VIEWS = ['overview', 'calendar', 'tasks', 'lists', 'recipes', 'household', 'finance', 'family', 'settings', 'board', 'chat', 'habits', 'wins', 'alarm', 'library', 'home', 'vehicles', 'mental', 'diary'];
 const PROFILES = {
   'letra200': { width: 412, height: 915, font: 200 },
   'ecra-pequeno': { width: 320, height: 640 },

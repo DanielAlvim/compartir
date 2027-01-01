@@ -25,6 +25,19 @@
 const PINN_CHANGELOG = [
   {
     // Compartir: in Portuguese for everybody, so there is no English text for it (i18n/versionlog.en.js)
+    v: '2.6', date: '01.01.2027', title: 'Saúde Mental, cores e compras',
+    points: [
+      ['new', 'Saúde Mental: junta as Pequenas Vitórias e o novo Diário Emocional, partilhado com a família.'],
+      ['new', 'Diário Emocional: escreve ou dita, junta fotografias e vê a evolução no Histórico.'],
+      ['new', 'Cinco cores suaves para eventos, tarefas e Definições. Há um botão para repor as cores predefinidas.'],
+      ['new', 'Tarefas: prioridade e cor. As concluídas ficam riscadas na lista e só se eliminam à mão.'],
+      ['new', 'Compras: abre na Lista de Compras Geral, com todas as lojas. Já podes anexar imagens.'],
+      ['info', 'O Calendário abre sempre no mês. O Menu tem 14 botões, e Dinheiro passa a chamar-se Despesas.'],
+      ['info', 'Os livros da Biblioteca saíram do Menu. Encontras tudo na pesquisa.'],
+    ],
+  },
+  {
+    // Compartir: in Portuguese for everybody, so there is no English text for it (i18n/versionlog.en.js)
     v: '2.5', date: '31.12.2026', title: 'Saúde, Dinheiro e Casa',
     points: [
       ['new', 'Saúde: escolhe-se a pessoa no topo. Cada uma tem glicemia, consultas e medicamentos, com avisos.'],

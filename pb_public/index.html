@@ -31,7 +31,7 @@
        pb_public/vendor/tesseract/tesseract.min.js + worker.min.js, core/ (tesseract-core*.wasm.js),
          lang/deu.traineddata.gz (text recognition for "Foto einlesen" in recipes, only loaded when needed) -->
 <link rel="stylesheet" href="vendor/pinn.css">
-<link rel="stylesheet" href="css/supplement.css?v=2.5.0-483bb374">
+<link rel="stylesheet" href="css/supplement.css?v=2.6.0-483bb374">
 <!-- ==========================================================
      Power saving (since 0.99)
      - Recurring requests (setInterval from 1 second) only run while pinn. is visible;
@@ -41,12 +41,12 @@
        Every touch, mouse or keyboard input wakes pinn. at once and catches up on everything.
      - Short timers (< 1 s, e.g. the SOS countdown) stay unchanged.
      ========================================================== -->
-<link rel="stylesheet" href="css/powersave.css?v=2.5.0-9f8b319e">
-<script src="js/storagemove.js?v=2.5.0-05544000"></script>
-<script src="js/idlemode.js?v=2.5.0-75fc5f42"></script>
-<script src="js/textcore.js?v=2.5.0-1e5b1d8f"></script>
-<script src="js/languages.js?v=2.5.0-a85399c4"></script>
-<script src="js/region.js?v=2.5.0-3a654c46"></script>
+<link rel="stylesheet" href="css/powersave.css?v=2.6.0-9f8b319e">
+<script src="js/storagemove.js?v=2.6.0-05544000"></script>
+<script src="js/idlemode.js?v=2.6.0-75fc5f42"></script>
+<script src="js/textcore.js?v=2.6.0-1e5b1d8f"></script>
+<script src="js/languages.js?v=2.6.0-e5d55d0e"></script>
+<script src="js/region.js?v=2.6.0-3a654c46"></script>
 <script src="vendor/pocketbase/pocketbase.umd.js"></script>
 <!-- If the file sits somewhere else on the NAS or has another name: try further places -->
 <script>if (!window.PocketBase) document.write('<script src="vendor/pocketbase.umd.js"><\/script>');</script>
@@ -59,10 +59,10 @@
   // Start check: if a self-hosted file is missing, a clear notice appears instead of an
   // empty page with buttons that do nothing.
   // Parts of the app under pb_public/js/ – every file registers itself in window.PINN_PARTS at its end
-  var PINN_APP_PARTS = ['storagemove', 'idlemode', 'textcore', 'languages', 'region', 'weathericons', 'symbols', 'symbols2', 'symbols3', 'scenes', 'banner', 'bannerpicker', 'symbolpicker', 'basics', 'popups', 'timewheel', 'connection', 'user', 'alerts', 'apikeys', 'vocab', 'servermessages', 'serveraccess', 'keyboard', 'tabarrows', 'loginscreen', 'dashboard', 'dashboardbackground', 'profilepicker', 'pinentry', 'dashboardsession', 'dashboardaccount', 'familyadmin', 'setupstart', 'export', 'mainadmin', 'login', 'account', 'profiles', 'state', 'uistate', 'recipeimages', 'merge', 'persist', 'design', 'langsettings', 'standardnames', 'overview', 'familytile', 'birthdayparty', 'weathertile', 'birthdays', 'overviewsettings', 'familysync', 'areas', 'calendarsources', 'icsparser', 'timelayout', 'eventdetails', 'calendarfile', 'weather', 'residence', 'holidays', 'wastecalendar', 'members', 'profilepicture', 'member', 'kidsdata', 'calendarview', 'calendarlanes', 'mealplan', 'recipeparser', 'recipedialog', 'recipeframe', 'recipeamounts', 'shopping', 'shoppinglists', 'receipts', 'recipeplus', 'cookmode', 'shoppinginput', 'recipes', 'recipeactions', 'offline', 'taskextras', 'appbadge', 'trips', 'taskdata', 'household', 'rotation', 'tasks', 'smarthome', 'events', 'views', 'versioncheck', 'backups', 'devices', 'unlock', 'menulock', 'errorlog', 'versionlog', 'settings', 'autodark', 'winterlook', 'calendaraccount', 'finance', 'bankimport', 'funds', 'pantry', 'pantry2', 'savings', 'contracts', 'formwindow', 'pdfreader', 'resume', 'startscreen', 'appstart', 'lists', 'family', 'timezone', 'shortcuts', 'quickwindows', 'menu', 'speechparse', 'speech', 'streaks', 'returnkey', 'settingsmenu', 'notices', 'help', 'extensions', 'extensionapi', 'extensioncard', 'oldnames', 'outlook'];
+  var PINN_APP_PARTS = ['storagemove', 'idlemode', 'textcore', 'languages', 'region', 'weathericons', 'symbols', 'symbols2', 'symbols3', 'scenes', 'banner', 'bannerpicker', 'symbolpicker', 'basics', 'popups', 'timewheel', 'connection', 'user', 'alerts', 'apikeys', 'vocab', 'servermessages', 'serveraccess', 'keyboard', 'tabarrows', 'loginscreen', 'dashboard', 'dashboardbackground', 'profilepicker', 'pinentry', 'dashboardsession', 'dashboardaccount', 'familyadmin', 'setupstart', 'export', 'mainadmin', 'login', 'account', 'profiles', 'state', 'uistate', 'recipeimages', 'merge', 'persist', 'design', 'langsettings', 'standardnames', 'overview', 'familytile', 'birthdayparty', 'weathertile', 'birthdays', 'overviewsettings', 'familysync', 'areas', 'pastel', 'calendarsources', 'icsparser', 'timelayout', 'eventdetails', 'calendarfile', 'weather', 'residence', 'holidays', 'wastecalendar', 'members', 'profilepicture', 'member', 'kidsdata', 'calendarview', 'calendarlanes', 'mealplan', 'recipeparser', 'recipedialog', 'recipeframe', 'recipeamounts', 'shopping', 'shoppinglists', 'receipts', 'recipeplus', 'cookmode', 'shoppinginput', 'recipes', 'recipeactions', 'offline', 'taskextras', 'appbadge', 'trips', 'taskdata', 'household', 'rotation', 'tasks', 'smarthome', 'events', 'views', 'versioncheck', 'backups', 'devices', 'unlock', 'menulock', 'errorlog', 'versionlog', 'settings', 'autodark', 'winterlook', 'calendaraccount', 'finance', 'bankimport', 'funds', 'pantry', 'pantry2', 'savings', 'contracts', 'formwindow', 'pdfreader', 'resume', 'startscreen', 'appstart', 'lists', 'family', 'timezone', 'shortcuts', 'quickwindows', 'menu', 'speechparse', 'speech', 'streaks', 'returnkey', 'pictures', 'shopimages', 'diary', 'settingsmenu', 'notices', 'help', 'extensions', 'extensionapi', 'extensioncard', 'oldnames', 'outlook'];
   // Styles of the app under pb_public/css/ (since 1.96) – every file is a <link> at the place of the former
   // <style> block: almost all in the head of index.html, terminal and glocke (since 1.98) at the end of the page
-  var PINN_APP_STYLES = ['supplement', 'powersave', 'base', 'mobile', 'settings', 'sidebar', 'finance', 'lists', 'cooking', 'contracts', 'vehicles', 'emergency', 'notices', 'family', 'shortcuts', 'savings', 'celebrations', 'dashboard', 'overview', 'residence', 'familytile', 'weather', 'weathericons', 'symbolcolors', 'banner', 'tabarrows', 'menu', 'startscreen', 'speech', 'streaks', 'settingsmenu', 'calendarlanes', 'timewheel', 'darkcolors', 'winterlook', 'terminal', 'help', 'bell'];
+  var PINN_APP_STYLES = ['supplement', 'powersave', 'base', 'mobile', 'settings', 'sidebar', 'finance', 'lists', 'cooking', 'contracts', 'vehicles', 'emergency', 'notices', 'family', 'shortcuts', 'savings', 'celebrations', 'dashboard', 'overview', 'residence', 'familytile', 'weather', 'weathericons', 'symbolcolors', 'banner', 'tabarrows', 'menu', 'pastel', 'diary', 'startscreen', 'speech', 'streaks', 'settingsmenu', 'calendarlanes', 'timewheel', 'darkcolors', 'winterlook', 'terminal', 'help', 'bell'];
   window.addEventListener('DOMContentLoaded', function () {
     var missing = [];
     if (!window.PocketBase) missing.push('<b>vendor/pocketbase/pocketbase.umd.js</b> – the PocketBase client (nothing works without it)');
@@ -143,39 +143,41 @@
   });
 </script>
 <link rel="stylesheet" href="vendor/fonts.css">
-<link rel="stylesheet" href="css/base.css?v=2.5.0-c6a4f145">
-<link rel="stylesheet" href="css/mobile.css?v=2.5.0-3feb5ca2">
-<link rel="stylesheet" href="css/settings.css?v=2.5.0-b22a2c67">
-<link rel="stylesheet" href="css/sidebar.css?v=2.5.0-a94e6799">
-<link rel="stylesheet" href="css/finance.css?v=2.5.0-edd3b0d8">
-<link rel="stylesheet" href="css/lists.css?v=2.5.0-0b0f672c">
-<link rel="stylesheet" href="css/cooking.css?v=2.5.0-2526363e">
-<link rel="stylesheet" href="css/contracts.css?v=2.5.0-561a560f">
-<link rel="stylesheet" href="css/vehicles.css?v=2.5.0-b2cec9af">
-<link rel="stylesheet" href="css/emergency.css?v=2.5.0-0f60d28b">
-<link rel="stylesheet" href="css/notices.css?v=2.5.0-4710524d">
-<link rel="stylesheet" href="css/family.css?v=2.5.0-960a46b1">
-<link rel="stylesheet" href="css/shortcuts.css?v=2.5.0-d5bf8ca2">
-<link rel="stylesheet" href="css/savings.css?v=2.5.0-66bb68f3">
-<link rel="stylesheet" href="css/celebrations.css?v=2.5.0-8d46dc6f">
-<link rel="stylesheet" href="css/dashboard.css?v=2.5.0-171f6079">
-<link rel="stylesheet" href="css/overview.css?v=2.5.0-afa9879d">
-<link rel="stylesheet" href="css/residence.css?v=2.5.0-9648cb3d">
-<link rel="stylesheet" href="css/familytile.css?v=2.5.0-1586e553">
-<link rel="stylesheet" href="css/weather.css?v=2.5.0-02e82169">
-<link rel="stylesheet" href="css/weathericons.css?v=2.5.0-b1517320">
-<link rel="stylesheet" href="css/symbolcolors.css?v=2.5.0-ac2516c9">
-<link rel="stylesheet" href="css/banner.css?v=2.5.0-ad52ffd9">
-<link rel="stylesheet" href="css/tabarrows.css?v=2.5.0-e0d00fc9">
-<link rel="stylesheet" href="css/menu.css?v=2.5.0-5e1b301a">
-<link rel="stylesheet" href="css/startscreen.css?v=2.5.0-6ad34a18">
-<link rel="stylesheet" href="css/speech.css?v=2.5.0-52a9d6fd">
-<link rel="stylesheet" href="css/streaks.css?v=2.5.0-0eb7df54">
-<link rel="stylesheet" href="css/settingsmenu.css?v=2.5.0-d42c9ab7">
-<link rel="stylesheet" href="css/calendarlanes.css?v=2.5.0-51b1e0f3">
-<link rel="stylesheet" href="css/timewheel.css?v=2.5.0-e4bf7d79">
-<link rel="stylesheet" href="css/darkcolors.css?v=2.5.0-aa1e9b98">
-<link rel="stylesheet" href="css/winterlook.css?v=2.5.0-75342eb9">
+<link rel="stylesheet" href="css/base.css?v=2.6.0-c6a4f145">
+<link rel="stylesheet" href="css/mobile.css?v=2.6.0-fd1b250c">
+<link rel="stylesheet" href="css/settings.css?v=2.6.0-b22a2c67">
+<link rel="stylesheet" href="css/sidebar.css?v=2.6.0-a94e6799">
+<link rel="stylesheet" href="css/finance.css?v=2.6.0-edd3b0d8">
+<link rel="stylesheet" href="css/lists.css?v=2.6.0-0b0f672c">
+<link rel="stylesheet" href="css/cooking.css?v=2.6.0-2526363e">
+<link rel="stylesheet" href="css/contracts.css?v=2.6.0-561a560f">
+<link rel="stylesheet" href="css/vehicles.css?v=2.6.0-b2cec9af">
+<link rel="stylesheet" href="css/emergency.css?v=2.6.0-0f60d28b">
+<link rel="stylesheet" href="css/notices.css?v=2.6.0-4710524d">
+<link rel="stylesheet" href="css/family.css?v=2.6.0-960a46b1">
+<link rel="stylesheet" href="css/shortcuts.css?v=2.6.0-d5bf8ca2">
+<link rel="stylesheet" href="css/savings.css?v=2.6.0-66bb68f3">
+<link rel="stylesheet" href="css/celebrations.css?v=2.6.0-8d46dc6f">
+<link rel="stylesheet" href="css/dashboard.css?v=2.6.0-171f6079">
+<link rel="stylesheet" href="css/overview.css?v=2.6.0-afa9879d">
+<link rel="stylesheet" href="css/residence.css?v=2.6.0-9648cb3d">
+<link rel="stylesheet" href="css/familytile.css?v=2.6.0-1586e553">
+<link rel="stylesheet" href="css/weather.css?v=2.6.0-02e82169">
+<link rel="stylesheet" href="css/weathericons.css?v=2.6.0-b1517320">
+<link rel="stylesheet" href="css/symbolcolors.css?v=2.6.0-ac2516c9">
+<link rel="stylesheet" href="css/banner.css?v=2.6.0-ad52ffd9">
+<link rel="stylesheet" href="css/tabarrows.css?v=2.6.0-e0d00fc9">
+<link rel="stylesheet" href="css/menu.css?v=2.6.0-1c2cb77d">
+<link rel="stylesheet" href="css/pastel.css?v=2.6.0-adba92ca">
+<link rel="stylesheet" href="css/diary.css?v=2.6.0-55dcb779">
+<link rel="stylesheet" href="css/startscreen.css?v=2.6.0-6ad34a18">
+<link rel="stylesheet" href="css/speech.css?v=2.6.0-52a9d6fd">
+<link rel="stylesheet" href="css/streaks.css?v=2.6.0-0eb7df54">
+<link rel="stylesheet" href="css/settingsmenu.css?v=2.6.0-d42c9ab7">
+<link rel="stylesheet" href="css/calendarlanes.css?v=2.6.0-51b1e0f3">
+<link rel="stylesheet" href="css/timewheel.css?v=2.6.0-e4bf7d79">
+<link rel="stylesheet" href="css/darkcolors.css?v=2.6.0-aa1e9b98">
+<link rel="stylesheet" href="css/winterlook.css?v=2.6.0-75342eb9">
 </head>
 <body class="font-sans text-ink antialiased">
 
@@ -434,7 +436,7 @@
     <button id="globalSearchBtn" type="button" class="app-ico" aria-label="Search" title="Search" data-tk-attr="aria-label:nav.search;title:nav.search"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M16.1 17.16a8 8 0 1 1 1.06-1.06l4.62 4.62a.75.75 0 1 1-1.06 1.06zM17.5 11a6.5 6.5 0 1 0-13 0 6.5 6.5 0 0 0 13 0"/></svg></button>
     <button id="ntBellBtn" type="button" class="app-ico nt-bell" aria-label="Hinweise" title="Notifications" data-tk-attr="title:app.notifications"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M12 2a7.5 7.5 0 0 1 7.5 7.25v4.35l1.38 3.15a1.25 1.25 0 0 1-1.15 1.75H15a3 3 0 0 1-6 .18v-.18H4.27a1.25 1.25 0 0 1-1.14-1.75L4.5 13.6V9.5C4.5 5.35 7.85 2 12 2m1.5 16.5h-3a1.5 1.5 0 0 0 3 .15zM12 3.5c-3.32 0-6 2.67-6 6v4.4L4.66 17h14.7L18 13.9V9.29a6 6 0 0 0-6-5.78"/></svg><span id="ntBellBadge" class="nt-badge hidden">0</span></button>
     <button id="appSettingsBtn" data-view="settings" type="button" class="nav-item app-ico" aria-label="Settings" title="Settings" data-tk-attr="aria-label:nav.settings;title:nav.settings"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M12.01 2.25q1.11.01 2.18.25c.32.07.55.33.59.65l.17 1.53a1.38 1.38 0 0 0 1.92 1.11l1.4-.61c.3-.13.64-.06.85.17a10 10 0 0 1 2.2 3.8c.1.3 0 .63-.26.82l-1.25.92a1.38 1.38 0 0 0 0 2.22l1.25.92c.26.19.36.52.27.82a10 10 0 0 1-2.2 3.8.75.75 0 0 1-.85.17l-1.4-.62a1.38 1.38 0 0 0-1.93 1.12l-.17 1.52a.75.75 0 0 1-.58.65 9.5 9.5 0 0 1-4.4 0 .75.75 0 0 1-.57-.65l-.17-1.52a1.38 1.38 0 0 0-1.93-1.11l-1.4.62a.75.75 0 0 1-.85-.18 10 10 0 0 1-2.2-3.8c-.1-.3 0-.63.26-.82l1.25-.92a1.38 1.38 0 0 0 0-2.22l-1.24-.92a.75.75 0 0 1-.28-.82 10 10 0 0 1 2.2-3.8c.23-.23.57-.3.86-.17l1.4.62c.4.17.86.15 1.25-.08.38-.22.63-.6.68-1.04l.17-1.53a.75.75 0 0 1 .58-.65q1.08-.24 2.2-.25m0 1.5q-.67 0-1.35.12l-.11.97a2.9 2.9 0 0 1-4.03 2.33l-.9-.4A8 8 0 0 0 4.29 9.1l.8.59a2.88 2.88 0 0 1 0 4.64l-.8.59a8 8 0 0 0 1.35 2.32l.9-.4a2.88 2.88 0 0 1 4.02 2.32l.1.99q1.35.22 2.7 0l.1-.99a2.88 2.88 0 0 1 4.02-2.32l.9.4a8 8 0 0 0 1.35-2.32l-.8-.59a2.88 2.88 0 0 1 0-4.64l.8-.59a8 8 0 0 0-1.35-2.32l-.9.4q-.55.24-1.15.24c-1.47 0-2.7-1.1-2.86-2.57l-.11-.97q-.68-.11-1.34-.12M12 8.25a3.75 3.75 0 1 1 0 7.5 3.75 3.75 0 0 1 0-7.5m0 1.5a2.25 2.25 0 1 0 0 4.5 2.25 2.25 0 0 0 0-4.5"/></svg></button>
-    <button id="menuLogoutBtn" type="button" class="app-ico" aria-label="Log out" title="Log out" data-tk-attr="aria-label:common.logOut;title:common.logOut"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3.5H6.5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2H13"/><path class="lo-arrow" d="M10 12h9m-3.5-3.5L19 12l-3.5 3.5"/></svg></button>
+    <button id="menuLogoutBtn" type="button" class="app-ico" aria-label="Log out" title="Log out" data-tk-attr="aria-label:common.logOut;title:common.logOut"><span class="hd" aria-hidden="true"><i class="hd-leaf"><svg viewBox="0 0 20 29"><path class="hd-panel" d="M3 3.5h12v9.5H3zM3 16h12v9.5H3z"/><path class="hd-edge" d="M3 13V3.5h12M3 25.5V16h12"/><circle class="hd-knob" cx="17.4" cy="15" r="1.3"/></svg></i></span></button>
   </header>
 
   <!-- Banner: newer version detected on the server -->
@@ -447,7 +449,7 @@
   </div>
 
   <!-- Main split layout -->
-  <!-- The Menu: start page with the family, the temperature and 15 fixed buttons (js/menu.js, css/menu.css).
+  <!-- The Menu: start page with the family, the temperature and 14 fixed buttons (js/menu.js, css/menu.css).
        Pages of add-ons put their button into #menuGrid themselves (paMountNav, js/extensions.js) -->
   <main id="menuView" class="menu-view">
     <div class="menu-top">
@@ -464,10 +466,14 @@
       <button type="button" data-view="finance" class="nav-item menu-tile"><span class="nav-label" data-tk="nav.finance">Finance</span></button>
       <button type="button" data-menu="health" class="menu-tile"><span class="nav-label" data-tk="nav.health">Health</span></button>
       <button type="button" data-view="family" class="nav-item menu-tile"><span class="nav-label" data-tk="nav.family">Family</span></button>
+      <button type="button" data-view="mental" class="nav-item menu-tile"><span class="nav-label" data-tk="nav.mental">Mental health</span></button>
       <!-- place of "Home": add-ons that go "before": "home" come in here -->
       <span data-nav-slot="home" class="hidden" aria-hidden="true"></span>
     </div></div>
   </main>
+
+  <!-- Mental health (two cards) and the emotional diary of the family: drawn by js/diary.js, look css/diary.css -->
+  <div id="mentalView" class="dy hidden" data-keep-emoji></div>
 
   <div id="mainGrid" class="flex-1 min-h-0 grid grid-cols-1 transition-[grid-template-columns] duration-300 ease-in-out">
 
@@ -767,7 +773,7 @@
         </div>
         <div class="flex-1 min-h-0 overflow-y-auto px-4 sm:px-6 py-4">
           <div id="kbPendingBox"></div>
-          <button id="shoppingAllBtn" type="button" class="shop-all hidden"><span data-tk="shop.allShops">All shops</span><span aria-hidden="true">›</span></button>
+          <button id="shoppingAllBtn" type="button" class="shop-all hidden"><span data-tk="shop.allShops">General shopping list</span><span aria-hidden="true">›</span></button>
           <div id="shoppingListGrid" class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3"></div>
           <p data-tk="shop.reorderHint" id="shoppingReorderHint" class="text-[11px] text-ink/35 text-center mt-4 select-none">Press and hold a list and drag to change the order</p>
         </div>
@@ -799,6 +805,7 @@
         </div>
         <div class="flex-1 min-h-0 overflow-y-auto px-6 py-4">
           <div id="shoppingListMeta" class="text-xs text-ink/40 mb-3"></div>
+          <div id="shoppingImages" class="hidden"></div>
           <div id="shoppingListContent" class="flex flex-col gap-1.5"></div>
           <p id="emptyShoppingList" class="hidden text-sm text-ink/40 italic mt-2 text-center"></p>
           <div id="shoppingListActions" class="hidden flex-wrap justify-center gap-2 mt-4 pt-4 border-t border-ink/10">
@@ -1385,19 +1392,10 @@
 
         <p data-set-part="colors" data-tk="settings.display.customColors" class="text-xs uppercase tracking-wide text-ink/40 mb-2">Custom colours</p>
         <div data-set-part="colors" class="flex flex-wrap items-center gap-5 mb-6">
-          <label class="flex items-center gap-2 text-sm">
-            <span data-tk="settings.display.background">Background</span>
-            <input id="colorPaper" type="color" class="w-9 h-9 rounded-full border border-ink/15 cursor-pointer p-0 bg-transparent" />
-          </label>
-          <label class="flex items-center gap-2 text-sm">
-            <span data-tk="settings.display.accent1">Accent 1</span>
-            <input id="colorPine" type="color" class="w-9 h-9 rounded-full border border-ink/15 cursor-pointer p-0 bg-transparent" />
-          </label>
-          <label class="flex items-center gap-2 text-sm">
-            <span data-tk="settings.display.accent2">Accent 2</span>
-            <input id="colorMustard" type="color" class="w-9 h-9 rounded-full border border-ink/15 cursor-pointer p-0 bg-transparent" />
-          </label>
-          <button data-tk="common.reset" id="resetThemeColorsBtn" class="text-xs text-ink/40 hover:text-pine transition">Reset</button>
+          <div><span data-tk="settings.display.background" class="block text-sm mb-1">Background</span><div id="colorPaper"></div></div>
+          <div><span data-tk="settings.display.accent1" class="block text-sm mb-1">Accent 1</span><div id="colorPine"></div></div>
+          <div><span data-tk="settings.display.accent2" class="block text-sm mb-1">Accent 2</span><div id="colorMustard"></div></div>
+          <button data-tk="color.restore" type="button" id="resetThemeColorsBtn" class="pastel-restore">Restore default colours</button>
         </div>
 
         <div data-set-part="view" class="flex items-center gap-1.5 mb-2">
@@ -2032,19 +2030,6 @@
           <p id="householdTasksMaintenanceStatus" class="text-xs text-ink/40 mt-2"></p>
         </div>
 
-        <!-- Delete completed tasks -->
-        <div data-set-part="cleanup" class="pt-4 border-t border-ink/10">
-          <div class="flex items-center justify-between gap-2 mb-2">
-            <h4 data-tk="settings.tasks.cleanup" class="text-sm font-medium">Delete completed tasks</h4>
-            <button type="button" class="info-btn w-4 h-4 rounded-full border border-ink/30 text-ink/40 text-[10px] leading-none grid place-items-center hover:border-pine hover:text-pine transition shrink-0" data-info="Determines how long a checked-off task is kept before it is deleted automatically (checked once per hour). With &quot;Immediately&quot; it disappears from the list right away; completed household tasks from today are only deleted the following day - so they are not created again the same day." data-tk-attr="data-info:settings.tasks.cleanupInfo">i</button>
-          </div>
-          <div class="flex items-center gap-1 bg-ink/5 rounded-full p-1 text-xs w-fit">
-            <button data-tk="settings.tasks.after2Days" type="button" data-cleanup-days="2" class="done-task-cleanup-btn px-3 py-1.5 rounded-full transition">After 2 days</button>
-            <button data-tk="settings.tasks.after1Day" type="button" data-cleanup-days="1" class="done-task-cleanup-btn px-3 py-1.5 rounded-full transition">After 1 day</button>
-            <button data-tk="settings.tasks.immediately" type="button" data-cleanup-days="0" class="done-task-cleanup-btn px-3 py-1.5 rounded-full transition">Immediately</button>
-          </div>
-        </div>
-
         <!-- Task animation -->
         <div data-set-part="animation" class="pt-4 border-t border-ink/10">
           <h4 data-tk="settings.tasks.animation" class="text-sm font-medium mb-2">Task animation</h4>
@@ -2278,11 +2263,7 @@
                 <button data-tk="account.dashBg.ownImage" type="button" class="dash-bg-style-btn" data-bg-style="image">Custom image</button>
               </div>
               <div id="dashBgColorBox" class="hidden flex flex-wrap items-center gap-2 mt-3">
-                <div id="dashBgColorList" class="flex flex-wrap items-center gap-2"></div>
-                <label class="flex items-center gap-2 text-xs text-ink/50 ml-1">
-                  <input id="dashBgColorInput" type="color" class="w-9 h-9 rounded-full border border-ink/15 cursor-pointer p-0 bg-transparent" />
-                  <span data-tk="account.dashBg.ownColor">custom colour</span>
-                </label>
+                <div id="dashBgColorList"></div>
               </div>
               <div id="dashBgGradientBox" class="hidden flex flex-wrap items-center gap-2 mt-3"></div>
               <div id="dashBgImageBox" class="hidden mt-3">
@@ -4441,11 +4422,7 @@
     </div>
 
     <label data-tk="member.colourBorder" class="block text-xs uppercase tracking-wide text-ink/40 mb-2">Colour (border)</label>
-    <div id="colorPicker" class="flex gap-2 mb-2"></div>
-    <div class="flex items-center gap-2 mb-5">
-      <span data-tk="member.customColourRgb" class="text-xs text-ink/40">Custom colour (RGB):</span>
-      <input id="customColorInput" type="color" value="#2F4B41" class="w-8 h-8 rounded-full border-2 border-transparent cursor-pointer p-0 bg-transparent" />
-    </div>
+    <div id="colorPicker" class="mb-5"></div>
 
     <!-- Kids page: colourful task page that opens with a tap on the picture (add-on "kids" since 1.177.0: hidden without it) -->
     <div id="memberKidSection" data-addon-only="kids" class="rounded-xl border border-ink/10 p-3 mb-5">
@@ -4592,6 +4569,16 @@
     <label data-tk="tasks.assignedTo" class="block text-xs uppercase tracking-wide text-ink/40 mb-2">Assigned to</label>
     <div id="taskAssigneeList" class="flex flex-col gap-1.5 mb-4"></div>
 
+    <label data-tk="tasks.priority" for="taskPriority" class="block text-xs uppercase tracking-wide text-ink/40 mb-1">Priority</label>
+    <select id="taskPriority" class="w-full rounded-lg border border-ink/15 px-2 py-2 text-sm mb-3">
+      <option value="" data-tk="tasks.prio.none">No priority</option>
+      <option value="low" data-tk="tasks.prio.low">Low</option>
+      <option value="medium" data-tk="tasks.prio.medium">Medium</option>
+      <option value="high" data-tk="tasks.prio.high">High</option>
+    </select>
+    <p data-tk="color.title" class="block text-xs uppercase tracking-wide text-ink/40 mb-1">Colour</p>
+    <div id="taskColor" class="mb-3"></div>
+
     <details id="taskMore" class="task-more">
       <summary data-tk="tasks.moreOptions">More options</summary>
     <label class="flex items-center gap-2 text-sm mb-3 cursor-pointer">
@@ -4616,7 +4603,8 @@
     </details>
 
     <p id="taskFormStatus" class="text-xs text-ink/40 mb-2"></p>
-    <div class="flex justify-end gap-2">
+    <div class="flex flex-wrap justify-end gap-2">
+      <button id="taskDeleteBtn" type="button" class="hidden px-3 py-2 rounded-lg border border-red-300 text-sm text-red-600" data-tk="common.delete">Delete</button>
       <button id="taskDoneBtn" type="button" class="hidden mr-auto px-3 py-2 rounded-lg border border-pine/30 text-sm text-pine hover:bg-pine/5" data-tk="tasks.doneBtn">✓ Done</button>
       <button data-tk="common.cancel" id="cancelTask" class="px-3 py-2 rounded-lg text-sm text-ink/60 hover:text-ink">Cancel</button>
       <button id="saveTask" class="px-4 py-2 rounded-lg bg-pine text-white text-sm font-medium hover:bg-pine/90">Save</button>
@@ -4642,6 +4630,9 @@
     <label data-tk="event.concerns" class="block text-xs uppercase tracking-wide text-ink/40 mb-2">Concerns</label>
     <div id="eventAssigneeChips" class="cal-who mb-3"></div>
     <p data-tk="event.assignHint" class="text-[11px] text-ink/40 mb-3">Written readably into the event's notes (e.g. &quot;Assigned: Mum, Dad&quot;) so that we can recognise the person(s) by colour when displaying.</p>
+
+    <p data-tk="color.title" class="block text-xs uppercase tracking-wide text-ink/40 mb-1">Colour</p>
+    <div id="eventColor" class="mb-3"></div>
 
     <label data-tk="event.calendar" class="block text-xs uppercase tracking-wide text-ink/40 mb-1">Calendar</label>
     <select id="eventCalendarSelect" class="w-full rounded-lg border border-ink/15 px-3 py-2 text-sm mb-3"></select>
@@ -4946,150 +4937,154 @@ let lastIcsSync = null;
    because such web apps often don't reload their content by themselves)
    ========================================================== */
 // Current version – comes from src/version.txt (filled in by src/build.js); pb_hooks/pinn-system.js and pinn-maintenance.sh read it here
-const APP_VERSION = '2.5.0';
+const APP_VERSION = '2.6.0';
 
 </script>
 <!-- App parts under pb_public/js/ (classic scripts without a build step, order matters).
      outlook.js must come last – it starts the app (bootApp). New file: add its line here and its name
      in pinn-setup.sh – src/build.js fills in the list of the start check (PINN_APP_PARTS) by itself. -->
-<script src="js/weathericons.js?v=2.5.0-52f267e6"></script>
-<script src="js/symbols.js?v=2.5.0-196557ba"></script>
-<script src="js/symbols2.js?v=2.5.0-d3832ce8"></script>
-<script src="js/symbols3.js?v=2.5.0-f7540419"></script>
-<script src="js/scenes.js?v=2.5.0-241f24de"></script>
-<script src="js/banner.js?v=2.5.0-9a802e3e"></script>
-<script src="js/bannerpicker.js?v=2.5.0-26a01089"></script>
-<script src="js/symbolpicker.js?v=2.5.0-05faa262"></script>
-<script src="js/basics.js?v=2.5.0-51121e27"></script>
-<script src="js/popups.js?v=2.5.0-de7baaf8"></script>
-<script src="js/timewheel.js?v=2.5.0-551eb680"></script>
-<script src="js/connection.js?v=2.5.0-4a901827"></script>
-<script src="js/user.js?v=2.5.0-17e72ba1"></script>
-<script src="js/alerts.js?v=2.5.0-dac8c20b"></script>
-<script src="js/apikeys.js?v=2.5.0-05674b3f"></script>
-<script src="js/vocab.js?v=2.5.0-817cd543"></script>
-<script src="js/servermessages.js?v=2.5.0-16605ec5"></script>
-<script src="js/serveraccess.js?v=2.5.0-f0f0efe2"></script>
-<script src="js/keyboard.js?v=2.5.0-bd3c77b5"></script>
-<script src="js/tabarrows.js?v=2.5.0-817041f6"></script>
-<script src="js/loginscreen.js?v=2.5.0-b1b4ebb5"></script>
-<script src="js/dashboard.js?v=2.5.0-b2c04f82"></script>
-<script src="js/dashboardbackground.js?v=2.5.0-1420d5f9"></script>
-<script src="js/profilepicker.js?v=2.5.0-164c346b"></script>
-<script src="js/pinentry.js?v=2.5.0-db615b69"></script>
-<script src="js/dashboardsession.js?v=2.5.0-9d19fb5e"></script>
-<script src="js/dashboardaccount.js?v=2.5.0-632d781c"></script>
-<script src="js/familyadmin.js?v=2.5.0-88409e67"></script>
-<script src="js/setupstart.js?v=2.5.0-3af8e502"></script>
-<script src="js/export.js?v=2.5.0-5cd72a70"></script>
-<script src="js/mainadmin.js?v=2.5.0-bc7bc77f"></script>
-<script src="js/login.js?v=2.5.0-925c06d9"></script>
-<script src="js/account.js?v=2.5.0-236e1ed7"></script>
-<script src="js/profiles.js?v=2.5.0-7a3db580"></script>
-<script src="js/state.js?v=2.5.0-7e87ec1e"></script>
-<script src="js/uistate.js?v=2.5.0-a3b30fae"></script>
-<script src="js/recipeimages.js?v=2.5.0-bf3bf629"></script>
-<script src="js/merge.js?v=2.5.0-3923ffe7"></script>
-<script src="js/persist.js?v=2.5.0-5e5e8d29"></script>
-<script src="js/design.js?v=2.5.0-0f25b8d2"></script>
-<script src="js/langsettings.js?v=2.5.0-2452686f"></script>
-<script src="js/standardnames.js?v=2.5.0-cd160820"></script>
-<script src="js/overview.js?v=2.5.0-ed13dab5"></script>
-<script src="js/familytile.js?v=2.5.0-d4c0c04e"></script>
-<script src="js/birthdayparty.js?v=2.5.0-8208c588"></script>
-<script src="js/weathertile.js?v=2.5.0-54e17c2a"></script>
-<script src="js/birthdays.js?v=2.5.0-ff66a93e"></script>
-<script src="js/overviewsettings.js?v=2.5.0-7b45aa26"></script>
-<script src="js/familysync.js?v=2.5.0-aba06e65"></script>
-<script src="js/areas.js?v=2.5.0-713053a5"></script>
-<script src="js/calendarsources.js?v=2.5.0-d841588c"></script>
-<script src="js/icsparser.js?v=2.5.0-bcce83c9"></script>
-<script src="js/timelayout.js?v=2.5.0-da1d6a5f"></script>
-<script src="js/eventdetails.js?v=2.5.0-1611ed74"></script>
-<script src="js/calendarfile.js?v=2.5.0-f10b4ef2"></script>
-<script src="js/weather.js?v=2.5.0-b3f2d6fe"></script>
-<script src="js/residence.js?v=2.5.0-36faeabd"></script>
-<script src="js/holidays.js?v=2.5.0-396d7b48"></script>
-<script src="js/wastecalendar.js?v=2.5.0-54ab3f04"></script>
-<script src="js/members.js?v=2.5.0-2c3abe66"></script>
-<script src="js/profilepicture.js?v=2.5.0-ccc9f802"></script>
-<script src="js/member.js?v=2.5.0-ac993199"></script>
-<script src="js/kidsdata.js?v=2.5.0-d9a0c4ae"></script>
-<script src="js/calendarview.js?v=2.5.0-46a1408c"></script>
-<script src="js/calendarlanes.js?v=2.5.0-335d1281"></script>
-<script src="js/mealplan.js?v=2.5.0-8d845f00"></script>
-<script src="js/recipeparser.js?v=2.5.0-ba3e1831"></script>
-<script src="js/recipedialog.js?v=2.5.0-ef7f515e"></script>
-<script src="js/recipeframe.js?v=2.5.0-0946699b"></script>
-<script src="js/recipeamounts.js?v=2.5.0-3b83178f"></script>
-<script src="js/shopping.js?v=2.5.0-5e72c51d"></script>
-<script src="js/shoppinglists.js?v=2.5.0-b905951b"></script>
-<script src="js/receipts.js?v=2.5.0-56e10d2c"></script>
-<script src="js/recipeplus.js?v=2.5.0-3928c7eb"></script>
-<script src="js/cookmode.js?v=2.5.0-6dd38b3b"></script>
-<script src="js/shoppinginput.js?v=2.5.0-d84eb2f8"></script>
-<script src="js/recipes.js?v=2.5.0-165e6690"></script>
-<script src="js/recipeactions.js?v=2.5.0-7b0aaf6b"></script>
-<script src="js/offline.js?v=2.5.0-8861c935"></script>
-<script src="js/taskextras.js?v=2.5.0-15bfcb12"></script>
-<script src="js/appbadge.js?v=2.5.0-5521b321"></script>
-<script src="js/trips.js?v=2.5.0-d65a4f73"></script>
-<script src="js/taskdata.js?v=2.5.0-60e61711"></script>
-<script src="js/household.js?v=2.5.0-79e63791"></script>
-<script src="js/rotation.js?v=2.5.0-ff03d8b7"></script>
-<script src="js/tasks.js?v=2.5.0-9d62a38e"></script>
-<script src="js/smarthome.js?v=2.5.0-5048c28a"></script>
-<script src="js/events.js?v=2.5.0-3a6dfa72"></script>
-<script src="js/views.js?v=2.5.0-f012fcf0"></script>
-<script src="js/versioncheck.js?v=2.5.0-9affcb30"></script>
-<script src="js/backups.js?v=2.5.0-d7f6ac9e"></script>
-<script src="js/devices.js?v=2.5.0-c0de7d68"></script>
-<script src="js/unlock.js?v=2.5.0-f811b59f"></script>
-<script src="js/menulock.js?v=2.5.0-73061aed"></script>
-<script src="js/errorlog.js?v=2.5.0-3be905dc"></script>
-<script src="js/versionlog.js?v=2.5.0-5e306b85"></script>
-<script src="js/settings.js?v=2.5.0-0b59950e"></script>
-<script src="js/autodark.js?v=2.5.0-f49de889"></script>
-<script src="js/winterlook.js?v=2.5.0-f64d94b7"></script>
-<script src="js/calendaraccount.js?v=2.5.0-883a1057"></script>
-<script src="js/finance.js?v=2.5.0-4c3c6c87"></script>
-<script src="js/bankimport.js?v=2.5.0-47e75f02"></script>
-<script src="js/funds.js?v=2.5.0-40cce5bb"></script>
-<script src="js/pantry.js?v=2.5.0-b9d8f5db"></script>
-<script src="js/pantry2.js?v=2.5.0-19561506"></script>
-<script src="js/savings.js?v=2.5.0-0b863683"></script>
-<script src="js/contracts.js?v=2.5.0-b8dc7da7"></script>
-<script src="js/formwindow.js?v=2.5.0-a3057202"></script>
-<script src="js/pdfreader.js?v=2.5.0-51bffcbe"></script>
-<script src="js/resume.js?v=2.5.0-7730c9b7"></script>
-<script src="js/startscreen.js?v=2.5.0-5b2ec5e4"></script>
-<script src="js/appstart.js?v=2.5.0-11f7572c"></script>
-<script src="js/lists.js?v=2.5.0-86d9a164"></script>
-<script src="js/family.js?v=2.5.0-db6bc3b7"></script>
-<script src="js/timezone.js?v=2.5.0-9c47078f"></script>
-<script src="js/shortcuts.js?v=2.5.0-1ae1a1e3"></script>
-<script src="js/quickwindows.js?v=2.5.0-4f7dc0eb"></script>
-<script src="js/menu.js?v=2.5.0-5f39705d"></script>
-<script src="js/speechparse.js?v=2.5.0-bd326ef4"></script>
-<script src="js/speech.js?v=2.5.0-90b734f6"></script>
-<script src="js/streaks.js?v=2.5.0-860a2349"></script>
-<script src="js/returnkey.js?v=2.5.0-3ec39968"></script>
-<script src="js/settingsmenu.js?v=2.5.0-9c3b9fa9"></script>
-<script src="js/notices.js?v=2.5.0-de34e9fd"></script>
-<script src="js/help.js?v=2.5.0-8af10108"></script>
-<script src="js/extensions.js?v=2.5.0-ed854c2c"></script>
-<script src="js/extensionapi.js?v=2.5.0-88f1d954"></script>
-<script src="js/extensioncard.js?v=2.5.0-f829ec6e"></script>
-<script src="js/oldnames.js?v=2.5.0-00d56dee"></script>
-<script src="js/outlook.js?v=2.5.0-dfe1a657"></script>
+<script src="js/weathericons.js?v=2.6.0-52f267e6"></script>
+<script src="js/symbols.js?v=2.6.0-196557ba"></script>
+<script src="js/symbols2.js?v=2.6.0-d3832ce8"></script>
+<script src="js/symbols3.js?v=2.6.0-f7540419"></script>
+<script src="js/scenes.js?v=2.6.0-241f24de"></script>
+<script src="js/banner.js?v=2.6.0-9a802e3e"></script>
+<script src="js/bannerpicker.js?v=2.6.0-26a01089"></script>
+<script src="js/symbolpicker.js?v=2.6.0-05faa262"></script>
+<script src="js/basics.js?v=2.6.0-51121e27"></script>
+<script src="js/popups.js?v=2.6.0-e60e9346"></script>
+<script src="js/timewheel.js?v=2.6.0-551eb680"></script>
+<script src="js/connection.js?v=2.6.0-4a901827"></script>
+<script src="js/user.js?v=2.6.0-17e72ba1"></script>
+<script src="js/alerts.js?v=2.6.0-dac8c20b"></script>
+<script src="js/apikeys.js?v=2.6.0-05674b3f"></script>
+<script src="js/vocab.js?v=2.6.0-817cd543"></script>
+<script src="js/servermessages.js?v=2.6.0-16605ec5"></script>
+<script src="js/serveraccess.js?v=2.6.0-f0f0efe2"></script>
+<script src="js/keyboard.js?v=2.6.0-bd3c77b5"></script>
+<script src="js/tabarrows.js?v=2.6.0-817041f6"></script>
+<script src="js/loginscreen.js?v=2.6.0-b1b4ebb5"></script>
+<script src="js/dashboard.js?v=2.6.0-bbaf96e6"></script>
+<script src="js/dashboardbackground.js?v=2.6.0-56d4cde5"></script>
+<script src="js/profilepicker.js?v=2.6.0-164c346b"></script>
+<script src="js/pinentry.js?v=2.6.0-db615b69"></script>
+<script src="js/dashboardsession.js?v=2.6.0-9d19fb5e"></script>
+<script src="js/dashboardaccount.js?v=2.6.0-3ca2cd08"></script>
+<script src="js/familyadmin.js?v=2.6.0-88409e67"></script>
+<script src="js/setupstart.js?v=2.6.0-3af8e502"></script>
+<script src="js/export.js?v=2.6.0-5cd72a70"></script>
+<script src="js/mainadmin.js?v=2.6.0-bc7bc77f"></script>
+<script src="js/login.js?v=2.6.0-925c06d9"></script>
+<script src="js/account.js?v=2.6.0-236e1ed7"></script>
+<script src="js/profiles.js?v=2.6.0-7a3db580"></script>
+<script src="js/state.js?v=2.6.0-6c565289"></script>
+<script src="js/uistate.js?v=2.6.0-a3b30fae"></script>
+<script src="js/recipeimages.js?v=2.6.0-bf3bf629"></script>
+<script src="js/merge.js?v=2.6.0-3923ffe7"></script>
+<script src="js/persist.js?v=2.6.0-caf91303"></script>
+<script src="js/design.js?v=2.6.0-a97c8503"></script>
+<script src="js/langsettings.js?v=2.6.0-2452686f"></script>
+<script src="js/standardnames.js?v=2.6.0-cd160820"></script>
+<script src="js/overview.js?v=2.6.0-fb61967b"></script>
+<script src="js/familytile.js?v=2.6.0-d4c0c04e"></script>
+<script src="js/birthdayparty.js?v=2.6.0-8208c588"></script>
+<script src="js/weathertile.js?v=2.6.0-54e17c2a"></script>
+<script src="js/birthdays.js?v=2.6.0-ff66a93e"></script>
+<script src="js/overviewsettings.js?v=2.6.0-7b45aa26"></script>
+<script src="js/familysync.js?v=2.6.0-aba06e65"></script>
+<script src="js/areas.js?v=2.6.0-713053a5"></script>
+<script src="js/pastel.js?v=2.6.0-d2f9ab7d"></script>
+<script src="js/calendarsources.js?v=2.6.0-4ccbf908"></script>
+<script src="js/icsparser.js?v=2.6.0-863283f8"></script>
+<script src="js/timelayout.js?v=2.6.0-da1d6a5f"></script>
+<script src="js/eventdetails.js?v=2.6.0-1611ed74"></script>
+<script src="js/calendarfile.js?v=2.6.0-f10b4ef2"></script>
+<script src="js/weather.js?v=2.6.0-b3f2d6fe"></script>
+<script src="js/residence.js?v=2.6.0-36faeabd"></script>
+<script src="js/holidays.js?v=2.6.0-396d7b48"></script>
+<script src="js/wastecalendar.js?v=2.6.0-54ab3f04"></script>
+<script src="js/members.js?v=2.6.0-2c3abe66"></script>
+<script src="js/profilepicture.js?v=2.6.0-ccc9f802"></script>
+<script src="js/member.js?v=2.6.0-21082874"></script>
+<script src="js/kidsdata.js?v=2.6.0-d9a0c4ae"></script>
+<script src="js/calendarview.js?v=2.6.0-2898c7ab"></script>
+<script src="js/calendarlanes.js?v=2.6.0-c9d23aab"></script>
+<script src="js/mealplan.js?v=2.6.0-8d845f00"></script>
+<script src="js/recipeparser.js?v=2.6.0-ba3e1831"></script>
+<script src="js/recipedialog.js?v=2.6.0-ef7f515e"></script>
+<script src="js/recipeframe.js?v=2.6.0-0946699b"></script>
+<script src="js/recipeamounts.js?v=2.6.0-3b83178f"></script>
+<script src="js/shopping.js?v=2.6.0-ef2c63c6"></script>
+<script src="js/shoppinglists.js?v=2.6.0-35a85501"></script>
+<script src="js/receipts.js?v=2.6.0-56e10d2c"></script>
+<script src="js/recipeplus.js?v=2.6.0-3928c7eb"></script>
+<script src="js/cookmode.js?v=2.6.0-6dd38b3b"></script>
+<script src="js/shoppinginput.js?v=2.6.0-e10aecbb"></script>
+<script src="js/recipes.js?v=2.6.0-165e6690"></script>
+<script src="js/recipeactions.js?v=2.6.0-7b0aaf6b"></script>
+<script src="js/offline.js?v=2.6.0-7accb732"></script>
+<script src="js/taskextras.js?v=2.6.0-15bfcb12"></script>
+<script src="js/appbadge.js?v=2.6.0-5521b321"></script>
+<script src="js/trips.js?v=2.6.0-d65a4f73"></script>
+<script src="js/taskdata.js?v=2.6.0-0a8e1da2"></script>
+<script src="js/household.js?v=2.6.0-4cc7b429"></script>
+<script src="js/rotation.js?v=2.6.0-ff03d8b7"></script>
+<script src="js/tasks.js?v=2.6.0-95f81902"></script>
+<script src="js/smarthome.js?v=2.6.0-5048c28a"></script>
+<script src="js/events.js?v=2.6.0-830414c0"></script>
+<script src="js/views.js?v=2.6.0-839e31a8"></script>
+<script src="js/versioncheck.js?v=2.6.0-9affcb30"></script>
+<script src="js/backups.js?v=2.6.0-d7f6ac9e"></script>
+<script src="js/devices.js?v=2.6.0-c0de7d68"></script>
+<script src="js/unlock.js?v=2.6.0-f811b59f"></script>
+<script src="js/menulock.js?v=2.6.0-73061aed"></script>
+<script src="js/errorlog.js?v=2.6.0-3be905dc"></script>
+<script src="js/versionlog.js?v=2.6.0-105b4287"></script>
+<script src="js/settings.js?v=2.6.0-b11887b9"></script>
+<script src="js/autodark.js?v=2.6.0-f49de889"></script>
+<script src="js/winterlook.js?v=2.6.0-f64d94b7"></script>
+<script src="js/calendaraccount.js?v=2.6.0-3f4ad751"></script>
+<script src="js/finance.js?v=2.6.0-4c3c6c87"></script>
+<script src="js/bankimport.js?v=2.6.0-f9911d7f"></script>
+<script src="js/funds.js?v=2.6.0-40cce5bb"></script>
+<script src="js/pantry.js?v=2.6.0-b9d8f5db"></script>
+<script src="js/pantry2.js?v=2.6.0-8de5fd41"></script>
+<script src="js/savings.js?v=2.6.0-0b863683"></script>
+<script src="js/contracts.js?v=2.6.0-b8dc7da7"></script>
+<script src="js/formwindow.js?v=2.6.0-a3057202"></script>
+<script src="js/pdfreader.js?v=2.6.0-51bffcbe"></script>
+<script src="js/resume.js?v=2.6.0-eb0de067"></script>
+<script src="js/startscreen.js?v=2.6.0-5b2ec5e4"></script>
+<script src="js/appstart.js?v=2.6.0-11f7572c"></script>
+<script src="js/lists.js?v=2.6.0-c75f8621"></script>
+<script src="js/family.js?v=2.6.0-db6bc3b7"></script>
+<script src="js/timezone.js?v=2.6.0-9c47078f"></script>
+<script src="js/shortcuts.js?v=2.6.0-1ae1a1e3"></script>
+<script src="js/quickwindows.js?v=2.6.0-4f7dc0eb"></script>
+<script src="js/menu.js?v=2.6.0-a414e861"></script>
+<script src="js/speechparse.js?v=2.6.0-bb8b2e3b"></script>
+<script src="js/speech.js?v=2.6.0-90b734f6"></script>
+<script src="js/streaks.js?v=2.6.0-860a2349"></script>
+<script src="js/returnkey.js?v=2.6.0-3ec39968"></script>
+<script src="js/pictures.js?v=2.6.0-506375f9"></script>
+<script src="js/shopimages.js?v=2.6.0-ff549627"></script>
+<script src="js/diary.js?v=2.6.0-3b36395d"></script>
+<script src="js/settingsmenu.js?v=2.6.0-8a59e692"></script>
+<script src="js/notices.js?v=2.6.0-de34e9fd"></script>
+<script src="js/help.js?v=2.6.0-8af10108"></script>
+<script src="js/extensions.js?v=2.6.0-ed854c2c"></script>
+<script src="js/extensionapi.js?v=2.6.0-88f1d954"></script>
+<script src="js/extensioncard.js?v=2.6.0-f829ec6e"></script>
+<script src="js/oldnames.js?v=2.6.0-00d56dee"></script>
+<script src="js/outlook.js?v=2.6.0-f4c61938"></script>
 
 <!-- ==========================================================
      Changelog as a terminal (Settings → System → Versions-Log)
      Classes "fixed inset-0": the global keyboard logic fits the overlay to the visible
      area automatically, so the input line is never hidden by the keyboard.
      ========================================================== -->
-<link rel="stylesheet" href="css/terminal.css?v=2.5.0-67db13e3">
-<link rel="stylesheet" href="css/help.css?v=2.5.0-740cf3fb">
+<link rel="stylesheet" href="css/terminal.css?v=2.6.0-67db13e3">
+<link rel="stylesheet" href="css/help.css?v=2.6.0-740cf3fb">
 
 <div id="changelogTerminal" class="hidden fixed inset-0" data-no-term data-no-i18n role="dialog" aria-modal="true" aria-label="Version log">
   <div class="term-window" id="changelogTermWindow">
@@ -5117,6 +5112,6 @@ const APP_VERSION = '2.5.0';
     </div>
   </div>
 </div>
-<link rel="stylesheet" href="css/bell.css?v=2.5.0-f36143d3">
+<link rel="stylesheet" href="css/bell.css?v=2.6.0-f36143d3">
 </body>
 </html>
