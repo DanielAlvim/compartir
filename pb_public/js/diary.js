@@ -40,8 +40,8 @@ function dyOwn() {
   if (now === dyKey && dyNew) return;
   dyVoiceEnd(); picForget();
   let d = null; try { d = JSON.parse(localStorage.getItem('pinn.diary.' + now) || 'null'); } catch (e) { d = null; }
-  dyKey = now; dyStage = 'form'; dyMsg = ''; dySaving = false; dyEntries = null; dySpace = ''; dyFailed = false;
-  dyH = { mode: 'month', off: 0, who: null, day: '', open: 20 };
+  dyKey = now; dyStage = 'history'; dyMsg = ''; dySaving = false; dyEntries = null; dySpace = ''; dyFailed = false;
+  dyH = { off: 0, day: '' };
   dyNew = { ...dyBlank(), ...((d && d.new) || {}), files: [] };
   dyEdit = d && d.edit ? { ...dyBlank(), ...d.edit, files: [] } : null;
 }
@@ -56,11 +56,10 @@ function dyOnView(view) {
   root.scrollTop = 0;
   return true;
 }
-function dyLeave() { dyVoiceStop(true); dyKeepDraft(); }
+function dyLeave() { dyVoiceStop(true); dyKeepDraft(); dyStage = 'history'; dyH = { off: 0, day: '' }; }   // the next visit starts with the history
 function dyMental() {
-  const card = (go, cls, art, name, text) => `<button type="button" class="dy-card ${cls}" data-dy-go="${go}"><span class="dy-art" aria-hidden="true">${art}</span><span class="dy-card-t"><b>${escapeHtml(tk(name))}</b><span>${escapeHtml(tk(text))}</span></span><span class="dy-go" aria-hidden="true">›</span></button>`;
-  dyRoot().innerHTML = `<div class="dy-page"><nav class="dy-crumb" aria-label="${escapeHtml(tk('mental.path'))}"><button type="button" data-dy-go="overview">${escapeHtml(tk('mental.library'))}</button><span aria-hidden="true">/</span><span aria-current="page">${escapeHtml(tk('nav.mental'))}</span></nav>
-    ${card('wins', '', '🏆', 'mental.wins', 'mental.winsText')}${card('diary', 'is-diary', '📔<i>✏️</i>', 'diary.title', 'diary.cardText')}</div>`;
+  const card = (go, icon, name, text) => `<button type="button" class="opt-card" data-dy-go="${go}"><span class="opt-ico">${SHOP_ICON(icon)}</span><span class="opt-t"><b>${escapeHtml(tk(name))}</b><span>${escapeHtml(tk(text))}</span></span><span class="opt-go" aria-hidden="true">›</span></button>`;
+  dyRoot().innerHTML = `<div class="dy-page"><div class="opt-cards">${card('wins', '<path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H4.5c0 3 1.3 4.5 3.7 4.8M16 6h3.5c0 3-1.3 4.5-3.7 4.8M12 14v4M8.5 20h7"/>', 'mental.wins', 'mental.winsText')}${card('diary', '<path d="M6 3.5h12v17H6zM9 3.5v17M12 8h3.5M12 11.5h3.5"/>', 'diary.title', 'diary.cardText')}</div></div>`;
 }
 
 /* ---------- The entry ---------- */
@@ -68,14 +67,10 @@ const DY_I = {   // line icons
   cam: '<path d="M4 8h3l1.6-2.4h6.8L17 8h3a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 20 19H4a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 4 8z"/><circle cx="12" cy="13" r="3.4"/>',
   mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/>', pen: '<path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/>',
   cal: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>', fam: '<circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.4"/><path d="M2.5 19c0-3.2 2.4-5.5 5.5-5.5s5.5 2.3 5.5 5.5M15.5 14c3.3-.4 6 1.6 6 4.6"/>',
-  back: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
 };
 function dyIco(n) { return `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${DY_I[n]}</svg>`; }
 function dyHead() {
-  const hist = dyStage === 'history';
-  return `<div class="dy-head"><button type="button" class="dy-back" data-dy="back" aria-label="${escapeHtml(tk('diary.back'))}">${dyIco('back')}</button>
-      <span class="dy-date">${dyIco('cal')}${escapeHtml(dyDate(dyEdit && !hist ? dyEdit.day : isoDate(new Date())))}</span>
-      ${hist ? `<button type="button" class="dy-link" data-dy="write">${escapeHtml(tk('diary.write'))}</button>` : `<button type="button" class="dy-link" data-dy="history">${escapeHtml(tk('diary.history'))}</button>`}</div>
+  return `<div class="dy-head"><span class="dy-date">${dyIco('cal')}${escapeHtml(dyDate(dyEdit ? dyEdit.day : isoDate(new Date())))}</span></div>
     <p class="dy-shared">${dyIco('fam')}<span>${escapeHtml(tk('diary.shared'))} · <b>${escapeHtml(dySpaceName())}</b></span></p>`;
 }
 function dyTag(f) {
@@ -90,8 +85,8 @@ function dyDraw() {
   const root = dyRoot(), f = dyForm();
   if (currentView !== 'diary') return;
   const text = () => `<textarea id="dyText" class="dy-text" rows="5" maxlength="20000" aria-label="${escapeHtml(tk('diary.myDay'))}" placeholder="${escapeHtml(tk('diary.placeholder'))}" autocapitalize="sentences">${escapeHtml(f.text)}</textarea>`;
-  let html = dyHead();
-  if (dyStage === 'history') html += '<div id="dyHistory"></div>';
+  let html = dyStage === 'history' ? `<button type="button" class="dy-main dy-write" data-dy="write">${dyIco('pen')}${escapeHtml(tk('diary.write'))}</button><div id="dyHistory"></div>` : dyHead();
+  if (dyStage === 'history') { /* drawn below */ }
   else if (dyStage === 'listen') html += dyTag(f) + `<section class="dy-box dy-listen"><h2>${escapeHtml(tk('diary.voice.listening'))}</h2><p class="dy-sub">${escapeHtml(tk('diary.voice.lang'))}</p>
       <div class="dy-mic" aria-hidden="true">${dyIco('mic')}</div><div class="dy-bars" aria-hidden="true">${'<i></i>'.repeat(19)}</div><p class="dy-time" id="dyTime" role="timer">00:00</p>
       <p class="dy-heard" id="dyHeard" aria-live="polite"></p>${dyVoice && dyVoice.local ? '' : `<p class="dy-sub">${escapeHtml(tk('diary.voice.onlineNote'))}</p>`}
@@ -168,7 +163,7 @@ async function dySave() {
   dyKeepDraft();
   dyEntries = (dyEntries || []).filter(x => x.id !== res.entry.id).concat(res.entry).sort((a, b) => b.day.localeCompare(a.day) || b.at.localeCompare(a.at));
   finShowToast(tk('diary.saved'));
-  dyStage = 'history'; dyH = { mode: 'month', off: 0, who: dyH.who, day: '', open: 20 };
+  dyStage = 'history'; dyH = { off: 0, day: '' };
   if (currentView === 'diary') { dyDraw(); dyRoot().scrollTop = 0; }
   dyLoad();
 }
@@ -277,69 +272,31 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { dyV
 window.addEventListener('pagehide', () => { dyVoiceStop(true); dyKeepDraft(); });
 window.addEventListener('blur', () => { if (dyVoice && dyVoice.live) dyVoiceStop(true); });
 
-/* ---------- History ---------- */
-function dyRange() {
-  const now = new Date();
-  if (dyH.mode === 'all') return { from: '', to: '9999', label: tk('diary.all') };
-  if (dyH.mode === 'week') {
-    const a = startOfWeek(now); a.setDate(a.getDate() + dyH.off * 7); const b = new Date(a); b.setDate(b.getDate() + 6);
-    return { from: isoDate(a), to: isoDate(b), label: dyDate(isoDate(a), { day: 'numeric', month: 'short' }) + ' – ' + dyDate(isoDate(b), { day: 'numeric', month: 'short', year: 'numeric' }) };
-  }
-  const a = new Date(now.getFullYear(), now.getMonth() + dyH.off, 1), b = new Date(a.getFullYear(), a.getMonth() + 1, 0);
-  return { from: isoDate(a), to: isoDate(b), label: a.toLocaleDateString(sysLocale(), { month: 'long', year: 'numeric' }) };
-}
-// Everything the charts show. Days without an entry and entries without a rating are left out, never counted as low.
-function dyStats(list) {
-  const days = {}, emos = {}; let sum = 0, n = 0;
-  list.forEach(e => {
-    const d = days[e.day] = days[e.day] || { sum: 0, n: 0 };
-    if (e.mood) { d.sum += e.mood; d.n++; sum += e.mood; n++; }
-    if (e.emotion) emos[e.emotion] = (emos[e.emotion] || 0) + 1;
-  });
-  return { days: Object.keys(days).length, avg: n ? sum / n : 0, rated: n, emos, points: Object.keys(days).filter(k => days[k].n).sort().map(k => ({ day: k, v: days[k].sum / days[k].n })) };
-}
-function dyNum(x) { return x.toLocaleString(sysLocale(), { maximumFractionDigits: 1 }); }
-function dyChart(points, from, to) {
-  const DAY = 864e5, t = d => Date.parse(d + 'T00:00:00Z'), a = t(from || points[0].day), b = Math.max(t(to < '9999' ? to : points[points.length - 1].day), a + DAY);
-  const x = d => 26 + (t(d) - a) / (b - a) * 284, y = v => 112 - (v - 1) / 9 * 98;
-  let path = ''; points.forEach((p, i) => { path += (i && t(p.day) - t(points[i - 1].day) === DAY ? 'L' : 'M') + x(p.day).toFixed(1) + ' ' + y(p.v).toFixed(1); });
-  return `<svg class="dy-chart" viewBox="0 0 320 136" role="img" aria-label="${escapeHtml(tk('diary.chartLabel', { list: points.slice(-31).map(p => dyDate(p.day, { day: 'numeric', month: 'short' }) + ': ' + dyNum(p.v)).join('; ') }))}">
-    ${[1, 5, 10].map(v => `<path class="g" d="M26 ${y(v)}H310"/><text x="20" y="${y(v) + 4}" text-anchor="end">${v}</text>`).join('')}<path class="l" d="${path}"/>${points.map(p => `<circle cx="${x(p.day).toFixed(1)}" cy="${y(p.v).toFixed(1)}" r="3.5"><title>${escapeHtml(dyDate(p.day) + ': ' + dyNum(p.v))}</title></circle>`).join('')}
-    <text x="26" y="131">${escapeHtml(dyDate(isoDate(new Date(a + DAY / 2)), { day: 'numeric', month: 'short' }))}</text><text x="310" y="131" text-anchor="end">${escapeHtml(dyDate(isoDate(new Date(b + DAY / 2)), { day: 'numeric', month: 'short' }))}</text></svg>`;
-}
-function dyCalendar(list, r) {
-  const by = {}; list.forEach(e => { (by[e.day] = by[e.day] || []).push(e); });
-  const first = new Date(r.from + 'T12:00:00'), pad = dyH.mode === 'month' ? (first.getDay() + 6) % 7 : 0, n = Math.round((new Date(r.to + 'T12:00:00') - first) / 864e5) + 1, today = isoDate(new Date());
+/* ---------- History: one month of one's own entries, each with its whole text (since 2.7.0) ---------- */
+function dyCalendar(first, by) {
+  const pad = (first.getDay() + 6) % 7, n = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate(), today = isoDate(new Date());
   const head = [...Array(7)].map((_, i) => `<span>${escapeHtml(new Date(2024, 0, 1 + i).toLocaleDateString(sysLocale(), { weekday: 'short' }).replace('.', '').slice(0, 3))}</span>`).join('');
-  const shift = dyH.mode === 'week' ? 0 : pad;
-  return `<div class="dy-cal"><div class="dy-cal-h" aria-hidden="true">${head}</div><div class="dy-cal-g">${'<span></span>'.repeat(shift)}${[...Array(n)].map((_, i) => {
-    const d = new Date(first); d.setDate(d.getDate() + i); const iso = isoDate(d), es = by[iso] || [], last = es.find(e => e.emotion);
-    return `<button type="button" data-dy-day="${iso}" class="${iso === today ? 'is-today' : ''}"${es.length ? '' : ' disabled'} aria-pressed="${dyH.day === iso}" aria-label="${escapeHtml(dyDate(iso) + ' – ' + (es.length ? tk('diary.count', { n: es.length }) : tk('diary.noEntry')))}"><small>${d.getDate()}</small><b aria-hidden="true">${es.length ? (last ? DY_EMO[last.emotion] : '✎') : ''}</b></button>`;
+  return `<div class="dy-cal"><div class="dy-cal-h" aria-hidden="true">${head}</div><div class="dy-cal-g">${'<span></span>'.repeat(pad)}${[...Array(n)].map((_, i) => {
+    const iso = isoDate(new Date(first.getFullYear(), first.getMonth(), i + 1)), c = (by[iso] || []).length;
+    return `<button type="button" data-dy-day="${iso}" class="${iso === today ? 'is-today' : ''}"${c ? '' : ' disabled'} aria-pressed="${dyH.day === iso}" aria-label="${escapeHtml(dyDate(iso) + ' – ' + (c ? tk('diary.count', { n: c }) : tk('diary.noEntry')))}">${i + 1}</button>`;
   }).join('')}</div></div>`;
 }
 function dyRow(e) {
-  return `<li><button type="button" class="dy-row" data-dy-open="${e.id}"><span class="dy-face" aria-hidden="true">${e.emotion ? DY_EMO[e.emotion] : '✎'}</span><span class="dy-row-t"><b>${escapeHtml(dyDate(e.day, { weekday: 'short', day: 'numeric', month: 'long' }))}</b>
-    <span class="dy-sub">${escapeHtml([dyPerson(e), e.emotion ? dyEmoName(e.emotion) : '', e.mood ? e.mood + '/10' : '', e.photos.length ? '📷 ' + e.photos.length : ''].filter(Boolean).join(' · '))}</span>${e.text ? `<span class="dy-row-x">${escapeHtml(e.text)}</span>` : ''}</span></button></li>`;
+  const day = dyDate(e.day, { weekday: 'long', day: 'numeric', month: 'long' });
+  return `<li><button type="button" class="dy-en" data-dy-open="${e.id}"><span class="dy-en-h"><b>${escapeHtml(day.charAt(0).toLocaleUpperCase(sysLocale()) + day.slice(1))}</b><span>${escapeHtml([e.emotion ? DY_EMO[e.emotion] + ' ' + dyEmoName(e.emotion) : '', e.photos.length ? '📷 ' + e.photos.length : ''].filter(Boolean).join(' · '))}</span></span>${e.text ? `<span class="dy-en-x">${escapeHtml(e.text)}</span>` : ''}</button></li>`;
 }
 function dyHistory() {
   const box = document.getElementById('dyHistory');
   if (!box) return;
   if (!dyEntries) { box.innerHTML = dyFailed ? `<p class="dy-msg" role="alert">${escapeHtml(tk('diary.err.load'))}</p><button type="button" class="dy-side" data-dy="retry">${escapeHtml(tk('diary.retry'))}</button>` : `<p class="dy-sub">${escapeHtml(tk('diary.loading'))}</p>`; return; }
-  const me = dyKey.split('.')[0], people = new Map([[me, tk('member.me')]]); dyEntries.forEach(e => people.set(e.author, dyPerson(e)));
-  if (dyH.who === null || (dyH.who && !people.has(dyH.who))) dyH.who = '';
-  const r = dyRange(), list = dyEntries.filter(e => e.day >= r.from && e.day <= r.to && (!dyH.who || e.author === dyH.who)), st = dyStats(list), shown = dyH.day ? list.filter(e => e.day === dyH.day) : list;
-  const seg = ['week', 'month', 'all'].map(m => `<button type="button" data-dy-mode="${m}" aria-pressed="${dyH.mode === m}">${escapeHtml(tk(m === 'all' ? 'diary.all' : 'diary.' + m))}</button>`).join('');
-  const emos = Object.entries(st.emos).sort((a, b) => b[1] - a[1]), most = emos.length ? emos[0][1] : 1;
-  box.innerHTML = `<div class="dy-filters"><div class="dy-seg" role="group" aria-label="${escapeHtml(tk('diary.period'))}">${seg}</div>
-      <label class="dy-who"><span>${escapeHtml(tk('diary.person'))}</span><select id="dyWho"><option value="">${escapeHtml(tk('diary.everyone'))}</option>${[...people].map(([id, n]) => `<option value="${id}"${id === dyH.who ? ' selected' : ''}>${escapeHtml(n)}</option>`).join('')}</select></label></div>
-    ${dyFailed ? `<p class="dy-msg" role="alert">${escapeHtml(tk('diary.err.load'))}</p>` : ''}
-    <div class="dy-nav">${dyH.mode === 'all' ? '<span></span>' : `<button type="button" data-dy-step="-1" aria-label="${escapeHtml(tk('diary.before'))}">‹</button>`}<b aria-live="polite">${escapeHtml(r.label)}</b>${dyH.mode === 'all' ? '<span></span>' : `<button type="button" data-dy-step="1" aria-label="${escapeHtml(tk('diary.after'))}"${dyH.off >= 0 ? ' disabled' : ''}>›</button>`}</div>
-    ${dyH.mode === 'all' ? '' : dyCalendar(list, r)}
-    ${list.length ? `<div class="dy-nums"><div><b>${st.rated ? dyNum(st.avg) + '/10' : '–'}</b><span>${escapeHtml(tk('diary.avg'))}</span></div><div><b>${st.days}</b><span>${escapeHtml(tk('diary.days'))}</span></div></div>
-      <section class="dy-box"><h2>${escapeHtml(tk('diary.moodLine'))}</h2>${st.points.length ? dyChart(st.points, r.from, r.to) + `<p class="dy-sub">${escapeHtml(tk('diary.gaps'))}</p>` : `<p class="dy-sub">${escapeHtml(tk('diary.noRated'))}</p>`}</section>
-      <section class="dy-box"><h2>${escapeHtml(tk('diary.emotions'))}</h2>${emos.length ? `<ul class="dy-dist">${emos.map(([id, n]) => `<li><span>${DY_EMO[id]} ${escapeHtml(dyEmoName(id))}</span><i aria-hidden="true"><i style="width:${n / most * 100}%"></i></i><b>${n}</b></li>`).join('')}</ul>` : `<p class="dy-sub">${escapeHtml(tk('diary.noEmotions'))}</p>`}</section>
-      <h2 class="dy-h">${escapeHtml(dyH.day ? dyDate(dyH.day) : tk('diary.entries'))}</h2><ul class="dy-list">${shown.slice(0, dyH.open).map(dyRow).join('')}</ul>${shown.length > dyH.open ? `<button type="button" class="dy-side" data-dy="more">${escapeHtml(tk('diary.older'))}</button>` : ''}`
-    : `<div class="dy-box dy-none"><span aria-hidden="true">📔</span><p>${escapeHtml(tk(dyEntries.length ? 'diary.emptyPeriod' : 'diary.emptyAll'))}</p><button type="button" class="dy-side" data-dy="write">${escapeHtml(tk('diary.write'))}</button></div>`}`;
+  const now = new Date(), first = new Date(now.getFullYear(), now.getMonth() + dyH.off, 1), month = isoDate(first).slice(0, 7), by = {};
+  const list = dyEntries.filter(e => e.mine && e.day.startsWith(month)), shown = dyH.day ? list.filter(e => e.day === dyH.day) : list;
+  list.forEach(e => { (by[e.day] = by[e.day] || []).push(e); });
+  box.innerHTML = `${dyFailed ? `<p class="dy-msg" role="alert">${escapeHtml(tk('diary.err.load'))}</p>` : ''}
+    <div class="dy-nav"><button type="button" data-dy-step="-1" aria-label="${escapeHtml(tk('diary.before'))}">‹</button><b aria-live="polite">${escapeHtml(first.toLocaleDateString(sysLocale(), { month: 'long', year: 'numeric' }))}</b><button type="button" data-dy-step="1"${dyH.off ? '' : ' disabled'} aria-label="${escapeHtml(tk('diary.after'))}">›</button></div>
+    ${dyCalendar(first, by)}
+    <div class="dy-h"><h2>${escapeHtml(tk(dyH.day ? 'diary.dayChosen' : 'diary.entries'))}</h2>${dyH.day ? `<button type="button" class="dy-link" data-dy-day="${dyH.day}">${escapeHtml(tk('diary.wholeMonth'))}</button>` : ''}</div>
+    ${shown.length ? `<ul class="dy-list">${shown.map(dyRow).join('')}</ul>` : `<p class="dy-sub">${escapeHtml(tk('diary.emptyPeriod'))}</p>`}`;
 }
 function dyOpen(id) {
   const e = (dyEntries || []).find(x => x.id === id);
@@ -368,9 +325,8 @@ function dyOpen(id) {
 
 /* ---------- Taps and keys ---------- */
 function dyBack() {
-  if (dyStage === 'listen') dyVoiceCancel();
-  else if (dyStage !== 'form') { dyStage = 'form'; dyMsg = ''; dyDraw(); }
-  else setView('mental');
+  if (dyStage === 'listen') { dyVoiceCancel(); return; }
+  dyStage = dyStage === 'review' ? 'form' : 'history'; dyMsg = ''; dyKeepDraft(); dyDraw();
 }
 dyRoot().addEventListener('click', (e) => {
   const b = e.target.closest('button'), d = b ? b.dataset : null;
@@ -381,14 +337,11 @@ dyRoot().addEventListener('click', (e) => {
   if (d.dySee) { picOpen(dyForm().files[Number(d.dySee)].url); return; }
   if (d.dyOpen) { dyOpen(d.dyOpen); return; }
   const again = sel => { dyHistory(); const el = dyRoot().querySelector(sel); if (el) el.focus({ preventScroll: true }); };
-  if (d.dyMode) { Object.assign(dyH, { mode: d.dyMode, off: 0, day: '', open: 20 }); again(`[data-dy-mode="${d.dyMode}"]`); return; }
   if (d.dyStep) { dyH.off = Math.min(0, dyH.off + Number(d.dyStep)); dyH.day = ''; again(`[data-dy-step="${d.dyStep}"]`); return; }
-  if (d.dyDay) { dyH.day = dyH.day === d.dyDay ? '' : d.dyDay; again(`[data-dy-day="${d.dyDay}"]`); return; }
+  if (d.dyDay) { dyH.day = dyH.day === d.dyDay ? '' : d.dyDay; again(`.dy-cal [data-dy-day="${d.dyDay}"]`); return; }
   const go = stage => { dyStage = stage; dyMsg = ''; dyDraw(); };
   switch (d.dy) {
-    case 'back': dyBack(); break;
-    case 'history': go('history'); dyRoot().scrollTop = 0; break;
-    case 'write': go('form'); break;
+    case 'write': go('form'); dyRoot().scrollTop = 0; break;
     case 'edit': { const ta = document.getElementById('dyText'), at = ta.selectionEnd; go('form'); const t = document.getElementById('dyText'); t.focus(); t.setSelectionRange(at, at); break; }
     case 'stopEdit': if (confirm(tk('diary.stopEditQ'))) { dyEdit = null; dyKeepDraft(); go('history'); } break;
     case 'photo': picChoose(dyAddPhotos, true); break;
@@ -397,7 +350,6 @@ dyRoot().addEventListener('click', (e) => {
     case 'cancelVoice': dyVoiceCancel(); break;
     case 'save': dySave(); break;
     case 'retry': dyFailed = false; dyHistory(); dyLoad(); break;
-    case 'more': dyH.open += 20; dyHistory(); break;
   }
 });
 let dyDraftTimer = 0;
@@ -405,8 +357,7 @@ dyRoot().addEventListener('input', (e) => {
   if (e.target.id === 'dyText') { dyForm().text = e.target.value; dyGrow(e.target); clearTimeout(dyDraftTimer); dyDraftTimer = setTimeout(dyKeepDraft, 300); }
   else if (e.target.id === 'dyMood') { dyForm().mood = Number(e.target.value); dyMood(); dyKeepDraft(); }
 });
-dyRoot().addEventListener('change', (e) => { if (e.target.id === 'dyWho') { dyH.who = e.target.value; dyH.day = ''; dyHistory(); document.getElementById('dyWho').focus(); } });
-ztAddLevels({ depth: () => (currentView === 'diary' && dyStage !== 'form' ? 1 : 0), step: dyBack });
+ztAddLevels({ depth: () => (currentView === 'diary' && dyStage !== 'history' ? 1 : 0), step: dyBack });
 
 // Marks this file as loaded – the start check in index.html reports missing app files
 (window.PINN_PARTS = window.PINN_PARTS || []).push('diary');

@@ -118,3 +118,6 @@ html.dark .menu-sos .menu-pic, html.dark .menu-sos:hover { color: #fff; }
   .menu-view { padding-top: 6px; padding-bottom: 8px; } .menu-top { margin-bottom: 4px; }
   .menu-member { width: auto; min-height: 44px; display: flex; align-items: center; gap: 5px; } .menu-ava { width: 34px; height: 34px; margin: 0; } .menu-name { max-width: 70px; }
 }
+
+/* "Back" buttons that pages draw themselves: the door does it (js/menu.js MENU_BACKS); kept invisible, so the door knows there is a level */
+:is(#recipeDetailBackBtn, .chat-back), #fzScroll [data-fzact="back"], #famScroll :is([data-hgact="back"], [data-ghact="back"], [data-famact="back"]) { position: absolute !important; width: 1px !important; height: 1px !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; overflow: hidden; clip-path: inset(50%); }

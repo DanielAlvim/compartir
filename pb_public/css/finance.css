@@ -126,3 +126,11 @@ html.dark .fin-amount-field input { background-color: transparent !important; bo
 #expenseModal.fin-plain [data-more], #expenseModal.fin-plain #expenseCategoryPickerNewCat { display: none; }
 .mo-sums { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 .mo-sums > div { flex: 1 1 100px; min-width: 0; }
+
+/* The one button of the page: fixed red, in the middle, on top (since 2.7.0) */
+.fin-add { display: flex; align-items: center; gap: 12px; margin: 12px auto 6px; min-height: 56px; padding: 0 26px 0 10px; border-radius: 999px; background: #C4281F; color: #fff; font-weight: 600; font-size: 1.05rem; animation: finAdd 1.8s ease-out infinite; }
+.fin-add:hover { background: #A81F18; } .fin-add.hidden { display: none; }
+.fin-add i { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #fff; color: #C4281F; animation: finCoin 1.8s ease-in-out infinite; }
+@keyframes finAdd { 0% { box-shadow: 0 0 0 0 #C4281F66; } 70%, 100% { box-shadow: 0 0 0 12px #C4281F00; } }
+@keyframes finCoin { 0%, 60%, 100% { transform: none; } 20% { transform: scale(1.12) rotate(-12deg); } 40% { transform: scale(1.06) rotate(10deg); } }
+@media (prefers-reduced-motion: reduce) { .fin-add, .fin-add i { animation: none; } }

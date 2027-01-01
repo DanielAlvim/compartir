@@ -45,7 +45,7 @@
 <script src="js/storagemove.js?v=2.6.0-05544000"></script>
 <script src="js/idlemode.js?v=2.6.0-75fc5f42"></script>
 <script src="js/textcore.js?v=2.6.0-1e5b1d8f"></script>
-<script src="js/languages.js?v=2.6.0-ebf3f65e"></script>
+<script src="js/languages.js?v=2.6.0-7847ff53"></script>
 <script src="js/region.js?v=2.6.0-3a654c46"></script>
 <script src="vendor/pocketbase/pocketbase.umd.js"></script>
 <!-- If the file sits somewhere else on the NAS or has another name: try further places -->
@@ -147,7 +147,7 @@
 <link rel="stylesheet" href="css/mobile.css?v=2.6.0-e6ba21d5">
 <link rel="stylesheet" href="css/settings.css?v=2.6.0-b22a2c67">
 <link rel="stylesheet" href="css/sidebar.css?v=2.6.0-a94e6799">
-<link rel="stylesheet" href="css/finance.css?v=2.6.0-edd3b0d8">
+<link rel="stylesheet" href="css/finance.css?v=2.6.0-4b77ad61">
 <link rel="stylesheet" href="css/lists.css?v=2.6.0-0b0f672c">
 <link rel="stylesheet" href="css/cooking.css?v=2.6.0-2526363e">
 <link rel="stylesheet" href="css/contracts.css?v=2.6.0-561a560f">
@@ -167,9 +167,9 @@
 <link rel="stylesheet" href="css/symbolcolors.css?v=2.6.0-ac2516c9">
 <link rel="stylesheet" href="css/banner.css?v=2.6.0-ad52ffd9">
 <link rel="stylesheet" href="css/tabarrows.css?v=2.6.0-e0d00fc9">
-<link rel="stylesheet" href="css/menu.css?v=2.6.0-41aa46cd">
+<link rel="stylesheet" href="css/menu.css?v=2.6.0-fb599136">
 <link rel="stylesheet" href="css/pastel.css?v=2.6.0-adba92ca">
-<link rel="stylesheet" href="css/diary.css?v=2.6.0-ae8de99a">
+<link rel="stylesheet" href="css/diary.css?v=2.6.0-f8ad6277">
 <link rel="stylesheet" href="css/startscreen.css?v=2.6.0-6ad34a18">
 <link rel="stylesheet" href="css/speech.css?v=2.6.0-52a9d6fd">
 <link rel="stylesheet" href="css/streaks.css?v=2.6.0-0eb7df54">
@@ -882,9 +882,9 @@
             <button id="openFinanceSettingsBtn" type="button" class="hidden w-9 h-9 rounded-lg border border-ink/15 text-ink/60 hover:text-pine hover:border-pine transition grid place-items-center" aria-label="Budget &amp; categories" title="Budget &amp; categories" data-tk-attr="aria-label:fin.settings.title;title:fin.settings.title">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7"></path><path d="M4 10V3"></path><path d="M12 21v-9"></path><path d="M12 8V3"></path><path d="M20 21v-5"></path><path d="M20 12V3"></path><path d="M1 14h6"></path><path d="M9 8h6"></path><path d="M17 16h6"></path></svg>
             </button>
-            <button data-tk="fin.add.expense" id="openExpenseModalBtn" type="button" class="px-3 py-1.5 rounded-lg bg-pine text-white text-xs font-medium hover:bg-pine/90 transition whitespace-nowrap">+ Expense</button>
           </div>
         </div>
+        <button id="openExpenseModalBtn" type="button" class="fin-add"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 9a4 4 0 1 0 0 6M7 11h5.5M7 13.5h5"/></svg></i><span data-tk="fin.expenseBtn">Expense</span></button>
         <!-- Switch: expenses / savings / pocket money / contracts (hidden since 2.5, the page only shows the expenses) -->
         <div class="hidden" role="tablist" aria-label="Finance section" data-tk-attr="aria-label:fin.financeSection">
           <button data-tk="fin.expenses" type="button" data-fintab="expenses" class="fin-tab-btn flex-1 sm:flex-none px-4 py-1.5 rounded-full transition" role="tab">Expenses</button>
@@ -5016,7 +5016,7 @@ const APP_VERSION = '2.6.0';
 <script src="js/returnkey.js?v=2.6.0-b4548aa3"></script>
 <script src="js/pictures.js?v=2.6.0-506375f9"></script>
 <script src="js/shopimages.js?v=2.6.0-66dfef96"></script>
-<script src="js/diary.js?v=2.6.0-a4846dbd"></script>
+<script src="js/diary.js?v=2.6.0-2bd663cd"></script>
 <script src="js/settingsmenu.js?v=2.6.0-8a59e692"></script>
 <script src="js/notices.js?v=2.6.0-de34e9fd"></script>
 <script src="js/help.js?v=2.6.0-8af10108"></script>

@@ -9,9 +9,9 @@
             <button id="openFinanceSettingsBtn" type="button" class="hidden w-9 h-9 rounded-lg border border-ink/15 text-ink/60 hover:text-pine hover:border-pine transition grid place-items-center" aria-label="Budget &amp; categories" title="Budget &amp; categories" data-tk-attr="aria-label:fin.settings.title;title:fin.settings.title">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7"></path><path d="M4 10V3"></path><path d="M12 21v-9"></path><path d="M12 8V3"></path><path d="M20 21v-5"></path><path d="M20 12V3"></path><path d="M1 14h6"></path><path d="M9 8h6"></path><path d="M17 16h6"></path></svg>
             </button>
-            <button data-tk="fin.add.expense" id="openExpenseModalBtn" type="button" class="px-3 py-1.5 rounded-lg bg-pine text-white text-xs font-medium hover:bg-pine/90 transition whitespace-nowrap">+ Expense</button>
           </div>
         </div>
+        <button id="openExpenseModalBtn" type="button" class="fin-add"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 9a4 4 0 1 0 0 6M7 11h5.5M7 13.5h5"/></svg></i><span data-tk="fin.expenseBtn">Expense</span></button>
         <!-- Switch: expenses / savings / pocket money / contracts (hidden since 2.5, the page only shows the expenses) -->
         <div class="hidden" role="tablist" aria-label="Finance section" data-tk-attr="aria-label:fin.financeSection">
           <button data-tk="fin.expenses" type="button" data-fintab="expenses" class="fin-tab-btn flex-1 sm:flex-none px-4 py-1.5 rounded-full transition" role="tab">Expenses</button>
