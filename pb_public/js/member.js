@@ -45,45 +45,11 @@ function openMemberModal(existingId = null) {
   pendingMemberAvatar = existing ? (existing.avatar || null) : null;
   document.querySelectorAll('.avatar-option').forEach(b => b.classList.toggle('border-pine', pendingMemberAvatar && b.textContent === pendingMemberAvatar));
 
-  selectedMemberColor = existing ? (existing.color || PALETTE[0]) : PALETTE[members.length % PALETTE.length];
-  const picker = document.getElementById('colorPicker');
-  const customInput = document.getElementById('customColorInput');
-  picker.innerHTML = '';
-  PALETTE.forEach(c => {
-    const dot = document.createElement('button');
-    dot.type = 'button';
-    dot.className = 'w-7 h-7 rounded-full border-2';
-    dot.style.backgroundColor = c;
-    dot.style.borderColor = c === selectedMemberColor ? '#25231F' : 'transparent';
-    dot.addEventListener('click', () => {
-      selectedMemberColor = c;
-      [...picker.children].forEach(ch => ch.style.borderColor = 'transparent');
-      dot.style.borderColor = '#25231F';
-      customInput.style.borderColor = 'transparent';
-      renderMemberAvatarPreview();
-    });
-    picker.appendChild(dot);
-  });
-  const transparentDot = document.createElement('button');
-  transparentDot.type = 'button';
-  transparentDot.title = tk('member.transparent');
-  transparentDot.className = 'w-7 h-7 rounded-full border-2 bg-white relative overflow-hidden';
-  transparentDot.style.backgroundImage = 'linear-gradient(45deg, #ddd 25%, transparent 25%, transparent 75%, #ddd 75%), linear-gradient(45deg, #ddd 25%, transparent 25%, transparent 75%, #ddd 75%)';
-  transparentDot.style.backgroundSize = '8px 8px';
-  transparentDot.style.backgroundPosition = '0 0, 4px 4px';
-  transparentDot.style.borderColor = selectedMemberColor === 'transparent' ? '#25231F' : 'transparent';
-  transparentDot.addEventListener('click', () => {
-    selectedMemberColor = 'transparent';
-    [...picker.children].forEach(ch => ch.style.borderColor = 'transparent');
-    transparentDot.style.borderColor = '#25231F';
-    customInput.style.borderColor = 'transparent';
+  selectedMemberColor = existing ? (existing.color || PASTELS[0].deep) : PASTELS[members.length % PASTELS.length].deep;
+  pastelPicker(document.getElementById('colorPicker'), selectedMemberColor === 'transparent' ? '' : selectedMemberColor, (c) => {
+    selectedMemberColor = c || 'transparent';
     renderMemberAvatarPreview();
-  });
-  picker.appendChild(transparentDot);
-
-  const isCustomColor = selectedMemberColor !== 'transparent' && !PALETTE.includes(selectedMemberColor);
-  customInput.value = isCustomColor ? selectedMemberColor : selectedMemberColor === 'transparent' ? '#2F4B41' : selectedMemberColor;
-  customInput.style.borderColor = isCustomColor ? '#25231F' : 'transparent';
+  }, 'color.none', null, 'deep');
 
   renderMemberAvatarPreview();
   renderMemberLoginSection(existing);
@@ -146,13 +112,6 @@ document.getElementById('newMemberName').addEventListener('input', (e) => {
   if (!memberUsernameTouched && !document.getElementById('memberLoginSetup').classList.contains('hidden')) {
     document.getElementById('memberLoginUsername').value = e.target.value.trim();
   }
-});
-
-document.getElementById('customColorInput').addEventListener('input', (e) => {
-  selectedMemberColor = e.target.value;
-  document.querySelectorAll('#colorPicker button').forEach(b => b.style.borderColor = 'transparent');
-  e.target.style.borderColor = '#25231F';
-  renderMemberAvatarPreview();
 });
 
 document.querySelectorAll('.display-mode-btn').forEach(btn => {

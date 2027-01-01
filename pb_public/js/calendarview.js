@@ -297,7 +297,7 @@ function renderWeekGrid() {
     allDayEvents.forEach(ev => {
       const chip = document.createElement('div');
       const minor = isMinorCalEvent(ev);
-      chip.className = 'rounded-md px-1.5 py-1 text-[10px] text-ink truncate' + (minor ? ' cal-minor' : '');
+      chip.className = 'rounded-md px-1.5 py-1 text-[10px] text-ink truncate' + (minor ? ' cal-minor' : '') + evPastel(ev);
       const calColor1 = colorForCalendarEvent(ev);
       chip.style.backgroundColor = hexToRgba(calColor1, minor ? 0.16 : 0.26);
       chip.style.border = `1px solid ${hexToRgba(calColor1, minor ? 0.4 : 0.55)}`;
@@ -321,7 +321,7 @@ function renderWeekGrid() {
       const top = ev.fullDayFiller ? 0 : Math.min(Math.max((ev.startMin - rangeStart) / rangeSpan * 100, 0), 100);
       const bottom = ev.fullDayFiller ? 100 : Math.min(Math.max((ev.endMin - rangeStart) / rangeSpan * 100, 0), 100);
       const block = document.createElement('div');
-      block.className = 'absolute rounded-md px-1.5 py-1 text-[10px] leading-tight text-ink overflow-hidden fade-in';
+      block.className = 'absolute rounded-md px-1.5 py-1 text-[10px] leading-tight text-ink overflow-hidden fade-in' + evPastel(ev);
       block.style.top = top + '%';
       block.style.height = Math.max(bottom - top, 3) + '%';
       const calColor = colorForCalendarEvent(ev);
@@ -364,7 +364,7 @@ function renderWeekAgenda(days, todayISO) {
     const evHtml = items.map(ev => {
       const c = colorForCalendarEvent(ev);
       const t = (ev.fullDayFiller || !ev.time) ? tk('cal.allDay') : `${ev.time}${ev.endTime ? '–' + ev.endTime : ''}`;
-      return `<div class="cal-agenda-ev${isMinorCalEvent(ev) ? ' cal-minor-ag' : ''}" data-ev="${escapeHtml(ev.id)}" style="border-left-color:${c};background:${hexToRgba(c, isMinorCalEvent(ev) ? 0.08 : 0.13)}">
+      return `<div class="cal-agenda-ev${isMinorCalEvent(ev) ? ' cal-minor-ag' : ''}${evPastel(ev)}" data-ev="${escapeHtml(ev.id)}" style="border-left-color:${pastelDeep(c)};background:${hexToRgba(c, isMinorCalEvent(ev) ? 0.08 : 0.13)}">
         <span class="cal-agenda-time">${t}</span><span class="cal-agenda-title">${escapeHtml(ev.title)}</span></div>`;
     }).join('');
     const mealHtml = meals.map(p => {
@@ -433,7 +433,7 @@ function renderWeekListGrid(days, todayISO) {
       const calColor = colorForCalendarEvent(ev);
       const timeLabel = (ev.fullDayFiller || !ev.time) ? tk('cal.allDay') : `${ev.time}${ev.endTime ? '–' + ev.endTime : ''}`;
       const card = document.createElement('div');
-      card.className = 'rounded-lg border overflow-hidden fade-in px-1.5 py-1' + (isMinorCalEvent(ev) ? ' cal-minor-wl' : '');
+      card.className = 'rounded-lg border overflow-hidden fade-in px-1.5 py-1' + (isMinorCalEvent(ev) ? ' cal-minor-wl' : '') + evPastel(ev);
       card.style.backgroundColor = hexToRgba(calColor, 0.16);
       card.style.borderColor = hexToRgba(calColor, 0.55);
       card.innerHTML = `
@@ -554,7 +554,7 @@ function renderDayView() {
       const timeLabel = (ev.fullDayFiller || !ev.time) ? tk('cal.allDay') : `${ev.time}${ev.endTime ? '–' + ev.endTime : ''}`;
       const assignedBar = assignedMembersBarHtml(ev);
       const card = document.createElement('div');
-      card.className = 'rounded-xl border overflow-hidden fade-in flex relative' + (isMinorCalEvent(ev) ? ' cal-minor-card' : '');
+      card.className = 'rounded-xl border overflow-hidden fade-in flex relative' + (isMinorCalEvent(ev) ? ' cal-minor-card' : '') + evPastel(ev);
       card.style.backgroundColor = hexToRgba(calColor, 0.16);
       card.style.borderColor = hexToRgba(calColor, 0.55);
       card.innerHTML = `
@@ -588,7 +588,7 @@ function renderDayView() {
   allDayEvents.forEach(ev => {
     const row = document.createElement('div');
     const minor = isMinorCalEvent(ev);
-    row.className = 'rounded-lg px-3 py-2 text-sm text-ink fade-in' + (minor ? ' cal-minor-row' : '');
+    row.className = 'rounded-lg px-3 py-2 text-sm text-ink fade-in' + (minor ? ' cal-minor-row' : '') + evPastel(ev);
     const calColor2 = colorForCalendarEvent(ev);
     row.style.backgroundColor = hexToRgba(calColor2, minor ? 0.16 : 0.26);
     row.style.border = `1px solid ${hexToRgba(calColor2, minor ? 0.4 : 0.55)}`;
@@ -609,7 +609,7 @@ function renderDayView() {
     const top = ev.fullDayFiller ? 0 : Math.min(Math.max((ev.startMin - rangeStart) / rangeSpan * 100, 0), 100);
     const bottom = ev.fullDayFiller ? 100 : Math.min(Math.max((ev.endMin - rangeStart) / rangeSpan * 100, 0), 100);
     const block = document.createElement('div');
-    block.className = 'absolute rounded-lg px-2 py-1.5 text-xs text-ink overflow-hidden fade-in';
+    block.className = 'absolute rounded-lg px-2 py-1.5 text-xs text-ink overflow-hidden fade-in' + evPastel(ev);
     block.style.top = top + '%';
     block.style.height = Math.max(bottom - top, 3) + '%';
     const calColor = colorForCalendarEvent(ev);
@@ -664,7 +664,7 @@ function renderMonthGrid() {
         const hasMeals = calShowMeals() && mealPlan.some(p => p.date === dISO);
         return `<button class="month-cell${d.getMonth() === monthIndex ? '' : ' is-other'}${dISO === todayISO ? ' is-today' : ''}${more > 0 ? ' is-full' : ''}" data-day="${dISO}">
           <span class="cal-month-top"><b>${d.getDate()}</b>${hasMeals ? '<span title="' + tk('cal.mealPlanned') + '">🍽</span>' : ''}</span>
-          ${dayEvents.slice(0, 3).map(ev => `<i class="${isMinorCalEvent(ev) ? 'minor' : ''}" style="background:${hexToRgba(colorForCalendarEvent(ev), 0.22)};border-left-color:${colorForCalendarEvent(ev)}">${escapeHtml(ev.title)}</i>`).join('')}
+          ${dayEvents.slice(0, 3).map(ev => `<i class="${isMinorCalEvent(ev) ? 'minor' : ''}${evPastel(ev)}" style="background:${hexToRgba(colorForCalendarEvent(ev), 0.22)};border-left-color:${pastelDeep(colorForCalendarEvent(ev))}">${escapeHtml(ev.title)}</i>`).join('')}
           ${more > 0 ? `<em>${escapeHtml(tk('cal.lanes.more', { n: more }))}</em>` : ''}
         </button>`;
       }).join('')}

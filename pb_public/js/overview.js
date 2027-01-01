@@ -120,7 +120,7 @@ function renderTodayTile() {
   };
   const row = (attr, color, lead, title) => `<button type="button" class="ov-today-row" ${attr}><i style="background:${escapeHtml(color)}"></i><span class="ov-today-when">${escapeHtml(lead)}</span><span class="ov-today-what">${escapeHtml(title)}</span></button>`;
   const more = (n, view) => (n > 0 ? `<button type="button" class="ov-today-more" data-today-view="${view}">+${n}</button>` : '');
-  body.innerHTML = d.events.slice(0, 3).map(e => row(`data-today-day="${escapeHtml(e.date)}"`, colorForCalendarEvent(e), when(e), e.title)).join('') + more(d.events.length - 3, 'calendar')
+  body.innerHTML = d.events.slice(0, 3).map(e => row(`data-today-day="${escapeHtml(e.date)}"`, pastelDeep(colorForCalendarEvent(e)), when(e), e.title)).join('') + more(d.events.length - 3, 'calendar')
     + d.tasks.slice(0, 3).map(t => row('data-today-view="tasks"', (assigneesForTask(t)[0] || {}).color || 'var(--c-pine)', '✓ ' + (t.dueDate < today ? new Date(t.dueDate + 'T00:00:00').toLocaleDateString(sysLocale(), { day: 'numeric', month: 'numeric' }) : tk('common.today')), i18nT(t.title))).join('') + more(d.tasks.length - 3, 'tasks')
     || `<p class="ov-today-free">${escapeHtml(tk('overview.todayFree'))}</p>`;
 }

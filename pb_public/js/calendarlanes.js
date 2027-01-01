@@ -186,7 +186,7 @@ function clnAllDayStripHtml(list) {
   return `<div class="cln-allday"><span class="cln-allday-label">${tk('cal.allDay')}</span><div class="cln-allday-items">${items.map(ev => {
     const people = getAssignedMembersForEvent(ev).slice(0, 3)
       .map(m => `<i style="background:${escapeHtml(memberBorderColor(m) === 'transparent' ? '#9A9A92' : m.color)}"></i>`).join('');
-    return `<span class="cln-allday-chip${isMinorCalEvent(ev) ? ' is-minor' : ''}" data-cln-ev="${escapeHtml(ev.id)}" style="${clnEventStyle(ev, false)}">${people ? `<span class="cln-dots">${people}</span>` : ''}${escapeHtml(ev.title)}</span>`;
+    return `<span class="cln-allday-chip${isMinorCalEvent(ev) ? ' is-minor' : ''}${evPastel(ev)}" data-cln-ev="${escapeHtml(ev.id)}" style="${clnEventStyle(ev, false)}">${people ? `<span class="cln-dots">${people}</span>` : ''}${escapeHtml(ev.title)}</span>`;
   }).join('')}</div></div>`;
 }
 
@@ -240,8 +240,8 @@ function clnRenderDay(wrap, dISO, dayEvents) {
         const r = Math.min(100, (en - start) / span * 100);
         const w = Math.max(r - l, 0.8);
         return `<div class="cln-ev-bar" data-bar="${escapeHtml(ev.id)}" style="left:${l}%;width:calc(${w}% - 2px);background:${hexToRgba(c, 0.3)}"></div>
-          <div class="cln-ev" data-cln-ev="${escapeHtml(ev.id)}" title="${escapeHtml(ev.title + ' · ' + clnTimeLabel(ev))}"
-          style="left:${l}%;min-width:calc(${w}% - 2px);border-color:${hexToRgba(c, 0.65)}">
+          <div class="cln-ev${evPastel(ev)}" data-cln-ev="${escapeHtml(ev.id)}" title="${escapeHtml(ev.title + ' · ' + clnTimeLabel(ev))}"
+          style="left:${l}%;min-width:calc(${w}% - 2px);border-color:${hexToRgba(c, 0.65)}${pastelOf(c) ? ';background:' + c : ''}">
           <span class="cln-ev-time">${ev.time}</span><span class="cln-ev-t">${escapeHtml(ev.title)}</span></div>`;
       }).join('');
       return `<div class="cln-row" data-lane="${escapeHtml(lane.id)}">
@@ -274,7 +274,7 @@ function clnRenderDay(wrap, dISO, dayEvents) {
         const t = Math.max(0, (ev.startMin - start) / span * 100);
         const b = Math.min(100, (ev.endMin - start) / span * 100);
         const c = colorForCalendarEvent(ev);
-        return `<div class="cln-ev cln-ev-v" data-cln-ev="${escapeHtml(ev.id)}" title="${escapeHtml(ev.title + ' · ' + clnTimeLabel(ev))}"
+        return `<div class="cln-ev cln-ev-v${evPastel(ev)}" data-cln-ev="${escapeHtml(ev.id)}" title="${escapeHtml(ev.title + ' · ' + clnTimeLabel(ev))}"
           style="top:${t}%;height:${Math.max(b - t, 2.5)}%;${calColumnCss(ev, 3)}${clnEventStyle(ev, true)}">
           <span class="cln-ev-t cal-ev-txt">${escapeHtml(ev.title)}</span><span class="cln-ev-time cal-ev-txt">${clnTimeLabel(ev)}</span></div>`;
       }).join('');
@@ -283,7 +283,7 @@ function clnRenderDay(wrap, dISO, dayEvents) {
     const heads = lanes.map(lane => `<div class="cln-colhead">${clnAvatarHtml(lane)}<span class="cln-name-t">${escapeHtml(lane.label)}</span></div>`).join('');
     const allDayCells = lanes.map(lane => {
       const ad = lane.items.filter(clnIsAllDay);
-      return `<div class="cln-colday">${ad.map(ev => `<span class="cln-allday-chip${isMinorCalEvent(ev) ? ' is-minor' : ''}" data-cln-ev="${escapeHtml(ev.id)}" style="${clnEventStyle(ev, false)}">${escapeHtml(ev.title)}</span>`).join('')}</div>`;
+      return `<div class="cln-colday">${ad.map(ev => `<span class="cln-allday-chip${isMinorCalEvent(ev) ? ' is-minor' : ''}${evPastel(ev)}" data-cln-ev="${escapeHtml(ev.id)}" style="${clnEventStyle(ev, false)}">${escapeHtml(ev.title)}</span>`).join('')}</div>`;
     }).join('');
     const hasAllDay = list.some(clnIsAllDay);
     const gutter = hours.map(h => `<span class="cln-hour" style="top:${(h * 60 - start) / span * 100}%">${String(h % 24).padStart(2, '0')}:00</span>`).join('');
@@ -362,7 +362,7 @@ function clnLayoutRows(root) {
 // ---------- Week (tablet/PC): people × days, the appointments of a cell as a short list ----------
 function clnCellHtml(items) {
   if (!items.length) return '';
-  return items.sort(calListCompare).map(ev => `<div class="cln-chip${isMinorCalEvent(ev) ? ' is-minor' : ''}${clnIsAllDay(ev) ? ' is-allday' : ''}" data-cln-ev="${escapeHtml(ev.id)}" style="${clnEventStyle(ev, false)}">
+  return items.sort(calListCompare).map(ev => `<div class="cln-chip${isMinorCalEvent(ev) ? ' is-minor' : ''}${evPastel(ev)}${clnIsAllDay(ev) ? ' is-allday' : ''}" data-cln-ev="${escapeHtml(ev.id)}" style="${clnEventStyle(ev, false)}">
     <span class="cln-chip-time">${clnIsAllDay(ev) ? tk('cal.allDay') : ev.time}</span><span class="cln-chip-t">${escapeHtml(ev.title)}</span></div>`).join('');
 }
 

@@ -1,0 +1,18 @@
+/* pinn. – the five pastel colours (css/pastel.css, script js/pastel.js) */
+.pastels { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; }
+.pastel-row { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+.pastel { position: relative; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 9999px; }
+.pastel::before { content: ""; width: 32px; height: 32px; border-radius: 9999px; background: var(--p); border: 1px solid rgba(37, 35, 31, 0.35); }
+.pastel[aria-pressed="true"]::before { border: 3px solid #1B2A33; }
+.pastel[aria-pressed="true"]::after { content: "✓"; position: absolute; color: #1B2A33; font-weight: 700; font-size: 1rem; line-height: 1; }
+html.dark .pastel[aria-pressed="true"] { box-shadow: 0 0 0 2px #fff; }
+.pastel:focus-visible { outline: 3px solid var(--c-pine); outline-offset: 1px; }
+.pastel-reset { min-height: 44px; padding: 0 0.75rem; border-radius: 0.6rem; border: 1px solid rgba(37, 35, 31, 0.2); font-size: 0.875rem; }
+html.dark .pastel-reset { border-color: rgba(255, 255, 255, 0.25); }
+.pastel-old { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.8125rem; opacity: 0.8; }
+.pastel-old i { width: 18px; height: 18px; border-radius: 9999px; border: 1px solid rgba(37, 35, 31, 0.35); }
+.pastel-preview { flex: 1 1 100%; min-width: 0; padding: 0.5rem 0.75rem; border-radius: 0.6rem; border: 1px solid rgba(37, 35, 31, 0.15); font-size: 0.875rem; overflow-wrap: anywhere; }
+/* Everything standing on a pastel is dark, in the light and in the dark look (at least 11:1) */
+.has-pastel.has-pastel.has-pastel, .has-pastel.has-pastel.has-pastel :is(div, span, b, small, p, .text-ink) { color: #1B2A33 !important; }
+.pastel-restore { min-height: 44px; padding: 0 0.9rem; border-radius: 0.6rem; border: 1px solid rgba(37, 35, 31, 0.25); font-size: 0.875rem; font-weight: 600; }
+html.dark .pastel-restore { border-color: rgba(255, 255, 255, 0.3); }

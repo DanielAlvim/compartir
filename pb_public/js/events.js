@@ -186,6 +186,7 @@ document.getElementById('eventAssigneeChips').addEventListener('click', (e) => {
   renderEventAssigneeChips();
 });
 
+document.getElementById('eventTitleInput').addEventListener('input', () => { const box = document.getElementById('eventColor'); if (box.pastelDraw) box.pastelDraw(); });
 let editingEventHref = null;
 let editingEventUid = null;
 
@@ -198,6 +199,8 @@ function fillEventForm(data) {
   document.getElementById('eventUrlInput').value = data.url || '';
   pendingEventAssignees = data.assigneeIds ? [...data.assigneeIds] : [];
   renderEventAssigneeChips();
+  const colorBox = document.getElementById('eventColor');
+  pastelPicker(colorBox, data.color || '', null, 'color.clear', () => document.getElementById('eventTitleInput').value.trim() || tk('color.preview'));
 
   document.getElementById('eventAllDay').checked = !!data.allDay;
   document.getElementById('eventStartDate').value = data.startDate || '';
@@ -310,7 +313,7 @@ function parseRawEventForEdit(icsText) {
     uid: '', title: '', location: '', notes: '', url: '', allDay: false,
     startDate: '', startTime: '09:00', endDate: '', endTime: '10:00',
     repeat: 'none', repeatInterval: 1, repeatEnd: 'never', repeatCount: 10, repeatUntil: '',
-    alert: 'none', assigneeIds: [],
+    alert: 'none', assigneeIds: [], color: '',
   };
   let dtStart = null, dtEnd = null, inAlarm = false;
   for (const rawLine of lines) {
@@ -325,6 +328,7 @@ function parseRawEventForEdit(icsText) {
     else if (line.startsWith('SUMMARY')) result.title = unescapeICSText(line.slice(line.indexOf(':') + 1));
     else if (line.startsWith('LOCATION')) result.location = unescapeICSText(line.slice(line.indexOf(':') + 1));
     else if (line.startsWith('DESCRIPTION')) result.notes = unescapeICSText(line.slice(line.indexOf(':') + 1));
+    else if (line.startsWith('X-PINN-COLOR')) result.color = pastelOf(line.slice(line.indexOf(':') + 1).trim())?.hex || '';
     else if (line.startsWith('URL')) result.url = line.slice(line.indexOf(':') + 1).trim();
     else if (line.startsWith('RRULE')) {
       const rule = parseRRule(line.slice(line.indexOf(':') + 1));
@@ -432,6 +436,7 @@ document.getElementById('saveAddEvent').addEventListener('click', async () => {
     repeatCount: parseInt(document.getElementById('eventRepeatCount').value, 10) || 1,
     repeatUntil: document.getElementById('eventRepeatUntil').value,
     alert: document.getElementById('eventAlertSelect').value,
+    color: document.getElementById('eventColor').dataset.color || '',
   };
 
   if (!payload.calendarName) {

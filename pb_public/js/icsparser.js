@@ -183,6 +183,7 @@ function parseICS(icsText) {
           description: cur.description || '',
           pinnHref: cur.pinnHref || '',
           pinnCalName: cur.pinnCalName || '',
+          color: cur.color || '',
         };
         const recurrences = base.rrule ? expandRecurrence(base) : [base];
         recurrences.forEach(occ => {
@@ -199,6 +200,7 @@ function parseICS(icsText) {
               fullDayFiller: o.fullDayFiller || false,
               pinnHref: o.pinnHref || '',
               pinnCalName: o.pinnCalName || '',
+              color: o.color || '',
               isRecurring: !!o.rrule,
             });
           });
@@ -230,6 +232,7 @@ function parseICS(icsText) {
     else if (line.startsWith('LOCATION')) cur.location = unescapeICSText(line.slice(line.indexOf(':') + 1));
     else if (line.startsWith('DESCRIPTION')) cur.description = unescapeICSText(line.slice(line.indexOf(':') + 1));
     else if (line.startsWith('X-PINN-HREF')) cur.pinnHref = line.slice(line.indexOf(':') + 1).trim();
+    else if (line.startsWith('X-PINN-COLOR')) cur.color = pastelOf(line.slice(line.indexOf(':') + 1).trim())?.hex || '';
     else if (line.startsWith('X-PINN-CALNAME')) cur.pinnCalName = line.slice(line.indexOf(':') + 1).trim();
   }
   // Multi-day appointments are spread over one entry per day (see expandMultiDaySpan above):

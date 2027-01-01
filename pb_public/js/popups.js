@@ -15,10 +15,10 @@ function snapshotModalFields(modalId) {
   const modal = document.getElementById(modalId);
   if (!modal) return '';
   // parts marked data-snap-skip keep their own state (e.g. the date polls inside the event window, since 1.185.1)
-  const els = Array.from(modal.querySelectorAll('input, textarea, select')).filter(el => !el.closest('[data-snap-skip]'));
+  const els = Array.from(modal.querySelectorAll('input, textarea, select, .pastels')).filter(el => !el.closest('[data-snap-skip]'));
   return els.map(el => {
     if (el.type === 'checkbox' || el.type === 'radio') return el.checked ? '1' : '0';
-    return el.value;
+    return el.value === undefined ? el.dataset.color : el.value;
   }).join('§');
 }
 // Call at the end of every openXModal() function (after the fields are filled), so that we

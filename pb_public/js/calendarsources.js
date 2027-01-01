@@ -21,7 +21,11 @@ const ICS_EVENT_COLOR = '#3E7CA6'; // Fallback colour in case a calendar has no 
 
 // Converts #rrggbb into an rgba(...) with the desired opacity - for the transparent
 // (not opaque) appointment background.
+// A pastel (js/pastel.js) is a background of its own: as a filling it is never thinned, as a line it takes its deep tone
 function hexToRgba(hex, alpha) {
+  const own = pastelOf(hex);
+  if (own && alpha <= 0.3) return own.hex;
+  if (own) hex = own.deep;
   const clean = hex.replace('#', '');
   const r = parseInt(clean.substring(0, 2), 16);
   const g = parseInt(clean.substring(2, 4), 16);
@@ -105,6 +109,7 @@ function colorForCalendarEvent(ev) {
   if (ev && ev.pinnHoliday === 'trip') return ev.pinnColor || '#D9822B'; // trip (packing list, 1.62)
   if (ev && ev.pinnHoliday === 'addon') return ev.pinnColor || ICS_EVENT_COLOR; // entries of an add-on (since 1.188.0, e.g. shifts)
   if (ev && ev.pinnHoliday) return ev.pinnHoliday === 'schoolHoliday' ? '#2E9C7A' : '#C0392B'; // School holidays / public holidays (home)
+  if (ev && ev.color) return ev.color;   // chosen for this event (since 2.6.0)
   const who = getAssignedMembersForEvent(ev);   // for one person: the colour of that person
   if (who.length === 1 && /^#[0-9a-f]{6}$/i.test(who[0].color || '')) return who[0].color;
   const pc = ev && pinnCalByName(ev.pinnCalName); // own calendar
@@ -114,6 +119,9 @@ function colorForCalendarEvent(ev) {
   }
   return ICS_EVENT_COLOR;
 }
+
+// Class for everything that is filled with the colour of an event: dark text on a pastel
+function evPastel(ev) { return pastelOf(colorForCalendarEvent(ev)) ? ' has-pastel' : ''; }
 
 // Marks this file as loaded – the start check in index.html reports missing app files
 (window.PINN_PARTS = window.PINN_PARTS || []).push('calendarsources');

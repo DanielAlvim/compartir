@@ -1785,11 +1785,11 @@ function renderFinCategoryEditor() {
       <div class="fin-cat-edit rounded-xl border border-ink/10 p-2.5 ${inactive ? 'opacity-50' : ''}" data-idx="${i}">
         <div class="flex items-center gap-2">
           ${sympInput(c.icon, tk('household.icon'))}
-          <input type="color" data-field="color" value="${escapeHtml(c.color || '#9A9A9A')}" class="w-9 h-9 shrink-0 rounded-lg border border-ink/15 p-0.5 bg-white cursor-pointer" aria-label="${escapeHtml(tk('account.dashBg.color'))}" />
           <input type="text" data-field="label" value="${escapeHtml(i18nT(c.label || ''))}" maxlength="40" class="flex-1 min-w-0 rounded-lg border border-ink/15 px-2.5 py-1.5 text-sm" aria-label="${escapeHtml(tk('common.name'))}" />
           ${c.id === 'other' ? '' : `<button type="button" data-action="toggle" class="shrink-0 px-2 py-1.5 rounded-lg border border-ink/15 text-xs text-ink/60 hover:border-pine transition">${escapeHtml(inactive ? tk('fin.settings.show') : tk('fin.settings.hide'))}</button>`}
           ${isDefault ? '' : `<button type="button" data-action="delete" class="shrink-0 w-8 h-8 rounded-lg text-ink/40 hover:text-red-500 hover:bg-red-50 grid place-items-center text-lg leading-none" aria-label="${escapeHtml(tk('fin.settings.deleteCat'))}">×</button>`}
         </div>
+        <div class="fin-cat-color mt-2"></div>
         <div class="flex items-center gap-2 mt-2 pl-[3.25rem]">
           <span class="text-[11px] text-ink/45 shrink-0">${escapeHtml(tk('fin.settings.monthlyBudget'))}</span>
           <div class="fin-amount-field flex items-center rounded-lg border border-ink/15 px-2 py-1 w-28">
@@ -1808,6 +1808,7 @@ function renderFinCategoryEditor() {
         else finSettingsDraft[idx][f] = inp.value;
       });
     });
+    pastelPicker(row.querySelector('.fin-cat-color'), finSettingsDraft[idx].color, (c) => { finSettingsDraft[idx].color = c; }, '', null, 'deep');
     const toggle = row.querySelector('[data-action="toggle"]');
     if (toggle) toggle.addEventListener('click', () => { finSettingsDraft[idx].active = finSettingsDraft[idx].active === false; renderFinCategoryEditor(); });
     const del = row.querySelector('[data-action="delete"]');

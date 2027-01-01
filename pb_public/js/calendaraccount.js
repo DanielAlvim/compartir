@@ -1015,7 +1015,7 @@ function renderAppleCalList(names) {
   const wrap = document.getElementById('appleCalList');
   wrap.innerHTML = '';
   names.forEach((name, i) => {
-    if (!pendingCalendarColors[name]) pendingCalendarColors[name] = PALETTE[i % PALETTE.length];
+    if (!pendingCalendarColors[name]) pendingCalendarColors[name] = PASTELS[i % PASTELS.length].deep;
     const row = document.createElement('div');
     row.className = 'flex items-center gap-2 text-sm px-2 py-1.5 rounded-lg hover:bg-ink/5';
     row.innerHTML = `
@@ -1042,8 +1042,8 @@ function renderAppleCalList(names) {
   wrap.querySelectorAll('.cal-color-swatch').forEach(btn => {
     btn.addEventListener('click', () => {
       const name = btn.dataset.name;
-      const idx = PALETTE.indexOf(pendingCalendarColors[name]);
-      const next = PALETTE[(idx + 1) % PALETTE.length];
+      const idx = PASTELS.findIndex(p => p.deep === pendingCalendarColors[name]);
+      const next = PASTELS[(idx + 1) % PASTELS.length].deep;
       pendingCalendarColors[name] = next;
       btn.style.background = next;
     });
@@ -1400,8 +1400,7 @@ function renderPinnCalSource() {
 }
 
 function renderPinnCalModalParts() {
-  const box = document.getElementById('pinnCalColors');
-  box.innerHTML = PINN_CAL_COLORS.map(col => `<button type="button" data-col="${col}" class="${col === pinnCalColor ? 'on' : ''}" style="background:${col}" aria-label="${escapeHtml(tk('calForm.colorN', { color: col }))}"></button>`).join('');
+  pastelPicker(document.getElementById('pinnCalColors'), pinnCalColor, (c) => { pinnCalColor = c; }, '', null, 'deep');
   const c = pinnCalEditing;
   const locked = !!(c && !c.mine);
   document.getElementById('pinnCalVisRow').innerHTML = pinnCalTableHead(tk('calForm.visibleFor')) + `<div class="pcs-row">
@@ -1421,7 +1420,7 @@ function openPinnCalModal(cal, opts) {
   opts = opts || {};
   pinnCalEditing = cal || null;
   const used = pinnCals.map(c => (c.color || '').toUpperCase());
-  pinnCalColor = cal ? (cal.color || PINN_CAL_COLORS[0]) : (PINN_CAL_COLORS.find(c => !used.includes(c.toUpperCase())) || PINN_CAL_COLORS[pinnCals.length % PINN_CAL_COLORS.length]);
+  pinnCalColor = cal ? (cal.color || PINN_CAL_COLORS[0]) : (PASTELS.find(p => !used.includes(p.deep)) || PASTELS[pinnCals.length % PASTELS.length]).deep;
   pinnCalTarget = !cal ? 'me' : cal.shared ? 'family' : pinnCalForSelected(cal) ? 'selected' : 'me';
   pinnCalMembers = cal && Array.isArray(cal.members) ? cal.members.slice() : [];
   if (!cal) {
@@ -1502,12 +1501,6 @@ document.getElementById('pinnCalAddBtn').addEventListener('click', () => openPin
 document.getElementById('pinnCalCancelBtn').addEventListener('click', attemptClosePinnCalModal);
 document.getElementById('pinnCalModal').addEventListener('click', (ev) => {
   if (ev.target.id === 'pinnCalModal') attemptClosePinnCalModal();
-});
-document.getElementById('pinnCalColors').addEventListener('click', (ev) => {
-  const b = ev.target.closest('[data-col]');
-  if (!b) return;
-  pinnCalColor = b.dataset.col;
-  renderPinnCalModalParts();
 });
 document.getElementById('pinnCalNameInput').addEventListener('input', () => {
   const n = document.querySelector('#pinnCalVisRow .pcs-row:not(.head) .pcs-name');

@@ -515,7 +515,7 @@ async function abRenderWeek(body, mondayIso) {
       const c = colorForCalendarEvent(e);
       const t = (e.fullDayFiller || !e.time) ? abT('allDay') : e.time;
       const ms = getAssignedMembersForEvent(e);
-      items.push(`<div class="ab-it" style="--c:${c}"><span class="t">${abEsc(t)}</span><span class="n">${abEsc(e.title)}</span>${abAvas(ms)}</div>`);
+      items.push(`<div class="ab-it" style="--c:${pastelDeep(c)}"><span class="t">${abEsc(t)}</span><span class="n">${abEsc(e.title)}</span>${abAvas(ms)}</div>`);
     });
     evSchool.filter(e => e.date === d).forEach(e => items.push(`<div class="ab-it minor" style="--c:${colorForCalendarEvent(e)}"><span class="t">🎒</span><span class="n">${abEsc(e.title)}</span></div>`));
     evWaste.filter(e => e.date === d).forEach(e => items.push(`<div class="ab-it minor" style="--c:${colorForCalendarEvent(e)}"><span class="t">🗑️</span><span class="n">${abEsc(abTx(e.title))}</span></div>`));

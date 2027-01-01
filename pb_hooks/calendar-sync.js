@@ -1268,6 +1268,7 @@ function buildVEventICS(uid, dtstampUtc, ev, tzid) {
     lines.push('UID:' + uid);
     lines.push('DTSTAMP:' + dtstampUtc);
     lines.push('SUMMARY:' + escapeICSText(ev.title));
+    if (/^#[0-9a-f]{6}$/i.test(String(ev.color || ''))) lines.push('X-PINN-COLOR:' + String(ev.color).toUpperCase());
     if (ev.allDay) {
         lines.push('DTSTART;VALUE=DATE:' + ev.startDate.replace(/-/g, ''));
         // DTEND is exclusive for all-day events (see the read side) - +1 day compared to the

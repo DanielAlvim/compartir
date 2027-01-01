@@ -23,7 +23,6 @@ const DASH_BG_GRADIENTS = [
   { id: 'evening',    get label() { return tk('dashBg.grad.evening'); },     dark: true,  css: 'linear-gradient(160deg, #2B2447 0%, #6A3F6E 55%, #D07A6B 100%)' },
   { id: 'night',    get label() { return tk('dashBg.grad.night'); },     dark: true,  css: 'linear-gradient(160deg, #15161F 0%, #2C2F4A 55%, #4C426B 100%)' },
 ];
-const DASH_BG_COLORS = ['#F6F3EC', '#FFE8CC', '#DCEBF7', '#E3F1E6', '#2F4B41', '#1E3A5F', '#5B3F66', '#8A4B2A', '#25231F'];
 
 // Style of the background: { kind: 'standard' | 'color' | 'gradient' | 'image', color, gradient, dim } (English since
 // 2.0.0; a style stored on the device by an older version – { art: 'farbe' | 'verlauf' | 'bild', farbe, verlauf,

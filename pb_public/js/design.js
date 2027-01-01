@@ -105,9 +105,7 @@ function syncDesignSettingsInputs() {
   dm.checked = document.documentElement.classList.contains('dark');
   if (typeof darkAutoSyncInputs === 'function') darkAutoSyncInputs();
   if (typeof seasonSyncInputs === 'function') seasonSyncInputs();
-  document.getElementById('colorPaper').value = themeColors.paper;
-  document.getElementById('colorPine').value = themeColors.pine;
-  document.getElementById('colorMustard').value = themeColors.mustard;
+  renderThemeColorPickers();
   document.querySelectorAll('.default-view-mode-btn-desktop').forEach(b => b.classList.toggle('active', b.dataset.defaultViewMode === defaultViewModeDesktop));
   document.querySelectorAll('.default-view-mode-btn-mobile').forEach(b => b.classList.toggle('active', b.dataset.defaultViewMode === defaultViewModeMobile));
 }

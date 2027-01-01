@@ -66,6 +66,7 @@ function userLib() {
 function cleanText(v, max) {
     return String(v == null ? "" : v).replace(/[\u0000-\u001f]/g, " ").replace(/\s+/g, " ").trim().slice(0, max || 60);
 }
+const COLOR_LINE = "X-PINN-COLOR:";
 function cleanColor(v) {
     const s = String(v || "").trim();
     return /^#[0-9a-fA-F]{6}$/.test(s) ? s.toUpperCase() : "";
@@ -713,7 +714,10 @@ function syncLinkedCalendarNow(cal, onlyIfChanged) {
             const key = cs().normUrl(res.href);
             if (!key || seen[key]) return;
             seen[key] = true;
-            const ics = res.veventBlocks.join("\r\n");
+            let ics = res.veventBlocks.join("\r\n");
+            // some providers drop lines they do not know: the colour stays here
+            const color = byExt[key] && !colorOfIcs(ics) ? colorOfIcs(byExt[key].getString("ics")) : "";
+            if (color) ics = ics.replace(/BEGIN:VEVENT\r?\n/g, m => m + COLOR_LINE + color + "\r\n");
             if (ics.length > MAX_ICS) return; // too large - keep the previous state (if there is one)
             count++;
             let rec = byExt[key];
@@ -848,6 +852,7 @@ function buildVEvent(uid, ev) {
     lines.push('UID:' + uid);
     lines.push('DTSTAMP:' + utcStampNow());
     lines.push('SUMMARY:' + escapeICSText(cleanText(ev.title, 300) || 'Untitled'));
+    if (cleanColor(ev.color)) lines.push(COLOR_LINE + cleanColor(ev.color));
     if (ev.allDay) {
         lines.push('DTSTART;VALUE=DATE:' + ev.startDate.replace(/-/g, ''));
         const p = ev.endDate.split('-').map(Number);
@@ -916,6 +921,13 @@ function findTermInCal(calId, uid) {
     try { return $app.findFirstRecordByFilter(COL_TER, "calendar = {:k} && uid = {:u}", { k: String(calId), u: String(uid) }); } catch (e) { return null; }
 }
 
+// Colour chosen for the event (since 2.6.0). An app or add-on that does not know it sends none: the stored one stays ('' takes it away)
+function colorOfIcs(ics) {
+    const m = /^X-PINN-COLOR:(#[0-9A-F]{6})\s*$/mi.exec(String(ics || ""));
+    return m ? m[1].toUpperCase() : "";
+}
+function keepColor(ev, ics) { return ev.color === undefined || ev.color === null ? Object.assign({}, ev, { color: colorOfIcs(ics) }) : ev; }
+
 // Write an event into a calendar. term = existing record in THIS calendar (change) or
 // null (new). Linked calendars: first create/change at iCloud/Google, then mirror here
 // (the next sync fetches the final version from there).
@@ -923,7 +935,7 @@ function writeTerm(familyId, cal, uid, ev, term) {
     if (!term) {
         term = new Record(findCol(COL_TER));
         term.set("family", familyId);
-    }
+    } else ev = keepColor(ev, term.getString("ics"));
     if (isLinked(cal)) {
         if (cal.getBool("read_only")) throw new Error(srvMsg("srv.calReadOnly", { name: cal.getString("name") || "–" }));
         const t = linkedTarget(cal);
@@ -982,6 +994,7 @@ function updateEvent(e, href, uid, ev) {
         const src = accessibleTerm(e, href);
         const cal = writableCalendar(e, ev.calendarName);
         const u = cleanUid(src.term.getString("uid")) || newUid(ev);
+        ev = keepColor(ev, src.term.getString("ics"));
         if (src.cal.id === cal.id) {
             writeTerm(familyId, cal, u, ev, src.term);
         } else if (!isLinked(src.cal) && !isLinked(cal)) {

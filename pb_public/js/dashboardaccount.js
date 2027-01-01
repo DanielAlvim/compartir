@@ -290,9 +290,7 @@ function renderDashBgControls() {
   document.getElementById('dashBgColorBox').classList.toggle('hidden', style.kind !== 'color');
   document.getElementById('dashBgGradientBox').classList.toggle('hidden', style.kind !== 'gradient');
   document.getElementById('dashBgImageBox').classList.toggle('hidden', style.kind !== 'image');
-  document.getElementById('dashBgColorList').innerHTML = DASH_BG_COLORS.map(c =>
-    `<button type="button" class="dash-bg-swatch${c === style.color ? ' active' : ''}" data-bg-color="${c}" style="background:${c}" aria-label="${kidAttr(tk('account.dashBg.colorLabel', { color: c }))}"></button>`).join('');
-  document.getElementById('dashBgColorInput').value = style.color.toLowerCase();
+  pastelPicker(document.getElementById('dashBgColorList'), style.color, (c) => { dashBgEdit.style.color = c; renderDashBgPreview(); });
   document.getElementById('dashBgGradientBox').innerHTML = DASH_BG_GRADIENTS.map(g =>
     `<button type="button" class="dash-bg-swatch gradient${g.id === style.gradient ? ' active' : ''}" data-bg-gradient="${g.id}" style="background:${g.css}" title="${kidAttr(g.label)}" aria-label="${kidAttr(g.label)}"></button>`).join('');
   document.getElementById('dashBgPickLabel').textContent = tk(dashBgEdit.image ? 'account.dashBg.pickOtherImage' : 'account.dashBg.pickImage');
@@ -397,19 +395,6 @@ function readDashBgImageFile(file) {
     dashBgEdit.style.kind = btn.dataset.bgStyle;
     status().textContent = dashBgEdit.style.kind === 'image' && !dashBgEdit.image ? tk('account.dashBg.chooseNow') : '';
     renderDashBgControls();
-  });
-  document.getElementById('dashBgColorList').addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-bg-color]');
-    if (!btn) return;
-    dashBgEdit.style.color = btn.dataset.bgColor;
-    renderDashBgControls();
-  });
-  document.getElementById('dashBgColorInput').addEventListener('input', (e) => {
-    const v = String(e.target.value || '').toUpperCase();
-    if (!/^#[0-9A-F]{6}$/.test(v)) return;
-    dashBgEdit.style.color = v;
-    document.querySelectorAll('#dashBgColorList .dash-bg-swatch').forEach(b => b.classList.toggle('active', b.dataset.bgColor === v));
-    renderDashBgPreview();
   });
   document.getElementById('dashBgGradientBox').addEventListener('click', (e) => {
     const btn = e.target.closest('[data-bg-gradient]');
