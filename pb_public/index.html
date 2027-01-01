@@ -45,7 +45,7 @@
 <script src="js/storagemove.js?v=2.6.0-05544000"></script>
 <script src="js/idlemode.js?v=2.6.0-75fc5f42"></script>
 <script src="js/textcore.js?v=2.6.0-1e5b1d8f"></script>
-<script src="js/languages.js?v=2.6.0-aa3b6334"></script>
+<script src="js/languages.js?v=2.6.0-ebf3f65e"></script>
 <script src="js/region.js?v=2.6.0-3a654c46"></script>
 <script src="vendor/pocketbase/pocketbase.umd.js"></script>
 <!-- If the file sits somewhere else on the NAS or has another name: try further places -->
@@ -144,7 +144,7 @@
 </script>
 <link rel="stylesheet" href="vendor/fonts.css">
 <link rel="stylesheet" href="css/base.css?v=2.6.0-3ad0aeb1">
-<link rel="stylesheet" href="css/mobile.css?v=2.6.0-e40086fa">
+<link rel="stylesheet" href="css/mobile.css?v=2.6.0-e6ba21d5">
 <link rel="stylesheet" href="css/settings.css?v=2.6.0-b22a2c67">
 <link rel="stylesheet" href="css/sidebar.css?v=2.6.0-a94e6799">
 <link rel="stylesheet" href="css/finance.css?v=2.6.0-edd3b0d8">
@@ -169,7 +169,7 @@
 <link rel="stylesheet" href="css/tabarrows.css?v=2.6.0-e0d00fc9">
 <link rel="stylesheet" href="css/menu.css?v=2.6.0-41aa46cd">
 <link rel="stylesheet" href="css/pastel.css?v=2.6.0-adba92ca">
-<link rel="stylesheet" href="css/diary.css?v=2.6.0-4ee61b0c">
+<link rel="stylesheet" href="css/diary.css?v=2.6.0-ae8de99a">
 <link rel="stylesheet" href="css/startscreen.css?v=2.6.0-6ad34a18">
 <link rel="stylesheet" href="css/speech.css?v=2.6.0-52a9d6fd">
 <link rel="stylesheet" href="css/streaks.css?v=2.6.0-0eb7df54">
@@ -758,75 +758,36 @@
     </section>
 
     <section id="shoppingSection" class="hidden min-h-0 flex-col bg-white/40">
-      <!-- Overview: all shopping lists as large cards -->
-      <div id="shoppingOverview" class="flex flex-1 min-h-0 flex-col">
-        <div class="px-4 sm:px-6 pt-4 pb-3 border-b border-ink/10 shrink-0">
-          <div class="flex items-center justify-between gap-3">
-            <h2 data-tk="lists.title" class="font-head text-lg">Shopping</h2>
-            <div class="flex items-center justify-end flex-wrap gap-2">
-              <button data-kbpick="0" data-tk-attr="aria-label:kb.readReceipt;title:kb.readReceipt" type="button" class="w-8 h-8 rounded-lg border border-ink/15 text-base leading-none grid place-items-center hover:border-pine hover:bg-pine/10 transition shrink-0" aria-label="Read e-receipt" title="Read e-receipt">🧾</button>
-              <button data-tk="shop.planShopping" id="openShoppingPlanBtn" type="button" class="px-3 py-1.5 rounded-lg border border-pine text-pine text-xs font-medium hover:bg-pine/10 transition whitespace-nowrap shrink-0">🗓️ Plan shopping</button>
-              <button data-tk="lists.newListBtn" id="openNewShoppingListBtn" type="button" class="px-3 py-1.5 rounded-lg bg-pine text-white text-xs font-medium hover:bg-pine/90 transition whitespace-nowrap shrink-0">+ New list</button>
-            </div>
-          </div>
-          <div data-tk-attr="aria-label:lists.listType" class="lists-tabbar ls-tabs mt-3" role="tablist" aria-label="List type"></div>
-        </div>
-        <div class="flex-1 min-h-0 overflow-y-auto px-4 sm:px-6 py-4">
-          <div id="kbPendingBox"></div>
-          <button id="shoppingAllBtn" type="button" class="shop-all hidden"><span data-tk="shop.allShops">General shopping list</span><span aria-hidden="true">›</span></button>
-          <div id="shoppingListGrid" class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3"></div>
-          <p data-tk="shop.reorderHint" id="shoppingReorderHint" class="text-[11px] text-ink/35 text-center mt-4 select-none">Press and hold a list and drag to change the order</p>
-        </div>
+      <!-- Menu: written list, photos of the offers -->
+      <div id="shoppingOverview" class="flex flex-1 min-h-0 flex-col overflow-y-auto px-4 sm:px-6 py-4">
+        <div id="shoppingMenu" class="opt-cards"></div>
+        <div id="kbPendingBox" class="mt-4"></div>
       </div>
 
-      <!-- Single list -->
+      <!-- Written list: the field for a new product on top, suggestions below it -->
       <div id="shoppingDetail" class="hidden flex-1 min-h-0 flex-col">
-        <div class="px-4 sm:px-6 pt-4 pb-3 border-b border-ink/10 shrink-0">
-          <div class="flex items-center gap-2">
-            <button data-tk-attr="aria-label:lists.backToAll" id="shoppingBackBtn" type="button" class="shrink-0 w-9 h-9 -ml-1 rounded-full text-ink/60 hover:text-pine hover:bg-ink/5 grid place-items-center text-2xl leading-none select-none" aria-label="Back to all lists">‹</button>
-            <div id="shoppingDetailLogo" class="shrink-0"></div>
-            <h2 id="shoppingDetailTitle" class="font-head text-lg flex-1 min-w-0 truncate"></h2>
-            <button data-kbpick="1" data-tk-attr="aria-label:kb.readReceipt;title:kb.readReceipt" type="button" class="shrink-0 w-9 h-9 rounded-full text-ink/55 hover:text-pine hover:bg-ink/5 grid place-items-center text-lg leading-none select-none" aria-label="Read e-receipt" title="Read e-receipt">🧾</button>
-            <button data-tk="shop.move" id="openShoppingMoveBtn" type="button" class="shrink-0 px-3 py-1.5 rounded-lg border border-ink/15 text-xs text-ink/60 hover:text-pine hover:border-pine transition whitespace-nowrap">⇄ Move</button>
-            <button data-tk-attr="aria-label:lists.editList" id="editShoppingListBtn" type="button" class="shrink-0 w-9 h-9 rounded-full text-ink/50 hover:text-pine hover:bg-ink/5 grid place-items-center text-lg leading-none select-none" aria-label="Edit list">✎</button>
-          </div>
-          <div id="shoppingDateRangeBlock" class="mt-3">
-            <div class="flex items-center gap-2 mb-2">
-              <span data-tk="shop.from" class="text-xs text-ink/40 shrink-0">From</span>
-              <input id="shoppingListFrom" type="date" class="rounded-lg border border-ink/15 px-2.5 py-1.5 text-sm min-w-0" />
-              <span data-tk="shop.to" class="text-xs text-ink/40 shrink-0">To</span>
-              <input id="shoppingListTo" type="date" class="rounded-lg border border-ink/15 px-2.5 py-1.5 text-sm min-w-0" />
-            </div>
-            <div class="flex items-center gap-2">
-              <button data-tk="shop.thisWeek" id="shoppingListThisWeekBtn" type="button" class="px-3 py-1.5 rounded-lg border border-ink/15 text-xs text-ink/60 hover:text-pine hover:border-pine transition">This week</button>
-              <button data-tk="shop.nextWeek" id="shoppingListNextWeekBtn" type="button" class="px-3 py-1.5 rounded-lg border border-ink/15 text-xs text-ink/60 hover:text-pine hover:border-pine transition">Next week</button>
-            </div>
-          </div>
+        <div id="shoppingAddBar" class="shrink-0 px-4 sm:px-6 pt-4 pb-1 w-full max-w-2xl mx-auto">
+        <div id="shoppingAddField" class="flex items-stretch rounded-xl border border-ink/15 bg-white overflow-hidden">
+          <input data-tk-attr="placeholder:shop.inputPlaceholder" id="shoppingAddInput" type="text" enterkeyhint="done" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="sentences" placeholder="Put something on the list …" class="flex-1 min-w-0 bg-transparent border-0 rounded-none px-4 py-2.5 text-base" />
+          <button data-tk-attr="aria-label:common.add" id="shoppingAddBtn" type="button" class="shrink-0 w-12 bg-pine text-white text-2xl leading-none grid place-items-center hover:bg-pine/90 transition select-none" aria-label="Add">+</button>
         </div>
-        <div class="flex-1 min-h-0 overflow-y-auto px-6 py-4">
-          <div id="shoppingListMeta" class="text-xs text-ink/40 mb-3"></div>
-          <div id="shoppingImages" class="hidden"></div>
-          <div id="shoppingListContent" class="flex flex-col gap-1.5"></div>
-          <p id="emptyShoppingList" class="hidden text-sm text-ink/40 italic mt-2 text-center"></p>
-          <div id="shoppingListActions" class="hidden flex-wrap justify-center gap-2 mt-4 pt-4 border-t border-ink/10">
+          <div id="shoppingSuggestions" class="hidden flex-col gap-1 mt-2"></div>
+        </div>
+        <div class="flex-1 min-h-0 overflow-y-auto px-4 sm:px-6 py-3 w-full max-w-2xl mx-auto">
+          <input id="shoppingListFrom" type="date" class="hidden" /><input id="shoppingListTo" type="date" class="hidden" />
+          <div id="shoppingListContent"></div>
+          <p id="emptyShoppingList" class="hidden text-sm text-ink/60 mt-2 text-center"></p>
+          <div id="shoppingListActions" class="flex flex-wrap justify-center gap-2 mt-4">
             <button data-tk="shop.copyToClipboard" id="copyShoppingListBtn" type="button" class="px-3 py-2 rounded-lg border border-ink/15 text-sm text-ink/60 hover:text-pine hover:border-pine transition">📋 Copy to clipboard</button>
             <button data-tk="shop.share" id="shareShoppingListBtn" type="button" class="hidden px-3 py-2 rounded-lg border border-ink/15 text-sm text-ink/60 hover:text-pine hover:border-pine transition">Share</button>
-            <button data-tk="shop.complete" id="clearDoneShoppingItemsBtn" type="button" class="hidden px-3 py-2 rounded-lg border border-ink/15 text-sm text-ink/60 hover:text-pine hover:border-pine transition">✓ Complete shopping</button>
+            <button data-kbpick data-tk="kb.readReceipt" type="button" class="px-3 py-2 rounded-lg border border-ink/15 text-sm text-ink/60 hover:text-pine hover:border-pine transition">Read e-receipt</button>
             <button data-tk="shop.doneBtn" id="finishShoppingPlanBtn" type="button" class="hidden px-3 py-2 rounded-lg bg-pine text-white text-sm font-medium hover:bg-pine/90 transition">✓ Shopping done</button>
           </div>
         </div>
-        <!-- Input bar at the bottom: put your own entries on the list that is open. Suggestions from
-             earlier entries stack up right above it (best match at the bottom, right above the field). -->
-        <!-- Placeholder: keeps the space free while the input bar floats above the keyboard -->
-        <div id="shoppingAddBarSpacer" class="hidden shrink-0" aria-hidden="true"></div>
-        <div id="shoppingAddBar" class="shrink-0 bg-transparent px-4 pt-2" style="padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.75rem);">
-          <div id="shoppingSuggestions" class="hidden flex-col-reverse gap-1 mb-2 max-w-md mx-auto"></div>
-          <div id="shoppingAddField" class="flex items-stretch max-w-md mx-auto rounded-xl border border-ink/15 bg-white shadow-lg overflow-hidden">
-            <input data-tk-attr="placeholder:shop.inputPlaceholder" id="shoppingAddInput" type="text" enterkeyhint="done" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="sentences" placeholder="Put something on the list …" class="flex-1 min-w-0 bg-transparent border-0 rounded-none px-4 py-2.5 text-base" />
-            <button data-tk-attr="aria-label:common.add" id="shoppingAddBtn" type="button" class="shrink-0 w-12 bg-pine text-white text-2xl leading-none grid place-items-center hover:bg-pine/90 transition select-none" aria-label="Add">+</button>
-          </div>
-        </div>
       </div>
+
+      <!-- Photos of the offers (js/shopimages.js) -->
+      <div id="shoppingPhotosView" class="hidden flex-1 min-h-0 flex-col overflow-y-auto px-4 sm:px-6 py-4"><div id="shoppingImages"></div></div>
 
       <!-- Lists: packing, gifts, wishes, checklists, ideas – overview -->
       <div id="listsOverview" class="hidden flex-1 min-h-0 flex-col">
@@ -848,7 +809,6 @@
       <div id="listsDetail" class="hidden flex-1 min-h-0 flex-col">
         <div class="px-4 sm:px-6 pt-4 pb-3 border-b border-ink/10 shrink-0">
           <div class="flex items-center gap-2">
-            <button data-tk-attr="aria-label:lists.backToAll" id="listsBackBtn" type="button" class="shrink-0 w-9 h-9 -ml-1 rounded-full text-ink/60 hover:text-pine hover:bg-ink/5 grid place-items-center text-2xl leading-none select-none" aria-label="Back to all lists">‹</button>
             <div id="listsDetailIcon" class="shrink-0"></div>
             <h2 id="listsDetailTitle" class="font-head text-lg flex-1 min-w-0 truncate"></h2>
             <button data-tk-attr="aria-label:lists.editList" id="listsEditBtn" type="button" class="shrink-0 w-9 h-9 rounded-full text-ink/50 hover:text-pine hover:bg-ink/5 grid place-items-center text-lg leading-none select-none" aria-label="Edit list">✎</button>
@@ -2579,7 +2539,7 @@
           <label data-tk="shop.entry.category" class="block text-xs uppercase tracking-wide text-ink/40 mb-1" for="shoppingItemCategorySelect">Category</label>
           <select id="shoppingItemCategorySelect" class="w-full rounded-lg border border-ink/15 px-2.5 py-2 text-base bg-white"></select>
         </div>
-        <div class="min-w-0">
+        <div class="hidden">
           <label data-tk="shop.entry.list" class="block text-xs uppercase tracking-wide text-ink/40 mb-1" for="shoppingItemListSelect">List</label>
           <select id="shoppingItemListSelect" class="w-full rounded-lg border border-ink/15 px-2.5 py-2 text-base bg-white"></select>
         </div>
@@ -2720,17 +2680,6 @@
         <button data-tk="common.cancel" id="cancelShoppingMainShopBtn" type="button" class="px-3 py-2 rounded-lg border border-ink/15 text-sm text-ink/60 hover:bg-ink/5 transition">Cancel</button>
         <button data-tk="common.save" id="saveShoppingMainShopBtn" type="button" class="px-4 py-2 rounded-lg bg-pine text-white text-sm font-medium hover:bg-pine/90 transition">Save</button>
       </div>
-    </div>
-  </div>
-
-  <!-- Move the content of a shopping list to another list -->
-  <div id="shoppingMoveModal" class="hidden fixed inset-0 bg-ink/30 backdrop-blur-sm z-[300] grid place-items-center p-6">
-    <div class="relative bg-white rounded-2xl shadow-xl max-w-sm w-full p-5 max-h-[90vh] overflow-y-auto fade-in">
-      <button data-tk-attr="aria-label:common.close" id="closeShoppingMoveModalBtn" type="button" class="absolute top-3 right-3 w-7 h-7 rounded-full text-ink/40 hover:text-ink hover:bg-ink/5 transition grid place-items-center text-lg leading-none select-none" aria-label="Close">×</button>
-      <h3 data-tk="shop.moveContent" class="font-head text-lg mb-1 pr-6">Move content</h3>
-      <p id="shoppingMoveInfo" class="text-xs text-ink/50 mb-4"></p>
-      <div id="shoppingMoveTargets" class="flex flex-col gap-2"></div>
-      <p id="shoppingMoveEmpty" class="hidden text-sm text-ink/50 italic"></p>
     </div>
   </div>
 
@@ -4963,7 +4912,7 @@ const APP_VERSION = '2.6.0';
 <script src="js/keyboard.js?v=2.6.0-bd3c77b5"></script>
 <script src="js/tabarrows.js?v=2.6.0-817041f6"></script>
 <script src="js/loginscreen.js?v=2.6.0-b1b4ebb5"></script>
-<script src="js/dashboard.js?v=2.6.0-bbaf96e6"></script>
+<script src="js/dashboard.js?v=2.6.0-56792d2f"></script>
 <script src="js/dashboardbackground.js?v=2.6.0-56d4cde5"></script>
 <script src="js/profilepicker.js?v=2.6.0-164c346b"></script>
 <script src="js/pinentry.js?v=2.6.0-db615b69"></script>
@@ -4976,7 +4925,7 @@ const APP_VERSION = '2.6.0';
 <script src="js/login.js?v=2.6.0-925c06d9"></script>
 <script src="js/account.js?v=2.6.0-236e1ed7"></script>
 <script src="js/profiles.js?v=2.6.0-7a3db580"></script>
-<script src="js/state.js?v=2.6.0-6c565289"></script>
+<script src="js/state.js?v=2.6.0-cd80930e"></script>
 <script src="js/uistate.js?v=2.6.0-a3b30fae"></script>
 <script src="js/recipeimages.js?v=2.6.0-bf3bf629"></script>
 <script src="js/merge.js?v=2.6.0-3923ffe7"></script>
@@ -5013,12 +4962,12 @@ const APP_VERSION = '2.6.0';
 <script src="js/recipedialog.js?v=2.6.0-ef7f515e"></script>
 <script src="js/recipeframe.js?v=2.6.0-0946699b"></script>
 <script src="js/recipeamounts.js?v=2.6.0-3b83178f"></script>
-<script src="js/shopping.js?v=2.6.0-ef2c63c6"></script>
-<script src="js/shoppinglists.js?v=2.6.0-35a85501"></script>
-<script src="js/receipts.js?v=2.6.0-56e10d2c"></script>
+<script src="js/shopping.js?v=2.6.0-0565848c"></script>
+<script src="js/shoppinglists.js?v=2.6.0-75162636"></script>
+<script src="js/receipts.js?v=2.6.0-977e7471"></script>
 <script src="js/recipeplus.js?v=2.6.0-3928c7eb"></script>
 <script src="js/cookmode.js?v=2.6.0-6dd38b3b"></script>
-<script src="js/shoppinginput.js?v=2.6.0-e10aecbb"></script>
+<script src="js/shoppinginput.js?v=2.6.0-c9b96520"></script>
 <script src="js/recipes.js?v=2.6.0-165e6690"></script>
 <script src="js/recipeactions.js?v=2.6.0-7b0aaf6b"></script>
 <script src="js/offline.js?v=2.6.0-7accb732"></script>
@@ -5028,10 +4977,10 @@ const APP_VERSION = '2.6.0';
 <script src="js/taskdata.js?v=2.6.0-0a8e1da2"></script>
 <script src="js/household.js?v=2.6.0-4cc7b429"></script>
 <script src="js/rotation.js?v=2.6.0-ff03d8b7"></script>
-<script src="js/tasks.js?v=2.6.0-4a0d47f2"></script>
+<script src="js/tasks.js?v=2.6.0-17bdf330"></script>
 <script src="js/smarthome.js?v=2.6.0-5048c28a"></script>
 <script src="js/events.js?v=2.6.0-830414c0"></script>
-<script src="js/views.js?v=2.6.0-8fc4933f"></script>
+<script src="js/views.js?v=2.6.0-c0f9abb4"></script>
 <script src="js/versioncheck.js?v=2.6.0-9affcb30"></script>
 <script src="js/backups.js?v=2.6.0-d7f6ac9e"></script>
 <script src="js/devices.js?v=2.6.0-c0de7d68"></script>
@@ -5047,26 +4996,26 @@ const APP_VERSION = '2.6.0';
 <script src="js/bankimport.js?v=2.6.0-f9911d7f"></script>
 <script src="js/funds.js?v=2.6.0-40cce5bb"></script>
 <script src="js/pantry.js?v=2.6.0-b9d8f5db"></script>
-<script src="js/pantry2.js?v=2.6.0-8de5fd41"></script>
+<script src="js/pantry2.js?v=2.6.0-f89d93fd"></script>
 <script src="js/savings.js?v=2.6.0-0b863683"></script>
 <script src="js/contracts.js?v=2.6.0-b8dc7da7"></script>
 <script src="js/formwindow.js?v=2.6.0-db933362"></script>
 <script src="js/pdfreader.js?v=2.6.0-51bffcbe"></script>
-<script src="js/resume.js?v=2.6.0-eb0de067"></script>
+<script src="js/resume.js?v=2.6.0-d5881a1a"></script>
 <script src="js/startscreen.js?v=2.6.0-5b2ec5e4"></script>
 <script src="js/appstart.js?v=2.6.0-11f7572c"></script>
-<script src="js/lists.js?v=2.6.0-c75f8621"></script>
+<script src="js/lists.js?v=2.6.0-681530ea"></script>
 <script src="js/family.js?v=2.6.0-0d97b6a6"></script>
 <script src="js/timezone.js?v=2.6.0-9c47078f"></script>
 <script src="js/shortcuts.js?v=2.6.0-1ae1a1e3"></script>
 <script src="js/quickwindows.js?v=2.6.0-b92cbaae"></script>
-<script src="js/menu.js?v=2.6.0-8aa0411d"></script>
+<script src="js/menu.js?v=2.6.0-0d5eb836"></script>
 <script src="js/speechparse.js?v=2.6.0-bb8b2e3b"></script>
 <script src="js/speech.js?v=2.6.0-90b734f6"></script>
 <script src="js/streaks.js?v=2.6.0-860a2349"></script>
-<script src="js/returnkey.js?v=2.6.0-605a94ba"></script>
+<script src="js/returnkey.js?v=2.6.0-b4548aa3"></script>
 <script src="js/pictures.js?v=2.6.0-506375f9"></script>
-<script src="js/shopimages.js?v=2.6.0-ff549627"></script>
+<script src="js/shopimages.js?v=2.6.0-66dfef96"></script>
 <script src="js/diary.js?v=2.6.0-a4846dbd"></script>
 <script src="js/settingsmenu.js?v=2.6.0-8a59e692"></script>
 <script src="js/notices.js?v=2.6.0-de34e9fd"></script>

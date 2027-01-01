@@ -260,9 +260,6 @@ let shoppingItems = [];   // { id, name, qty, note, done, createdAt, listId } - 
 let shoppingHistory = []; // { id: 'h:<name lower case>', name, count, lastUsed, lastQty }
 let shoppingLists = [];   // { id, name, store, domain, logo, createdAt } - own lists per store
 let shoppingTransferred = []; // { id: <mealPlan ID>, at } - recipe ingredients of these meals were already moved
-let shoppingDrag = null;              // ongoing drag of the shopping list cards
-let shoppingDragSuppressClick = false;
-let shoppingDragRenderPending = false;
 let shoppingListOrder = []; // order of the shopping list cards (IDs, incl. 'meal_planning'); empty = default
 // main store: { listId: <shopping list> | '' (off), mode: 'manual' | 'mirror' | 'direct' }
 //  manual = the meal plan stays a list of its own (when moving, the main store is preselected)

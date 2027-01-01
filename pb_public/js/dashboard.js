@@ -179,10 +179,9 @@ const CHILD_LOCK_EDIT_SELECTOR = [
   '.edit-room-btn', '.edit-schedule-btn', '.add-schedule-btn', '.edit-bin-btn', '.add-bin-btn',
   // pin board
   '#pinboardArrangeBtn', '#openPinboardEditorBtn', '#pinboardReplyWrap', '.pw-react', '.pw-add-item',
-  '[data-pw-act="edit"]', '[data-pw-act="pin"]', '[data-pw-act="archive"]', '[data-pw-act="unarchive"]', '[data-pw-act="cleanup"]',
+  '[data-pw-act="edit"]', '[data-pw-act="unarchive"]', '[data-pw-act="cleanup"]',
   // lists & shopping
-  '#openShoppingPlanBtn', '#openNewShoppingListBtn', '#openShoppingMoveBtn', '#editShoppingListBtn', '#clearDoneShoppingItemsBtn',
-  '#finishShoppingPlanBtn', '.shop-qty-btn', '#shoppingAddBar', '#shoppingAddInput', '#shoppingAddBtn', '#listsNewBtn', '#listsEditBtn',
+  '#finishShoppingPlanBtn', '.shop-edit', '.si-add', '#shoppingAddBar', '#shoppingAddInput', '#shoppingAddBtn', '#listsNewBtn', '#listsEditBtn',
   'div:has(> div > #listsAddInput)', '#listsAddInput', '#listsAddBtn',
   // pantry
   '#openPantrySettingsBtn', '#openPantryItemBtn', '#openPantryScanBtn', '.pantry-step', '.pantry-add-btn', '.pcook-act', '#pantryBestBeforeClear', '.pantry-bc-rm',

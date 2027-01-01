@@ -90,7 +90,7 @@ function lsAddonTabsChanged() {
   const want = lsPendingTab;
   if (want && lsTypes().some(t => t.id === want)) {
     lsPendingTab = '';
-    if (listsTab === 'shopping' && !currentShoppingListId) { currentShoppingPlanTaskId = null; listsTab = want; }
+    if (listsTab === 'shopping') { currentShoppingPlanTaskId = null; shoppingPhotos = false; listsTab = want; }
   } else if (want && typeof paAwaiting === 'function' && !paAwaiting()) lsPendingTab = '';
   if (currentView === 'lists') renderShoppingList();
   else renderListsTabs();
@@ -497,9 +497,8 @@ function listsSetTab(tab) {
   listsFilter = '';
   lsItemFilterReset();
   if (tab === 'shopping') {
-    currentShoppingListId = null;
     currentShoppingPlanTaskId = null;
-    shoppingBackToPlanTaskId = null;
+    shoppingPhotos = false;
   }
   renderShoppingList();
   document.querySelectorAll('#shoppingSection .overflow-y-auto').forEach(el => { el.scrollTop = 0; });
@@ -511,9 +510,8 @@ function lsOpenList(id) {
   listsTab = l.type;
   listsDetailId = id;
   listsFilter = '';
-  currentShoppingListId = null;
   currentShoppingPlanTaskId = null;
-  shoppingBackToPlanTaskId = null;
+  shoppingPhotos = false;
   const input = document.getElementById('listsAddInput');
   if (input) input.value = '';
   listsAddSectionValue = '';
@@ -1629,7 +1627,6 @@ function lsOpenShopModal() {
     if (tab) { listsSetTab(tab.dataset.ltab); return; }
   });
   document.getElementById('listsNewBtn').addEventListener('click', () => { const t = lsType(listsTab); if (t.addon && t.id === listsTab) t.create(); else lsOpenListModal(null); });
-  document.getElementById('listsBackBtn').addEventListener('click', lsBackToOverview);
   document.getElementById('listsEditBtn').addEventListener('click', () => { if (listsDetailId) lsOpenListModal(listsDetailId); });
   document.getElementById('listsDetailChips').addEventListener('click', (e) => {
     const f = e.target.closest('[data-lf]');

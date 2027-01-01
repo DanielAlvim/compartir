@@ -30,7 +30,7 @@
           <label data-tk="shop.entry.category" class="block text-xs uppercase tracking-wide text-ink/40 mb-1" for="shoppingItemCategorySelect">Category</label>
           <select id="shoppingItemCategorySelect" class="w-full rounded-lg border border-ink/15 px-2.5 py-2 text-base bg-white"></select>
         </div>
-        <div class="min-w-0">
+        <div class="hidden">
           <label data-tk="shop.entry.list" class="block text-xs uppercase tracking-wide text-ink/40 mb-1" for="shoppingItemListSelect">List</label>
           <select id="shoppingItemListSelect" class="w-full rounded-lg border border-ink/15 px-2.5 py-2 text-base bg-white"></select>
         </div>
@@ -171,17 +171,6 @@
         <button data-tk="common.cancel" id="cancelShoppingMainShopBtn" type="button" class="px-3 py-2 rounded-lg border border-ink/15 text-sm text-ink/60 hover:bg-ink/5 transition">Cancel</button>
         <button data-tk="common.save" id="saveShoppingMainShopBtn" type="button" class="px-4 py-2 rounded-lg bg-pine text-white text-sm font-medium hover:bg-pine/90 transition">Save</button>
       </div>
-    </div>
-  </div>
-
-  <!-- Move the content of a shopping list to another list -->
-  <div id="shoppingMoveModal" class="hidden fixed inset-0 bg-ink/30 backdrop-blur-sm z-[300] grid place-items-center p-6">
-    <div class="relative bg-white rounded-2xl shadow-xl max-w-sm w-full p-5 max-h-[90vh] overflow-y-auto fade-in">
-      <button data-tk-attr="aria-label:common.close" id="closeShoppingMoveModalBtn" type="button" class="absolute top-3 right-3 w-7 h-7 rounded-full text-ink/40 hover:text-ink hover:bg-ink/5 transition grid place-items-center text-lg leading-none select-none" aria-label="Close">×</button>
-      <h3 data-tk="shop.moveContent" class="font-head text-lg mb-1 pr-6">Move content</h3>
-      <p id="shoppingMoveInfo" class="text-xs text-ink/50 mb-4"></p>
-      <div id="shoppingMoveTargets" class="flex flex-col gap-2"></div>
-      <p id="shoppingMoveEmpty" class="hidden text-sm text-ink/50 italic"></p>
     </div>
   </div>
 

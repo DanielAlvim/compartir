@@ -46,7 +46,6 @@ function renderShoppingSuggestions() {
   const el = document.getElementById('shoppingSuggestions');
   const list = getShoppingSuggestions(input.value);
   if (!list.length) { hideShoppingSuggestions(); return; }
-  // flex-col-reverse: the first (best) suggestion is at the very bottom, right above the input field.
   el.innerHTML = list.map(h => `
     <div class="flex items-center gap-1 rounded-xl border border-ink/10 bg-white shadow-md">
       <button type="button" class="shopping-suggestion flex-1 min-w-0 text-left px-3 py-2 text-sm text-ink/80 truncate" data-hid="${escapeHtml(h.id)}">
@@ -165,48 +164,14 @@ function closeShoppingItemModal() {
   syncShoppingKeyboardLayout();
 }
 
-/* ---------- Keyboard (iPhone/iPad): keep the input bar and quantity popup above the keyboard ----------
-   Because #appRoot has a fixed position, iOS pushes nothing up when the keyboard appears - the
-   keyboard simply covers the bottom of the screen. The visualViewport API measures the area that is
-   actually visible: while the keyboard is open, the input bar (with suggestions) floats
-   right above the keyboard, and the quantity popup is centred in the visible area.
-   Meanwhile a placeholder keeps the bar's space free so nothing jumps. */
-let shoppingBarFloating = false;
+/* ---------- Keyboard (iPhone/iPad): keep the quantity popup above the keyboard ----------
+   Because #appRoot has a fixed position, iOS pushes nothing up when the keyboard appears - the keyboard simply covers the bottom of
+   the screen. The visualViewport API measures the area that is actually visible: the popup is centred in it. */
 function syncShoppingKeyboardLayout() {
   const vv = window.visualViewport;
-  const bar = document.getElementById('shoppingAddBar');
-  const spacer = document.getElementById('shoppingAddBarSpacer');
-  const input = document.getElementById('shoppingAddInput');
   const modal = document.getElementById('shoppingItemModal');
-  if (!bar || !spacer || !input) return;
-
   const layoutHeight = Math.max(window.innerHeight, document.documentElement.clientHeight);
   const keyboardOpen = !!vv && (layoutHeight - (vv.height + vv.offsetTop) > 80 || layoutHeight - vv.height > 120);
-  const visibleBottom = vv ? vv.offsetTop + vv.height : layoutHeight;
-
-  // Input bar
-  const barShouldFloat = keyboardOpen && document.activeElement === input && modal.classList.contains('hidden');
-  if (barShouldFloat) {
-    if (!shoppingBarFloating) {
-      const rect = bar.getBoundingClientRect();
-      spacer.style.height = rect.height + 'px';
-      spacer.classList.remove('hidden');
-      bar.style.position = 'fixed';
-      bar.style.left = rect.left + 'px';
-      bar.style.width = rect.width + 'px';
-      bar.style.zIndex = '250';
-      bar.style.transform = 'translateY(-100%)';
-      bar.style.paddingBottom = '0.5rem'; // The home indicator is behind the keyboard
-      shoppingBarFloating = true;
-    }
-    bar.style.top = visibleBottom + 'px';
-  } else if (shoppingBarFloating) {
-    ['position', 'left', 'width', 'zIndex', 'transform', 'paddingBottom', 'top'].forEach(k => { bar.style[k] = ''; });
-    bar.style.paddingBottom = 'calc(env(safe-area-inset-bottom, 0px) + 0.75rem)';
-    spacer.classList.add('hidden');
-    spacer.style.height = '';
-    shoppingBarFloating = false;
-  }
 
   // Quantity popup: centre it in the visible area above the keyboard
   if (modal && !modal.classList.contains('hidden') && keyboardOpen && vv) {
@@ -574,12 +539,6 @@ function confirmShopPaste() {
     });
   });
 
-  // Instead of simply deleting the checked-off items: finish the shopping trip and book the amount paid
-  // (categorised) in finance - or clean up without an amount.
-  document.getElementById('clearDoneShoppingItemsBtn').addEventListener('click', () => {
-    openShoppingCheckout(currentShoppingListId || SHOPPING_MEAL_LIST_ID);
-  });
-  document.getElementById('shoppingAllBtn').addEventListener('click', () => openShoppingPlanView(SHOPPING_ALL));
   // Combined shopping trip: check off the task -> "Einkauf erledigt" (book amounts per shop)
   document.getElementById('finishShoppingPlanBtn').addEventListener('click', () => {
     const task = currentShoppingPlanTaskId ? shoppingPlanTask(currentShoppingPlanTaskId) : null;
@@ -589,39 +548,12 @@ function confirmShopPaste() {
   });
 })();
 
-document.getElementById('shoppingListFrom').addEventListener('change', renderShoppingList);
-document.getElementById('shoppingListTo').addEventListener('change', renderShoppingList);
-document.getElementById('shoppingListThisWeekBtn').addEventListener('click', () => {
-  const { monday, sunday } = actualCurrentWeekRange();
-  document.getElementById('shoppingListFrom').value = isoDate(monday);
-  document.getElementById('shoppingListTo').value = isoDate(sunday);
-  renderShoppingList();
-});
-document.getElementById('shoppingListNextWeekBtn').addEventListener('click', () => {
-  const { monday, sunday } = actualCurrentWeekRange();
-  const nextMonday = new Date(monday); nextMonday.setDate(nextMonday.getDate() + 7);
-  const nextSunday = new Date(sunday); nextSunday.setDate(nextSunday.getDate() + 7);
-  document.getElementById('shoppingListFrom').value = isoDate(nextMonday);
-  document.getElementById('shoppingListTo').value = isoDate(nextSunday);
-  renderShoppingList();
-});
-
 // Builds the export text (for copying/sharing) taking the "Hab ich noch" exclusion
 // and pantry exclusions into account - excluded lines don't appear there.
 // Own entries are at the top, the recipe ingredients below - separated by the separator line.
 // Checked-off own entries don't appear either.
 function buildShoppingListText(from, to) {
-  // Combined shopping trip: every list with its own heading, separated by blank lines
-  if (!currentShoppingListId && currentShoppingPlanTaskId) {
-    const all = currentShoppingPlanTaskId === SHOPPING_ALL;
-    return shoppingCombinedListIds().map(id => {
-      const list = getShoppingList(id);
-      const body = buildShoppingListTextFor(id, from, to, all);
-      if (all && !body) return '';
-      return '== ' + (list.name || '') + ' ==\n' + (body || '(' + tk('shop.nothingOpen') + ')');
-    }).filter(Boolean).join('\n\n');
-  }
-  return buildShoppingListTextFor(activeShoppingListId(), from, to);
+  return shoppingCombinedListIds().map(id => buildShoppingListTextFor(id, from, to, true)).filter(Boolean).join('\n');
 }
 function buildShoppingListTextFor(listId, from, to, once) {   // once: an ingredient only in its own shop, not mirrored
   const manualLines = shoppingItemsOfList(listId)
@@ -679,16 +611,11 @@ document.getElementById('copyShoppingListBtn').addEventListener('click', async (
   setTimeout(() => { btn.textContent = original; }, success ? 1600 : 3000);
 });
 if (navigator.share) {
-  document.getElementById('shareShoppingListBtn').classList.remove('hidden');
   document.getElementById('shareShoppingListBtn').addEventListener('click', async () => {
     const from = document.getElementById('shoppingListFrom').value;
     const to = document.getElementById('shoppingListTo').value;
     const text = buildShoppingListText(from, to);
-    const combined = !currentShoppingListId && currentShoppingPlanTaskId;
-    const list = getShoppingList(activeShoppingListId());
-    const title = combined
-      ? tk('shop.shareTitle') + ' – ' + (currentShoppingPlanTaskId === SHOPPING_ALL ? tk('shop.allShops') : shoppingCombinedListIds().map(id => getShoppingList(id).name || '').join(', '))
-      : tk('shop.shareTitle') + (list ? ' – ' + list.name : '');
+    const title = tk('shop.shareTitle');
     try { await navigator.share({ title, text }); } catch (e) { /* cancelled */ }
   });
 }

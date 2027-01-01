@@ -835,7 +835,7 @@ if (typeof document !== 'undefined') {
     const f = e.target.closest && e.target.closest('[data-kbforget]');
     if (f) { kbForget(f.dataset.kbforget); return; }
     const b = e.target.closest && e.target.closest('[data-kbpick]');
-    if (b) kbPick(b.dataset.kbpick === '1' ? (currentShoppingListId || '') : '');
+    if (b) kbPick('');
   });
 }
 

@@ -105,7 +105,7 @@ function resumeSnapshot() {
     }
   } catch (e) { /* recipes not loaded */ }
   try {
-    if (currentView === 'lists') s.lists = { tab: listsTab, detail: listsDetailId || '', shop: currentShoppingListId || '' };
+    if (currentView === 'lists') s.lists = { tab: listsTab, detail: listsDetailId || '' };
   } catch (e) { /* lists not loaded */ }
   // page of an add-on: its own details (provider "resume.<view>", e.g. the add-on "vehicles" since 1.174.0)
   try { if (typeof paViewInfo === 'function' && paViewInfo(currentView)) { const x = paCall('resume.' + currentView); if (x && typeof x === 'object') s.addon = x; } } catch (e) { /* add-on not loaded */ }
@@ -187,7 +187,6 @@ function resumeRestore() {
       // tab of an add-on that is not there yet (it loads after the start): taken once it registered (js/lists.js lsAddonTabsChanged)
       else if (/^[a-z]{2,20}$/.test(tab)) lsPendingTab = tab;
       listsDetailId = s.lists.detail && lsGetList(s.lists.detail) ? s.lists.detail : null;
-      currentShoppingListId = s.lists.shop && getShoppingList(s.lists.shop) ? s.lists.shop : null;
     }
   } catch (e) { /* lists not ready */ }
   // details of an add-on page: the add-on takes them when its page opens (resumeTake); until 1.173 Vehicles stored them as "vehicles",
@@ -197,7 +196,7 @@ function resumeRestore() {
   const changed = view !== 'overview';
   const tab = view === 'lists' ? listsTab : '';
   if (changed) setView(view);
-  if (tab && tab !== 'shopping') listsSetTab(tab);   // the page itself starts with the general shopping list
+  if (tab && tab !== 'shopping') listsSetTab(tab);   // the page itself starts with the Shopping menu
   if (s.recipe && (view === 'recipes' || view === 'overview')) {
     resumeOpenRecipe(s.recipe).catch(() => { /* recipe gone */ });
     return true;

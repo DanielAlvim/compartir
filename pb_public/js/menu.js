@@ -109,7 +109,7 @@ function menuTitle() {
   const health = v === 'family' && famTab === 'health', tab = v === 'family' && !health && document.querySelector('.fam-tab-btn[data-famtab="' + famTab + '"]');
   document.getElementById('familySection').classList.toggle('is-health', health);
   menuDoorLabel();
-  document.getElementById('pageTitle').textContent = health ? paCall('health.pageTitle') || tk('nav.health') : tab ? tab.textContent : v === 'settings' ? tk('nav.settings') : (menuTab(v) || {}).label || '';
+  document.getElementById('pageTitle').textContent = health ? paCall('health.pageTitle') || tk('nav.health') : tab ? tab.textContent : v === 'settings' ? tk('nav.settings') : (v === 'lists' && shoppingTitle()) || (menuTab(v) || {}).label || '';
 }
 
 /* ---------- The door (since 2.7.0): one step back. In a window or a level inside a page to the level before, on a page that belongs to

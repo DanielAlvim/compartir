@@ -431,26 +431,25 @@ const SHOPPING_STORES = [
   { key: 'drinks_market', tk: 'shop.store.drinks', name: 'Getränke', emoji: '🍺', color: '#C98A1A' },
   { key: 'custom',    tk: 'shop.store.own', name: 'Eigener Laden', emoji: '🏪', color: '#006F6E', custom: true },
 ];
-let currentShoppingListId = null; // null = overview with all lists
+let currentShoppingListId = null; // always null since 2.7.0 (no list per shop any more); add-ons still read it
 // Planned shopping trip (task) with several lists: the lists are shown in ONE view,
 // each as its own slip marked in the shop colour. Only the task ID is stored -
 // which lists belong to it always comes fresh from shoppingPlans (changes apply immediately).
 let currentShoppingPlanTaskId = null;
 // "All shops": the same view with every list; it reads the lists, nothing of its own is stored
 const SHOPPING_ALL = '*all*';
-// If a single list was opened from the combined view, "Zurück" leads back there.
-let shoppingBackToPlanTaskId = null;
 
+function shoppingAllListIds() { return allShoppingLists().map(l => l.id).filter(id => id !== SHOPPING_MEAL_LIST_ID || !shoppingMealListHidden()); }
 function shoppingCombinedListIds() {
   if (!currentShoppingPlanTaskId) return [];
-  if (currentShoppingPlanTaskId === SHOPPING_ALL) return allShoppingLists().map(l => l.id).filter(id => id !== SHOPPING_MEAL_LIST_ID || !shoppingMealListHidden());
+  if (currentShoppingPlanTaskId === SHOPPING_ALL) return shoppingAllListIds();
   const plan = shoppingPlans.find(p => p.id === currentShoppingPlanTaskId);
   return plan ? plan.listIds.filter(id => getShoppingList(id)) : [];
 }
 // List that new entries from the input bar go to (changeable in the quantity popup).
 function activeShoppingListId() {
-  if (!currentShoppingListId && currentShoppingPlanTaskId === SHOPPING_ALL) return shoppingMainShopId() || shoppingCombinedListIds().find(id => id !== SHOPPING_MEAL_LIST_ID) || SHOPPING_MEAL_LIST_ID;
-  return currentShoppingListId || shoppingCombinedListIds()[0] || SHOPPING_MEAL_LIST_ID;
+  if (!currentShoppingPlanTaskId || currentShoppingPlanTaskId === SHOPPING_ALL) return shoppingMainShopId() || shoppingAllListIds().find(id => id !== SHOPPING_MEAL_LIST_ID) || SHOPPING_MEAL_LIST_ID;
+  return shoppingCombinedListIds()[0] || SHOPPING_MEAL_LIST_ID;
 }
 
 // Shops every family finds on its shopping page (since 2.6.0). They are added while the data is read, with an ID that is the same on every

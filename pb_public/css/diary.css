@@ -95,13 +95,13 @@ html.dark :is(.dy, .dy-full, #fzModal2Body .dy-side) { --ink: #EEF3F3; --sub: #B
 .pic-ask { z-index: 600; display: grid; align-items: end; justify-items: center; background: rgba(20, 20, 30, 0.45); } .pic-sheet { width: min(28rem, 100%); max-height: 100dvh; overflow-y: auto; padding: 16px 16px calc(16px + env(safe-area-inset-bottom, 0px)); border-radius: 22px 22px 0 0; background: #fff; display: flex; flex-direction: column; gap: 8px; } .pic-sheet button { min-height: 52px; border: 1px solid rgba(37, 35, 31, 0.18); border-radius: 14px; font-weight: 600; }
 html.dark .pic-sheet { background: #1F2429; color: #EEF3F3; } html.dark .pic-sheet button { border-color: #ffffff33; }
 /* pictures of the shopping lists (js/shopimages.js) and the shops on the general list */
-#shoppingImages { max-width: 36rem; margin: 0 auto 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; } #shoppingImages.hidden { display: none; }
-.si-add { min-height: 44px; padding: 0 14px; border: 1px solid rgba(37, 35, 31, 0.2); border-radius: 12px; background: #fff; font-size: 0.9rem; font-weight: 600; } html.dark .si-add { background: #1F2429; border-color: #ffffff33; }
-.si-hint { font-size: 0.8rem; opacity: 0.7; }
-.si-row { flex-basis: 100%; display: flex; gap: 10px; overflow-x: auto; padding: 4px 2px; } .si-row li { flex: 0 0 84px; } .si-row li span { display: block; font-size: 0.78rem; text-align: center; overflow-wrap: anywhere; }
+#shoppingImages { width: 100%; max-width: 48rem; margin: 0 auto; }
+.si-add { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 50px; border-radius: 12px; background: var(--c-pine); color: #fff; font-weight: 600; }
+.si-hint { display: block; margin-top: 6px; font-size: 0.8rem; opacity: 0.7; text-align: center; } .si-none { margin-top: 24px; text-align: center; font-size: 0.875rem; opacity: 0.75; }
+.si-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; } @media (min-width: 800px) { .si-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.si-grid .pic-thumb { width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: 12px; } .si-grid li span { display: block; padding: 5px 4px; font-size: 0.78rem; opacity: 0.8; }
+.si-pre.is-many { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-height: 50dvh; overflow-y: auto; } .si-pre.is-many .si-big { width: 100%; aspect-ratio: 1; object-fit: cover; }
 .si-big { display: block; max-width: 100%; max-height: 50dvh; margin: 0 auto 12px; border-radius: 12px; } .pic-big { display: block; width: 100%; min-height: 80px; }
 #fzModal2Body .dy-side.is-full { background: var(--c-pine); color: #fff; } #fzModal2Body .dy-msg { margin: 8px 0; }
-.shop-shops { max-width: 36rem; margin: 0 auto 12px; display: flex; flex-wrap: wrap; gap: 8px; }
-.shop-shops button { display: flex; align-items: center; gap: 8px; min-height: 44px; max-width: 100%; padding: 4px 12px 4px 6px; border: 1px solid rgba(37, 35, 31, 0.15); border-radius: 12px; background: #fff; font-size: 0.9rem; } .shop-shops b { opacity: 0.65; } html.dark .shop-shops button { background: #1F2429; border-color: #ffffff2e; }
 /* the dark look paints every field of the app; here the fields keep the colours of the page */
 html.dark .dy #dyMood { background: none !important; } html.dark .dy :is(.dy-text, .dy-who select) { background: var(--soft) !important; color: var(--ink) !important; border-color: var(--line) !important; }

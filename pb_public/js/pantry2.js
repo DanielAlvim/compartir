@@ -1282,19 +1282,6 @@ function renderTaskShoppingListPicker() {
   }));
 }
 
-function openShoppingPlanModal() {
-  openTaskModal();
-  // Preselection: all lists that currently have something open
-  const preselect = allShoppingLists().filter(l => shoppingListSummary(l.id).count > 0).map(l => l.id);
-  setTaskShoppingMode(true, preselect);
-  taskTitleAuto = true;
-  document.getElementById('taskModalTitle').textContent = tk('shop.plan.title');
-  document.getElementById('saveTask').textContent = tk('shop.plan.title');
-  document.getElementById('taskTitleInput').value = shoppingPlanAutoTitle();
-  if (isMobile()) document.getElementById('taskTitleInput').blur();
-  armModalSnapshot('taskModal');
-}
-document.getElementById('openShoppingPlanBtn').addEventListener('click', () => openShoppingPlanModal());
 document.getElementById('taskTitleInput').addEventListener('input', () => { taskTitleAuto = false; });
 
 /* ---------- Planned shopping done: book the amounts per store ----------

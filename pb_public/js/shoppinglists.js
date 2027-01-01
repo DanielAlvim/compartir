@@ -7,977 +7,133 @@
    the popups to move content and to create/edit a list (shop, logo, main shop), Settings → Shopping (category order, main shop,
    special lists), the main-shop popup and the wiring of the shopping page (initShoppingLists). */
 
-/* ---------- Filter of the detail view (since 1.165.0) ----------
-   '' = everything, 'important' = marked as important, 'low' = pantry item that is running low at home,
-   'pantry' = linked to the pantry, 'meal' = ingredients from the meal plan. Not stored: every list opens unfiltered. */
-let shoppingFilter = '';
-let shoppingFilterOpen = false;
-const SHOPPING_FILTERS = ['important', 'low', 'pantry', 'meal'];
-function shoppingFilterReset() { shoppingFilter = ''; shoppingFilterOpen = false; }
-// Pantry item of an own entry that is short at home (below the minimum stock or nothing left)
-function shoppingItemIsLow(it) {
-  const p = pantryItemForShopping(it);
-  if (!p) return false;
-  return pantryIsLow(p) || !((pantryNum(p.qty) || 0) > 0);
-}
-function shoppingManualMatchesFilter(it, f) {
-  if (!f) return true;
-  if (f === 'important') return !!it.important;
-  if (f === 'low') return shoppingItemIsLow(it);
-  if (f === 'pantry') return !!pantryItemForShopping(it);
-  return false; // 'meal': own entries never come from the meal plan
-}
-function shoppingRecipeMatchesFilter(f) { return !f || f === 'meal'; }
-
-/* ---------- Overview / detail view ---------- */
-function openShoppingList(id, opts = {}) {
-  if (!getShoppingList(id)) return;
-  if (currentShoppingListId !== id) shoppingFilterReset();
-  currentShoppingListId = id;
-  shoppingBackToPlanTaskId = opts.backToPlanTaskId || null;
-  currentShoppingPlanTaskId = null;
-  const input = document.getElementById('shoppingAddInput');
-  input.value = '';
-  hideShoppingSuggestions();
-  renderShoppingList();
-  const scroller = document.querySelector('#shoppingDetail .overflow-y-auto');
-  if (scroller) scroller.scrollTop = 0;
-}
-// Combined view of a planned shopping trip (several lists, clearly separated)
-function openShoppingPlanView(taskId) {
-  shoppingFilterReset();
-  currentShoppingListId = null;
-  shoppingBackToPlanTaskId = null;
-  currentShoppingPlanTaskId = taskId;
-  const input = document.getElementById('shoppingAddInput');
-  input.value = '';
-  hideShoppingSuggestions();
-  renderShoppingList();
-  const scroller = document.querySelector('#shoppingDetail .overflow-y-auto');
-  if (scroller) scroller.scrollTop = 0;
-}
-// Tapping a shopping task: one list -> that list, several -> combined
-function openShoppingForTask(taskId) {
-  const plan = shoppingPlanForTask(taskId);
-  const ids = plan ? plan.listIds.filter(id => getShoppingList(id)) : [];
-  if (!ids.length || !isViewAllowed('lists')) return;
-  setView('lists');
-  if (ids.length === 1) openShoppingList(ids[0]);
-  else openShoppingPlanView(taskId);
-}
-function showShoppingOverview() {
-  // Switched from the combined view into a single list? Then back there.
-  if (currentShoppingListId && shoppingBackToPlanTaskId && (shoppingBackToPlanTaskId === SHOPPING_ALL || shoppingPlanForTask(shoppingBackToPlanTaskId))) {
-    openShoppingPlanView(shoppingBackToPlanTaskId);
-    return;
-  }
-  shoppingFilterReset();
-  currentShoppingListId = null;
-  currentShoppingPlanTaskId = null;
-  shoppingBackToPlanTaskId = null;
+/* ---------- The Shopping page (since 2.7.0) ----------
+   A menu with two choices: the written list and the photos of the offers. The lists per shop stay stored (recipes, receipts and the
+   location use them); the written list shows the products of all of them as one, a planned shopping trip those of its lists. */
+let shoppingPhotos = false;
+function openShoppingList(id) { if (getShoppingList(id)) openShoppingPlanView(SHOPPING_ALL); }
+function openShoppingPlanView(taskId) { shoppingGo(taskId, false); }
+function openShoppingPhotos() { shoppingGo(null, true); }
+function showShoppingOverview() { shoppingGo(null, false); }
+function shoppingGo(plan, photos) {
+  currentShoppingPlanTaskId = plan;
+  shoppingPhotos = photos;
+  if (plan || photos) { listsTab = 'shopping'; listsDetailId = null; }
   const input = document.getElementById('shoppingAddInput');
   input.value = '';
   input.blur();
   hideShoppingSuggestions();
   renderShoppingList();
+  document.querySelector('#shoppingDetail .overflow-y-auto').scrollTop = 0;
 }
+// Tapping a shopping task: its products
+function openShoppingForTask(taskId) {
+  const plan = shoppingPlanForTask(taskId);
+  if (!plan || !plan.listIds.some(id => getShoppingList(id)) || !isViewAllowed('lists')) return;
+  setView('lists');
+  openShoppingPlanView(taskId);
+}
+// Levels below the Shopping menu (door and back button, js/returnkey.js)
+function shoppingDepth() {
+  if (currentView !== 'lists') return 0;
+  return listsTab !== 'shopping' ? (listsDetailId ? 2 : 1) : currentShoppingPlanTaskId || shoppingPhotos ? 1 : 0;
+}
+function shoppingBack() {
+  if (listsTab !== 'shopping' && listsDetailId) lsBackToOverview(); else listsSetTab('shopping');
+}
+function shoppingTitle() { return listsTab !== 'shopping' ? '' : currentShoppingPlanTaskId ? tk('shop.written') : shoppingPhotos ? tk('shop.photos') : ''; }
 
 function renderShoppingList() {
-  const overviewEl = document.getElementById('shoppingOverview');
-  const detailEl = document.getElementById('shoppingDetail');
-  // Menu item „Listen“: shopping is one of several list types. If a shopping list is opened directly
-  // (task, search, overview …), the switch jumps to „Einkauf“ automatically.
-  if (currentShoppingListId || currentShoppingPlanTaskId) { listsTab = 'shopping'; listsDetailId = null; }
+  if (currentShoppingPlanTaskId || shoppingPhotos) { listsTab = 'shopping'; listsDetailId = null; }
   // a tab of an add-on that is switched off (or not there any more) - back to shopping
   if (listsTab !== 'shopping' && !lsTypes().some(t => t.id === listsTab)) { listsTab = 'shopping'; listsDetailId = null; }
   if (lsPendingTab && typeof paAwaiting === 'function' && !paAwaiting()) lsPendingTab = '';   // its add-on did not come (switched off)
   renderListsTabs();
-  if (listsTab !== 'shopping') {
-    overviewEl.classList.add('hidden'); overviewEl.classList.remove('flex');
-    detailEl.classList.add('hidden'); detailEl.classList.remove('flex');
-    renderGenericLists();
-    return;
-  }
-  lsHideGenericViews();
-  if (currentShoppingListId && !getShoppingList(currentShoppingListId)) currentShoppingListId = null;
   if (currentShoppingPlanTaskId && !shoppingCombinedListIds().length) currentShoppingPlanTaskId = null;
-  const inDetail = !!currentShoppingListId || !!currentShoppingPlanTaskId;
-  overviewEl.classList.toggle('hidden', inDetail);
-  overviewEl.classList.toggle('flex', !inDetail);
-  detailEl.classList.toggle('hidden', !inDetail);
-  detailEl.classList.toggle('flex', inDetail);
-  if (inDetail) { renderShoppingDetail(); siDraw(); }
-  else renderShoppingOverview();
+  const own = listsTab === 'shopping';
+  [['shoppingOverview', own && !currentShoppingPlanTaskId && !shoppingPhotos], ['shoppingDetail', own && !!currentShoppingPlanTaskId], ['shoppingPhotosView', own && shoppingPhotos]].forEach(([id, on]) => {
+    const el = document.getElementById(id);
+    el.classList.toggle('hidden', !on);
+    el.classList.toggle('flex', on);
+  });
+  if (own) { lsHideGenericViews(); initShoppingListDatesIfEmpty(); } else renderGenericLists();
+  if (own && currentShoppingPlanTaskId) renderShoppingDetail();
+  else if (own && !shoppingPhotos) renderShoppingMenu();
+  siDraw();
+  if (currentView === 'lists') menuTitle();
 }
 
-function renderShoppingOverview() {
-  // If a change comes in while dragging (e.g. from another device), only redraw after
-  // releasing - otherwise the dragged card would disappear under the finger.
-  if (shoppingDrag) { shoppingDragRenderPending = true; return; }
-  initShoppingListDatesIfEmpty();
-  const grid = document.getElementById('shoppingListGrid');
-  const mode = shoppingMealMode();
-  const mainShopId = shoppingMainShopId();
-  const mainShopList = mainShopId ? getShoppingList(mainShopId) : null;
-  const hideMeal = shoppingMealListHidden();
-  const cards = allShoppingLists().filter(list => !(hideMeal && list.id === SHOPPING_MEAL_LIST_ID)).map(list => {
-    const { count, preview } = shoppingListSummary(list.id);
-    const impCount = shoppingItemsOfList(list.id).filter(it => !it.done && it.important).length;
-    const color = shoppingListColor(list);
-    const isMain = list.id === mainShopId;
-    const previewHtml = preview.length
-      ? preview.map(n => `<span class="block truncate">${escapeHtml(n)}</span>`).join('') + (count > preview.length ? `<span class="block text-ink/35">${escapeHtml(tk('shop.moreItems', { n: count - preview.length }))}</span>` : '')
-      : `<span class="block italic text-ink/35">${listHasRecipeItems(list.id) ? tk('shop.nothingPlanned') : tk('shop.empty')}</span>`;
-    let subtitle = '';
-    if (list.id === SHOPPING_MEAL_LIST_ID) {
-      if (mode === 'mirror' && mainShopList) subtitle = escapeHtml(tk('shop.mirroredTo', { name: mainShopList.name || '' }));
-      else if (mode === 'direct' && mainShopList) subtitle = escapeHtml(tk('shop.ownEntriesIngredientsTo', { name: mainShopList.name || '' }));
-      else subtitle = escapeHtml(tk('shop.recipesOwnEntries'));
-    } else if (isMain) {
-      subtitle = mode === 'mirror' ? tk('shop.mainMealMirrored')
-        : mode === 'direct' ? tk('shop.mainInclMeal')
-        : tk('shop.mainShop');
-    } else {
-      const rules = shoppingActiveRules().filter(r => r.listId === list.id);
-      if (rules.length) subtitle = rules.map(r => r.icon).join('') + ' ' + escapeHtml(tk('shop.rule.name')) + ' · ' + escapeHtml(rules.map(r => r.name).join(', '));
-    }
-    return `
-      <button type="button" class="shopping-list-card relative text-left rounded-2xl bg-white border border-ink/10 shadow-sm hover:shadow-md hover:border-pine/40 transition p-4 pt-5 flex flex-col gap-3 min-h-[11rem] overflow-hidden select-none" data-list-id="${escapeHtml(list.id)}">
-        <span class="absolute top-0 left-0 right-0 h-1.5" style="background:${color}"></span>
-        <div class="flex items-start justify-between gap-2">
-          ${shoppingListLogoHtml(list, 52)}
-          <span class="shrink-0 flex items-center gap-1.5">
-            ${impCount ? `<span class="shop-imp-badge" title="${escapeHtml(tk('shop.importantHint'))}">${wxIcon('alert', 'shop-imp-badge-i')}${impCount}</span>` : ''}
-            ${count ? `<span class="min-w-[1.75rem] h-7 px-2 rounded-full bg-pine text-white text-xs font-semibold grid place-items-center">${count}</span>` : ''}
-          </span>
-        </div>
-        <div class="min-w-0">
-          <div class="font-head text-base leading-tight truncate">${escapeHtml(list.name || '')}</div>
-          ${subtitle ? `<div class="text-[11px] ${isMain ? 'text-mustard' : 'text-ink/40'} truncate">${subtitle}</div>` : ''}
-        </div>
-        <div class="text-xs text-ink/55 leading-snug min-w-0 mt-auto">${previewHtml}</div>
-      </button>
-    `;
-  }).join('');
-  grid.innerHTML = cards + ('\n    <button type="button" id="shoppingNewListCard" class="rounded-2xl border-2 border-dashed border-ink/15 text-ink/40 hover:text-pine hover:border-pine transition p-4 min-h-[11rem] flex flex-col items-center justify-center gap-2 select-none">\n      <span class="text-3xl leading-none">+</span>\n      <span class="text-sm">' + tk('lists.modal.newTitle') + '</span>\n    </button>\n  ');
-  document.getElementById('shoppingAllBtn').classList.toggle('hidden', !shoppingLists.length);
+const SHOP_ICON = (d) => `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+function renderShoppingMenu() {
+  const open = shoppingOpenOf(shoppingAllListIds()), n = open.manual.length + open.recipe.length;
+  const opt = (id, icon, title, sub) => `<button type="button" class="opt-card" id="${id}"><span class="opt-ico">${SHOP_ICON(icon)}</span><span class="opt-t"><b>${escapeHtml(title)}</b><span>${escapeHtml(sub)}</span></span><span class="opt-go" aria-hidden="true">›</span></button>`;
+  const other = lsTypes().find(t => t.id !== 'shopping' && (t.addon ? t.count() : familyLists.some(l => l.type === t.id && lsVisible(l))));
+  const box = document.getElementById('shoppingMenu');
+  box.innerHTML = opt('shoppingWrittenBtn', '<path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>', tk('shop.written'), n ? tk('shop.toBuy', { n }) : tk('shop.nothingOpen'))
+    + opt('shoppingPhotosBtn', '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>', tk('shop.photos'), siImages.length ? tk('shop.photoCount', { n: siImages.length }) : tk('shop.noPhotos'))
+    + (other ? `<button type="button" class="opt-more" id="shoppingOtherBtn">${escapeHtml(tk('shop.otherLists'))} ›</button>` : '');
+  document.getElementById('shoppingWrittenBtn').onclick = () => openShoppingPlanView(SHOPPING_ALL);
+  document.getElementById('shoppingPhotosBtn').onclick = openShoppingPhotos;
+  if (other) document.getElementById('shoppingOtherBtn').onclick = () => listsSetTab(other.id);
   if (typeof kbRenderPending === 'function') kbRenderPending(); // e-receipts of the last 48 h (js/receipts.js)
-  grid.querySelectorAll('.shopping-list-card').forEach(card => {
-    card.addEventListener('click', () => {
-      if (shoppingDragSuppressClick) return;
-      openShoppingList(card.dataset.listId);
-    });
-  });
-  document.getElementById('shoppingNewListCard').addEventListener('click', () => {
-    if (shoppingDragSuppressClick) return;
-    openShoppingListModal();
-  });
 }
 
-/* ---------- Reorder shopping lists by drag & drop (like app icons on the iPhone) ----------
-   Touch: press and hold a card until it lifts, then drag - the other cards
-   move aside with an animation and wiggle slightly. Mouse: drag the card with the button held down.
-   The order (incl. meal planning) is stored in shoppingListOrder in the family record and is
-   therefore the same on all devices (also offline, sent later). */
-const SHOPPING_DRAG_LONGPRESS_MS = 380;
-const SHOPPING_DRAG_ANIM_MS = 230;
-
-(function attachShoppingListDrag() {
-  const grid = document.getElementById('shoppingListGrid');
-  if (!grid) return;
-  let press = null; // { card, x, y, mode: 'touch'|'mouse', timer }
-
-  const cardsOf = () => [...grid.querySelectorAll('.shopping-list-card')];
-  const inRect = (x, y, r) => x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
-
-  function cancelPress() {
-    if (press && press.timer) clearTimeout(press.timer);
-    press = null;
-  }
-
-  function suppressNextClick() {
-    shoppingDragSuppressClick = true;
-    setTimeout(() => { shoppingDragSuppressClick = false; }, 450);
-  }
-
-  function startDrag(card, x, y, mode) {
-    if (shoppingDrag || !grid.contains(card)) return;
-    const rect = card.getBoundingClientRect();
-    const ghost = card.cloneNode(true);
-    ghost.removeAttribute('data-list-id');
-    ghost.classList.add('shopping-drag-ghost');
-    Object.assign(ghost.style, {
-      position: 'fixed', left: rect.left + 'px', top: rect.top + 'px',
-      width: rect.width + 'px', height: rect.height + 'px', margin: '0',
-      zIndex: '400', pointerEvents: 'none',
-      transition: `transform ${SHOPPING_DRAG_ANIM_MS}ms cubic-bezier(.2,.8,.2,1)`,
-      transform: 'scale(1)',
-    });
-    document.body.appendChild(ghost);
-    ghost.offsetWidth; // Fix the start state so the lifting is animated
-    ghost.style.transform = 'scale(1.07)';
-    card.classList.add('shopping-drag-slot');
-    grid.classList.add('shopping-reordering');
-    document.body.classList.add('shopping-dragging');
-    shoppingDrag = { card, ghost, mode, offX: x - rect.left, offY: y - rect.top, x, y, lockUntil: 0, raf: null, ending: false };
-    try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) { /* ignore */ }
-    shoppingDrag.raf = requestAnimationFrame(autoScrollLoop);
-  }
-
-  // Other cards glide from their old to their new position (FLIP animation).
-  function flipMove(cards, mutate) {
-    const first = new Map(cards.map(c => [c, c.getBoundingClientRect()]));
-    mutate();
-    cards.forEach(c => { c.style.transition = 'none'; c.style.transform = ''; });
-    const last = new Map(cards.map(c => [c, c.getBoundingClientRect()]));
-    cards.forEach(c => {
-      if (c === shoppingDrag.card) return;
-      const a = first.get(c), b = last.get(c);
-      const dx = a.left - b.left, dy = a.top - b.top;
-      if (!dx && !dy) return;
-      c.style.transform = `translate(${dx}px, ${dy}px)`;
-    });
-    grid.offsetWidth;
-    cards.forEach(c => {
-      if (c === shoppingDrag.card) return;
-      c.style.transition = `transform ${SHOPPING_DRAG_ANIM_MS}ms cubic-bezier(.2,.8,.2,1)`;
-      c.style.transform = '';
-    });
-  }
-
-  function reorderAt(x, y) {
-    const d = shoppingDrag;
-    if (!d || d.ending || performance.now() < d.lockUntil) return;
-    const cards = cardsOf();
-    let target = cards.find(c => c !== d.card && inRect(x, y, c.getBoundingClientRect()));
-    // Over the "Neue Liste" card: to the end
-    const newCard = document.getElementById('shoppingNewListCard');
-    if (!target && newCard && inRect(x, y, newCard.getBoundingClientRect())) {
-      target = cards[cards.length - 1];
-      if (target === d.card) return;
-    }
-    if (!target) return;
-    const from = cards.indexOf(d.card), to = cards.indexOf(target);
-    if (from === to) return;
-    flipMove(cards, () => { if (to > from) target.after(d.card); else target.before(d.card); });
-    d.lockUntil = performance.now() + SHOPPING_DRAG_ANIM_MS * 0.7;
-  }
-
-  function moveDrag(x, y) {
-    const d = shoppingDrag;
-    if (!d || d.ending) return;
-    d.x = x; d.y = y;
-    d.ghost.style.left = (x - d.offX) + 'px';
-    d.ghost.style.top = (y - d.offY) + 'px';
-    reorderAt(x, y);
-  }
-
-  // Scroll on automatically at the top/bottom edge so places far away can be reached too.
-  function autoScrollLoop() {
-    const d = shoppingDrag;
-    if (!d || d.ending) return;
-    const sc = grid.parentElement;
-    if (sc) {
-      const r = sc.getBoundingClientRect();
-      const edge = 70;
-      let v = 0;
-      if (d.y < r.top + edge) v = -Math.min(18, Math.ceil((r.top + edge - d.y) / 5));
-      else if (d.y > r.bottom - edge) v = Math.min(18, Math.ceil((d.y - (r.bottom - edge)) / 5));
-      if (v) {
-        const before = sc.scrollTop;
-        sc.scrollTop += v;
-        if (sc.scrollTop !== before) reorderAt(d.x, d.y);
-      }
-    }
-    d.raf = requestAnimationFrame(autoScrollLoop);
-  }
-
-  function endDrag() {
-    const d = shoppingDrag;
-    if (!d || d.ending) return;
-    d.ending = true;
-    cancelAnimationFrame(d.raf);
-    suppressNextClick();
-    grid.classList.remove('shopping-reordering');
-    document.body.classList.remove('shopping-dragging');
-    const r = d.card.getBoundingClientRect();
-    d.ghost.style.transition = `left ${SHOPPING_DRAG_ANIM_MS}ms cubic-bezier(.2,.8,.2,1), top ${SHOPPING_DRAG_ANIM_MS}ms cubic-bezier(.2,.8,.2,1), transform ${SHOPPING_DRAG_ANIM_MS}ms cubic-bezier(.2,.8,.2,1)`;
-    d.ghost.style.left = r.left + 'px';
-    d.ghost.style.top = r.top + 'px';
-    d.ghost.style.transform = 'scale(1)';
-    setTimeout(() => {
-      d.ghost.remove();
-      d.card.classList.remove('shopping-drag-slot');
-      cardsOf().forEach(c => { c.style.transition = ''; c.style.transform = ''; });
-      shoppingDrag = null;
-      const current = allShoppingLists().map(l => l.id);
-      let ids = cardsOf().map(c => c.dataset.listId).filter(Boolean);
-      // Keep hidden lists (meal planning in mode "Direkt") at their previous place
-      current.forEach((id, i) => {
-        if (ids.includes(id)) return;
-        const prev = current.slice(0, i).reverse().find(x => ids.includes(x));
-        const pos = prev ? ids.indexOf(prev) + 1 : 0;
-        ids = [...ids.slice(0, pos), id, ...ids.slice(pos)];
-      });
-      if (ids.length && JSON.stringify(ids) !== JSON.stringify(current)) {
-        shoppingListOrder = ids;
-        persistState();
-      }
-      if (shoppingDragRenderPending) {
-        shoppingDragRenderPending = false;
-        if (currentView === 'lists') renderShoppingList();
-      }
-    }, SHOPPING_DRAG_ANIM_MS + 20);
-  }
-
-  // ----- Touch (iPhone/iPad): press and hold, then drag -----
-  grid.addEventListener('touchstart', (e) => {
-    if (shoppingDrag) return;
-    if (e.touches.length !== 1) { cancelPress(); return; }
-    const card = e.target.closest('.shopping-list-card');
-    if (!card || !grid.contains(card)) return;
-    const t = e.touches[0];
-    cancelPress();
-    const p = { card, x: t.clientX, y: t.clientY, mode: 'touch', timer: null };
-    p.timer = setTimeout(() => {
-      if (press !== p) return;
-      press = null;
-      startDrag(p.card, p.x, p.y, 'touch');
-    }, SHOPPING_DRAG_LONGPRESS_MS);
-    press = p;
-  }, { passive: true });
-
-  grid.addEventListener('touchmove', (e) => {
-    const t = e.touches[0];
-    if (!t) return;
-    if (press && press.mode === 'touch') {
-      // Finger moves before lifting: normal scrolling, no dragging
-      if (Math.hypot(t.clientX - press.x, t.clientY - press.y) > 8) cancelPress();
-      return;
-    }
-    if (shoppingDrag && shoppingDrag.mode === 'touch') {
-      if (e.cancelable) e.preventDefault();
-      moveDrag(t.clientX, t.clientY);
-    }
-  }, { passive: false });
-
-  const touchFinish = (e) => {
-    if (press && press.mode === 'touch') cancelPress();
-    if (shoppingDrag && shoppingDrag.mode === 'touch') {
-      if (e.cancelable) e.preventDefault();
-      endDrag();
-    }
+/* ---------- The written list: rows like the tasks ---------- */
+// What is still to buy on these lists; an ingredient mirrored to the main shop counts once
+function shoppingOpenOf(listIds) {
+  const { from, to, valid } = shoppingRangeValues(), meal = valid && listIds.some(listHasRecipeItems) ? computeShoppingList(from, to).items : [];
+  const manual = shoppingItems.filter(it => !it.done && listIds.includes(itemListId(it)));
+  return {
+    manual: manual.filter(it => it.important).concat(manual.filter(it => !it.important)),
+    recipe: meal.filter(i => !getShoppingItemAdjustment(i.key).excluded && listIds.includes(recipeItemHomeListId(i))), from, to,
   };
-  grid.addEventListener('touchend', touchFinish, { passive: false });
-  grid.addEventListener('touchcancel', touchFinish, { passive: false });
-
-  // No context menu / no magnifier while holding
-  grid.addEventListener('contextmenu', (e) => {
-    if (press || shoppingDrag || e.target.closest('.shopping-list-card')) e.preventDefault();
-  });
-  grid.addEventListener('dragstart', (e) => e.preventDefault());
-
-  // ----- Mouse (desktop): drag with the button held down -----
-  grid.addEventListener('mousedown', (e) => {
-    if (e.button !== 0 || shoppingDrag || (press && press.mode === 'touch')) return;
-    const card = e.target.closest('.shopping-list-card');
-    if (!card || !grid.contains(card)) return;
-    press = { card, x: e.clientX, y: e.clientY, mode: 'mouse', timer: null };
-  });
-  document.addEventListener('mousemove', (e) => {
-    if (press && press.mode === 'mouse') {
-      if (Math.hypot(e.clientX - press.x, e.clientY - press.y) > 6) {
-        const p = press;
-        press = null;
-        startDrag(p.card, p.x, p.y, 'mouse');
-        moveDrag(e.clientX, e.clientY);
-      }
-      return;
-    }
-    if (shoppingDrag && shoppingDrag.mode === 'mouse') {
-      e.preventDefault();
-      moveDrag(e.clientX, e.clientY);
-    }
-  });
-  document.addEventListener('mouseup', () => {
-    if (press && press.mode === 'mouse') cancelPress();
-    if (shoppingDrag && shoppingDrag.mode === 'mouse') endDrag();
-  });
-})();
-
-/* ---------- Rows of a shopping slip (single list and combined view) ---------- */
-/* ---------- Rows of the shopping list ----------
-   Designed like the other lists of the app (pantry): cards with a border, grouped by categories.
-   Tapping the item strikes it through (own entries: in the cart, recipe ingredients: still have it)
-   and moves it down to „Abgehakt“. Plus/minus next to the quantity changes it directly,
-   a long press opens editing or the breakdown as before. */
-let shoppingJustToggledKey = '';
-function shoppingQtyControlsHtml(kind, id, qtyText, muted, pantry = false) {
-  const q = qtyPretty(qtyText);
-  // Pantry items: on the phone only the number („2“ instead of „2 Packungen“) – weight & amount („500 g“) stay
-  const inner = q.unit
-    ? `<span>${escapeHtml(q.num)}</span><span class="${pantry && !q.measure ? 'sq-u-hide' : ''}"> ${escapeHtml(q.unit)}</span>`
-    : escapeHtml(q.num || '1');
-  const title = q.full ? ` title="${escapeHtml(q.full)}"` : '';
-  if (muted) return qtyText ? `<span class="shop-qty-val shrink-0 text-sm text-ink/30 line-through px-2"${title}>${inner}</span>` : '';
-  return `
-        <div class="shop-qty flex items-center gap-1 pr-2 shrink-0">
-          <button type="button" class="shop-qty-btn shop-qty-minus" data-kind="${kind}" data-id="${escapeHtml(id)}" data-dir="-1" aria-label="${escapeHtml(tk('shop.oneLess'))}">−</button>
-          <span class="shop-qty-val text-center text-sm font-semibold ${qtyText ? '' : 'text-ink/35 font-normal'}"${title}>${inner}</span>
-          <button type="button" class="shop-qty-btn shop-qty-plus" data-kind="${kind}" data-id="${escapeHtml(id)}" data-dir="1" aria-label="${escapeHtml(tk('shop.oneMore'))}">+</button>
-        </div>`;
 }
-function shoppingManualRowHtml(it) {
-  const { qty, note } = manualItemQtyNote(it);
-  const muted = !!it.done;
-  const pItem = pantryItemForShopping(it);
-  const fresh = shoppingJustToggledKey === 'm:' + it.id;
-  const imp = !!it.important && !muted;
-  return `
-    <div class="shop-row ${muted ? 'is-done' : ''} ${imp ? 'is-important' : ''} ${fresh ? 'shop-row-fresh' : ''}">
-      <button type="button" class="shopping-manual-row shop-row-main flex-1 min-w-0 flex items-center gap-3 text-left select-none" data-manual-id="${escapeHtml(it.id)}">
-        <span class="shop-check" aria-hidden="true">${muted ? '✓' : ''}</span>
-        <span class="flex-1 min-w-0">
-          <span class="flex items-center gap-1.5 min-w-0">${imp ? `<span class="shop-imp-ico" role="img" aria-label="${escapeHtml(tk('shop.filter.important'))}">${wxIcon('alert')}</span>` : ''}<span class="shop-name truncate">${escapeHtml(truncateTitle(it.name || '', 40))}</span></span>
-          ${note ? `<span class="shop-note block truncate">${escapeHtml(note)}</span>` : ''}
-          ${pItem ? `<span class="shop-note block truncate">🥫 <span>${escapeHtml(tk('shop.fromPantry', { stock: pantryStockText(pItem) }))}</span></span>` : ''}
-        </span>
-      </button>
-      ${shoppingQtyControlsHtml('m', it.id, qty, muted, !!pItem)}
-    </div>`;
-}
-function shoppingRecipeRouteTagHtml(item, muted) {
-  if (!item.route) return '';
-  const list = getShoppingList(item.route);
-  const rule = shoppingActiveRules().find(r => r.listId === item.route);
-  if (!list) return '';
-  return `<span class="shrink-0 max-w-[45%] truncate text-[10px] font-sans px-1.5 py-0.5 rounded-full bg-mustard/15 text-mustard ${muted ? 'opacity-40' : ''}" title="${escapeHtml(tk('shop.onListNamed', { name: list.name || '' }))}">${rule ? rule.icon : '➜'} ${escapeHtml(list.name || '')}</span>`;
-}
-function shoppingRecipeRowHtml(item, showRoute = false) {
-  const adj = getShoppingItemAdjustment(item.key);
-  const muted = adj.excluded;
-  const { label, qtyText } = shoppingRecipeLabelQty(item);
-  const fresh = shoppingJustToggledKey === 'r:' + item.key;
-  const qtyHtml = item.hasQuantity
-    ? shoppingQtyControlsHtml('r', item.key, qtyText, muted)
-    : '';
-  return `
-    <div class="shop-row ${muted ? 'is-done' : ''} ${fresh ? 'shop-row-fresh' : ''}">
-      <button type="button" class="shopping-item-row shop-row-main flex-1 min-w-0 flex items-center gap-3 text-left select-none" data-item-key="${escapeHtml(item.key)}">
-        <span class="shop-check" aria-hidden="true">${muted ? '✓' : ''}</span>
-        <span class="flex-1 min-w-0">
-          <span class="flex items-center gap-1.5 min-w-0"><span class="shop-name truncate">${escapeHtml(truncateTitle(label, 40))}</span>${showRoute ? shoppingRecipeRouteTagHtml(item, muted) : ''}</span>
-          <span class="shop-note block truncate">🍽️ <span>${escapeHtml(muted ? tk('shop.stillAtHome') : tk('shop.fromMealPlan'))}</span></span>
-        </span>
-      </button>
-      ${qtyHtml}
-    </div>`;
-}
-// Content of a list: open items by category (order of the shop listId, otherwise from the settings), below it
-// everything checked off. Own entries come before the recipe ingredients within their category.
-function shoppingGroupedBodyHtml(manual, recipeItems, showRoute, listId) {
-  let openManual = manual.filter(it => !it.done);
-  const doneManual = manual.filter(it => it.done);
-  // Important on top (setting of this device, js/lists.js lsImpTop, since 1.168.0)
-  const impManual = typeof lsImpTop === 'function' && lsImpTop() ? openManual.filter(it => it.important) : [];
-  if (impManual.length) openManual = openManual.filter(it => !it.important);
-  const openRecipe = [], doneRecipe = [];
-  (recipeItems || []).forEach(i => (getShoppingItemAdjustment(i.key).excluded ? doneRecipe : openRecipe).push(i));
-  const groups = shoppingCategoriesOrdered(listId).map(c => ({
-    cat: c,
-    manual: openManual.filter(it => shoppingItemCategory(it) === c.id),
-    recipe: openRecipe.filter(i => shoppingRecipeCategory(i) === c.id),
-  })).filter(g => g.manual.length || g.recipe.length);
-  const impHtml = impManual.length ? `
-    <div class="shop-group">
-      <h3 class="shop-group-head shop-group-imp"><span class="text-sm">❗</span>${escapeHtml(tk('lists.filter.important'))}<span class="text-ink/30 normal-case tracking-normal">· ${impManual.length}</span></h3>
-      <div class="flex flex-col gap-1.5">${impManual.map(shoppingManualRowHtml).join('')}</div>
-    </div>` : '';
-  const groupHtml = impHtml + groups.map(g => `
-    <div class="shop-group">
-      <h3 class="shop-group-head"><span class="text-sm">${escapeHtml(g.cat.icon || '')}</span>${escapeHtml(i18nT(g.cat.label))}<span class="text-ink/30 normal-case tracking-normal">· ${g.manual.length + g.recipe.length}</span></h3>
-      <div class="flex flex-col gap-1.5">${g.manual.map(shoppingManualRowHtml).join('')}${g.recipe.map(i => shoppingRecipeRowHtml(i, showRoute)).join('')}</div>
-    </div>`).join('');
-  const doneCount = doneManual.length + doneRecipe.length;
-  const doneHtml = doneCount ? `
-    <div class="shop-group shop-group-done">
-      <h3 class="shop-group-head"><span class="text-sm">✓</span>${tk('shop.checkedOff')}<span class="text-ink/30 normal-case tracking-normal">· ${doneCount}</span></h3>
-      <div class="flex flex-col gap-1.5">${doneManual.map(shoppingManualRowHtml).join('')}${doneRecipe.map(i => shoppingRecipeRowHtml(i, showRoute)).join('')}</div>
-    </div>` : '';
-  if (!groupHtml && doneCount) return ('<p class="text-sm text-pine text-center py-1">' + tk('shop.allChecked') + '</p>') + doneHtml;
-  return groupHtml + doneHtml;
-}
-// Check off all own entries of a list or reopen them
-function toggleAllShoppingItemsOfList(listId, onlyIds = null) {
-  const manual = shoppingItemsOfList(listId).filter(it => !onlyIds || onlyIds.has(it.id));
-  if (!manual.length) return;
-  const allDone = manual.every(it => it.done);
-  const ids = new Set(manual.map(it => it.id));
-  shoppingItems = shoppingItems.map(x => ids.has(x.id) ? { ...x, done: !allDone } : x);
-  if (!allDone) removePantrySiblings(manual.filter(it => it.pantryId));
-  else syncPantryToShopping();
-  persistState();
-  renderShoppingList();
-}
-// Own entries: tap = check off (in the cart), long press = sheet "important on/off" / "edit" (since 1.168.0; before: edit).
-// Recipe ingredients: tap = "Hab ich noch zu Hause", long press = breakdown and category.
-// Plus/minus: change the quantity directly (recipe ingredients only for this shopping trip).
-function wireShoppingRows(rootEl, recipeItems, from, to) {
-  rootEl.querySelectorAll('.shopping-manual-row').forEach(row => {
-    const id = row.dataset.manualId;
-    let suppressClick = false;
-    attachIngredientLongPress(row, () => {
-      suppressClick = true;
-      const it = shoppingItems.find(x => x.id === id);
-      if (!it) return;
-      lsQuickSheet(it.name, !!it.important, () => {
-        shoppingItems = shoppingItems.map(x => {
-          if (x.id !== id) return x;
-          const n = { ...x };
-          if (n.important) delete n.important; else n.important = true;
-          return n;
-        });
-        persistState();
-        renderShoppingList();
-      }, () => openShoppingItemModal({ editId: it.id }));
-    });
-    row.addEventListener('pointerdown', () => { suppressClick = false; });
-    row.addEventListener('click', () => {
-      if (suppressClick) { suppressClick = false; return; }
-      const it = shoppingItems.find(x => x.id === id);
-      if (!it) return;
-      shoppingItems = shoppingItems.map(x => x.id === id ? { ...x, done: !x.done } : x);
-      if (!it.done && it.pantryId) removePantrySiblings([it]); // checked off: take it off the other lists
-      else if (it.done && it.pantryId) syncPantryToShopping(); // open again: back onto the other lists if needed
-      shoppingJustToggledKey = 'm:' + id;
-      persistState();
-      renderShoppingList();
-      if (typeof paEmit === 'function') paEmit('shopping.checked', { id: id, name: it.name, done: !it.done, listId: itemListId(it) });   // event for add-ons (since 1.192.0)
-    });
-  });
-  rootEl.querySelectorAll('.shopping-item-row').forEach(row => {
-    const item = (recipeItems || []).find(i => i.key === row.dataset.itemKey);
-    if (!item) return;
-    let suppressClick = false;
-    attachIngredientLongPress(row, () => { suppressClick = true; showIngredientBreakdown(item, from, to); });
-    row.addEventListener('pointerdown', () => { suppressClick = false; });
-    row.addEventListener('click', () => {
-      if (suppressClick) { suppressClick = false; return; }
-      const adj = getShoppingItemAdjustment(item.key);
-      shoppingListAdjustments.set(item.key, { ...adj, excluded: !adj.excluded });
-      shoppingJustToggledKey = 'r:' + item.key;
-      renderShoppingList();
-    });
-  });
-  rootEl.querySelectorAll('.shop-qty-btn').forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const dir = Number(btn.dataset.dir) || 1;
-      const id = btn.dataset.id;
-      shoppingJustToggledKey = '';
-      if (btn.dataset.kind === 'm') {
-        const it = shoppingItems.find(x => x.id === id);
-        if (!it) return;
-        const next = shoppingStepQtyText(it.qty, dir);
-        if (next === String(it.qty || '').trim()) return;
-        shoppingItems = shoppingItems.map(x => x.id === id ? { ...x, qty: next } : x);
-        persistState();
-      } else {
-        const item = (recipeItems || []).find(i => i.key === id);
-        if (!item) return;
-        const adj = getShoppingItemAdjustment(id);
-        const before = shoppingRecipeLabelQty(item).qtyText;
-        const delta = (Number(adj.delta) || 0) + dir;
-        shoppingListAdjustments.set(id, { ...adj, delta });
-        if (shoppingRecipeLabelQty(item).qtyText === before) { shoppingListAdjustments.set(id, adj); return; }
-      }
-      renderShoppingList();
-    });
-  });
-  shoppingJustToggledKey = '';
-}
-
-// Task (incl. a just checked-off, not yet confirmed state) for the planned shopping trip
+// Task of the planned shopping trip (incl. a just checked-off, not yet confirmed state)
 function shoppingPlanTask(taskId) {
   const t = deriveTasks().find(x => x.id === taskId);
   if (t && taskDoneOverrides.has(t.id)) t.done = taskDoneOverrides.get(t.id);
   return t || null;
 }
-
-/* ---------- Combined view: several lists of a planned shopping trip ----------
-   Every list gets its own head (logo, name, number open, "Alle", "Öffnen") and its
-   own slip with a colour bar in the shop colour - so it stays clear at a glance what belongs in
-   which shop. Checking off & co. work exactly as on the single list. */
-function renderShoppingCombinedDetail() {
-  const taskId = currentShoppingPlanTaskId;
-  const isAll = taskId === SHOPPING_ALL;
-  const listIds = shoppingCombinedListIds();
-  const lists = listIds.map(id => getShoppingList(id));
-  const task = shoppingPlanTask(taskId);
-  const plan = shoppingPlanForTask(taskId);
-  const hasMeal = listIds.some(listHasRecipeItems);
-  const contentEl = document.getElementById('shoppingListContent');
-  const metaEl = document.getElementById('shoppingListMeta');
-  const emptyEl = document.getElementById('emptyShoppingList');
-  const actionsEl = document.getElementById('shoppingListActions');
-
-  document.getElementById('shoppingDetailLogo').innerHTML =
-    isAll ? '' : `<div class="shopping-combined-logos">${lists.slice(0, 3).map(l => shoppingListLogoHtml(l, 30)).join('')}</div>`;
-  document.getElementById('shoppingDetailTitle').textContent = isAll ? tk('shop.allShops') : (task && task.title) || tk('shop.shoppingAt', { names: lists.map(l => l.name || '').join(', ') });
-  document.getElementById('editShoppingListBtn').classList.add('hidden');
-  document.getElementById('openShoppingMoveBtn').classList.add('hidden');
-  document.getElementById('shoppingDateRangeBlock').classList.toggle('hidden', !hasMeal);
-  document.getElementById('clearDoneShoppingItemsBtn').classList.add('hidden');
-
-  const { from, to, valid: rangeValid } = shoppingRangeValues();
-  let recipeItems = [];
-  if (hasMeal && rangeValid) recipeItems = computeShoppingList(from, to).items;
-
-
-  // Filter and "important" across all lists of the trip (since 1.167.0, same as on a single list)
-  const perList = lists.map(list => {
-    const isMeal = listHasRecipeItems(list.id);
-    const items = isMeal ? recipeItemsForList(list.id, recipeItems) : [];
-    // all shops: an ingredient mirrored to the main shop is listed once, in its shop
-    return { list, isMeal, manual: shoppingItemsOfList(list.id), items: isAll ? items.filter(i => recipeItemHomeListId(i) === list.id) : items };
-  }).filter(p => !isAll || p.manual.length || p.items.length);
-  const openOf = p => p.manual.filter(it => !it.done).length + p.items.filter(i => !getShoppingItemAdjustment(i.key).excluded).length;
-  metaEl.textContent = [tk('shop.listsMerged', { n: perList.length }), tk('shop.itemsOpen', { n: perList.reduce((n, p) => n + openOf(p), 0) })].concat(task && task.dueDate ? (tk('shop.due') + ' ') + fmtDateTime(task.dueDate, null) : []).join(' · ');
-  if (isAll) document.getElementById('shoppingDateRangeBlock').classList.toggle('hidden', !perList.some(p => p.items.length));
-  emptyEl.textContent = tk('shop.allEmpty');
-  emptyEl.classList.toggle('hidden', perList.length > 0);
-  const counts = {};
-  SHOPPING_FILTERS.forEach(f => {
-    counts[f] = perList.reduce((n, p) => n + p.manual.filter(it => !it.done && shoppingManualMatchesFilter(it, f)).length
-      + (shoppingRecipeMatchesFilter(f) ? p.items.filter(i => !getShoppingItemAdjustment(i.key).excluded).length : 0), 0);
-  });
-  if (shoppingFilter && !SHOPPING_FILTERS.includes(shoppingFilter)) shoppingFilter = '';
-  const filter = shoppingFilter;
-  const filterChoices = SHOPPING_FILTERS.filter(f => counts[f] > 0 || f === filter);
-  const impOpen = counts.important;
-  const hintHtml = impOpen && filter !== 'important' ? `
-    <button type="button" id="shoppingImportantHint" class="shop-imp-hint mx-auto w-full max-w-xl mb-2.5">
-      <span class="shop-imp-hint-ico">${wxIcon('alert')}</span>
-      <span class="flex-1 min-w-0 text-left">${escapeHtml(tk('shop.importantHint'))}</span>
-      <span class="shop-imp-hint-n">${impOpen}</span>
-      <span class="shop-imp-hint-go">${escapeHtml(tk('shop.importantShow'))}</span>
-    </button>` : '';
-  const toolbarHtml = filterChoices.length ? `
-    <div class="mx-auto w-full max-w-xl flex justify-end items-center gap-2 mb-2">
-      <button type="button" id="shoppingFilterBtn" class="shop-filter-btn ${filter ? 'is-active' : ''}" aria-expanded="${shoppingFilterOpen ? 'true' : 'false'}">${wxIcon('filter')}<span>${escapeHtml(filter ? tk('shop.filter.' + filter) : tk('shop.filter.button'))}</span></button>
-    </div>
-    ${shoppingFilterOpen || filter ? `
-    <div class="mx-auto w-full max-w-xl flex justify-end mb-3">
-      <div class="ls-tabs shop-filter-chips">
-        <button type="button" class="ls-tab ${filter ? '' : 'active'}" data-shop-filter="">${escapeHtml(tk('lists.filterAll'))}</button>
-        ${filterChoices.map(f => `<button type="button" class="ls-tab ${f === filter ? 'active' : ''} ${f === 'important' ? 'is-imp' : ''}" data-shop-filter="${f}">${escapeHtml(tk('shop.filter.' + f))}<b>${counts[f]}</b></button>`).join('')}
-      </div>
-    </div>
-    ${impOpen ? `<div class="mx-auto w-full max-w-xl flex justify-end mb-3 -mt-1"><button type="button" class="ls-imp-top${lsImpTop() ? ' is-on' : ''}" data-shop-imptop="1" aria-pressed="${lsImpTop() ? 'true' : 'false'}">⬆ ${escapeHtml(tk('lists.importantTop'))}</button></div>` : ''}` : ''}` : '';
-
-  const sectionsHtml = perList.map((p) => {
-    const { list, isMeal, manual: allManual, items: allItems } = p;
-    const manual = allManual.filter(it => shoppingManualMatchesFilter(it, filter));
-    const items = shoppingRecipeMatchesFilter(filter) ? allItems : [];
-    if (filter && !manual.length && !items.length) return ''; // filtered: lists without a match are left out
-    const showRoute = list.id === SHOPPING_MEAL_LIST_ID;
-    const count = openOf(p);
-    const color = shoppingListColor(list);
-    const allDone = manual.length > 0 && manual.every(it => it.done);
-    const body = (manual.length || items.length)
-      ? shoppingGroupedBodyHtml(manual, items, showRoute, list.id)
-      : `<p class="text-sm text-ink/35 italic text-center py-2">${isMeal ? tk('shop.nothingPlannedPeriod') : tk('shop.listEmpty')}</p>`;
-    return `
-      <section class="shopping-combined-section mx-auto w-full max-w-xl" style="--list-color:${color}">
-        <div class="shopping-combined-head">
-          ${shoppingListLogoHtml(list, 30)}
-          <div class="flex-1 min-w-0">
-            <div class="font-head text-base leading-tight truncate">${escapeHtml(list.name || '')}</div>
-            <div class="text-[11px] text-ink/50 leading-tight">${count ? escapeHtml(tk('shop.nOpen', { n: count })) : escapeHtml(tk('shop.nothingOpen'))}</div>
-          </div>
-          ${manual.length ? `<button type="button" class="shopping-section-all shrink-0 px-2.5 py-1 rounded-lg border border-ink/15 bg-white text-[11px] text-ink/60 hover:text-pine hover:border-pine transition" data-list-id="${escapeHtml(list.id)}"${filter ? ` data-ids="${escapeHtml(manual.map(it => it.id).join(','))}"` : ''}>${allDone ? tk('shop.selectNone') : tk('shop.selectAll')}</button>` : ''}
-          <button type="button" class="shopping-section-open shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-medium hover:bg-white/60 transition" style="color:${color}" data-list-id="${escapeHtml(list.id)}">${escapeHtml(tk('shop.open'))}</button>
-        </div>
-        <div class="shopping-combined-paper shop-list-body px-3 py-3">
-          ${body}
-        </div>
-      </section>`;
-  }).join('');
-
-  const filteredEmpty = filter && !sectionsHtml.trim()
-    ? `<div class="text-center py-6"><p class="text-sm text-ink/45 mb-2">${escapeHtml(tk('shop.filter.empty'))}</p><button type="button" class="shop-filter-reset text-sm text-pine underline">${escapeHtml(tk('shop.filter.reset'))}</button></div>` : '';
-  // every shop is one tap away, also the ones without a product
-  const shopsHtml = isAll ? `<nav class="shop-shops" aria-label="${escapeHtml(tk('shop.shops'))}">${lists.map(l => { const n = shoppingItemsOfList(l.id).filter(it => !it.done).length; return `<button type="button" class="shopping-section-open" data-list-id="${escapeHtml(l.id)}">${shoppingListLogoHtml(l, 28)}<span class="truncate">${escapeHtml(l.name || '')}</span>${n ? `<b>${n}</b>` : ''}</button>`; }).join('')}</nav>` : '';
-  contentEl.innerHTML = shopsHtml + hintHtml + toolbarHtml + filteredEmpty + `<div class="flex flex-col gap-5">${sectionsHtml}</div>`;
-
-  actionsEl.classList.toggle('hidden', !perList.length);
-  actionsEl.classList.toggle('flex', perList.length > 0);
-  const finishBtn = document.getElementById('finishShoppingPlanBtn');
-  finishBtn.classList.toggle('hidden', !task || !!task.done || !!(plan && plan.bookedAt));
-
-  contentEl.querySelectorAll('.shopping-section-all').forEach(btn => {
-    btn.addEventListener('click', () => toggleAllShoppingItemsOfList(btn.dataset.listId, btn.dataset.ids ? new Set(btn.dataset.ids.split(',')) : null));
-  });
-  const setFilter = (f) => { shoppingFilter = f; if (!f) shoppingFilterOpen = false; renderShoppingList(); };
-  const filterBtn = document.getElementById('shoppingFilterBtn');
-  if (filterBtn) filterBtn.addEventListener('click', () => {
-    if (shoppingFilter) { setFilter(''); return; }
-    shoppingFilterOpen = !shoppingFilterOpen;
-    renderShoppingList();
-  });
-  contentEl.querySelectorAll('[data-shop-filter]').forEach(b => b.addEventListener('click', () => setFilter(b.dataset.shopFilter)));
-  contentEl.querySelectorAll('[data-shop-imptop]').forEach(b => b.addEventListener('click', () => { lsSetImpTop(!lsImpTop()); renderShoppingList(); }));
-  contentEl.querySelectorAll('.shop-filter-reset').forEach(b => b.addEventListener('click', () => setFilter('')));
-  const hintBtn = document.getElementById('shoppingImportantHint');
-  if (hintBtn) hintBtn.addEventListener('click', () => {
-    shoppingFilterOpen = true;
-    setFilter('important');
-    const scroller = document.querySelector('#shoppingDetail .overflow-y-auto');
-    if (scroller) scroller.scrollTop = 0;
-  });
-  contentEl.querySelectorAll('.shopping-section-open').forEach(btn => {
-    btn.addEventListener('click', () => openShoppingList(btn.dataset.listId, { backToPlanTaskId: taskId }));
-  });
-  wireShoppingRows(contentEl, recipeItems, from, to);
+function shoppingRowHtml(kind, id, name, sub, important) {
+  return `<div class="task-row" data-kind="${kind}" data-id="${escapeHtml(id)}"><i class="task-bar ${important ? 'is-high' : 'is-pine'}" aria-hidden="true"></i>
+    <div class="task-main"><div class="task-title">${escapeHtml(name)}</div>${sub ? `<div class="task-sub">${escapeHtml(sub)}</div>` : ''}</div>
+    <div class="task-btns"><button type="button" class="shop-edit" aria-label="${escapeHtml(tk('common.edit') + ': ' + name)}">${TASK_PEN}</button>
+      <button type="button" class="task-tick shop-bought" aria-label="${escapeHtml(tk('shop.boughtOne') + ': ' + name)}">${TASK_TICK}<span>${escapeHtml(tk('shop.boughtOne'))}</span></button></div></div>`;
 }
-
 function renderShoppingDetail() {
-  if (currentShoppingPlanTaskId) { renderShoppingCombinedDetail(); return; }
-  document.getElementById('finishShoppingPlanBtn').classList.add('hidden');
-  const listId = currentShoppingListId;
-  const list = getShoppingList(listId);
-  const isMeal = listId === SHOPPING_MEAL_LIST_ID;
-  const contentEl = document.getElementById('shoppingListContent');
-  const metaEl = document.getElementById('shoppingListMeta');
-  const emptyEl = document.getElementById('emptyShoppingList');
-  const actionsEl = document.getElementById('shoppingListActions');
-  const clearDoneBtn = document.getElementById('clearDoneShoppingItemsBtn');
-
-  document.getElementById('shoppingDetailLogo').innerHTML = shoppingListLogoHtml(list, 34);
-  document.getElementById('shoppingDetailTitle').textContent = list.name || '';
-  const showsRecipes = listHasRecipeItems(listId);
-  const mealMode = shoppingMealMode();
-  const mainShopId = shoppingMainShopId();
-  const mainShopList = mainShopId ? getShoppingList(mainShopId) : null;
-  const editBtn = document.getElementById('editShoppingListBtn');
-  editBtn.classList.remove('hidden');
-  editBtn.textContent = isMeal ? '⭐' : '✎';
-  editBtn.setAttribute('aria-label', isMeal ? tk('shop.setMainShop') : tk('lists.editList'));
-  editBtn.title = isMeal ? tk('shop.setMainShop') : tk('lists.editList');
-  document.getElementById('shoppingDateRangeBlock').classList.toggle('hidden', !showsRecipes);
-
-  // Recipe ingredients are on the meal planning and (mirrored/direct) in the main shop - they
-  // depend on the period, the own entries do not.
-  const { from, to, valid: rangeValid } = shoppingRangeValues();
-  let items = [], mealCount = 0, recipeCount = 0, transferredCount = 0;
-  let routedAway = []; // Ingredients that are on a special list from here
-  if (showsRecipes && rangeValid) {
-    let allItems;
-    ({ items: allItems, mealCount, recipeCount } = computeShoppingList(from, to));
-    items = recipeItemsForList(listId, allItems);
-    if (!isMeal && listShowsRecipes(listId)) routedAway = allItems.filter(i => i.route && i.route !== listId && !getShoppingItemAdjustment(i.key).excluded);
-    transferredCount = shoppingTransferredMealsInRange(from, to).length;
-  }
-
-  // Note on how meal planning and main shop are currently connected
-  let linkNote = '';
-  if (isMeal && mainShopList && mealMode === 'mirror') linkNote = escapeHtml(tk('shop.autoMirroredTo', { name: mainShopList.name || '' }));
-  else if (isMeal && mainShopList && mealMode === 'direct') linkNote = escapeHtml(tk('shop.ingredientsDirectlyOn', { name: mainShopList.name || '' }));
-  else if (!isMeal && listId === mainShopId && mealMode === 'mirror') linkNote = tk('shop.mainIngredientsMirrored');
-  else if (!isMeal && listId === mainShopId && mealMode === 'direct') linkNote = tk('shop.mainIngredients');
-  else if (!isMeal && listId === mainShopId) linkNote = tk('shop.mainShop');
-  const ruleHere = shoppingActiveRules().filter(r => r.listId === listId);
-  if (!isMeal && ruleHere.length) {
-    const ruleNote = ruleHere.map(r => r.icon).join('') + ' ' + escapeHtml(tk('shop.ruleFromMeal', { names: ruleHere.map(r => r.name).join(', ') }));
-    linkNote = linkNote ? linkNote + ' · ' + ruleNote : ruleNote;
-  }
-  if (routedAway.length) {
-    const byList = new Map();
-    routedAway.forEach(i => byList.set(i.route, (byList.get(i.route) || 0) + 1));
-    const notes = [...byList.entries()].map(([id, n]) => {
-      const l = getShoppingList(id); const r = shoppingActiveRules().find(x => x.listId === id);
-      return `${r ? r.icon : '➜'} ${escapeHtml(tk('shop.ingredientsTo', { n, name: (l && l.name) || '' }))}`;
-    });
-    linkNote = (linkNote ? linkNote + ' · ' : '') + notes.join(' · ');
-  }
-
-  if (!showsRecipes) {
-    metaEl.innerHTML = linkNote;
-  } else if (!rangeValid) {
-    metaEl.innerHTML = (linkNote ? linkNote + ' · ' : '') + (from && to ? tk('shop.endBeforeStart') : '');
-  } else {
-    const parts = [];
-    if (linkNote) parts.push(linkNote);
-    if (mealCount) parts.push(escapeHtml(tk('shop.plannedMeals', { n: mealCount }) + ' ' + tk('shop.fromRecipes', { n: recipeCount })));
-    if (transferredCount) parts.push(`${escapeHtml(tk('shop.mealsTransferred', { n: transferredCount }))} – <button type="button" id="restoreTransferredMealsBtn" class="underline hover:text-pine">${escapeHtml(tk('shop.showAgain'))}</button>`);
-    metaEl.innerHTML = parts.join(' · ');
-    const restoreBtn = document.getElementById('restoreTransferredMealsBtn');
-    if (restoreBtn) restoreBtn.addEventListener('click', () => {
-      const ids = new Set(shoppingTransferredMealsInRange(from, to).map(p => String(p.id)));
-      shoppingTransferred = shoppingTransferred.filter(x => !ids.has(String(x.id)));
+  const taskId = currentShoppingPlanTaskId, task = shoppingPlanTask(taskId), plan = shoppingPlanForTask(taskId);
+  const open = shoppingOpenOf(shoppingCombinedListIds()), box = document.getElementById('shoppingListContent');
+  const rows = open.manual.map(it => shoppingRowHtml('m', it.id, it.name || '', [it.qty, it.note, it.important ? tk('shop.filter.important') : ''].map(x => String(x || '').trim()).filter(Boolean).join(' · '), it.important))
+    .concat(open.recipe.map(i => { const l = shoppingRecipeLabelQty(i); return shoppingRowHtml('r', i.key, l.label, [l.qtyText, tk('shop.fromMealPlan')].filter(Boolean).join(' · ')); }));
+  box.innerHTML = rows.length ? `<div class="task-box">${rows.join('')}</div>` : '';
+  const empty = document.getElementById('emptyShoppingList');
+  empty.textContent = tk('shop.allEmpty');
+  empty.classList.toggle('hidden', rows.length > 0);
+  document.getElementById('copyShoppingListBtn').classList.toggle('hidden', !rows.length);
+  document.getElementById('shareShoppingListBtn').classList.toggle('hidden', !rows.length || !navigator.share);
+  document.getElementById('finishShoppingPlanBtn').classList.toggle('hidden', !task || !!task.done || !!(plan && plan.bookedAt));
+  box.querySelectorAll('.task-row').forEach(row => {
+    const { kind, id } = row.dataset, item = kind === 'r' ? open.recipe.find(i => i.key === id) : null;
+    row.querySelector('.shop-edit').onclick = () => (item ? showIngredientBreakdown(item, open.from, open.to) : openShoppingItemModal({ editId: id }));
+    row.querySelector('.shop-bought').onclick = () => shoppingBought(kind, id, row.querySelector('.task-title').textContent);
+  });
+}
+// "Comprado": leaves the list at once. Bought more than an hour ago = gone for good, so "Undo" and the other phones have time.
+function shoppingBought(kind, id, name) {
+  const set = (done) => {
+    if (kind === 'r') shoppingListAdjustments.set(id, { ...getShoppingItemAdjustment(id), excluded: done });
+    else {
+      const it = shoppingItems.find(x => x.id === id);
+      if (!it) return;
+      shoppingItems = shoppingItems.filter(x => !(x.done && x.doneAt && Date.now() - x.doneAt > 36e5)).map(x => (x.id === id ? { ...x, done, doneAt: done ? Date.now() : 0 } : x));
+      if (done && it.pantryId) removePantrySiblings([it]); else if (it.pantryId) syncPantryToShopping();
       persistState();
-      renderShoppingList();
-    });
-  }
-
-  const manual = shoppingItemsOfList(listId);
-  const hasAny = manual.length > 0 || items.length > 0;
-  const hasOpen = manual.some(it => !it.done) || items.some(item => !getShoppingItemAdjustment(item.key).excluded);
-  document.getElementById('openShoppingMoveBtn').classList.toggle('hidden', !hasOpen);
-
-  if (showsRecipes) {
-    emptyEl.textContent = transferredCount && !mealCount
-      ? tk('shop.ingredientsElsewhere')
-      : (!listShowsRecipes(listId) && mealCount)
-        ? tk('shop.noRuleIngredient')
-        : tk('shop.noRecipeMeal');
-    emptyEl.classList.toggle('hidden', !rangeValid || items.length > 0 || (!isMeal && manual.length > 0));
-  } else if (isMeal && mealMode === 'direct' && mainShopList) {
-    emptyEl.textContent = tk('shop.directOnlyOwn', { name: mainShopList.name || '' });
-    emptyEl.classList.toggle('hidden', manual.length > 0);
-  } else {
-    emptyEl.textContent = tk('shop.listStillEmpty');
-    emptyEl.classList.toggle('hidden', manual.length > 0);
-  }
-  actionsEl.classList.toggle('hidden', !hasAny);
-  actionsEl.classList.toggle('flex', hasAny);
-  clearDoneBtn.classList.toggle('hidden', !manual.some(it => it.done));
-
-  if (!hasAny) { contentEl.innerHTML = ''; return; }
-
-  // Filter (since 1.165.0): counts refer to the open entries; the order of the list never changes
-  const openRecipeItems = items.filter(i => !getShoppingItemAdjustment(i.key).excluded);
-  const filterCount = (f) => manual.filter(it => !it.done && shoppingManualMatchesFilter(it, f)).length
-    + (shoppingRecipeMatchesFilter(f) ? openRecipeItems.length : 0);
-  const counts = {};
-  SHOPPING_FILTERS.forEach(f => { counts[f] = filterCount(f); });
-  if (shoppingFilter && !SHOPPING_FILTERS.includes(shoppingFilter)) shoppingFilter = '';
-  const filter = shoppingFilter;
-  const shownManual = manual.filter(it => shoppingManualMatchesFilter(it, filter));
-  const shownItems = shoppingRecipeMatchesFilter(filter) ? items : [];
-  const filterChoices = SHOPPING_FILTERS.filter(f => counts[f] > 0 || f === filter);
-
-  const impOpen = counts.important;
-  const hintHtml = impOpen && filter !== 'important' ? `
-    <button type="button" id="shoppingImportantHint" class="shop-imp-hint mx-auto w-full max-w-xl mb-2.5">
-      <span class="shop-imp-hint-ico">${wxIcon('alert')}</span>
-      <span class="flex-1 min-w-0 text-left">${escapeHtml(tk('shop.importantHint'))}</span>
-      <span class="shop-imp-hint-n">${impOpen}</span>
-      <span class="shop-imp-hint-go">${escapeHtml(tk('shop.importantShow'))}</span>
-    </button>` : '';
-
-  const allShownDone = shownManual.length > 0 && shownManual.every(it => it.done);
-  const filterBtnLabel = filter ? tk('shop.filter.' + filter) : tk('shop.filter.button');
-  const showFilterBtn = filterChoices.length > 0;
-  const toolbarHtml = (shownManual.length || showFilterBtn) ? `
-    <div class="mx-auto w-full max-w-xl flex justify-end items-center gap-2 mb-2">
-      ${showFilterBtn ? `<button type="button" id="shoppingFilterBtn" class="shop-filter-btn ${filter ? 'is-active' : ''}" aria-expanded="${shoppingFilterOpen ? 'true' : 'false'}">${wxIcon('filter')}<span>${escapeHtml(filterBtnLabel)}</span></button>` : ''}
-      ${shownManual.length ? `<button type="button" id="shoppingSelectAllBtn" class="px-3 py-1.5 rounded-lg border border-ink/15 bg-white text-xs text-ink/60 hover:text-pine hover:border-pine transition">${allShownDone ? tk('shop.checkNone') : tk('shop.checkAll')}</button>` : ''}
-    </div>
-    ${showFilterBtn && (shoppingFilterOpen || filter) ? `
-    <div class="mx-auto w-full max-w-xl flex justify-end mb-3">
-      <div class="ls-tabs shop-filter-chips">
-        <button type="button" class="ls-tab ${filter ? '' : 'active'}" data-shop-filter="">${escapeHtml(tk('lists.filterAll'))}</button>
-        ${filterChoices.map(f => `<button type="button" class="ls-tab ${f === filter ? 'active' : ''} ${f === 'important' ? 'is-imp' : ''}" data-shop-filter="${f}">${escapeHtml(tk('shop.filter.' + f))}<b>${counts[f]}</b></button>`).join('')}
-      </div>
-    </div>
-    ${impOpen ? `<div class="mx-auto w-full max-w-xl flex justify-end mb-3 -mt-1"><button type="button" class="ls-imp-top${lsImpTop() ? ' is-on' : ''}" data-shop-imptop="1" aria-pressed="${lsImpTop() ? 'true' : 'false'}">⬆ ${escapeHtml(tk('lists.importantTop'))}</button></div>` : ''}` : ''}` : '';
-
-  const bodyHtml = (shownManual.length || shownItems.length)
-    ? shoppingGroupedBodyHtml(shownManual, shownItems, isMeal, listId)
-    : `<div class="text-center py-6"><p class="text-sm text-ink/45 mb-2">${escapeHtml(tk('shop.filter.empty'))}</p><button type="button" class="shop-filter-reset text-sm text-pine underline">${escapeHtml(tk('shop.filter.reset'))}</button></div>`;
-  contentEl.innerHTML = hintHtml + toolbarHtml + `
-    <div id="shoppingListPaper" class="shop-list-body mx-auto w-full max-w-xl">
-      ${bodyHtml}
-    </div>
-  `;
-
-  // At the top: check off all visible own entries at once (or reopen them all)
-  const selectAllBtn = document.getElementById('shoppingSelectAllBtn');
-  if (selectAllBtn) selectAllBtn.addEventListener('click', () => toggleAllShoppingItemsOfList(listId, filter ? new Set(shownManual.map(it => it.id)) : null));
-  const setFilter = (f) => { shoppingFilter = f; if (!f) shoppingFilterOpen = false; renderShoppingList(); };
-  const filterBtn = document.getElementById('shoppingFilterBtn');
-  if (filterBtn) filterBtn.addEventListener('click', () => {
-    if (shoppingFilter) { setFilter(''); return; } // active filter: one tap shows everything again
-    shoppingFilterOpen = !shoppingFilterOpen;
+      if (typeof paEmit === 'function') paEmit('shopping.checked', { id, name: it.name, done, listId: itemListId(it) });   // event for add-ons (since 1.192.0)
+    }
     renderShoppingList();
-  });
-  contentEl.querySelectorAll('[data-shop-filter]').forEach(b => b.addEventListener('click', () => setFilter(b.dataset.shopFilter)));
-  contentEl.querySelectorAll('[data-shop-imptop]').forEach(b => b.addEventListener('click', () => { lsSetImpTop(!lsImpTop()); renderShoppingList(); }));
-  contentEl.querySelectorAll('.shop-filter-reset').forEach(b => b.addEventListener('click', () => setFilter('')));
-  const hintBtn = document.getElementById('shoppingImportantHint');
-  if (hintBtn) hintBtn.addEventListener('click', () => {
-    shoppingFilterOpen = true;
-    setFilter('important');
-    const scroller = document.querySelector('#shoppingDetail .overflow-y-auto');
-    if (scroller) scroller.scrollTop = 0;
-  });
-
-  wireShoppingRows(contentEl, items, from, to);
-}
-
-/* ---------- Popup: move content ---------- */
-function openShoppingMoveModal() {
-  const src = getShoppingList(currentShoppingListId);
-  if (!src) return;
-  const { manual, recipe } = collectOpenShoppingEntries(src.id);
-  const total = manual.length + recipe.length;
-  // The main shop is at the very top as target (preselected)
-  const mainShopId = shoppingMainShopId();
-  const targets = allShoppingLists().filter(l => l.id !== src.id)
-    .sort((a, b) => (b.id === mainShopId) - (a.id === mainShopId));
-  const infoEl = document.getElementById('shoppingMoveInfo');
-  const targetsEl = document.getElementById('shoppingMoveTargets');
-  const emptyEl = document.getElementById('shoppingMoveEmpty');
-
-  infoEl.textContent = tk('shop.moveInfo', { n: total, name: src.name })
-    + (listHasRecipeItems(src.id) ? (' ' + tk('shop.moveNotHome')) : '')
-    + (src.id === SHOPPING_MEAL_LIST_ID && shoppingActiveRules().length ? (' ' + tk('shop.moveRulesStay')) : '');
-
-  targetsEl.innerHTML = '';
-  emptyEl.classList.add('hidden');
-  if (!total) {
-    emptyEl.textContent = tk('shop.moveNothingOpen');
-    emptyEl.classList.remove('hidden');
-  } else if (!targets.length) {
-    emptyEl.innerHTML = (tk('shop.moveNoOther') + ' <button type="button" id="shoppingMoveNewListBtn" class="underline text-pine">' + tk('shop.main.createOne') + '</button>');
-    emptyEl.classList.remove('hidden');
-    document.getElementById('shoppingMoveNewListBtn').addEventListener('click', () => {
-      closeShoppingMoveModal();
-      openShoppingListModal(null, { reopenMove: true });
-    });
-  } else {
-    targetsEl.innerHTML = targets.map(l => {
-      const { count } = shoppingListSummary(l.id);
-      const isMain = l.id === mainShopId;
-      return `
-        <button type="button" class="shopping-move-target w-full flex items-center gap-3 rounded-xl border ${isMain ? 'border-pine bg-pine/5 ring-1 ring-pine' : 'border-ink/10'} hover:border-pine hover:bg-pine/5 transition px-3 py-2.5 text-left" data-list-id="${escapeHtml(l.id)}">
-          ${shoppingListLogoHtml(l, 36)}
-          <span class="flex-1 min-w-0">
-            <span class="block truncate text-sm font-medium">${escapeHtml(l.name || '')}</span>
-            ${isMain ? ('<span class="block text-[11px] text-mustard">' + tk('shop.mainShop') + '</span>') : ''}
-          </span>
-          <span class="shrink-0 text-xs text-ink/40">${count ? count + ' offen' : 'leer'}</span>
-        </button>
-      `;
-    }).join('') + ('\n      <button type="button" id="shoppingMoveNewListBtn" class="w-full rounded-xl border-2 border-dashed border-ink/15 text-ink/40 hover:text-pine hover:border-pine transition px-3 py-2.5 text-sm">' + tk('shop.createNewList') + '</button>\n    ');
-    targetsEl.querySelectorAll('.shopping-move-target').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const toId = btn.dataset.listId;
-        moveShoppingListContent(src.id, toId);
-        closeShoppingMoveModal();
-        openShoppingList(toId);
-      });
-    });
-    document.getElementById('shoppingMoveNewListBtn').addEventListener('click', () => {
-      closeShoppingMoveModal();
-      openShoppingListModal(null, { reopenMove: true });
-    });
-  }
-  document.getElementById('shoppingMoveModal').classList.remove('hidden');
-}
-function closeShoppingMoveModal() {
-  document.getElementById('shoppingMoveModal').classList.add('hidden');
+  };
+  set(true);
+  undoToast(tk('shop.boughtToast', { name }), () => set(false));
 }
 
 /* ---------- Popup: create / edit list ---------- */
@@ -1367,18 +523,10 @@ function saveShoppingMainModal() {
   if (changed) applyShoppingMealTarget(shoppingMainModalListId, shoppingMainModalMode);
   closeShoppingMainModal();
   renderShoppingSettings();
-  // In mode "Direkt" the meal planning without own entries is hidden -> switch to the main shop
-  if (currentShoppingListId === SHOPPING_MEAL_LIST_ID && shoppingMealListHidden()) openShoppingList(shoppingMainShopId());
-  else renderShoppingList();
+  renderShoppingList();
 }
 
 (function initShoppingLists() {
-  document.getElementById('openNewShoppingListBtn').addEventListener('click', () => openShoppingListModal());
-  document.getElementById('shoppingBackBtn').addEventListener('click', showShoppingOverview);
-  document.getElementById('editShoppingListBtn').addEventListener('click', () => {
-    if (currentShoppingListId === SHOPPING_MEAL_LIST_ID) openShoppingMainModal();
-    else if (currentShoppingListId) openShoppingListModal(currentShoppingListId);
-  });
   document.getElementById('shoppingListMainShopCheck').addEventListener('change', (e) => {
     shoppingListModalMain = e.target.checked;
     renderShoppingListModalMain();
@@ -1395,12 +543,6 @@ function saveShoppingMainModal() {
     shoppingListModalMain = true;
     renderShoppingListModalMain();
   });
-  document.getElementById('openShoppingMoveBtn').addEventListener('click', openShoppingMoveModal);
-  document.getElementById('closeShoppingMoveModalBtn').addEventListener('click', closeShoppingMoveModal);
-  document.getElementById('shoppingMoveModal').addEventListener('click', (e) => {
-    if (e.target.id === 'shoppingMoveModal') closeShoppingMoveModal();
-  });
-
   document.getElementById('saveShoppingListBtn').addEventListener('click', saveShoppingListFromModal);
   document.getElementById('cancelShoppingListBtn').addEventListener('click', () => closeShoppingListModal());
   document.getElementById('closeShoppingListModalBtn').addEventListener('click', () => closeShoppingListModal());

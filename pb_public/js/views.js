@@ -192,13 +192,12 @@ function setView(view) {
     calendarModeToggle.classList.add('hidden');
     calendarModeToggle.classList.remove('flex');
     initShoppingListDatesIfEmpty();
-    // When opening shopping, always start with the general list (since 2.6.0; links open their own list right after) - but not when it is only
+    // When opening shopping, always start with its menu (since 2.7.0; links open the list right after) - but not when it is only
     // rebuilt (e.g. when rotating the phone): then the open list stays open.
     if (isNavigatingToNewView) {
-      currentShoppingListId = null;
-      currentShoppingPlanTaskId = SHOPPING_ALL;
-      shoppingBackToPlanTaskId = null;
-      shoppingFilterReset();
+      currentShoppingPlanTaskId = null;
+      shoppingPhotos = false;
+      listsTab = 'shopping';
       listsDetailId = null;
     }
     renderShoppingList();

@@ -146,7 +146,7 @@ function renderTasks() {
       </div>
       <div class="task-btns">
         <button type="button" class="edit-task" data-id="${task.id}" aria-label="${escapeHtml(tk('common.edit') + ': ' + displayTitle)}">${TASK_PEN}</button>
-        <button type="button" class="task-toggle-done" data-id="${task.id}" aria-label="${escapeHtml(tk('tasks.markDone') + ': ' + displayTitle)}">${TASK_TICK}<span>${escapeHtml(tk('tasks.doneOne'))}</span></button>
+        <button type="button" class="task-tick task-toggle-done" data-id="${task.id}" aria-label="${escapeHtml(tk('tasks.markDone') + ': ' + displayTitle)}">${TASK_TICK}<span>${escapeHtml(tk('tasks.doneOne'))}</span></button>
       </div>
     `;
     if (pendingTaskToggles.has(task.id)) {

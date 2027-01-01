@@ -197,6 +197,7 @@ function ztOnView(name) {
 function ztRefresh() { ztLater(); }
 
 ztAddLevels({ depth: () => (menuBackButton() ? 1 : 0), step: () => menuBackButton().click() }); // pages with a "Back" button of their own (js/menu.js)
+ztAddLevels({ depth: shoppingDepth, step: shoppingBack });
 
 window.pinnBack = Object.freeze({ isOn: () => ztActive(), refresh: ztRefresh });
 

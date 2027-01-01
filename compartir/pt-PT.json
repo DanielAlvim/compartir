@@ -328,14 +328,12 @@
   "pic.camera": "Tirar fotografia",
   "pic.gallery": "Galeria ou ficheiros",
   "shop.shops": "Lojas",
-  "shop.img.add": "Anexar imagem",
+  "shop.img.add": "Adicionar fotografias",
   "shop.img.paste": "Também podes colar com Ctrl+V.",
-  "shop.img.open": "Imagem de {list}",
   "shop.img.preview": "Pré-visualização",
-  "shop.img.to": "Lista de destino",
   "shop.img.publish": "Publicar",
   "shop.img.sending": "A enviar …",
-  "shop.img.done": "Imagem publicada",
+  "shop.img.done": "Fotografias publicadas",
   "shop.img.errNet": "Sem ligação. A imagem não foi publicada. Tenta outra vez.",
   "shop.img.errSave": "A imagem não foi publicada. Tenta outra vez.",
   "shop.img.errFull": "Há demasiadas imagens. Elimina algumas primeiro.",
@@ -356,5 +354,20 @@
   "tasks.doneOne": "Feita",
   "tasks.goneToast": "“{title}” eliminada",
   "tasks.doneToast": "“{title}” feita",
-  "tasks.doneBtn": "✓ Pronto"
+  "tasks.doneBtn": "✓ Pronto",
+  "shop.written": "Lista escrita",
+  "shop.photos": "Foto das promoções",
+  "shop.toBuy": {
+    "one": "{n} produto por comprar",
+    "other": "{n} produtos por comprar"
+  },
+  "shop.photoCount": {
+    "one": "{n} fotografia",
+    "other": "{n} fotografias"
+  },
+  "shop.noPhotos": "Ainda não há fotografias",
+  "shop.otherLists": "Outras listas",
+  "shop.boughtOne": "Comprado",
+  "shop.boughtToast": "“{name}” comprado",
+  "shop.inputPlaceholder": "Escrever um produto …"
 }

@@ -37,11 +37,11 @@ let n = 0, bad = 0; const ok = (c, t, x) => { n++; if (!c) bad++; console.log((c
     await go(p, 'recipes'); let w = await word('document.body'); ok(!w.length && !(await p.eval("openRecipeCookBtn.checkVisibility()||recipeCookSliderWrap.checkVisibility()")), 'Receitas: sem botões da Despensa', w); await shot(p, 'receitas');
     await p.eval("document.querySelector('#recipeList .item-main').click();0"); await pause(300); w = await word('document.body'); ok(!w.length, 'a receita aberta também não', w);
     ok(await p.eval("/Arroz/.test(recipeDetailView.innerText)&&/tomates/.test(recipeDetailView.innerText)"), 'a receita mostra os ingredientes');
-    await go(p, 'lists'); await p.eval("document.querySelector('.shopping-section-open,[data-list-id=l1]')?.click();0"); await pause(300); w = await word('document.body'); ok(!w.length, 'Compras: sem etiquetas da Despensa', w);
+    await go(p, 'lists'); await p.eval("shoppingWrittenBtn.click();0"); await pause(300); w = await word('document.body'); ok(!w.length, 'Compras: sem etiquetas da Despensa', w);
     await p.eval('openShoppingPlanView(SHOPPING_ALL);0'); await pause(300);
-    const items = await p.eval("[...document.querySelectorAll('#shoppingListContent .shop-name')].map(e=>e.textContent)");
+    const items = await p.eval("[...document.querySelectorAll('#shoppingListContent .task-title')].map(e=>e.textContent)");
     ok(['Leite', 'Pão', 'tomate'].every(x => items.some(i => i.toLowerCase().includes(x.toLowerCase()))), 'Compras: os produtos e os ingredientes da semana estão lá', items);
-    await p.eval("[...document.querySelectorAll('#shoppingListContent .shop-row-main')].find(e=>e.textContent.includes('Leite')).click();0"); await pause(900);
+    await p.eval("[...document.querySelectorAll('#shoppingListContent .task-row')].find(e=>e.textContent.includes('Leite')).querySelector('.shop-bought').click();0"); await pause(900);
     ok(await p.eval("shoppingItems.find(i=>i.id==='i1').done===true&&shoppingItems.length===2"), 'riscar funciona e nada entra sozinho na lista');
     await p.eval("setView('lists');openShoppingCheckout('l1');finishShoppingCheckout(false);0"); await pause(900);
     ok(await p.eval("!shoppingItems.some(i=>i.id==='i1')&&shoppingItems.some(i=>i.id==='i2')"), 'fechar a compra tira os riscados', await p.eval('shoppingItems'));

@@ -43,7 +43,7 @@ function one(u, id) {
     if (!r) throw fail("gone", "This picture no longer exists.", 404);
     return r;
 }
-function view(r, u) { return { id: r.id, list: r.getString("list"), at: r.getString("created"), canDelete: u.admin || r.getString("owner") === u.id }; }
+function view(r, u) { return { id: r.id, list: r.getString("list"), at: r.getString("created"), owner: r.getString("owner"), canDelete: u.admin || r.getString("owner") === u.id }; }
 
 function list(e) {
     const u = who(e);
