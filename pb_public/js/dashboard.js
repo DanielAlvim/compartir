@@ -28,7 +28,7 @@ const SS_DASH_ACTIVE = 'pinn.dashSession';  // profile was opened via the dashbo
 const SS_DASH_FOREIGN = 'pinn.dashForeign'; // password login of a profile from ANOTHER family on this dashboard device (normal session)
 const SS_DASH_KID = 'pinn.dashKid';         // kid profile: member whose kids' page is open
 const DASH_DEFAULT_TIMEOUT = 5;             // minutes without interaction until the profile selection
-const GUEST_BLOCKED_VIEWS = ['finance', 'home', 'settings']; // always locked for guests (settings: only "Logged in as", see settingsFullAccess)
+const GUEST_BLOCKED_VIEWS = ['finance', 'home', 'settings', 'mental', 'diary']; // always locked for guests (settings: only "Logged in as", see settingsFullAccess)
 // menus an admin can additionally hide for guests (without the always locked ones)
 const GUEST_SELECTABLE_VIEWS = ['calendar', 'tasks', 'recipes', 'lists', 'family'];
 // The Pantry is hidden since 2.4.0: no page, no buttons, no reminders, and it no longer puts anything on the shopping lists. Its items stay stored untouched.

@@ -72,6 +72,8 @@ function checks() {
         ["sos", () => require(`${__hooks}/pinn-sos.js`).ensureSchema()],
         ["smarthome", () => require(`${__hooks}/pinn-smarthome.js`).ensureSchema()],
         ["residence", () => require(`${__hooks}/pinn-residence.js`).ensureSchema()],
+        ["diary", () => require(`${__hooks}/pinn-diary.js`).ensureSchema()],
+        ["shopping-images", () => require(`${__hooks}/pinn-shopimages.js`).ensureSchema()],
         ["banner", () => require(`${__hooks}/pinn-banner.js`).ensureSchema()],
     ];
 }

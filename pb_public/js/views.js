@@ -43,7 +43,7 @@ function setView(view) {
   const recipeControls = document.getElementById('recipeControls');
   const calendarModeToggle = document.getElementById('calendarModeToggle');
 
-  const navView = view === 'household' ? 'tasks' : view; // Household belongs to "Tasks"
+  const navView = view === 'household' ? 'tasks' : view === 'diary' ? 'mental' : view; // Household belongs to "Tasks", the diary to "Mental health"
   document.querySelectorAll('.nav-item').forEach(btn => {
     const active = btn.dataset.view === navView;
     btn.classList.toggle('is-on', active);
@@ -54,12 +54,21 @@ function setView(view) {
   });
   menuOnView();
 
+  const ownPage = dyOnView(view);   // mental health and the diary (js/diary.js)
+
   // Pages of add-ons (js/extensions.js, since 1.171.0): the add-on draws its own page in its container
   const addonView = typeof paViewInfo === 'function' ? paViewInfo(view) : null;
   // a calendar page of an add-on (since 1.188.0) is built like "Events", with the bar of the add-on above the calendar
   const calHost = !!(addonView && typeof paIsCalendarView === 'function' && paIsCalendarView(view));
   if (typeof paHidePages === 'function') paHidePages(addonView && !calHost ? view : '');
   if (typeof paCalHostSync === 'function') paCalHostSync(view);
+  if (ownPage) {
+    mainGrid.classList.add('hidden');
+    settingsView.classList.add('hidden');
+    settingsView.classList.remove('flex', 'flex-col');
+    famStopPolling();
+    return;
+  }
   if (addonView && !calHost) {
     mainGrid.classList.add('hidden');
     settingsView.classList.add('hidden');
@@ -139,11 +148,11 @@ function setView(view) {
     calendarModeToggle.classList.remove('hidden');
     calendarModeToggle.classList.add('flex');
     document.querySelectorAll('.calendar-only-mode').forEach(b => b.classList.remove('hidden'));
-    // On the phone start with the day view when opening; after that switch freely between day/week/month/year.
+    // Opened from another page: always this month (since 2.6.0); after that switch freely between day/week/month/year. A way to one
+    // day (jumpToDayView, gsJumpToDay) sets currentView itself, so it is not a new page here; neither is a redraw.
     // A calendar page of an add-on may ask for its own start view (view.calendarMode, since 1.190.0) - on every device.
     const hostMode = calHost && isNavigatingToNewView && typeof paCalHostMode === 'function' ? paCalHostMode(view) : '';
-    if (hostMode) { calendarMode = hostMode; dayOffset = 0; weekOffset = 0; monthOffset = 0; yearOffset = 0; }
-    else if (isMobile() && isNavigatingToNewView) calendarMode = 'day';
+    if (isNavigatingToNewView) { calendarMode = hostMode || (calHost && !isMobile() ? calendarMode : calHost ? 'day' : 'month'); dayOffset = 0; weekOffset = 0; monthOffset = 0; yearOffset = 0; }
     document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === calendarMode));
   } else if (view === 'recipes') {
     mainGrid.classList.remove('lg:grid-cols-[1.1fr_0.8fr_0.8fr]', 'grid-cols-[1.1fr_0.8fr_0.8fr]', 'grid-cols-[1.3fr_1fr]', 'grid-cols-[1.3fr_minmax(0,1fr)]');
@@ -183,12 +192,13 @@ function setView(view) {
     calendarModeToggle.classList.add('hidden');
     calendarModeToggle.classList.remove('flex');
     initShoppingListDatesIfEmpty();
-    // When opening shopping, always start with the overview of all lists - but not when it is only
+    // When opening shopping, always start with the general list (since 2.6.0; links open their own list right after) - but not when it is only
     // rebuilt (e.g. when rotating the phone): then the open list stays open.
     if (isNavigatingToNewView) {
       currentShoppingListId = null;
-      currentShoppingPlanTaskId = null;
+      currentShoppingPlanTaskId = SHOPPING_ALL;
       shoppingBackToPlanTaskId = null;
+      shoppingFilterReset();
       listsDetailId = null;
     }
     renderShoppingList();

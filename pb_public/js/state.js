@@ -44,6 +44,8 @@ const ALL_MENU_TABS = [
   { id: 'tasks', icon: '✅', key: 'nav.tasks', get label() { return tk(this.key); } },
   { id: 'family', icon: '🩺', key: 'nav.health', get label() { return tk(this.key); } },
   { id: 'finance', icon: '💶', key: 'nav.finance', get label() { return tk(this.key); } },
+  { id: 'mental', icon: '💜', key: 'nav.mental', get label() { return tk(this.key); } },
+  { id: 'diary', icon: '📔', key: 'diary.title', get label() { return tk(this.key); } },
   // 'haus' (Home) is the add-on "home" since 1.179.0 – js/extensions.js adds the menus of add-ons here
 ];
 // Finances: predefined categories (can be changed/extended in the finance settings). IDs English since 2.0.0 (stage F2b);

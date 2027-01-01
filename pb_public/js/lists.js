@@ -90,7 +90,7 @@ function lsAddonTabsChanged() {
   const want = lsPendingTab;
   if (want && lsTypes().some(t => t.id === want)) {
     lsPendingTab = '';
-    if (listsTab === 'shopping' && !currentShoppingListId) listsTab = want;
+    if (listsTab === 'shopping' && !currentShoppingListId) { currentShoppingPlanTaskId = null; listsTab = want; }
   } else if (want && typeof paAwaiting === 'function' && !paAwaiting()) lsPendingTab = '';
   if (currentView === 'lists') renderShoppingList();
   else renderListsTabs();
@@ -1431,9 +1431,7 @@ function lsStartPackFromEvent(pf) {
   const iso = v => (/^\d{4}-\d{2}-\d{2}$/.test(String(v || '')) ? String(v) : '');
   const from = iso(pf.from), until = iso(pf.until) >= from ? iso(pf.until) : from;
   setView('lists');
-  listsTab = 'pack';
-  listsDetailId = null;
-  try { renderShoppingList(); } catch (e) { /* ignore */ }
+  try { listsSetTab('pack'); } catch (e) { /* ignore */ }
   lsPackPrefill = { title: String(pf.title || '').slice(0, 80), from: from, until: until, place: String(pf.place || '').slice(0, 80), kind: String(pf.kind || ''), key: String(pf.key || '') || (String(pf.title || '') + '|' + from) };
   lsOpenListModal(null);
 }
@@ -1735,6 +1733,8 @@ const GS_MENU_KEYWORDS = {
   pantry: 'lebensmittel lager vorratskammer',
   lists: 'einkauf einkaufsliste einkaufen laden listen packliste packen koffer urlaub geschenke wunschzettel wünsche checkliste ideen',
   tasks: 'todo erledigen',
+  mental: 'vitorias emocoes humor bem-estar wellbeing',
+  diary: 'emocoes humor sentir estado mood feelings',
   household: 'putzen räume müll mülltonnen',
   finance: 'ausgaben budget sparen depot etf verträge taschengeld geld',
   fahrzeuge: 'auto fahrrad tanken tüv hu',
