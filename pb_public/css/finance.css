@@ -134,3 +134,4 @@ html.dark .fin-amount-field input { background-color: transparent !important; bo
 @keyframes finAdd { 0% { box-shadow: 0 0 0 0 #C4281F66; } 70%, 100% { box-shadow: 0 0 0 12px #C4281F00; } }
 @keyframes finCoin { 0%, 60%, 100% { transform: none; } 20% { transform: scale(1.12) rotate(-12deg); } 40% { transform: scale(1.06) rotate(10deg); } }
 @media (prefers-reduced-motion: reduce) { .fin-add, .fin-add i { animation: none; } }
+#finTodayBtn.invisible { display: none; }

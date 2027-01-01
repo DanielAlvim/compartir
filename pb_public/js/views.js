@@ -55,6 +55,7 @@ function setView(view) {
   menuOnView();
 
   const ownPage = dyOnView(view);   // mental health and the diary (js/diary.js)
+  if (typeof abRenderBanner === 'function') try { abRenderBanner(); } catch (e) { /* not ready yet */ }
 
   // Pages of add-ons (js/extensions.js, since 1.171.0): the add-on draws its own page in its container
   const addonView = typeof paViewInfo === 'function' ? paViewInfo(view) : null;

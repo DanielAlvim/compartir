@@ -4227,6 +4227,7 @@ window.PINN_I18N && window.PINN_I18N.keys("ko", {
   "say.ex.appointment": "consulta de cardiologia dia 12 às 10 horas",
   "say.ex.book": "Adicionar o livro Os Maias",
   "say.ex.chat": "Já estou a caminho",
+  "say.ex.diary": "Today I felt calm at work",
   "say.ex.event": "Dentista na sexta às 15 horas",
   "say.ex.event2": "Jantar com os avós no sábado às 20 horas",
   "say.ex.expense": "Gastei 12,50 euros no café",

@@ -78,6 +78,11 @@ const FAKE = `window.webkitSpeechRecognition=undefined;window.SpeechRecognition=
     ok(await p.eval("(l=>!!l&&l.qty===40&&l.amount===65)((finance.vehicleLog||[]).find(l=>l.type==='refuel'))"), 'com 40 litros e 65 euros', await p.eval("Object.keys(finance).join()+JSON.stringify((finance.vehicleLog||[])[0]||'')"));
     ok(!p.errors.length, 'sem erros na página', p.errors);
 
+    // ---- the diary (2.7.0): what is said becomes the entry of today
+    await t.go('mental'); await p.eval("window.confirm=()=>true;setView('diary');0"); await t.say('diary', 'hoje senti-me calmo e paguei 20 euros'); ok(/Diário Emocional/.test(await t.text()), 'no diário, tudo o que se diz é do diário', await t.text());
+    await t.confirm("currentView==='diary'&&dyStage==='history'&&(dyEntries||[]).some(e=>e.mine&&e.text==='Hoje senti-me calmo e paguei 20 euros')", 'diário: o registo fica guardado e aparece no mês');
+    await p.eval("document.querySelector('[data-dy=write]').click();dyNew.text='Já escrito.';dyDraw();0"); await t.say('diary', 'mais uma frase'); await p.eval("document.querySelector('#vzModal [data-vz=save]').click();0"); await pause(500);
+    ok(await p.eval("dyStage==='form'&&dyText.value==='Já escrito. Mais uma frase'&&dyEntries.length===1"), 'com um registo a meio, o ditado junta o texto e não guarda sozinho', await p.eval('dyNew.text')); await p.eval("dyNew=dyBlank();dyKeepDraft();0");
     // ---- several things, not understood, opening pages, refused microphone, typing; on the smallest screen
     }, async () => {
     const p = await load(300, 400, { more: "localStorage.setItem('pinn.voiceInfo','1')" }), t = tools(p); let x;

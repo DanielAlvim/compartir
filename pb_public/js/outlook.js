@@ -153,7 +153,7 @@ function abWithFormerCounts(o) {
 
 /* ---------- Banner ---------- */
 function abBannerItem() {
-  if (!currentUser() || isCurrentUserMainAdmin() || !familyRecordId) return null;
+  if (currentView !== 'overview' || !currentUser() || isCurrentUserMainAdmin() || !familyRecordId) return null;   // only in the Menu: on the pages it covered the buttons on top
   const w = abDueKey('week');
   if (w && !abSeen('week', w)) return { kind: 'week', key: w };
   const m = abDueKey('month');

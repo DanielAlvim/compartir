@@ -13,10 +13,10 @@ const VZ_KINDS = {   // page the kind belongs to, name in the confirmation
   appointment: { view: 'family', label: 'say.kind.appointment' }, med: { view: 'family', label: 'say.kind.med' },
   maint: { view: 'home', label: 'say.kind.maint' }, recipe: { view: 'recipes', label: 'say.kind.recipe' }, expense: { view: 'finance', label: 'say.kind.expense' },
   vehicle: { view: 'vehicles', label: 'say.kind.vehicle' }, chat: { view: 'chat', label: 'say.kind.chat' },
-  habit: { view: 'habits', label: 'say.kind.habit' }, win: { view: 'wins', label: 'say.kind.win' }, book: { view: 'library', label: 'say.kind.book' }, alarm: { view: 'alarm', label: 'say.kind.alarm' },
+  habit: { view: 'habits', label: 'say.kind.habit' }, win: { view: 'wins', label: 'say.kind.win' }, book: { view: 'library', label: 'say.kind.book' }, alarm: { view: 'alarm', label: 'say.kind.alarm' }, diary: { view: 'diary', label: 'diary.title' },
 };
 const VZ_EXAMPLES = { tasks: ['say.ex.task', 'say.ex.task2'], calendar: ['say.ex.event', 'say.ex.event2'], lists: ['say.ex.shopping', 'say.ex.shopping2'], board: ['say.ex.reminder'], pantry: ['say.ex.pantry'], health: ['say.ex.glucose', 'say.ex.appointment', 'say.ex.med'], habits: ['say.ex.habit', 'say.ex.habit2'],
-  home: ['say.ex.maint'], recipes: ['say.ex.recipe'], finance: ['say.ex.expense'], vehicles: ['say.ex.vehicle', 'say.ex.vehicle2'], chat: ['say.ex.chat'], wins: ['say.ex.win'], library: ['say.ex.book'], alarm: ['say.ex.alarm'], '': ['say.ex.task2', 'say.ex.shopping', 'say.ex.event'] };
+  home: ['say.ex.maint'], recipes: ['say.ex.recipe'], finance: ['say.ex.expense'], vehicles: ['say.ex.vehicle', 'say.ex.vehicle2'], chat: ['say.ex.chat'], wins: ['say.ex.win'], library: ['say.ex.book'], alarm: ['say.ex.alarm'], diary: ['say.ex.diary'], mental: ['say.ex.diary'], '': ['say.ex.task2', 'say.ex.shopping', 'say.ex.event'] };
 let vz = null;   // { page, heard, items, rec, run }
 
 function vzLang() { const c = pinnLangCode(); return c === 'pt' ? 'pt-BR' : c === 'pt-PT' ? 'pt-PT' : ''; }
@@ -148,6 +148,7 @@ function vzFields(i) {
     case 'maint': return [name(i.title), f('months', 'say.f.every', 'num', i.months, { need: true, unit: tk('say.months') }), date(i.date)];
     case 'habit': return [name(i.title), f('days', 'say.f.days', 'choice', i.days, { opts: [...new Set(['1234567', '12345', '67', i.days])].map(d => [d, vzDays(d)]) })];
     case 'win': return [f('text', 'say.f.text', 'text', i.text, { need: true }), date(i.date)];
+    case 'diary': return [f('text', 'say.f.text', 'text', i.text, { need: true })];
     case 'book': return [name(i.title)];
     case 'alarm': return [f('time', 'say.f.time', 'time', i.time, { need: true }), i.days ? f('days', 'say.f.days', 'choice', i.days, { opts: [...new Set(['1234567', '12345', '67', i.days])].map(d => [d, vzDays(d)]) }) : date(i.date), f('title', 'say.f.title', 'text', i.title)];
     case 'recipe': return [name(i.title)];
@@ -240,6 +241,12 @@ const VZ_SAVE = {
   async habit(v) { return await hbVoice(v) ? '' : 'fzModal2'; },
   // the add-ons save on the server themselves and throw with their own message
   async win(v) { await winsVoice(v); return ''; },
+  // an entry that is already being written only gets the words and stays open; otherwise it is saved by the page (which asks the first time)
+  async diary(v) {
+    setView('diary'); const fresh = !dyEdit && dyEmpty(dyNew);
+    dyForm().text = dyInsert(dyForm().text, v.text, ''); dyStage = 'form'; dyMsg = ''; dyKeepDraft(); dyDraw();
+    if (fresh) await dySave(); return '';
+  },
   async book(v) { await libVoice(v); return ''; },
   async alarm(v) { await alarmVoice(v); return ''; },
   recipe(v) { setView('recipes'); openRecipeModal(null); setRecipeInputMode('structured'); vzSet('rTitle', v.title); return ''; },
@@ -295,7 +302,7 @@ async function vzSave() {
     }
   }
   if (vz === me) vzClose();
-  if (only === 'recipe' && total === 1) return;
+  if ((only === 'recipe' || only === 'diary') && total === 1) return;
   if (total === 1 && view !== currentView) setView(view);   // show where it went
   if (total > 1 || only !== 'chat') finShowToast(tk(total > 1 ? 'say.savedMany' : 'say.saved', { n: total }));
 }
