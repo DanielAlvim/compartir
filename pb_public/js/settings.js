@@ -561,13 +561,13 @@ document.querySelectorAll('.default-view-mode-btn-mobile').forEach(btn => {
   });
 });
 
-// The five pastels (js/pastel.js): the background takes the pastel itself, the accents its strong tone, because text is written on and with them
+// The pastels (js/pastel.js) without lilac: the background takes the pastel itself, the accents its strong tone, because text is written on and with them
 function renderThemeColorPickers() {
   [['colorPaper', 'paper', ''], ['colorPine', 'pine', 'deep'], ['colorMustard', 'mustard', 'deep']].forEach(([id, key, tone]) => pastelPicker(document.getElementById(id), themeColors[key], (c) => {
     themeColors = { ...themeColors, [key]: c };
     applyTheme();
     savePersonalDesign();
-  }, '', null, tone));
+  }, '', null, tone, 'lilac'));
 }
 // Only the colours of the own theme: light or dark stays as it is, as do the colours of events, tasks and other members
 document.getElementById('resetThemeColorsBtn').addEventListener('click', () => {

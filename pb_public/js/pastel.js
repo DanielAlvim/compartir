@@ -1,5 +1,5 @@
 /* pinn. – the five pastel colours (js/pastel.js, since 2.6.0)
-   The only colours offered for events, tasks and the colour choices of the settings. No free picker and no sixth sample:
+   The only colours offered for events, tasks and the colour choices of the settings (the look of the app itself: without lilac). No free picker and no sixth sample:
    taking a choice back is a button of its own. A colour chosen before 2.6.0 stays until the person picks another one.
    Each pastel has a deep tone of the same hue for everything that has to be readable on white or under white text.
    Classic script, no build step; shares the global scope with the other files. */
@@ -14,14 +14,16 @@ function pastelOf(color) { const c = String(color || '').toUpperCase(); return P
 function pastelDeep(color) { const p = pastelOf(color); return p ? p.deep : color; }
 // The samples in a box: box.dataset.color = the choice. tone 'deep': the strong tone of the sample is stored, for colours that become text,
 // lines and dots (people, calendars, accents). reset = text key of the button that takes it back ('' = no such button).
-// A colour that is none of the five is named as "current colour", so nobody thinks it was lost.
-function pastelPicker(box, color, onPick, reset, preview, tone) {
-  const own = c => PASTELS.find(p => p.hex === String(c).toUpperCase() || (tone === 'deep' && p.deep === String(c).toUpperCase())) || null;
+// skip = id of a sample that is not offered here: the look of the app itself has no lilac.
+// A colour that is none of the samples is named as "current colour", so nobody thinks it was lost.
+function pastelPicker(box, color, onPick, reset, preview, tone, skip) {
+  const offered = PASTELS.filter(p => p.id !== skip);
+  const own = c => offered.find(p => p.hex === String(c).toUpperCase() || (tone === 'deep' && p.deep === String(c).toUpperCase())) || null;
   box.dataset.color = color || '';
   box.classList.add('pastels');
   const draw = () => {
     const now = box.dataset.color, mine = own(now), old = now && !mine ? now : '';
-    box.innerHTML = `<div class="pastel-row" role="group" aria-label="${escapeHtml(tk('color.title'))}">${PASTELS.map(p => `<button type="button" class="pastel" data-pastel="${p.hex}" style="--p:${p.hex}" aria-pressed="${p === mine}" aria-label="${escapeHtml(tk('color.' + p.id))}" title="${escapeHtml(tk('color.' + p.id))}"></button>`).join('')}</div>
+    box.innerHTML = `<div class="pastel-row" role="group" aria-label="${escapeHtml(tk('color.title'))}">${offered.map(p => `<button type="button" class="pastel" data-pastel="${p.hex}" style="--p:${p.hex}" aria-pressed="${p === mine}" aria-label="${escapeHtml(tk('color.' + p.id))}" title="${escapeHtml(tk('color.' + p.id))}"></button>`).join('')}</div>
       ${old ? `<span class="pastel-old"><i style="background:${escapeHtml(old)}"></i>${escapeHtml(tk('color.current'))}</span>` : ''}
       ${reset && now ? `<button type="button" class="pastel-reset" data-pastel="">${escapeHtml(tk(reset))}</button>` : ''}
       ${preview ? `<span class="pastel-preview${pastelOf(now) ? ' has-pastel' : ''}"${now ? ` style="background:${escapeHtml(now)}"` : ''}>${escapeHtml(preview())}</span>` : ''}`;

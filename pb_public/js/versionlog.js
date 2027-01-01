@@ -29,7 +29,7 @@ const PINN_CHANGELOG = [
     points: [
       ['new', 'Saúde Mental: junta as Pequenas Vitórias e o novo Diário Emocional, partilhado com a família.'],
       ['new', 'Diário Emocional: escreve ou dita, junta fotografias e vê a evolução no Histórico.'],
-      ['new', 'Cinco cores suaves para eventos, tarefas e Definições. Há um botão para repor as cores predefinidas.'],
+      ['new', 'Cinco cores suaves para eventos e tarefas, e quatro para o aspeto da app nas Definições. Há um botão para repor as cores predefinidas.'],
       ['new', 'Tarefas: prioridade e cor. As concluídas ficam riscadas na lista e só se eliminam à mão.'],
       ['new', 'Compras: abre na Lista de Compras Geral, com todas as lojas. Já podes anexar imagens.'],
       ['info', 'O Calendário abre sempre no mês. O Menu tem 14 botões, e Dinheiro passa a chamar-se Despesas.'],

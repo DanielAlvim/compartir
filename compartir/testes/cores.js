@@ -47,10 +47,11 @@ const HEX = '#DCEEFF,#DDF3E4,#E9DFFC,#FCE0E8,#FFF2CC';
     ok(await p.until("(e=>e&&!e.color)(events.find(e=>e.title==='Amarelo'))", 12000), 'retirar a cor volta à predefinida, sem uma sexta amostra');
     // settings: theme
     for (const q of [p, r]) { await q.eval("setView('settings');0"); await pause(300); }
-    for (const id of ['#colorPaper', '#colorPine', '#colorMustard']) ok(await p.eval(hex(id)) === HEX, 'Definições ' + id + ': as mesmas cinco cores');
+    for (const id of ['#colorPaper', '#colorPine', '#colorMustard']) ok(await p.eval(hex(id)) === HEX.replace('#E9DFFC,', ''), 'Definições ' + id + ': as mesmas cores, sem o lilás', await p.eval(hex(id)));
+    await p.eval("renderDashBgControls();0"); ok(await p.eval(hex('#dashBgColorList')) === HEX.replace('#E9DFFC,', ''), 'fundo do painel: também sem o lilás');
     const css = (q, v) => q.eval(`getComputedStyle(document.documentElement).getPropertyValue('--c-${v}').trim().toUpperCase()`), before = [await css(p, 'paper'), await css(p, 'pine'), await css(p, 'mustard')], rui = [await css(r, 'paper'), await css(r, 'pine')];
-    await p.eval("document.querySelector('#colorPaper [data-pastel=\"#DDF3E4\"]').click();document.querySelector('#colorPine [data-pastel=\"#E9DFFC\"]').click();setDarkMode(true);0"); await pause(1500);
-    ok(await css(p, 'paper') === '#DDF3E4' && await css(p, 'pine') === '#6240B0', 'o fundo fica verde e o destaque lilás forte, para se ler', [await css(p, 'paper'), await css(p, 'pine')]);
+    await p.eval("document.querySelector('#colorPaper [data-pastel=\"#DDF3E4\"]').click();document.querySelector('#colorPine [data-pastel=\"#DCEEFF\"]').click();setDarkMode(true);0"); await pause(1500);
+    ok(await css(p, 'paper') === '#DDF3E4' && await css(p, 'pine') === '#1F5F99', 'o fundo fica verde e o destaque azul forte, para se ler', [await css(p, 'paper'), await css(p, 'pine')]);
     const q = await load('Ana', { width: 300, height: 400 }); ok(await css(q, 'paper') === '#DDF3E4' && await q.eval("document.documentElement.classList.contains('dark')"), 'noutro aparelho da Ana, as mesmas cores');
     await p.eval("__asked=[];__yes=false;resetThemeColorsBtn.click();0"); ok(await css(p, 'paper') === '#DDF3E4' && /cores dos eventos e das tarefas/.test(await p.eval("__asked.join()")), 'restaurar pergunta e explica; Cancelar não muda nada', await p.eval("__asked"));
     await p.eval("__yes=true;resetThemeColorsBtn.click();0"); await pause(1500); ok([await css(p, 'paper'), await css(p, 'pine'), await css(p, 'mustard')].join() === before.join() && await p.eval("document.documentElement.classList.contains('dark')"), 'restaurar repõe logo as cores da app e mantém o modo escuro');

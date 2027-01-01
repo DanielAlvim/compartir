@@ -290,7 +290,7 @@ function renderDashBgControls() {
   document.getElementById('dashBgColorBox').classList.toggle('hidden', style.kind !== 'color');
   document.getElementById('dashBgGradientBox').classList.toggle('hidden', style.kind !== 'gradient');
   document.getElementById('dashBgImageBox').classList.toggle('hidden', style.kind !== 'image');
-  pastelPicker(document.getElementById('dashBgColorList'), style.color, (c) => { dashBgEdit.style.color = c; renderDashBgPreview(); });
+  pastelPicker(document.getElementById('dashBgColorList'), style.color, (c) => { dashBgEdit.style.color = c; renderDashBgPreview(); }, '', null, '', 'lilac');
   document.getElementById('dashBgGradientBox').innerHTML = DASH_BG_GRADIENTS.map(g =>
     `<button type="button" class="dash-bg-swatch gradient${g.id === style.gradient ? ' active' : ''}" data-bg-gradient="${g.id}" style="background:${g.css}" title="${kidAttr(g.label)}" aria-label="${kidAttr(g.label)}"></button>`).join('');
   document.getElementById('dashBgPickLabel').textContent = tk(dashBgEdit.image ? 'account.dashBg.pickOtherImage' : 'account.dashBg.pickImage');
