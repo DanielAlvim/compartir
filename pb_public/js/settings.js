@@ -79,7 +79,6 @@ function renderSettings() {
   loadHome();
   renderOverviewSettings();
   loadBirthdays(false);
-  document.querySelectorAll('.done-task-cleanup-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.cleanupDays) === doneTaskCleanupDays));
   renderDoneAnimationSetting();
 
   renderSettingsMemberList();
@@ -562,25 +561,22 @@ document.querySelectorAll('.default-view-mode-btn-mobile').forEach(btn => {
   });
 });
 
-function handleThemeColorChange() {
-  themeColors = {
-    paper: document.getElementById('colorPaper').value,
-    pine: document.getElementById('colorPine').value,
-    mustard: document.getElementById('colorMustard').value,
-  };
-  applyTheme();
-  savePersonalDesign();
+// The five pastels (js/pastel.js): the background takes the pastel itself, the accents its strong tone, because text is written on and with them
+function renderThemeColorPickers() {
+  [['colorPaper', 'paper', ''], ['colorPine', 'pine', 'deep'], ['colorMustard', 'mustard', 'deep']].forEach(([id, key, tone]) => pastelPicker(document.getElementById(id), themeColors[key], (c) => {
+    themeColors = { ...themeColors, [key]: c };
+    applyTheme();
+    savePersonalDesign();
+  }, '', null, tone));
 }
-document.getElementById('colorPaper').addEventListener('input', handleThemeColorChange);
-document.getElementById('colorPine').addEventListener('input', handleThemeColorChange);
-document.getElementById('colorMustard').addEventListener('input', handleThemeColorChange);
+// Only the colours of the own theme: light or dark stays as it is, as do the colours of events, tasks and other members
 document.getElementById('resetThemeColorsBtn').addEventListener('click', () => {
+  if (!confirm(tk('color.restoreQ'))) return;
   themeColors = { ...defaultFamilyData().themeColors };
   applyTheme();
-  document.getElementById('colorPaper').value = themeColors.paper;
-  document.getElementById('colorPine').value = themeColors.pine;
-  document.getElementById('colorMustard').value = themeColors.mustard;
+  renderThemeColorPickers();
   savePersonalDesign();
+  finShowToast(tk('color.restored'));
 });
 initLanguageSettings();
 
@@ -609,7 +605,7 @@ document.getElementById('resetDataBtn').addEventListener('click', async () => {
   appleCalendar = fresh.appleCalendar;
   tasks = fresh.tasks;
   shoppingItems = fresh.shoppingItems; shoppingHistory = fresh.shoppingHistory;
-  shoppingLists = fresh.shoppingLists; shoppingTransferred = fresh.shoppingTransferred;
+  shoppingLists = shoppingWithBaseLists(fresh.shoppingLists); shoppingTransferred = fresh.shoppingTransferred;
   shoppingPlans = fresh.shoppingPlans;
   shoppingListOrder = [];
   shoppingMealTarget = fresh.shoppingMealTarget;

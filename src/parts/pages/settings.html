@@ -116,19 +116,10 @@
 
         <p data-set-part="colors" data-tk="settings.display.customColors" class="text-xs uppercase tracking-wide text-ink/40 mb-2">Custom colours</p>
         <div data-set-part="colors" class="flex flex-wrap items-center gap-5 mb-6">
-          <label class="flex items-center gap-2 text-sm">
-            <span data-tk="settings.display.background">Background</span>
-            <input id="colorPaper" type="color" class="w-9 h-9 rounded-full border border-ink/15 cursor-pointer p-0 bg-transparent" />
-          </label>
-          <label class="flex items-center gap-2 text-sm">
-            <span data-tk="settings.display.accent1">Accent 1</span>
-            <input id="colorPine" type="color" class="w-9 h-9 rounded-full border border-ink/15 cursor-pointer p-0 bg-transparent" />
-          </label>
-          <label class="flex items-center gap-2 text-sm">
-            <span data-tk="settings.display.accent2">Accent 2</span>
-            <input id="colorMustard" type="color" class="w-9 h-9 rounded-full border border-ink/15 cursor-pointer p-0 bg-transparent" />
-          </label>
-          <button data-tk="common.reset" id="resetThemeColorsBtn" class="text-xs text-ink/40 hover:text-pine transition">Reset</button>
+          <div><span data-tk="settings.display.background" class="block text-sm mb-1">Background</span><div id="colorPaper"></div></div>
+          <div><span data-tk="settings.display.accent1" class="block text-sm mb-1">Accent 1</span><div id="colorPine"></div></div>
+          <div><span data-tk="settings.display.accent2" class="block text-sm mb-1">Accent 2</span><div id="colorMustard"></div></div>
+          <button data-tk="color.restore" type="button" id="resetThemeColorsBtn" class="pastel-restore">Restore default colours</button>
         </div>
 
         <div data-set-part="view" class="flex items-center gap-1.5 mb-2">
@@ -763,19 +754,6 @@
           <p id="householdTasksMaintenanceStatus" class="text-xs text-ink/40 mt-2"></p>
         </div>
 
-        <!-- Delete completed tasks -->
-        <div data-set-part="cleanup" class="pt-4 border-t border-ink/10">
-          <div class="flex items-center justify-between gap-2 mb-2">
-            <h4 data-tk="settings.tasks.cleanup" class="text-sm font-medium">Delete completed tasks</h4>
-            <button type="button" class="info-btn w-4 h-4 rounded-full border border-ink/30 text-ink/40 text-[10px] leading-none grid place-items-center hover:border-pine hover:text-pine transition shrink-0" data-info="Determines how long a checked-off task is kept before it is deleted automatically (checked once per hour). With &quot;Immediately&quot; it disappears from the list right away; completed household tasks from today are only deleted the following day - so they are not created again the same day." data-tk-attr="data-info:settings.tasks.cleanupInfo">i</button>
-          </div>
-          <div class="flex items-center gap-1 bg-ink/5 rounded-full p-1 text-xs w-fit">
-            <button data-tk="settings.tasks.after2Days" type="button" data-cleanup-days="2" class="done-task-cleanup-btn px-3 py-1.5 rounded-full transition">After 2 days</button>
-            <button data-tk="settings.tasks.after1Day" type="button" data-cleanup-days="1" class="done-task-cleanup-btn px-3 py-1.5 rounded-full transition">After 1 day</button>
-            <button data-tk="settings.tasks.immediately" type="button" data-cleanup-days="0" class="done-task-cleanup-btn px-3 py-1.5 rounded-full transition">Immediately</button>
-          </div>
-        </div>
-
         <!-- Task animation -->
         <div data-set-part="animation" class="pt-4 border-t border-ink/10">
           <h4 data-tk="settings.tasks.animation" class="text-sm font-medium mb-2">Task animation</h4>
@@ -1009,11 +987,7 @@
                 <button data-tk="account.dashBg.ownImage" type="button" class="dash-bg-style-btn" data-bg-style="image">Custom image</button>
               </div>
               <div id="dashBgColorBox" class="hidden flex flex-wrap items-center gap-2 mt-3">
-                <div id="dashBgColorList" class="flex flex-wrap items-center gap-2"></div>
-                <label class="flex items-center gap-2 text-xs text-ink/50 ml-1">
-                  <input id="dashBgColorInput" type="color" class="w-9 h-9 rounded-full border border-ink/15 cursor-pointer p-0 bg-transparent" />
-                  <span data-tk="account.dashBg.ownColor">custom colour</span>
-                </label>
+                <div id="dashBgColorList"></div>
               </div>
               <div id="dashBgGradientBox" class="hidden flex flex-wrap items-center gap-2 mt-3"></div>
               <div id="dashBgImageBox" class="hidden mt-3">

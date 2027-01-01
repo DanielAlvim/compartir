@@ -82,7 +82,7 @@ function queueTaskSave(data, isNew) {
   const list = outboxRead();
   const prev = list.find(op => op.kind === 'task-save' && op.data && op.data.id === data.id);
   if (prev) {
-    prev.data = { ...data, new: !!(isNew || prev.data.new) }; // replace in the same place (order is kept)
+    prev.data = { ...prev.data, ...data, new: !!(isNew || prev.data.new) }; // replace in the same place (order is kept)
     prev.tries = 0;
   } else {
     list.push(outboxNewOp({ kind: 'task-save', data: { ...data, new: !!isNew } }));
@@ -114,6 +114,8 @@ function rebuildTaskRecords() {
         ...(old || { done: false, doneAt: '', household: '', missed: 0 }),
         id: d.id, title: d.title, notes: d.notes, dueDate: d.dueDate, fromTime: d.fromTime || '', toTime: d.toTime || '',
         remindAt: d.remindAt !== undefined ? (d.remindAt || '') : ((old && old.remindAt) || ''),
+        priority: d.priority !== undefined ? d.priority : ((old && old.priority) || ''),
+        color: d.color !== undefined ? d.color : ((old && old.color) || ''),
         pending: true,
       });
     } else if (op.kind === 'task-done') {
@@ -241,6 +243,7 @@ function buildLocalEventIcs(ev, uid, href) {
   const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//pinn//DE', 'BEGIN:VEVENT'];
   lines.push('X-PINN-HREF:' + href);
   lines.push('X-PINN-CALNAME:' + (ev.calendarName || ''));
+  if (ev.color) lines.push('X-PINN-COLOR:' + ev.color);
   lines.push('UID:' + uid);
   lines.push('SUMMARY:' + escapeLocalICSText(ev.title));
   const d = (x) => String(x || '').replace(/-/g, '');

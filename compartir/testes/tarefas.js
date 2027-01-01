@@ -1,4 +1,4 @@
-// Compartir - the Tarefas page on two phones: groups, Editar and Eliminar in sight on every task, filter by person, a new task that only asks
+// Compartir - the Tarefas page on two phones: groups, Editar in sight on every task (Eliminar only in the form), priority and colour, done tasks that stay, filter by person, a new task that only asks
 // for the essentials, and "X concluiu uma tarefa" on the phones of the others (app closed), once and never on one's own.
 // node compartir/testes/tarefas.js <pocketbase>       Only invented data. COMPARTIR_FOTOS=<folder> also saves pictures.
 'use strict';
@@ -44,10 +44,10 @@ let n = 0, bad = 0; const ok = (c, t, x) => { n++; if (!c) bad++; console.log((c
     const r = await load(300, 400, 'Rui');
     ok(await r.until(`!!(${row('Pagar a renda')})`, 8000), 'o Rui vê as tarefas no telemóvel dele');
     // every task: both buttons in sight, labelled, big enough, inside the screen
-    const buttons = `(()=>{const bad=[];document.querySelectorAll('.task-row').forEach(e=>['edit-task','del-task','task-toggle-done'].forEach(c=>{const x=e.querySelector('.'+c),q=x.getBoundingClientRect();if(!x.checkVisibility()||q.width<44||q.height<44||q.left<0||q.right>innerWidth)bad.push(c+Math.round(q.width)+'x'+Math.round(q.height))}));const f=document.querySelector('.edit-task'),g=document.querySelector('.del-task'),b=document.getElementById('openTaskModalBtn').getBoundingClientRect();return {bad,t:f.textContent+','+g.textContent,fab:b.right<=innerWidth&&b.bottom<=innerHeight,wide:document.documentElement.scrollWidth>innerWidth}})()`;
-    for (const [p, w] of [[m, '390x844'], [r, '300x400']]) { const x = await p.eval(buttons); ok(!x.bad.length && x.t === 'Editar,Eliminar' && x.fab && !x.wide, 'Editar e Eliminar à vista em cada tarefa, com 44 de altura, sem sair do ecrã (' + w + ')', x); }
+    const buttons = `(()=>{const bad=[];document.querySelectorAll('.task-row').forEach(e=>['edit-task','task-toggle-done'].forEach(c=>{const x=e.querySelector('.'+c),q=x.getBoundingClientRect();if(!x.checkVisibility()||q.width<44||q.height<44||q.left<0||q.right>innerWidth)bad.push(c+Math.round(q.width)+'x'+Math.round(q.height))}));const f=document.querySelector('.edit-task'),b=document.getElementById('openTaskModalBtn').getBoundingClientRect();return {bad,t:f.textContent+(document.querySelector('.del-task')?',Eliminar':''),fab:b.right<=innerWidth&&b.bottom<=innerHeight,wide:document.documentElement.scrollWidth>innerWidth}})()`;
+    for (const [p, w] of [[m, '390x844'], [r, '300x400']]) { const x = await p.eval(buttons); ok(!x.bad.length && x.t === 'Editar' && x.fab && !x.wide, 'só Editar à vista em cada tarefa, com 44 de altura, sem sair do ecrã (' + w + ')', x); }
     // at the end of the list the last task is not under "+ Tarefa"
-    ok(await r.eval("(()=>{const l=document.querySelector('#taskSection .task-scroll');l.scrollTop=1e6;return [...document.querySelectorAll('.del-task')].pop().getBoundingClientRect().bottom<=document.getElementById('openTaskModalBtn').getBoundingClientRect().top})()"), 'a última tarefa não fica tapada pelo botão + Tarefa'); await r.eval("document.querySelector('.task-scroll').scrollTop=0;0");
+    ok(await r.eval("(()=>{const l=document.querySelector('#taskSection .task-scroll');l.scrollTop=1e6;return [...document.querySelectorAll('.edit-task')].pop().getBoundingClientRect().bottom<=document.getElementById('openTaskModalBtn').getBoundingClientRect().top})()"), 'a última tarefa não fica tapada pelo botão + Tarefa'); await r.eval("document.querySelector('.task-scroll').scrollTop=0;0");
     await shot(m, 'tarefas-lista'); await shot(r, 'tarefas-pequeno');
     // edit
     await m.eval(`(${row('Cortar a relva')}).querySelector('.edit-task').click();0`); await pause(300);
@@ -60,9 +60,9 @@ let n = 0, bad = 0; const ok = (c, t, x) => { n++; if (!c) bad++; console.log((c
     ok(titles.includes('Pagar a renda') && titles.includes('Levar o lixo') && !titles.includes('Cortar') && !titles.includes('Regar'), 'só as tarefas do Rui e as de todos', titles); await shot(m, 'tarefas-filtro');
     await m.eval("document.getElementById('taskFilterBtn').click();0"); ok((await m.eval("document.querySelectorAll('.task-row').length")) === 6, 'fechar o filtro volta a mostrar todas');
     // delete asks first
-    await m.eval(`window.__q='';window.confirm=t=>{window.__q=t;return false};(${row('Mudar a lâmpada')}).querySelector('.del-task').click();0`); await pause(300);
+    await m.eval(`window.__q='';window.confirm=t=>{window.__q=t;return false};(${row('Mudar a lâmpada')}).querySelector('.edit-task').click();document.getElementById('taskDeleteBtn').click();0`); await pause(300);
     ok((await m.eval('__q')).includes('Mudar a lâmpada') && await m.eval(`!!(${row('Mudar a lâmpada')})`), 'Eliminar pergunta primeiro; ao dizer não, a tarefa fica');
-    await m.eval(`window.confirm=()=>true;(${row('Mudar a lâmpada')}).querySelector('.del-task').click();0`); ok(await m.until(`!(${row('Mudar a lâmpada')})`, 3000), 'ao dizer sim, desaparece');
+    await m.eval(`window.confirm=()=>true;document.getElementById('taskDeleteBtn').click();0`); ok(await m.until(`!(${row('Mudar a lâmpada')})`, 3000), 'ao dizer sim, desaparece');
     // Casa stays reachable
     await m.eval("document.querySelector('#taskKindTabsMain [data-task-kind=household]').click();0"); ok(await m.eval("currentView==='household'"), 'a página Casa continua a um toque'); await m.eval("setView('tasks');0");
 
@@ -90,6 +90,26 @@ let n = 0, bad = 0; const ok = (c, t, x) => { n++; if (!c) bad++; console.log((c
     await tick(m, 'Pagar a renda'); await pause(13000); ok(!wakes.length, 'quem desligar o aviso nas Definições não o recebe', wakes);
     ok((await m.eval(groups)).endsWith('Concluídas'), 'as concluídas ficam em baixo, no seu grupo'); await shot(m, 'tarefas-fim');
     if (process.env.COMPARTIR_FOTOS) { await m.eval("document.documentElement.classList.add('dark');0"); await shot(m, 'tarefas-escuro'); }
+    // priority and colour: on their own, and a change of the title keeps them
+    await m.eval(`(${row('Levar o lixo')}).querySelector('.edit-task').click();0`); await pause(200);
+    ok(await m.eval("[...taskPriority.options].map(o=>o.textContent).join()") === 'Sem prioridade,Baixa,Média,Alta' && await m.eval("taskPriority.value") === '', 'prioridade: quatro escolhas; uma tarefa antiga fica Sem prioridade');
+    ok(await m.eval("document.querySelectorAll('#taskColor .pastel').length===5&&!document.querySelector('#taskModal [type=color]')"), 'cinco cores e nenhum seletor livre');
+    const order = await m.eval("[...document.querySelectorAll('.task-title')].map(e=>e.textContent).join()");
+    await m.eval("(()=>{taskMore.open=true;taskPriority.value='high';document.querySelector('#taskColor [data-pastel=\"#FFF2CC\"]').click();saveTask.click()})();0"); await pause(900);
+    const look = async p => p.eval(`(e=>e?[getComputedStyle(e.querySelector('.task-card')||e).backgroundColor,/Alta/.test(e.textContent+[...e.querySelectorAll('[aria-label]')].map(x=>x.ariaLabel).join())]:0)(${row('Levar o lixo')})`);
+    const yellow = x => x && JSON.stringify(x).includes('255, 242, 204') && x[1];
+    ok(yellow(await look(m)), 'a tarefa fica amarela e diz Alta', await look(m));
+    ok(await m.eval("[...document.querySelectorAll('.task-title')].map(e=>e.textContent).join()") === order, 'a prioridade não muda a ordem');
+    await m.eval(`(${row('Levar o lixo')}).querySelector('.edit-task').click();taskTitleInput.value='Levar o lixo';taskNotesInput.value='Azul';saveTask.click();0`); await pause(900);
+    ok(yellow(await look(m)), 'mudar só outra coisa mantém a cor e a prioridade', await look(m));
+    await r.eval('loadTaskRecords();0');
+    ok(await r.until(`(e=>e&&/255, 242, 204/.test(getComputedStyle(e.querySelector('.task-card')||e).backgroundColor))(${row('Levar o lixo')})`, 9000), 'o Rui vê a mesma cor no telemóvel dele', await look(r));
+    // done tasks stay, also after a restart and the cleaning job of the server; reopening makes no second task
+    const count = async () => ((await s.call('GET', '/api/collections/tasks/records?perPage=200', undefined, await s.superuser())).json.items || []).length, had = await count();
+    await s.restart(); await pause(1500); await m.send('Page.reload'); await m.until("typeof ntStarted!=='undefined'&&ntStarted===true", 40000); await pause(2500); await m.eval("setView('tasks');0"); await pause(500);
+    ok(await m.eval(`(e=>!!e&&/line-through/.test(getComputedStyle(e.querySelector('.task-title')).textDecorationLine))(${row('Cortar a relva')})`), 'depois de reiniciar, a concluída continua riscada na lista');
+    await m.eval(`(${row('Cortar a relva')}).querySelector('.task-toggle-done').click();0`); await pause(1500);
+    ok(await m.eval(`(e=>!!e&&!/line-through/.test(getComputedStyle(e.querySelector('.task-title')).textDecorationLine))(${row('Cortar a relva')})`) && await count() === had, 'desmarcar reabre a mesma tarefa, sem criar outra', [had, await count()]);
     const errors = [...m.errors, ...r.errors]; ok(!errors.length, 'sem erros na consola', errors);
   } finally { await b.close(); await s.stop(); service.close(); }
   console.log(`\n${n} verificações, ${bad} falhas`); process.exit(bad ? 1 : 0);

@@ -356,7 +356,13 @@ body.mobile-mode #memberChipsTasks { margin-top: 8px; }
 .task-who i { flex-shrink: 0; width: 8px; height: 8px; border-radius: 50%; }
 .task-btns { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 4px; }
 .task-btns button { min-width: 44px; min-height: 44px; padding: 0 10px; font-weight: 600; font-size: 0.9375rem; color: var(--c-pine); }
-.task-btns .del-task { color: #B3261E; }
+.task-row.has-pastel .task-btns button { color: #1B2A33; }
+.task-row:first-child { border-radius: 11px 11px 0 0; }
+.task-row:last-child { border-radius: 0 0 11px 11px; }
+.task-row:only-child { border-radius: 11px; }
+.task-prio { font-weight: 600; }
+.task-older { display: block; width: 100%; min-height: 44px; margin-top: 8px; font-weight: 600; font-size: 0.9375rem; color: var(--c-pine); }
+html.dark .task-older { color: #7CC8C2; }
 .task-btns button:disabled { opacity: 0.5; }
 .task-more { margin-bottom: 12px; }
 .task-more summary { display: flex; align-items: center; justify-content: space-between; min-height: 44px; font-weight: 600; font-size: 0.9375rem; color: var(--c-pine); cursor: pointer; list-style: none; }
@@ -402,6 +408,6 @@ html.dark .task-group.is-late { color: #FFB4AB !important; }
 html.dark .item-row .recipe-fav-btn:not(.is-fav) svg { stroke: #A9B8BB; }
 html.dark :is(.task-group, .task-sub, .task-who, .task-is-done .task-title) { color: #A9B8BB; }
 html.dark :is(.task-filter-btn, .task-btns button, .task-more summary) { color: #7CC8C2; }
-html.dark :is(.task-sub, .task-group).is-late, html.dark .task-btns .del-task { color: #FFB4AB; }
+html.dark :is(.task-sub, .task-group).is-late { color: #FFB4AB; }
 html.dark :is(.task-box, .task-filter-btn) { background: rgba(255,255,255,.05); }
 html.dark :is(.task-box, .task-row + .task-row) { border-color: rgba(255,255,255,.14); }

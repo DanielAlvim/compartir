@@ -22,6 +22,16 @@
     <label data-tk="tasks.assignedTo" class="block text-xs uppercase tracking-wide text-ink/40 mb-2">Assigned to</label>
     <div id="taskAssigneeList" class="flex flex-col gap-1.5 mb-4"></div>
 
+    <label data-tk="tasks.priority" for="taskPriority" class="block text-xs uppercase tracking-wide text-ink/40 mb-1">Priority</label>
+    <select id="taskPriority" class="w-full rounded-lg border border-ink/15 px-2 py-2 text-sm mb-3">
+      <option value="" data-tk="tasks.prio.none">No priority</option>
+      <option value="low" data-tk="tasks.prio.low">Low</option>
+      <option value="medium" data-tk="tasks.prio.medium">Medium</option>
+      <option value="high" data-tk="tasks.prio.high">High</option>
+    </select>
+    <p data-tk="color.title" class="block text-xs uppercase tracking-wide text-ink/40 mb-1">Colour</p>
+    <div id="taskColor" class="mb-3"></div>
+
     <details id="taskMore" class="task-more">
       <summary data-tk="tasks.moreOptions">More options</summary>
     <label class="flex items-center gap-2 text-sm mb-3 cursor-pointer">
@@ -46,7 +56,8 @@
     </details>
 
     <p id="taskFormStatus" class="text-xs text-ink/40 mb-2"></p>
-    <div class="flex justify-end gap-2">
+    <div class="flex flex-wrap justify-end gap-2">
+      <button id="taskDeleteBtn" type="button" class="hidden px-3 py-2 rounded-lg border border-red-300 text-sm text-red-600" data-tk="common.delete">Delete</button>
       <button id="taskDoneBtn" type="button" class="hidden mr-auto px-3 py-2 rounded-lg border border-pine/30 text-sm text-pine hover:bg-pine/5" data-tk="tasks.doneBtn">✓ Done</button>
       <button data-tk="common.cancel" id="cancelTask" class="px-3 py-2 rounded-lg text-sm text-ink/60 hover:text-ink">Cancel</button>
       <button id="saveTask" class="px-4 py-2 rounded-lg bg-pine text-white text-sm font-medium hover:bg-pine/90">Save</button>

@@ -132,25 +132,11 @@ function renderRoomIconPicker(selected) {
   });
 }
 
-function renderRoomColorPicker(selected) {
-  const wrap = document.getElementById('roomColorPicker');
-  wrap.innerHTML = '';
-  PALETTE.forEach(color => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'w-8 h-8 rounded-full transition' + (color === selected ? ' ring-2 ring-offset-2 ring-ink/70' : '');
-    btn.style.background = color;
-    btn.addEventListener('click', () => {
-      pendingRoomColor = color;
-      renderRoomColorPicker(color);
-    });
-    wrap.appendChild(btn);
-  });
-}
+function renderRoomColorPicker(selected) { pastelPicker(document.getElementById('roomColorPicker'), selected, (c) => { pendingRoomColor = c; }, '', null, 'deep'); }
 
 let editingRoomId = null;
 let pendingRoomIcon = ROOM_ICONS[0];
-let pendingRoomColor = PALETTE[0];
+let pendingRoomColor = PASTELS[0].deep;
 
 function openRoomModal(existingId = null) {
   editingRoomId = existingId;
@@ -160,7 +146,7 @@ function openRoomModal(existingId = null) {
   document.getElementById('roomFormStatus').textContent = '';
   document.getElementById('deleteRoomBtn').classList.toggle('hidden', !room);
   pendingRoomIcon = room ? room.icon : ROOM_ICONS[0];
-  pendingRoomColor = room ? room.color : PALETTE[0];
+  pendingRoomColor = room ? room.color : PASTELS[0].deep;
   renderRoomIconPicker(pendingRoomIcon);
   renderRoomColorPicker(pendingRoomColor);
   document.getElementById('roomModal').classList.remove('hidden');
@@ -671,14 +657,6 @@ function pollHouseholdProgress(btn, statusEl, fallbackLabel) {
   return setInterval(tick, 400);
 }
 
-document.querySelectorAll('.done-task-cleanup-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    doneTaskCleanupDays = Number(btn.dataset.cleanupDays);
-    document.querySelectorAll('.done-task-cleanup-btn').forEach(b => b.classList.toggle('active', b === btn));
-    persistState();
-    renderTasks();
-  });
-});
 
 // Task animation: personal setting, stored on the server with the other profile settings
 async function renderDoneAnimationSetting() {

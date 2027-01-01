@@ -9,6 +9,9 @@
    openTaskModal and openEditTaskModal are wrapped by the child lock in index.html (wrapEditorsForChildLock), which
    only runs on DOMContentLoaded, after all files in js/ have loaded – so it is safe that they live here. */
 
+const TASK_PRIO = { high: '▲', medium: '●', low: '▼' };   // priority: only shown, never changes the order
+let taskDoneShown = 30;   // done tasks on the page; "older ones" shows 30 more
+
 function renderTasks() {
   try { menuRender(); } catch (e) { /* Menu not built yet */ }
   try { ntRefresh(); } catch (e) { /* Bell not ready yet */ }
@@ -22,13 +25,9 @@ function renderTasks() {
   taskItems.forEach(t => {
     if (taskDoneOverrides.has(t.id)) t.done = taskDoneOverrides.get(t.id);
   });
-  // Setting "Delete immediately": hide completed tasks right away (they are deleted on the NAS
-  // at the next hourly clean-up). A task that was just checked off stays visible until it is saved.
-  const visibleItems = doneTaskCleanupDays === 0
-    ? taskItems.filter(t => !t.done || t.pending || pendingTaskToggles.has(t.id))
-    : taskItems;
-  const sorted = [...visibleItems].sort((a, b) => {
+  const sorted = [...taskItems].sort((a, b) => {
     if (!!a.done !== !!b.done) return a.done ? 1 : -1; // open ones first
+    if (a.done) return String(b.doneAt).localeCompare(String(a.doneAt)); // done ones stay for good: the latest on top
     const ad = a.dueDate ? a.dueDate + 'T' + (a.fromTime || '23:59') : '9999';
     const bd = b.dueDate ? b.dueDate + 'T' + (b.fromTime || '23:59') : '9999';
     return ad.localeCompare(bd);
@@ -53,8 +52,8 @@ function renderTasks() {
   empty.classList.toggle('hidden', shown.length > 0);
   taskFilterButton();
 
-  const today = isoDate(new Date()), boxes = {};
-  shown.forEach(task => {
+  const today = isoDate(new Date()), boxes = {}, doneCount = shown.filter(t => t.done).length;
+  shown.slice(0, shown.length - Math.max(0, doneCount - taskDoneShown)).forEach(task => {
     const late = !task.done && !!task.dueDate && task.dueDate < today;
     const group = task.done ? 'done' : late ? 'overdue' : task.dueDate === today ? 'today' : 'later';
     if (!boxes[group]) {
@@ -76,12 +75,14 @@ function renderTasks() {
     const taskPlan = shoppingPlanForTask(task.id);
     const opensShopping = !taskAct && !!(taskPlan && taskPlan.listIds.some(id => getShoppingList(id)) && isViewAllowed('lists'));
     const card = document.createElement('div');
-    card.className = 'task-row' + (opensShopping || taskAct ? ' task-card-shopping' : '') + (task.done ? ' task-is-done' : '');
+    card.className = 'task-row' + (opensShopping || taskAct ? ' task-card-shopping' : '') + (task.done ? ' task-is-done' : '') + (pastelOf(task.color) ? ' has-pastel' : '');
+    if (pastelOf(task.color)) card.style.background = task.color;
     const when = [taskDayLabel(task.dueDate), task.hasTimeWindow ? tk('cal.timeRange', { from: task.fromTime, to: task.toTime }) : ''].filter(Boolean).join(', ');
     card.innerHTML = `
-      <button type="button" class="task-toggle-done" data-id="${task.id}" aria-pressed="${!!task.done}" aria-label="${escapeHtml(tk('tasks.markDone') + ': ' + displayTitle)}"></button>
+      <button type="button" class="task-toggle-done" data-id="${task.id}" aria-pressed="${!!task.done}" aria-label="${escapeHtml(tk(task.done ? 'tasks.reopen' : 'tasks.markDone') + ': ' + displayTitle)}"></button>
       <div class="task-main">
         <div class="task-title">${escapeHtml(displayTitle)}</div>
+        ${TASK_PRIO[task.priority] ? `<div class="task-sub task-prio is-${task.priority}"><span aria-hidden="true">${TASK_PRIO[task.priority]}</span> ${escapeHtml(tk('tasks.prioOf', { p: tk('tasks.prio.' + task.priority) }))}</div>` : ''}
         ${when ? `<div class="task-sub${late ? ' is-late' : ''}">${escapeHtml(when)}</div>` : ''}
         ${notesDisplay ? `<div class="task-sub whitespace-pre-line">${escapeHtml(localizeNotes(notesDisplay))}</div>` : ''}
         ${shoppingPlanBadgeHtml(task)}
@@ -96,7 +97,6 @@ function renderTasks() {
       <div class="task-btns">
         ${(!task.pending && typeof paCanShare === 'function' && paCanShare()) ? `<button type="button" class="chat-task" data-id="${task.id}" aria-label="${escapeHtml(tk('chat.discuss'))}" title="${escapeHtml(tk('chat.discuss'))}">💬</button>` : ''}
         <button type="button" class="edit-task" data-id="${task.id}" aria-label="${escapeHtml(tk('common.edit') + ': ' + displayTitle)}">${escapeHtml(tk('common.edit'))}</button>
-        <button type="button" class="del-task" data-id="${task.id}" aria-label="${escapeHtml(tk('common.delete') + ': ' + displayTitle)}">${escapeHtml(tk('common.delete'))}</button>
       </div>
     `;
     if (pendingTaskToggles.has(task.id)) {
@@ -123,19 +123,26 @@ function renderTasks() {
     card.querySelector('.edit-task').addEventListener('click', () => openEditTaskModal(task));
     const chatTaskBtn = card.querySelector('.chat-task');
     if (chatTaskBtn) chatTaskBtn.addEventListener('click', () => paShare({ k: 'task', id: task.id, ti: displayTitle }));
-    card.querySelector('.del-task').addEventListener('click', async () => {
-      if (!confirm(tk('tasks.confirmDelete', { title: task.title }))) return;
-      // Remove right away; the deletion on the NAS is submitted (possibly later)
-      queueTaskDelete(task.id);
-      removeShoppingPlan(task.id);
-      rebuildTaskRecords();
-      renderTasks();
-      await flushOutbox();
-      notifyIfQueuedOffline();
-    });
     boxes[group].appendChild(card);
   });
+  if (doneCount > taskDoneShown) {
+    list.insertAdjacentHTML('beforeend', `<button type="button" class="task-older">${escapeHtml(tk('tasks.olderDone', { n: doneCount - taskDoneShown }))}</button>`);
+    list.lastElementChild.addEventListener('click', () => { taskDoneShown += 30; renderTasks(); });
+  }
 }
+// Only by hand, from the form of the task, and only after the question (since 2.6.0)
+document.getElementById('taskDeleteBtn').addEventListener('click', async () => {
+  const task = taskRecords.find(x => x.id === editingTaskId);
+  if (!task || !confirm(tk('tasks.confirmDelete', { title: i18nT(task.title) }))) return;
+  closeTaskModal();
+  // Remove right away; the deletion on the NAS is submitted (possibly later)
+  queueTaskDelete(task.id);
+  removeShoppingPlan(task.id);
+  rebuildTaskRecords();
+  renderTasks();
+  await flushOutbox();
+  notifyIfQueuedOffline();
+});
 // "Yesterday", "Today", "Tomorrow", otherwise the weekday with the date (the year only if it is another one)
 function taskDayLabel(iso) {
   if (!iso) return '';
@@ -351,6 +358,13 @@ function renderTaskAssigneeOptions() {
   });
 }
 
+// Priority and colour of the form
+function taskLook(priority, color) {
+  document.getElementById('taskPriority').value = TASK_PRIO[priority] ? priority : '';
+  pastelPicker(document.getElementById('taskColor'), color || '', null, 'color.clear', () => document.getElementById('taskTitleInput').value.trim() || tk('color.preview'));
+}
+document.getElementById('taskTitleInput').addEventListener('input', () => { const box = document.getElementById('taskColor'); if (box.pastelDraw) box.pastelDraw(); });
+
 function openTaskModal() {
   editingTaskId = null;
   document.getElementById('taskDoneBtn').classList.add('hidden');
@@ -368,6 +382,8 @@ function openTaskModal() {
   pendingTaskAssignees = [];
   if (childLockActive() && currentMember()) pendingTaskAssignees = [currentMember().id];
   renderTaskAssigneeOptions();
+  taskLook('', '');
+  document.getElementById('taskDeleteBtn').classList.add('hidden');
   taskRemindLoad('taskRemindPicker', 'task', '');
   document.getElementById('taskMore').open = false;
 
@@ -416,6 +432,8 @@ function openEditTaskModal(task) {
   document.getElementById('taskFormStatus').textContent = '';
   pendingTaskAssignees = assigneeIdsFromNotes(a.notes);
   renderTaskAssigneeOptions();
+  taskLook(a.priority, a.color);
+  document.getElementById('taskDeleteBtn').classList.remove('hidden');
   taskRemindLoad('taskRemindPicker', 'task', a.remindAt || '');
   document.getElementById('taskMore').open = hasTimeWindow || !!a.remindAt || !!stripAssignedLine(a.notes);   // nothing that is set stays hidden
   // Planned shopping: show the choice of shopping lists as well and make it changeable
@@ -466,6 +484,8 @@ document.getElementById('saveTask').addEventListener('click', async () => {
     fromTime: hasTimeWindow ? fromTime : '',
     toTime: hasTimeWindow ? toTime : '',
     remindAt: taskRemindValue('task'),
+    priority: document.getElementById('taskPriority').value,
+    color: document.getElementById('taskColor').dataset.color || '',
   };
 
   queueTaskSave(payload, isNew);

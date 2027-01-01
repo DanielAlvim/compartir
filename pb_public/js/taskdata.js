@@ -67,6 +67,9 @@ function deriveTasks() {
     household: a.household || '',
     missed: a.missed || 0,
     remindAt: a.remindAt || '',
+    priority: a.priority || '',
+    color: a.color || '',
+    doneAt: a.doneAt || '',
     pending: !!a.pending,
   }));
 }

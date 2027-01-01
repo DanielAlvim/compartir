@@ -87,7 +87,7 @@ function ensureSchema() {
     ensureHistory();
     let col = null;
     try { col = $app.findCollectionByNameOrId(TASKS); } catch (err) { col = null; }
-    if (col) { ensureReminderField(col); return; }
+    if (col) { ensureTextFields(col); return; }
     try {
         const fam = familyCollection();
         const fields = [
@@ -101,6 +101,8 @@ function ensureSchema() {
             { name: "household", type: "text", max: 300 },
             { name: "missed", type: "number", onlyInt: true },
             { name: "reminder", type: "text", max: 5 },
+            { name: "priority", type: "text", max: 10 },
+            { name: "color", type: "text", max: 7 },
             { name: "created", type: "autodate", onCreate: true, onUpdate: false },
             { name: "updated", type: "autodate", onCreate: true, onUpdate: true },
         ];
@@ -122,22 +124,19 @@ function ensureSchema() {
     }
 }
 
-// Add the field "erinnerung" (since 1.57) to an already existing collection
-function ensureReminderField(col) {
-    try {
-        try { if (col.fields.getByName("reminder")) return; } catch (e) { /* missing */ }
-        let field = null;
-        try { if (typeof TextField === "function") field = new TextField({ name: "reminder", max: 5 }); } catch (e) { field = null; }
-        if (!field) {
-            const tmp = new Collection({ type: "base", name: "pinn_tmp_erinnerung", fields: [{ name: "reminder", type: "text", max: 5 }] });
-            field = tmp.fields.getByName("reminder");
+// Fields an already existing collection may not have yet: reminder (since 1.57), priority and color (since 2.6.0)
+const PRIORITIES = ["low", "medium", "high"];
+function ensureTextFields(col) {
+    [["reminder", 5], ["priority", 10], ["color", 7]].forEach(f => {
+        try {
+            try { if (col.fields.getByName(f[0])) return; } catch (e) { /* missing */ }
+            col.fields.add(new TextField({ name: f[0], max: f[1] }));
+            $app.save(col);
+            console.log("[Tasks] Field \"" + f[0] + "\" added.");
+        } catch (err) {
+            console.log("[Tasks] Field \"" + f[0] + "\" could not be created: " + err.message);
         }
-        col.fields.add(field);
-        $app.save(col);
-        console.log("[Tasks] Field \"erinnerung\" added.");
-    } catch (err) {
-        console.log("[Tasks] Field \"erinnerung\" could not be created: " + err.message);
-    }
+    });
 }
 function remindOf(v) { return isTime(v) ? String(v) : ""; }
 function hasReminderField(rec) {
@@ -235,6 +234,8 @@ function toClient(r) {
         household: r.getString("household"),
         missed: r.getInt("missed"),
         remindAt: remindOf(r.getString("reminder")),
+        priority: r.getString("priority"),
+        color: r.getString("color"),
     };
 }
 
@@ -299,6 +300,9 @@ function saveTask(body, actorUserId, familyId) {
     rec.set("until", hasWindow ? toTime : "");
     // Extra reminder: only change it if the app sends it along (older devices leave it as it is)
     if (body.remindAt !== undefined && body.remindAt !== null && hasReminderField(rec)) rec.set("reminder", remindOf(body.remindAt));
+    // Priority and colour (since 2.6.0) the same way
+    if (body.priority !== undefined && body.priority !== null) rec.set("priority", PRIORITIES.indexOf(String(body.priority)) >= 0 ? String(body.priority) : "");
+    if (body.color !== undefined && body.color !== null) rec.set("color", /^#[0-9a-f]{6}$/i.test(String(body.color)) ? String(body.color).toUpperCase() : "");
     $app.save(rec);
 
     try {
@@ -976,23 +980,8 @@ function processMaintenance(byKey, item, todayIso, col, familyId, members) {
     return 1;
 }
 
-// Delete completed tasks: 0 = immediately, 1 or 2 days after ticking off (default 2).
-// Household tasks from today stay until tomorrow - this is how the detection recognises that
-// today's task is already completed (otherwise it would be created again immediately).
-function cleanupDone(familyId, days) {
-    const d = (days === 0 || days === 1 || days === 2) ? days : 2;
-    const cutoff = new Date(Date.now() - d * DAY_MS).toISOString();
-    const todayIso = wallIso(wallNow(familyId));
-    let recs = [];
-    try { recs = $app.findRecordsByFilter(TASKS, "family = {:f} && done = true && done_at != '' && done_at <= {:c}", "", 500, 0, { f: familyId, c: cutoff }); } catch (e) { recs = []; }
-    let count = 0;
-    recs.forEach(r => {
-        if (r.getString("household") && r.getString("due") >= todayIso) return;
-        try { $app.delete(r); count++; } catch (e) { /* ignore */ }
-    });
-    if (count) console.log("[Tasks clean-up] " + count + " completed task(s) deleted.");
-    return count;
-}
+// Completed tasks are never deleted by the server (since 2.6.0) - only a person deletes a task, in its form. The former setting
+// doneTaskCleanupDays stays in the family data without an effect.
 
 // Prevents the hourly run and an immediate run from the app from creating tasks for the
 // SAME family at the same time. The lock applies per family - a run for family A does not block family B.
@@ -1010,23 +999,20 @@ function withLock(familyId, fn) {
     finally { try { store.remove(key); } catch (e) { /* ignore */ } }
 }
 
-// Hourly run: check household tasks for every family + clean up completed ones.
+// Hourly run: check household tasks for every family.
 // Each family gets its own lock; if a family is currently busy because of an immediate run,
 // only that one is skipped in this pass (the next hourly run catches up).
 function runCron() {
     let families = [];
     try { families = $app.findRecordsByFilter("families", "", "created", 0, 0); } catch (e) { families = []; }
-    let created = 0, removed = 0;
+    let created = 0;
     families.forEach(f => {
         try {
             const r = withLock(f.id, () => {
                 const data = loadHouseholdData(f.id);
-                return { created: runHousehold(f.id, data), removed: cleanupDone(f.id, data.doneTaskCleanupDays) };
+                return { created: runHousehold(f.id, data) };
             });
-            if (r) {
-                created += r.created;
-                removed += r.removed;
-            }
+            if (r) created += r.created;
         } catch (e) {
             console.log("[Tasks] Error at family \"" + f.getString("name") + "\": " + e.message);
         }
@@ -1038,11 +1024,7 @@ function runCron() {
             $app.findRecordsByFilter(HISTORY, "due != '' && due < {:d}", "", 500, 0, { d: cut }).forEach(r => { try { $app.delete(r); } catch (e) { /* ignore */ } });
         } catch (e) { /* ignore */ }
     }
-    // Clean up older tasks without a family (should no longer occur after the migration)
-    try {
-        $app.findRecordsByFilter(TASKS, "family = '' && done = true", "", 200, 0).forEach(r => { try { $app.delete(r); } catch (e) { /* ignore */ } });
-    } catch (e) { /* ignore */ }
-    return { created: created, removed: removed };
+    return { created: created };
 }
 
 // Immediate run from the app (after changing a household rule / "Regenerate now").

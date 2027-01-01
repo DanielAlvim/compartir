@@ -107,7 +107,6 @@ const SETM_GROUPS = [
     ]],
     ['settings.tasks.title', [
       ['settings.tasks.householdTasks', SETM_TASKS, { part: 'household' }],
-      ['settings.tasks.cleanup', SETM_TASKS, { part: 'cleanup' }],
     ]],
   ]],
   ['tech', '💡', 'setm.g.tech', [
