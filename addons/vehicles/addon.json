@@ -1,6 +1,6 @@
 {
   "id": "vehicles",
-  "version": "2.0.2",
+  "version": "2.0.3",
   "minCore": "2.3.0",
   "former": {
     "id": "fahrzeuge"
@@ -145,11 +145,11 @@
     },
     {
       "path": "pb_public/i18n/vehicles.pt-PT.js",
-      "sha256": "2c2921d27766efefc7dbe7e05f7350c9f8ab55958c16a40950315f30d43ca638"
+      "sha256": "3f68d8c1e7985dc610dfd9fe2e3e4b2f5bdb26df341024d9f80195a996f3e946"
     },
     {
       "path": "pb_public/i18n/vehicles.pt.js",
-      "sha256": "b95e3a62d9c797b3c1121d7255e55cc167ed2a4b3af9d05050068fc883605e7d"
+      "sha256": "6272bd4366c4231508b88ec6c013339c207f1bc29e49ef6eed6dfd7cf8b437fd"
     },
     {
       "path": "pb_public/i18n/vehicles.ru.js",

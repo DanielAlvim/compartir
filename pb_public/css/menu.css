@@ -1,5 +1,5 @@
 /* pinn. – header and Menu (css/menu.css, since 2.3.0; script js/menu.js, markup src/parts/pages/menu.html)
-   Works from 300 x 400 px: 15 buttons in 3 columns, 5 where the room is wider than high. The rows share the height that is left;
+   Works from 300 x 400 px: 14 buttons in 3 columns, 5 where the room is wider than high; SOS is twice as wide, so the last row is full. The rows share the height that is left;
    where they get low the photo goes and the icon stands above the name, so nothing ever scrolls. */
 :root { --menu-card: #fff; --menu-line: #D9E0E1; --menu-red: #B3261E; --menu-sub: #51646A; }
 html.dark { --menu-card: #1B282B; --menu-line: #33464A; --menu-sub: #B4C2C5; }
@@ -46,12 +46,11 @@ html.dark .hd { --hd-lit: #E8C987; }
 html.dark .hd-leaf svg { background: color-mix(in srgb, currentColor 78%, #000); }
 @media (prefers-reduced-motion: reduce) { .hd-leaf, .hd-leaf::after { animation: none; } .hd-leaf { transform: rotateY(-48deg); } }
 
-/* ---------- Log out: only on the Menu; the arrow leaves through the door ---------- */
+/* ---------- Log out: only on the Menu, the same door (js/menu.js; the animation never logs anybody out) ---------- */
 body:not(.on-menu) #menuLogoutBtn { display: none; }
-.lo-arrow { animation: menuLogout 1.8s ease-in-out infinite; }
-@keyframes menuLogout { 0%, 100% { transform: translateX(-2px); } 50% { transform: translateX(2.5px); } }
-html.pinn-idle .lo-arrow { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) { .lo-arrow { animation: none; } }
+#menuLogoutBtn { color: var(--c-pine); }
+#menuLogoutBtn .hd-leaf, #menuLogoutBtn .hd-leaf::after { animation-duration: 3s; }
+html.dark #menuLogoutBtn { color: #7CCBC6; }
 
 /* ---------- Menu ---------- */
 .menu-view { flex: 1; min-height: 0; overflow: hidden auto; display: flex; flex-direction: column; padding: 14px 14px calc(14px + env(safe-area-inset-bottom, 0px)); }
@@ -86,7 +85,7 @@ body.mobile-mode .menu-view::-webkit-scrollbar { display: none; }
 .menu-tile .pw-nav-badge:not(.hidden) { position: absolute; top: 7px; right: 7px; display: grid; place-items: center; min-width: 24px; height: 24px; margin: 0; padding: 0 6px; border-radius: 12px; border: 1.5px solid #fff; background: var(--menu-red); color: #fff; font-size: 14px; font-weight: 600; line-height: 1; }
 .menu-tile .pw-nav-badge.is-dot { min-width: 14px; width: 14px; height: 14px; padding: 0; }
 .menu-tile .pw-nav-badge.hidden { display: none; }
-.menu-sos { background: var(--menu-red); border-color: var(--menu-red); color: #fff; }
+.menu-sos { grid-column: span 2; background: var(--menu-red); border-color: var(--menu-red); color: #fff; }
 .menu-sos .menu-pic { background: none; color: inherit; font-weight: 600; }
 .menu-sos > .nav-label { grid-column: 1 / -1; text-align: center; font-size: 16px; }
 .menu-sos.counting { outline: 3px solid var(--menu-red); outline-offset: 2px; }

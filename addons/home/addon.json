@@ -1,6 +1,6 @@
 {
   "id": "home",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "minCore": "2.5.0",
   "former": {
     "id": "zuhause"
@@ -140,11 +140,11 @@
     },
     {
       "path": "pb_public/i18n/home.pt-PT.js",
-      "sha256": "fcd9521a464d608b08b621ecea9d3e974cc1377fc77887b5941b155073d9c101"
+      "sha256": "a7012fe3f06ebe1b1aa2eb701ea44e1b56668ee6ada5c4593b52ac24d33e6116"
     },
     {
       "path": "pb_public/i18n/home.pt.js",
-      "sha256": "909512b59779ad6ce12bdf465b919f61ce055147bc4671a47cd030719858f4bb"
+      "sha256": "c68bada1952922da407d3392adcbd10b3c0d942a27f5fdb4e113c0be4d097ed9"
     },
     {
       "path": "pb_public/i18n/home.ru.js",

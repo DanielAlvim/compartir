@@ -1,6 +1,6 @@
 {
   "id": "school",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "minCore": "2.0.4",
   "former": {
     "id": "schule"
@@ -134,11 +134,11 @@
     },
     {
       "path": "pb_public/i18n/school.pt-PT.js",
-      "sha256": "15c4b9dc6b2266ab5302d79349edf8224ffba31d907b37c4e9511f9b0f39dede"
+      "sha256": "7e34571b24c9676208b6b4bf7f2e599f8bb789e5c79ed818291b592fc34ee49f"
     },
     {
       "path": "pb_public/i18n/school.pt.js",
-      "sha256": "4a20a9c552af47d46a0fb99f90b19903edf3d19abad9d4526441126fcfc40976"
+      "sha256": "7054567a884bebe273633021424a55cce6130fbe7a2b14942e56b9d653839283"
     },
     {
       "path": "pb_public/i18n/school.ru.js",

@@ -393,6 +393,6 @@ function bimpInit() {
   };
   btn.classList.toggle('hidden', finTab !== 'expenses');
 }
-// Compartir 2.5: the bank import is not on the page Dinheiro any more (bimpInit() puts the button back)
+// Compartir 2.5: the bank import is not on the page Despesas any more (bimpInit() puts the button back)
 
 (window.PINN_PARTS = window.PINN_PARTS || []).push('bankimport');

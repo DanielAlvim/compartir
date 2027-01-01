@@ -1,6 +1,6 @@
 {
   "id": "kids",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "minCore": "2.0.4",
   "former": {
     "id": "kinder"
@@ -35,8 +35,8 @@
     "fr": "Une page de tâches colorée pour les enfants – selon le moment de la journée, avec sons et confettis. Et des étoiles à gagner et à échanger contre des récompenses. L’argent de poche reste dans Finances.",
     "es": "Una página de tareas colorida para niños: según la hora del día, con sonido y confeti. Además, estrellas para reunir y canjear por premios. La paga sigue en Finanzas.",
     "it": "Una pagina di compiti colorata per bambini – secondo il momento della giornata, con suoni e coriandoli. In più stelle da raccogliere e scambiare con premi. La paghetta resta in Finanze.",
-    "pt": "Uma página de tarefas colorida para crianças – conforme a hora do dia, com som e confetes. E ainda estrelas para juntar e trocar por recompensas. A mesada fica no Dinheiro.",
-    "pt-PT": "Uma página de tarefas colorida para crianças – conforme a hora do dia, com som e confetes. E ainda estrelas para juntar e trocar por recompensas. A mesada fica no Dinheiro.",
+    "pt": "Uma página de tarefas colorida para crianças – conforme a hora do dia, com som e confetes. E ainda estrelas para juntar e trocar por recompensas. A mesada fica nas Despesas.",
+    "pt-PT": "Uma página de tarefas colorida para crianças – conforme a hora do dia, com som e confetes. E ainda estrelas para juntar e trocar por recompensas. A mesada fica nas Despesas.",
     "zh": "为孩子准备的彩色任务页面——按时段显示，带声音和彩纸。还能收集星星并兑换奖励。零花钱仍在“财务”中。",
     "ja": "子ども向けのカラフルなタスクページ ― 時間帯ごとに表示、音と紙吹雪つき。スターを集めてごほうびと交換できます。お小遣いは「家計」に残ります。",
     "ko": "아이를 위한 알록달록한 할 일 페이지 – 시간대별로, 소리와 색종이 효과와 함께. 별을 모아 보상으로 바꿀 수도 있어요. 용돈은 ‘가계’에 그대로 있습니다.",
@@ -137,11 +137,11 @@
     },
     {
       "path": "pb_public/i18n/kids.pt-PT.js",
-      "sha256": "177a99c3a617e0c4101e36031544cbd43098a30c9a4055e4001e12c56171bf69"
+      "sha256": "cec20d42828c35dd960eb6b3e2d9d644313005764d355bc329c4d6a46b756b98"
     },
     {
       "path": "pb_public/i18n/kids.pt.js",
-      "sha256": "8f16c1e473f00a40ade7359c5e1de41a0ebb5da73876e67109d37dfd90904285"
+      "sha256": "8720745b225dc381e16f7d34aca3addb3c58ef741e3f7cd8d587d8cd3a3d69d1"
     },
     {
       "path": "pb_public/i18n/kids.ru.js",

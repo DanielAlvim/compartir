@@ -3,13 +3,14 @@
    - One button per page: the core pages stand in the markup, pages of add-ons come in through paMountNav (js/extensions.js).
      Photo pb_public/img/menu/<id>.webp (Unsplash licence) and icon (Microsoft Fluent System Icons, MIT); a page without a photo
      shows its own symbol large.
-   - Fixed: these 15 buttons in this order and no others (since 2.4.0); they always fit without scrolling (css/menu.css).
+   - Fixed: these 14 buttons in this order and no others (since 2.6.0); they always fit without scrolling (css/menu.css).
      Pages without a button keep working (search, links, messages), nothing of them is deleted.
    - Numbers: open tasks that are due, contract deadlines; add-ons bring their own number (pinnAddon.badge).
    Classic script, no build step; shares the global scope with the other files. */
-const MENU_ORDER = ['calendar', 'tasks', 'health', 'lists', 'library', 'habits', 'finance', 'wins', 'home', 'vehicles', 'alarm', 'chat', 'board', 'recipes', 'sos'];
+const MENU_ORDER = ['calendar', 'tasks', 'board', 'lists', 'finance', 'chat', 'health', 'habits', 'mental', 'home', 'alarm', 'vehicles', 'recipes', 'sos'];
 const MENU_ICONS = {
   habits: '<path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.6 1.1 6.45L12 17.45 6.2 20.5l1.1-6.45-4.7-4.6 6.5-.95z"/>',
+  mental: '<path fill-rule="evenodd" d="M6.5 2h11A2.5 2.5 0 0 1 20 4.5v15a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2m5.5 14.5 3.9-3.8a2.45 2.45 0 0 0-3.46-3.46l-.44.43-.44-.43a2.45 2.45 0 0 0-3.46 3.46z"/>',
   tasks: '<path d="M3 6.25C3 4.45 4.46 3 6.25 3h11.5C19.55 3 21 4.46 21 6.25v11.5c0 1.8-1.46 3.25-3.25 3.25H6.25A3.25 3.25 0 0 1 3 17.75zm9.5 3c0 .41.34.75.75.75h3.5a.75.75 0 0 0 0-1.5h-3.5a.75.75 0 0 0-.75.75m.75 4.75a.75.75 0 1 0 0 1.5h3.5a.75.75 0 1 0 0-1.5zm-2.47-5.22a.75.75 0 1 0-1.06-1.06L8.25 9.19l-.47-.47a.75.75 0 0 0-1.06 1.06l1 1c.3.3.77.3 1.06 0zm0 4.44a.75.75 0 0 0-1.06 0l-1.47 1.47-.47-.47a.75.75 0 0 0-1.06 1.06l1 1c.3.3.77.3 1.06 0l2-2c.3-.3.3-.77 0-1.06"/>',
   lists: '<path d="M2.5 4.25c0-.41.34-.75.75-.75h.56c.95 0 1.52.64 1.84 1.23.22.4.38.86.5 1.27h12.6c.83 0 1.43.8 1.2 1.6L18.12 14a2.75 2.75 0 0 1-2.64 2H9.53a2.75 2.75 0 0 1-2.65-2.02l-.76-2.78-1.26-4.24v-.01c-.16-.57-.3-1.1-.52-1.5C4.13 5.07 3.96 5 3.8 5h-.56a.75.75 0 0 1-.75-.75M9 21a2 2 0 1 0 0-4 2 2 0 0 0 0 4m7 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4"/>',
   calendar: '<path d="M21 8.5v9.25c0 1.8-1.46 3.25-3.25 3.25H6.25A3.25 3.25 0 0 1 3 17.75V8.5zM7.25 15a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5M12 15a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5m-4.75-4.5a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5m4.75 0a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5m4.75 0a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5m1-7.5C19.55 3 21 4.46 21 6.25V7H3v-.75C3 4.45 4.46 3 6.25 3z"/>',
@@ -49,7 +50,7 @@ function menuRefresh() {
   document.querySelectorAll('#menuGrid .menu-tile:not(.menu-sos)').forEach(b => {
     const id = menuId(b);
     if (!MENU_ORDER.includes(id) || b.querySelector('.menu-pic')) return;
-    b.insertAdjacentHTML('afterbegin', `<span class="menu-pic" aria-hidden="true"><img src="img/menu/${id}.webp" width="360" height="240" alt=""></span>`
+    b.insertAdjacentHTML('afterbegin', `<span class="menu-pic" aria-hidden="true"><img src="img/menu/${id === 'mental' ? 'wins' : id}.webp" width="360" height="240" alt=""></span>`
       + `<span class="menu-ico" aria-hidden="true" data-keep-emoji>${menuIconHtml(id)}</span>`);
   });
   document.querySelector('[data-menu="health"]').classList.toggle('hidden', !isViewAllowed('family'));

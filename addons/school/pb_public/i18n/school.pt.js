@@ -5,7 +5,7 @@
 window.PINN_I18N && window.PINN_I18N.addKeys("pt", {
   "qdone.letterAction": "💶 Pago? Marcar",
   "qdone.letterBook": "Registar {amount} como despesa",
-  "qdone.letterBookHint": "Categoria «Crianças» em Finanças.",
+  "qdone.letterBookHint": "Categoria «Crianças» em Despesas.",
   "qdone.letterBooked": "Feito – {amount} registado ✓",
   "school.adultFamilyCanSet": "Um adulto da família pode configurar isto.",
   "school.adultFamilyCanSet#wg": "Um adulto da casa compartilhada pode configurar isto.",

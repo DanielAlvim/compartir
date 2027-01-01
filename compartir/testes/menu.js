@@ -1,10 +1,10 @@
-// Compartir - the Menu (15 fixed buttons that never scroll, log out) and the month of the calendar on a phone (390 x 844), a small screen (300 x 400) and a computer.
+// Compartir - the Menu (14 fixed buttons that never scroll, log out) and the month of the calendar on a phone (390 x 844), a small screen (300 x 400) and a computer.
 // node compartir/testes/menu.js <pocketbase>       Only invented data.
 'use strict';
 const { start } = require('./servidor'), { open } = require('./navegador');
 const READY = "typeof ntStarted !== 'undefined' && ntStarted === true", pause = ms => new Promise(r => setTimeout(r, ms));
 let n = 0, bad = 0; const ok = (c, t, x) => { n++; if (!c) bad++; console.log((c ? 'ok      ' : 'FALHOU  ') + t + (c || x === undefined ? '' : ' -> ' + JSON.stringify(x).slice(0, 600))); };
-const FIXED = ['calendar', 'tasks', 'health', 'lists', 'library', 'habits', 'finance', 'wins', 'home', 'vehicles', 'alarm', 'chat', 'board', 'recipes', 'sos'];
+const FIXED = ['calendar', 'tasks', 'board', 'lists', 'finance', 'chat', 'health', 'habits', 'mental', 'home', 'alarm', 'vehicles', 'recipes', 'sos'];
 const ORDER = "[...document.querySelectorAll('#menuGrid .menu-tile')].filter(b=>b.offsetWidth).map(b=>b.dataset.menu||b.dataset.view||'sos')";
 (async () => {
   const s = await start(process.argv[2], Number(process.env.COMPARTIR_PORT || 8129)), b = await open();
@@ -31,14 +31,14 @@ const ORDER = "[...document.querySelectorAll('#menuGrid .menu-tile')].filter(b=>
     await Promise.all([['telemóvel', { width: 390, height: 844 }], ['ecrã 300x400', { width: 300, height: 400 }], ['computador', { width: 1280, height: 800, mobile: false }]].map(async ([name, cfg]) => {
       const p = await load(cfg), t = x => name + ': ' + x;
       const list = await p.eval(ORDER);
-      ok(list.join() === FIXED.join(), t('os 15 botões, na ordem fixa'), list);
+      ok(list.join() === FIXED.join(), t('os 14 botões, na ordem fixa'), list);
       if (name === 'telemóvel') for (const [w, h] of [[300, 400], [360, 640], [396, 760], [396, 858], [844, 390], [1280, 800]]) for (const dark of [false, true]) {
         await p.send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: w < 1000 }); await p.eval(`document.documentElement.classList.toggle('dark',${dark});0`); await pause(400);
         const g = await p.eval(`(()=>{const V=menuView,R=e=>e.getBoundingClientRect(),tiles=[...document.querySelectorAll('#menuGrid .menu-tile')].filter(b=>b.offsetWidth),cols=new Set(tiles.map(b=>Math.round(R(b).left))).size;
           const bad=tiles.filter(b=>{const l=b.querySelector('.nav-label,.pa-nav-label'),a=R(l),c=R(b);return !l.offsetHeight||l.scrollHeight>l.clientHeight+1||l.scrollWidth>l.clientWidth+1||a.top<c.top-1||a.bottom>c.bottom+1||a.left<c.left||a.right>c.right||parseFloat(getComputedStyle(l).fontSize)<13||a.bottom>innerHeight||c.height<40}).map(b=>b.innerText);
           const over=[...appHeader.children].filter(e=>e.offsetWidth&&R(e).right>innerWidth+0.5).map(e=>e.id),nm=R(document.querySelector('.nt-famname')),fam=lastNameDisplay.parentNode;
           return {n:tiles.length,cols,scroll:V.scrollHeight-V.clientHeight,bad,over,wide:document.documentElement.scrollWidth-innerWidth,fam:nm.width>=55&&fam.scrollHeight<=fam.clientHeight+1&&fam.scrollWidth<=fam.clientWidth+1,out:menuLogoutBtn.offsetWidth>=40}})()`);
-        ok(g.n === 15 && g.cols === (w > h ? 5 : 3) && g.scroll <= 0 && !g.bad.length && g.wide <= 0, `Menu ${w}x${h}${dark ? ' escuro' : ''}: cabe tudo sem scroll e com os nomes`, g);
+        ok(g.n === 14 && g.cols === (w > h ? 5 : 3) && g.scroll <= 0 && !g.bad.length && g.wide <= 0, `Menu ${w}x${h}${dark ? ' escuro' : ''}: cabe tudo sem scroll e com os nomes`, g);
         ok(!g.over.length && g.out && g.fam, `cabeçalho ${w}x${h}${dark ? ' escuro' : ''}: cabem os botões e o nome da família`, g);
         if (process.env.COMPARTIR_FOTO) await p.shot(`${process.env.COMPARTIR_FOTO}-menu-${w}x${h}${dark ? '-escuro' : ''}.png`);
       }
@@ -57,7 +57,12 @@ const ORDER = "[...document.querySelectorAll('#menuGrid .menu-tile')].filter(b=>
         if (await p.eval('currentView') !== 'overview') ok(false, t('a porta volta ao Menu a partir de ' + v));
       }
       // month
-      await click(p, '#menuGrid [data-view="calendar"]'); await pause(300); await click(p, '#calendarModeToggle [data-mode="month"]'); await pause(600);
+      await click(p, '#menuGrid [data-view="calendar"]'); await pause(600);
+      ok(await p.eval("calendarMode==='month'&&document.querySelectorAll('.month-cell').length>27&&!!document.querySelector('.month-cell[data-day=\"'+isoDate(new Date())+'\"]')"), t('o Calendário abre em Mês, no mês atual'));
+      await click(p, '#calendarModeToggle [data-mode="week"]'); await pause(300); await p.eval("dispatchEvent(new Event('resize'));setView('calendar');0"); await pause(300);
+      ok(await p.eval("calendarMode==='week'"), t('redimensionar e sincronizar não muda a Semana para Mês'), await p.eval('calendarMode'));
+      await p.eval("monthOffset=2;0"); await click(p, '#homeDoorBtn'); await pause(200); await click(p, '#menuGrid [data-view="calendar"]'); await pause(600);
+      ok(await p.eval("calendarMode==='month'&&!!document.querySelector('.month-cell[data-day=\"'+isoDate(new Date())+'\"]')"), t('voltar a entrar pelo Menu abre outra vez em Mês, no mês atual'));
       const cell = d => p.eval(`(()=>{const c=document.querySelector('.month-cell[data-day="${month}-${d}"]'),r=c.getBoundingClientRect();return {n:[...c.querySelectorAll('i')].filter(i=>i.offsetHeight>=15&&i.getBoundingClientRect().bottom<=r.bottom+1).length,more:(c.querySelector('em')||{}).textContent||'',size:parseFloat(getComputedStyle(c.querySelector('i')).fontSize)}})()`);
       const c3 = await cell('10'), c5 = await cell('11');
       ok(c3.n === 3 && !c3.more && c3.size >= 12, t('mês: 3 acontecimentos visíveis no mesmo dia'), c3);
@@ -66,7 +71,7 @@ const ORDER = "[...document.querySelectorAll('#menuGrid .menu-tile')].filter(b=>
       ok(!p.errors.length, t('sem erros de programa'), p.errors);
       if (name !== 'telemóvel') return;
       // back key, SOS, order
-      ok(await p.eval("getComputedStyle(document.querySelector('.hd-leaf')).animationDuration") === '1.5s', 'a porta abre e fecha em 1,5 s');
+      ok(await p.eval("getComputedStyle(document.querySelector('#homeDoorBtn .hd-leaf')).animationDuration") === '1.5s', 'a porta abre e fecha em 1,5 s');
       await p.eval('history.back();0'); await pause(500);
       ok(await p.eval('currentView') === 'overview', 'o botão Voltar do telemóvel volta ao Menu', await p.eval('currentView'));
       await click(p, '#menuSosBtn'); await pause(300);
@@ -76,8 +81,8 @@ const ORDER = "[...document.querySelectorAll('#menuGrid .menu-tile')].filter(b=>
       for (let i = 0; i < 3; i++) { await click(p, '#menuGrid [data-view="recipes"]'); await pause(100); await click(p, '#homeDoorBtn'); await pause(100); }
       await go(p); ok((await p.eval(ORDER)).join() === FIXED.join(), 'a ordem nunca muda, mesmo com páginas mais usadas', await p.eval(ORDER));
       // log out: moves, stands still on request, asks first
-      const anim = () => p.eval("getComputedStyle(document.querySelector('.lo-arrow')).animationName");
-      ok(await anim() === 'menuLogout', 'Terminar sessão: o botão é animado');
+      const anim = () => p.eval("getComputedStyle(document.querySelector('#menuLogoutBtn .hd-leaf')).animationName");
+      ok(await anim() === 'homeDoor' && await p.eval("menuLogoutBtn.getAttribute('aria-label')==='Terminar sessão'&&menuLogoutBtn.querySelector('.hd').innerHTML===homeDoorBtn.querySelector('.hd').innerHTML"), 'Terminar sessão: a porta da app, animada, com o nome certo');
       await p.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] }); ok(await anim() === 'none', 'Terminar sessão: parado com «reduzir movimento»');
       await p.eval("window.__q=[];window.confirm=t=>{__q.push(t);return false};menuLogoutBtn.click();0"); await pause(500);
       ok(await p.eval("__q.join()==='Terminar sessão?'&&!!currentUser()&&currentView==='overview'"), 'Terminar sessão: pergunta, e «Cancelar» não sai', await p.eval('__q'));

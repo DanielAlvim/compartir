@@ -25,7 +25,7 @@ let n = 0, bad = 0; const ok = (c, t, x) => { n++; if (!c) bad++; console.log((c
     const p = await load(a, 390, 844);
 
     let x = await text(p);
-    ok(await p.eval("/Dinheiro/.test(document.body.innerText)") && /Orçamento do mês/.test(x) && /Despesas do mês/.test(x), 'abre logo no orçamento e nas despesas', x);
+    ok(await p.eval("/Despesas/.test(pageTitle.textContent)&&!/Dinheiro/.test(document.body.innerText)") && /Orçamento do mês/.test(x) && /Despesas do mês/.test(x), 'abre logo no orçamento e nas despesas', x);
     ok(!/caixa/i.test(x) && await p.eval("!!activeFund()&&!document.getElementById('openExpenseModalBtn').classList.contains('hidden')"), 'não pede para criar uma caixa', x);
     ok(!/Poupança|Mesada|Contratos|Semana|Lançamento/.test(x) && await p.eval("[...document.querySelectorAll('.fin-tab-btn,.fin-period-btn,#openFinanceSettingsBtn,#bimpOpenBtn,#fundPillFin')].every(e=>!e.checkVisibility())"), 'poupança, mesada, contratos e o resto saíram do ecrã', x);
 
