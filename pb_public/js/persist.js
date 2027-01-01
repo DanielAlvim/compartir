@@ -76,6 +76,7 @@ function applyFamilyData(data) {
   shoppingItems = Array.isArray(data.shoppingItems) ? data.shoppingItems : [];
   shoppingHistory = Array.isArray(data.shoppingHistory) ? data.shoppingHistory : [];
   shoppingLists = Array.isArray(data.shoppingLists) ? data.shoppingLists.filter(l => l && l.id && l.id !== SHOPPING_MEAL_LIST_ID && l.id !== 'essensplanung') : [];
+  shoppingLists = shoppingWithBaseLists(shoppingLists);
   shoppingTransferred = Array.isArray(data.shoppingTransferred) ? data.shoppingTransferred.filter(x => x && x.id) : [];
   shoppingPlans = Array.isArray(data.shoppingPlans) ? data.shoppingPlans.filter(x => x && x.id && Array.isArray(x.listIds)) : [];
   shoppingListOrder = Array.isArray(data.shoppingListOrder) ? data.shoppingListOrder.filter(x => typeof x === 'string' && x) : [];

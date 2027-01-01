@@ -400,6 +400,11 @@ function shoppingRecipeLabelQty(item) {
    the affected meals (shoppingTransferred) so they don't show up twice. */
 const SHOPPING_MEAL_LIST_ID = 'meal_planning'; // until 2.0.0 'essensplanung' (js/vocab.js shoppingList)
 const SHOPPING_STORES = [
+  { key: 'aldi',      name: 'Aldi',          domain: 'aldi.pt',          color: '#00005F' },
+  { key: 'continente', name: 'Continente',   domain: 'continente.pt',    color: '#D6001C' },
+  { key: 'intermarche', name: 'Intermarché', domain: 'intermarche.pt',   color: '#C8102E' },
+  { key: 'auchan',    name: 'Auchan',        domain: 'auchan.pt',        color: '#D6180B' },
+  { key: 'pingodoce', name: 'Pingo Doce',    domain: 'pingodoce.pt',     color: '#3F7D20' },
   { key: 'rewe',      name: 'REWE',          domain: 'rewe.de',          color: '#CC071E' },
   { key: 'edeka',     name: 'EDEKA',         domain: 'edeka.de',         color: '#1A4A9C' },
   { key: 'aldisued',  name: 'ALDI SÜD',      domain: 'aldi-sued.de',     color: '#00005F' },
@@ -446,6 +451,16 @@ function shoppingCombinedListIds() {
 function activeShoppingListId() {
   if (!currentShoppingListId && currentShoppingPlanTaskId === SHOPPING_ALL) return shoppingMainShopId() || shoppingCombinedListIds().find(id => id !== SHOPPING_MEAL_LIST_ID) || SHOPPING_MEAL_LIST_ID;
   return currentShoppingListId || shoppingCombinedListIds()[0] || SHOPPING_MEAL_LIST_ID;
+}
+
+// Shops every family finds on its shopping page (since 2.6.0). They are added while the data is read, with an ID that is the same on every
+// device, and stored with the next change. A list the family has for that shop already counts, nothing is renamed or removed.
+const SHOPPING_BASE_STORES = ['lidl', 'aldi', 'continente', 'intermarche', 'auchan', 'pingodoce'];
+function shoppingIsBaseList(id) { return SHOPPING_BASE_STORES.some(k => 'store-' + k === id); }
+function shoppingWithBaseLists(lists) {
+  const plain = s => String(s || '').normalize('NFD').replace(/[^A-Za-z]/g, '').toLowerCase();
+  return lists.concat(SHOPPING_BASE_STORES.filter(k => !lists.some(l => l.id === 'store-' + k || String(l.store || '').startsWith(k) || plain(l.name).startsWith(k)))
+    .map(k => ({ id: 'store-' + k, name: SHOPPING_STORES.find(s => s.key === k).name, store: k, domain: '', logo: '', fund: '', catOrder: [], createdAt: 0 })));
 }
 
 function shoppingStoreByKey(key) { key = PINN_VOCAB.value('store', key); return SHOPPING_STORES.find(st => st.key === key) || null; }

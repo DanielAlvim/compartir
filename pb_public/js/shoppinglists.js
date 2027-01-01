@@ -106,7 +106,7 @@ function renderShoppingList() {
   overviewEl.classList.toggle('flex', !inDetail);
   detailEl.classList.toggle('hidden', !inDetail);
   detailEl.classList.toggle('flex', inDetail);
-  if (inDetail) renderShoppingDetail();
+  if (inDetail) { renderShoppingDetail(); siDraw(); }
   else renderShoppingOverview();
 }
 
@@ -706,7 +706,9 @@ function renderShoppingCombinedDetail() {
 
   const filteredEmpty = filter && !sectionsHtml.trim()
     ? `<div class="text-center py-6"><p class="text-sm text-ink/45 mb-2">${escapeHtml(tk('shop.filter.empty'))}</p><button type="button" class="shop-filter-reset text-sm text-pine underline">${escapeHtml(tk('shop.filter.reset'))}</button></div>` : '';
-  contentEl.innerHTML = hintHtml + toolbarHtml + filteredEmpty + `<div class="flex flex-col gap-5">${sectionsHtml}</div>`;
+  // every shop is one tap away, also the ones without a product
+  const shopsHtml = isAll ? `<nav class="shop-shops" aria-label="${escapeHtml(tk('shop.shops'))}">${lists.map(l => { const n = shoppingItemsOfList(l.id).filter(it => !it.done).length; return `<button type="button" class="shopping-section-open" data-list-id="${escapeHtml(l.id)}">${shoppingListLogoHtml(l, 28)}<span class="truncate">${escapeHtml(l.name || '')}</span>${n ? `<b>${n}</b>` : ''}</button>`; }).join('')}</nav>` : '';
+  contentEl.innerHTML = shopsHtml + hintHtml + toolbarHtml + filteredEmpty + `<div class="flex flex-col gap-5">${sectionsHtml}</div>`;
 
   actionsEl.classList.toggle('hidden', !perList.length);
   actionsEl.classList.toggle('flex', perList.length > 0);
@@ -1058,7 +1060,7 @@ function openShoppingListModal(editId = null, opts = {}) {
   document.getElementById('shoppingListNameInput').value = existing ? (existing.name || '') : (shoppingStoreName(shoppingStoreByKey('rewe')));
   document.getElementById('shoppingListDomainInput').value = existing ? (existing.domain || '') : '';
   document.getElementById('saveShoppingListBtn').textContent = existing ? tk('common.save') : tk('common.create');
-  document.getElementById('deleteShoppingListBtn').classList.toggle('hidden', !existing);
+  document.getElementById('deleteShoppingListBtn').classList.toggle('hidden', !existing || shoppingIsBaseList(existing.id));
   shoppingListModalMain = !!existing && existing.id === shoppingMainShopId();
   shoppingListModalMainMode = shoppingMealTarget.mode || 'mirror';
   shoppingListModalCats = existing ? shoppingListCategoryOrder(existing.id) : [];

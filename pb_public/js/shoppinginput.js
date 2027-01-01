@@ -282,7 +282,7 @@ function confirmShoppingItem() {
     const editId = shoppingModalEditId;
     shoppingItems = shoppingItems.map(x => {
       if (x.id !== editId) return x;
-      const next = { ...x, name, qty, note, cat, done: false, listId };
+      const next = { ...x, name, qty, note, cat, listId };   // ticked stays ticked
       if (important) next.important = true; else delete next.important;
       return next;
     });

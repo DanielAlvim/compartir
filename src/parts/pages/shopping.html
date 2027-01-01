@@ -14,7 +14,7 @@
         </div>
         <div class="flex-1 min-h-0 overflow-y-auto px-4 sm:px-6 py-4">
           <div id="kbPendingBox"></div>
-          <button id="shoppingAllBtn" type="button" class="shop-all hidden"><span data-tk="shop.allShops">All shops</span><span aria-hidden="true">›</span></button>
+          <button id="shoppingAllBtn" type="button" class="shop-all hidden"><span data-tk="shop.allShops">General shopping list</span><span aria-hidden="true">›</span></button>
           <div id="shoppingListGrid" class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3"></div>
           <p data-tk="shop.reorderHint" id="shoppingReorderHint" class="text-[11px] text-ink/35 text-center mt-4 select-none">Press and hold a list and drag to change the order</p>
         </div>
@@ -46,6 +46,7 @@
         </div>
         <div class="flex-1 min-h-0 overflow-y-auto px-6 py-4">
           <div id="shoppingListMeta" class="text-xs text-ink/40 mb-3"></div>
+          <div id="shoppingImages" class="hidden"></div>
           <div id="shoppingListContent" class="flex flex-col gap-1.5"></div>
           <p id="emptyShoppingList" class="hidden text-sm text-ink/40 italic mt-2 text-center"></p>
           <div id="shoppingListActions" class="hidden flex-wrap justify-center gap-2 mt-4 pt-4 border-t border-ink/10">

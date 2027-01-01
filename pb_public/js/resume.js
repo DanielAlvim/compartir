@@ -195,7 +195,9 @@ function resumeRestore() {
   const oldHouse = view === 'home' && typeof s.houseTab === 'string' ? { tab: s.houseTab } : null;
   resumeAddonState = { view, data: s.addon || (view === 'vehicles' ? s.vehicles : null) || oldHouse || null };
   const changed = view !== 'overview';
+  const tab = view === 'lists' ? listsTab : '';
   if (changed) setView(view);
+  if (tab && tab !== 'shopping') listsSetTab(tab);   // the page itself starts with the general shopping list
   if (s.recipe && (view === 'recipes' || view === 'overview')) {
     resumeOpenRecipe(s.recipe).catch(() => { /* recipe gone */ });
     return true;
