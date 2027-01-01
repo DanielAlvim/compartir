@@ -22,16 +22,16 @@ html.dark :is(.dy, .dy-full, #fzModal2Body .dy-side) { --ink: #EEF3F3; --sub: #B
 .dy-box { padding: 16px; border: 1px solid var(--line); border-radius: 20px; background: var(--card); display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .dy-emos { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(62px, 4.3em), 1fr)); gap: 6px; }
 @media (min-width: 380px) { .dy-emos { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.dy-emo { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 8px 2px; border: 2px solid transparent; border-radius: 16px; font-size: 0.875rem; line-height: 1.15; overflow-wrap: anywhere; }
-.dy-emo span { font-size: 2.1rem; line-height: 1.1; }
+.dy-emo { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 3px 2px; border: 1.5px solid transparent; border-radius: 10px; font-size: 0.72rem; line-height: 1.15; overflow-wrap: anywhere; }
+.dy-emo span { font-size: 1.2rem; line-height: 1.15; }
 .dy-emo[aria-pressed="true"] { border-color: var(--v); background: var(--soft); font-weight: 700; }
-.dy-mood { display: flex; justify-content: space-between; gap: 10px; font-weight: 600; }
+.dy-mood { display: flex; justify-content: space-between; gap: 10px; font-size: 0.8125rem; font-weight: 600; }
 .dy-mood output { color: var(--sub); }
-#dyMood { appearance: none; width: 100%; height: 44px; margin: -8px 0; background: none; cursor: pointer; }
-#dyMood::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--c-pine) var(--p), var(--track) var(--p)); }
-#dyMood::-webkit-slider-thumb { appearance: none; width: 28px; height: 28px; margin-top: -10px; border-radius: 50%; border: 5px solid #fff; background: var(--c-pine); box-shadow: 0 1px 5px #0005; }
+#dyMood { appearance: none; width: 100%; height: 32px; margin: -10px 0 -6px; background: none; cursor: pointer; }
+#dyMood::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--c-pine) var(--p), var(--track) var(--p)); }
+#dyMood::-webkit-slider-thumb { appearance: none; width: 18px; height: 18px; margin-top: -7px; border-radius: 50%; border: 3px solid #fff; background: var(--c-pine); box-shadow: 0 1px 5px #0005; }
 #dyMood.is-none::-webkit-slider-thumb { background: #8FA3A1; }
-#dyMood::-moz-range-track { height: 8px; border-radius: 4px; background: var(--track); } #dyMood::-moz-range-progress { height: 8px; border-radius: 4px; background: var(--c-pine); }
+#dyMood::-moz-range-track { height: 4px; border-radius: 2px; background: var(--track); } #dyMood::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--c-pine); }
 .dy-text { width: 100%; min-height: 130px; padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--soft) !important; color: var(--ink); font-size: 1.05rem; line-height: 1.5; resize: none; overflow: hidden; }
 .dy-two { display: flex; flex-wrap: wrap; gap: 10px; }
 .dy-side { flex: 1 1 8rem; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 6px 12px; border: 1.5px solid var(--line); border-radius: 16px; background: var(--card, #fff); color: var(--ink); font-weight: 600; }
@@ -46,6 +46,8 @@ html.dark :is(.dy, .dy-full, #fzModal2Body .dy-side) { --ink: #EEF3F3; --sub: #B
 .dy-ph { position: relative; }
 .dy-off { position: absolute; top: -10px; right: -10px; width: 44px; display: grid; place-items: center; font-size: 0; }
 .dy-off::before { content: "×"; width: 26px; height: 26px; border-radius: 50%; background: #25231F; color: #fff; font-size: 1.1rem; line-height: 25px; }
+/* the form of an entry: small, the text is what counts (2.7.0) */
+.dy .dy-box:has(.dy-emos) { padding: 10px 12px; gap: 6px; } .dy .dy-box:has(.dy-emos) h2, .dy .dy-box:has(#dyPhotos) h2 { font-size: 0.875rem; font-weight: 600; }
 /* dictation */
 .dy-listen { align-items: center; text-align: center; } .dy-listen > h2, .dy-listen > h2 + p { align-self: flex-start; } .dy-listen > h2 + p { margin-top: -10px; }
 .dy-mic { width: 128px; height: 128px; margin: 14px; display: grid; place-items: center; border-radius: 50%; background: var(--soft); color: var(--v); box-shadow: 0 0 0 12px color-mix(in srgb, var(--v) 10%, transparent), 0 0 44px 14px color-mix(in srgb, var(--v) 22%, transparent); }

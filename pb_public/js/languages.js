@@ -167,7 +167,7 @@ window.PINN_LANGUAGES = [
 
   // Raise with every change to a text file in i18n/, otherwise devices keep using the old file.
   // .github/scripts/check-keys.js makes sure it matches src/version.txt.
-  var FILE_VERSION = '2.6.0';
+  var FILE_VERSION = '2.7.0';
   // src/build.js marks this file's own address with the content of all text files: used for them as well, so changed texts arrive at once
   var ownMark = /[?&]v=([\w.-]+)/.exec((document.currentScript && document.currentScript.src) || '');
   if (ownMark) FILE_VERSION = ownMark[1];

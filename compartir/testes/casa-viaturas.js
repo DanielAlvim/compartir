@@ -59,7 +59,7 @@ let n = 0, bad = 0; const ok = (c, t, x) => { n++; if (!c) bad++; console.log((c
     // a car as before
     await create('car', 'Carro', { fzvPlate: 'AA-01-BB' }); await click('#fzvSave'); await entry(2, 'refuel', -60, '10.000', { fzlQty: '40', fzlPrice: '1,7' }); await click('#fzlSave'); await entry(2, 'refuel', -10, '10.800', { fzlQty: '48', fzlPrice: '1,7' }); await click('#fzlSave');
     t = await text('#vehiclesSection'); ok(/10\s800 km/.test(t) && /6,0 l\/100 km/.test(t) && t.includes('AA-01-BB'), 'o carro continua em quilómetros, com 6,0 l/100 km', t);
-    await p.eval("fzDetailId=null;renderVehicles();0"); await pause(300); t = await text('#vehiclesSection'); ok(t.includes('1330 h') && /10\s800 km/.test(t), 'lista com horas e quilómetros, cada um na sua', t); await shot(p, 'viaturas-lista');
+    ok(await p.eval("homeDoorBtn.innerText.includes('Voltar')&&document.querySelector('[data-fzact=back]').getBoundingClientRect().width<=1"), 'dentro da viatura só a porta volta atrás'); await p.eval("homeDoorBtn.click();0"); await pause(300); t = await text('#vehiclesSection'); ok(t.includes('1330 h') && /10\s800 km/.test(t), 'lista com horas e quilómetros, cada um na sua', t); await shot(p, 'viaturas-lista');
     await p.eval("fzTab='balance';fzBalPeriod='12m';renderVehicles();0"); await pause(300); t = await text('#vehiclesSection'); ok(/800 km/.test(t) && !/8\d\d,|890 km|1\.6\d\d km/.test(t), 'o balanço não soma horas com quilómetros', t); await shot(p, 'viaturas-balanco');
     await p.eval("fzTab='calculators';renderVehicles();0"); await pause(300); ok(!(await p.eval("document.getElementById('fzToolVehicleSel').innerText")).includes('Trator'), 'as calculadoras de quilómetros só oferecem o carro');
     // changing the kind asks first

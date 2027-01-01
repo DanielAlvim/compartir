@@ -36,6 +36,7 @@ let n = 0, bad = 0; const ok = (c, t, x) => { n++; if (!c) bad++; console.log((c
     await shot(p, 'dinheiro-orcamento'); await p.eval("document.querySelector('#finBudgetForm [type=submit]').click();0"); await pause(300);
 
     // ---- expense, by hand
+    ok(await p.eval("(b=>{const r=b.getBoundingClientRect(),c=getComputedStyle(b);return Math.abs(r.left+r.width/2-innerWidth/2)<12&&r.top<160&&c.backgroundColor==='rgb(196, 40, 31)'&&c.animationName==='finAdd'&&b.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2))})(openExpenseModalBtn)"), 'botão Despesa: vermelho, animado, ao centro e em cima, sem nada por cima');
     await p.eval("document.getElementById('openExpenseModalBtn').click();0"); await pause(300); await shot(p, 'dinheiro-nova');
     ok(await p.eval("['expenseCategoryPicker','expenseRepeatWrap','expensePaidBySelect','expenseSignBtn','expenseStoreInput','expenseDocsWrap'].every(i=>!document.getElementById(i).checkVisibility())&&['expenseAmountInput','expenseTitleInput','expenseDateInput','expenseNoteInput'].every(i=>document.getElementById(i).checkVisibility())"), 'uma despesa só pede valor, onde, data e nota');
     await p.eval("document.getElementById('expenseAmountInput').value='5';document.getElementById('expenseTitleInput').value='Lidl';document.getElementById('saveExpenseBtn').click();0"); await pause(500);

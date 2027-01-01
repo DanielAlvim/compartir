@@ -60,7 +60,7 @@ let n = 0, bad = 0; const ok = (c, t, x) => { n++; if (!c) bad++; console.log((c
     await p.eval("[...document.querySelectorAll('[data-ghopen]')].find(e=>e.textContent.includes('Rui')).click();0"); await pause(500);
     await p.eval("document.querySelector('[data-ghact=pass-open]')?.click();0"); await pause(300);
     ok(await p.eval("/Avó Ana/.test(famPane.innerText)&&pageTitle.textContent==='Saúde'&&!famTabs.checkVisibility()"), 'a ficha de emergência abre dentro da Saúde', await p.eval('famPane.innerText.slice(0,300)'));
-    await p.eval("document.querySelector('[data-famact=back]').click();0"); await pause(300); ok(await p.eval("!famDetailId&&famTab==='health'"), 'Voltar fica na Saúde');
+    ok(await p.eval("homeDoorBtn.innerText.includes('Voltar')&&document.querySelector('[data-famact=back]').getBoundingClientRect().width<=1"), 'dentro da pessoa só a porta volta atrás'); await p.eval("homeDoorBtn.click();0"); await pause(300); ok(await p.eval("!famDetailId&&famTab==='health'"), 'Voltar fica na Saúde');
     await go(p, 'overview'); await p.eval("document.querySelectorAll('#menuMembers [data-mid]')[1].click();0"); await pause(400); await shot(p, 'pessoa');
     await p.eval("document.querySelector('[data-ofs=profile]').click();0"); await pause(500); ok(await p.eval("currentView==='family'&&famTab==='health'&&pageTitle.textContent==='Saúde'&&/Rui/.test(famPane.innerText)"), 'tocar numa pessoa no Menu e em Saúde abre a saúde dela');
 

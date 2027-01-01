@@ -18,10 +18,10 @@
   "nav.board": "Recados",
   "lists.title": "Compras",
   "help.tour.s2.text": "Cada página tem o seu botão no Menu; os que mais usa passam para a frente. Em qualquer página, toque na porta, em cima à esquerda, para voltar aqui. A pesquisa, os avisos e as definições estão no topo.",
-  "help.tour.s3.text": "A sua página inicial: a família, a temperatura e um botão por página. O número num botão mostra o que precisa de atenção. O SOS avisa a família – tem 3 segundos para cancelar.",
+  "help.tour.s3.text": "A sua página inicial: a família, a temperatura e um botão por página. O número num botão mostra o que precisa de atenção. O SOS pergunta primeiro e só depois avisa a família.",
   "help.tour.s3.title": "Menu",
-  "help.ch.overview.quick": "Um botão por página, com fotografia e nome.\nAs páginas que mais usa vêm primeiro; a ordem só muda quando a aplicação abre.\nO número num botão mostra o que precisa de atenção, p. ex. tarefas para hoje.\nA porta, em cima à esquerda, volta ao Menu a partir de qualquer página.\nO microfone, em cima, adiciona por voz: diga o que quer e confirme antes de guardar.",
-  "help.ch.overview.detail": "Família::Toque numa pessoa para abrir a sua ficha, ou a página infantil de uma criança.\nTemperatura::Toque para ver a previsão dos próximos 14 dias.\nSOS::Um toque inicia uma contagem de 3 segundos, um segundo toque cancela. Depois disso, toda a família é avisada.\nDefinições::A roda dentada, em cima à direita no Menu.",
+  "help.ch.overview.quick": "Um botão por página, com fotografia e nome.\nAs páginas que mais usa vêm primeiro; a ordem só muda quando a aplicação abre.\nO número num botão mostra o que precisa de atenção, p. ex. tarefas para hoje.\nA porta, em cima à esquerda, recua um nível de cada vez até ao Menu.\nO microfone, em cima, adiciona por voz no menu em que está: diga o que quer e confirme antes de guardar.",
+  "help.ch.overview.detail": "Família::Toque numa pessoa para abrir a sua ficha, ou a página infantil de uma criança.\nTemperatura::Toque para ver a previsão dos próximos 14 dias.\nSOS::Toque em 112 e confirme. Só depois de tocar em Sim é que a família é avisada.\nDefinições::A roda dentada, em cima à direita no Menu.",
   "nav.overview": "Menu",
   "nav.health": "Saúde",
   "account.push.subtitle": "Push neste aparelho, avisos, Recados",
@@ -351,5 +351,8 @@
   "diary.dayChosen": "Dia escolhido",
   "diary.wholeMonth": "Ver o mês todo",
   "fin.expenseBtn": "Despesa",
-  "say.ex.diary": "Hoje senti-me calmo no trabalho"
+  "say.ex.diary": "Hoje senti-me calmo no trabalho",
+  "help.ch.lists.detail": "Lista escrita::Uma só lista para toda a família. Escreva o produto em cima e toque em +. «Comprado» tira-o da lista.\nFoto das promoções::Junte uma ou várias fotografias. Ficam em galeria, com o dia e quem as pôs.\nO microfone::Dentro das Compras, o que disser entra na lista.\nListas de bagagem::Modelos para férias, hospital, festa e mais, por pessoa e número de dias. Com destino e datas, entram dicas de tempo.\nPresentes::Reúna ideias com preço e link e acompanhe o estado: ideia, comprado, embrulhado, entregue. Se quiser, visível só para si.\nListas de desejos::Uma por membro da família. Os outros reservam o que vão dar; quem deseja não vê isso.\nChecklists e ideias::Para mudança, início da escola ou a vistoria da casa antes das férias; ideias como passeios ou filmes para riscar.\nModelos::Guarde a sua lista como modelo ou tire todas as marca para reutilizá-la.",
+  "help.ch.lists.detail#wg": "Lista escrita::Uma só lista para toda a família. Escreva o produto em cima e toque em +. «Comprado» tira-o da lista.\nFoto das promoções::Junte uma ou várias fotografias. Ficam em galeria, com o dia e quem as pôs.\nO microfone::Dentro das Compras, o que disser entra na lista.\nListas de bagagem::Modelos para férias, hospital, festa e mais, por pessoa e número de dias. Com destino e datas, entram dicas de tempo.\nPresentes::Reúna ideias com preço e link e acompanhe o estado: ideia, comprado, embrulhado, entregue. Se quiser, visível só para si.\nListas de desejos::Uma por colega de casa. Os outros reservam o que vão dar; quem deseja não vê isso.\nChecklists e ideias::Para mudança, início da escola ou a vistoria da casa antes das férias; ideias como passeios ou filmes para riscar.\nModelos::Guarde a sua lista como modelo ou tire todas as marca para reutilizá-la.",
+  "help.ch.lists.quick": "Escolha Lista escrita ou Foto das promoções.\nEscreva o produto em cima e toque em +.\nToque em «Comprado» para o tirar da lista.\nA porta volta às Compras e depois ao Menu."
 }

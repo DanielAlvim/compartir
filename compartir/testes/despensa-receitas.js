@@ -45,7 +45,8 @@ let n = 0, bad = 0; const ok = (c, t, x) => { n++; if (!c) bad++; console.log((c
     await click(m, '#recipeFilterBtn'); ok((await names(m, '#recipeList')).split(',').length === 4, 'fechar volta a mostrar todas');
     await click(m, '[data-source=public]'); ok(await m.until("/pública|partilh/i.test(document.getElementById('emptyRecipes').innerText)", 5000), 'as receitas públicas continuam a um toque', await m.eval("document.getElementById('emptyRecipes').innerText")); await click(m, '[data-source=own]');
     await m.eval("document.querySelector('#recipeList .item-main').click();0"); await pause(300);
-    ok(await sees(m, '#recipeDetailView') && !(await sees(m, '#openRecipeModalBtn')) && await sees(m, '#recipeDetailEditBtn') && await sees(m, '#recipeDetailPlanBtn') && await sees(m, '#recipeDetailDeleteBtn'), 'dentro da receita: Planear, Editar e Eliminar, sem o botão + Receita'); await click(m, '#recipeDetailBackBtn');
+    ok(await sees(m, '#recipeDetailView') && !(await sees(m, '#openRecipeModalBtn')) && await sees(m, '#recipeDetailEditBtn') && await sees(m, '#recipeDetailPlanBtn') && await sees(m, '#recipeDetailDeleteBtn'), 'dentro da receita: Planear, Editar e Eliminar, sem o botão + Receita');
+    ok(await m.eval("homeDoorBtn.innerText.includes('Voltar')&&recipeDetailBackBtn.getBoundingClientRect().width<=1"), 'dentro da receita só a porta volta atrás'); await click(m, '#homeDoorBtn'); await pause(200);
     ok(await sees(m, '#openRecipeModalBtn'), 'voltar traz o + Receita'); await click(m, '#openRecipeModalBtn'); ok(await sees(m, '#recipeModal'), '+ Receita abre uma receita nova'); await m.eval("document.getElementById('recipeModal').classList.add('hidden');0");
     await go(m, 'tasks'); ok(!(await sees(m, '#openRecipeModalBtn')), 'o + Receita não aparece noutras páginas');
 

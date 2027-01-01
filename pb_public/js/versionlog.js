@@ -25,6 +25,19 @@
 const PINN_CHANGELOG = [
   {
     // Compartir: in Portuguese for everybody, so there is no English text for it (i18n/versionlog.en.js)
+    v: '2.7', date: '01.01.2027', title: 'Menus mais simples',
+    points: [
+      ['new', 'Tarefas: toca em «Feita» e a tarefa é eliminada. Tens uns segundos para Anular.'],
+      ['new', 'Compras: escolhe Lista escrita ou Foto das promoções. A lista é uma só, sem lojas.'],
+      ['new', 'A porta recua um nível de cada vez: diz «Voltar» dentro de um submenu e «Menu» na primeira página.'],
+      ['new', 'Diário Emocional: abre no mês, com o texto inteiro de cada dia. Toca num dia para ver só esse.'],
+      ['new', 'O microfone adiciona sempre no submenu em que estás, também no Diário.'],
+      ['info', 'SOS: pergunta antes de enviar o pedido de ajuda.'],
+      ['info', 'Despesas: o botão vermelho está em cima, ao centro. Recados: só Editar e Eliminar.'],
+    ],
+  },
+  {
+    // Compartir: in Portuguese for everybody, so there is no English text for it (i18n/versionlog.en.js)
     v: '2.6', date: '01.01.2027', title: 'Saúde Mental, cores e compras',
     points: [
       ['new', 'Saúde Mental: junta as Pequenas Vitórias e o novo Diário Emocional, partilhado com a família.'],
